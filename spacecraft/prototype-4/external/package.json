@@ -1,0 +1,21 @@
+{
+  "name": "spacecraft-v4-external",
+  "private": true,
+  "description": "SpaceCraft v4 for visitors: pick your society and your flat, see it designed, change it by talking. Localhost only.",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "corrections": "node scripts/corrections.mjs",
+    "trace:score": "node scripts/trace-score.mjs",
+    "public": "SC4X_PUBLIC=1 node server/server.mjs",
+    "openings": "node scripts/openings-pass.mjs",
+    "directory": "node scripts/directory.mjs",
+    "photos": "node scripts/photos.mjs",
+    "first-cuts": "node scripts/first-cuts.mjs",
+    "rooms": "node scripts/rooms.mjs",
+    "eval:talk": "node scripts/eval-talk.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0"
+  }
+}

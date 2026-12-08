@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceCraft</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="chat" aria-label="Conversation">
+    <header><b>SpaceCraft</b><span id="cat"></span><label class="speak"><input type="checkbox" id="speak"> Read replies aloud</label></header>
+    <div id="log" aria-live="polite"></div>
+    <div id="thumbs"></div>
+    <form id="form">
+      <button type="button" id="photo" title="Add a photo or floor plan" aria-label="Add a photo or floor plan">＋</button>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+      <textarea id="text" rows="1" placeholder="Tell me about your home, or drop in a floor plan…"></textarea>
+      <button type="button" id="mic" title="Speak" aria-label="Speak" aria-pressed="false">🎤</button>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </section>
+  <aside id="design" aria-label="Design">
+    <div id="empty">Your plan appears here as we design together.</div>
+    <div id="rooms"></div>
+    <div id="quote"></div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

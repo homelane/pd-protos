@@ -1,0 +1,1 @@
+../../../prototype-3/js/design_check.js
