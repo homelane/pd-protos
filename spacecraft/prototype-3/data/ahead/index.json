@@ -1,0 +1,268 @@
+{
+ "v": 1,
+ "stamp": "28abf9d5",
+ "made": {
+  "at": "2026-11-07T12:32:26",
+  "release": 60,
+  "rules": "2026-11-06.ec699504"
+ },
+ "plans": {
+  "open-kitchen-3bhk": "open-kitchen-3bhk.json",
+  "lakeside-3bhk": "lakeside-3bhk.json",
+  "test-2bhk-1180": "test-2bhk-1180.json",
+  "test-1bhk-640": "test-1bhk-640.json",
+  "compact-2bhk": "compact-2bhk.json",
+  "type-b3": "type-b3.json",
+  "plan-chatgpt-image-aug-3-2026-11-42-20-pm-uoocq": "plan-chatgpt-image-aug-3-2026-11-42-20-pm-uoocq.json",
+  "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53": "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53.json"
+ },
+ "designs": {
+  "open-kitchen-3bhk": [
+   {
+    "key": "mehta",
+    "label": "Ananya & Rohan Mehta",
+    "from": "brief",
+    "units": 90,
+    "payable": 3040581
+   },
+   {
+    "key": "rao",
+    "label": "Nikhil & Meera Rao",
+    "from": "brief",
+    "units": 82,
+    "payable": 1796354
+   },
+   {
+    "key": "kapoor",
+    "label": "Aisha & Vikram Kapoor",
+    "from": "brief",
+    "units": 84,
+    "payable": 3010892
+   },
+   {
+    "key": "reddy",
+    "label": "Karthik Reddy",
+    "from": "brief",
+    "units": 65,
+    "payable": 1199994
+   },
+   {
+    "key": "temp:TMP-OPEN-KITCHEN",
+    "label": "TMP-OPEN-KITCHEN, a 3 BHK temporary home",
+    "from": "temp",
+    "units": 70,
+    "payable": 1200000
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 70,
+    "payable": 1200000
+   }
+  ],
+  "lakeside-3bhk": [
+   {
+    "key": "kapoor",
+    "label": "Aisha & Vikram Kapoor",
+    "from": "brief",
+    "units": 127,
+    "payable": 3740843
+   },
+   {
+    "key": "rao",
+    "label": "Nikhil & Meera Rao",
+    "from": "brief",
+    "units": 93,
+    "payable": 1799590
+   },
+   {
+    "key": "mehta",
+    "label": "Ananya & Rohan Mehta",
+    "from": "brief",
+    "units": 134,
+    "payable": 3247672
+   },
+   {
+    "key": "reddy",
+    "label": "Karthik Reddy",
+    "from": "brief",
+    "units": 63,
+    "payable": 1199871
+   },
+   {
+    "key": "temp:TMP-LAKESIDE",
+    "label": "TMP-LAKESIDE, a 3 BHK temporary home",
+    "from": "temp",
+    "units": 77,
+    "payable": 1549404
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 68,
+    "payable": 1249001
+   }
+  ],
+  "test-2bhk-1180": [
+   {
+    "key": "menon",
+    "label": "Sneha & Aditya Menon",
+    "from": "brief",
+    "units": 77,
+    "payable": 1854250
+   },
+   {
+    "key": "temp:TMP-2BHK-1180",
+    "label": "TMP-2BHK-1180, a 2 BHK temporary home",
+    "from": "temp",
+    "units": 47,
+    "payable": 920948
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 47,
+    "payable": 920948
+   }
+  ],
+  "test-1bhk-640": [
+   {
+    "key": "rahul",
+    "label": "Rahul Iyer",
+    "from": "brief",
+    "units": 45,
+    "payable": 1047109
+   },
+   {
+    "key": "temp:TMP-1BHK-640",
+    "label": "TMP-1BHK-640, a 1 BHK temporary home",
+    "from": "temp",
+    "units": 34,
+    "payable": 600275
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 34,
+    "payable": 600275
+   }
+  ],
+  "compact-2bhk": [
+   {
+    "key": "menon",
+    "label": "Sneha & Aditya Menon",
+    "from": "brief",
+    "units": 50,
+    "payable": 1062610
+   },
+   {
+    "key": "sheikh",
+    "label": "Farah & Imran Sheikh",
+    "from": "brief",
+    "units": 47,
+    "payable": 723458
+   },
+   {
+    "key": "temp:TMP-COMPACT-2BHK",
+    "label": "TMP-COMPACT-2BHK, a 2 BHK temporary home",
+    "from": "temp",
+    "units": 34,
+    "payable": 637746
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 47,
+    "payable": 723458
+   }
+  ],
+  "type-b3": [
+   {
+    "key": "kapoor",
+    "label": "Aisha & Vikram Kapoor",
+    "from": "brief",
+    "units": 73,
+    "payable": 2996833
+   },
+   {
+    "key": "rao",
+    "label": "Nikhil & Meera Rao",
+    "from": "brief",
+    "units": 70,
+    "payable": 1757498
+   },
+   {
+    "key": "mehta",
+    "label": "Ananya & Rohan Mehta",
+    "from": "brief",
+    "units": 77,
+    "payable": 2829731
+   },
+   {
+    "key": "temp:TMP-TYPE-B3",
+    "label": "TMP-TYPE-B3, a 3 BHK temporary home",
+    "from": "temp",
+    "units": 59,
+    "payable": 1200000
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 59,
+    "payable": 1200000
+   }
+  ],
+  "plan-chatgpt-image-aug-3-2026-11-42-20-pm-uoocq": [
+   {
+    "key": "rao",
+    "label": "Nikhil & Meera Rao",
+    "from": "brief",
+    "units": 58,
+    "payable": 1750000
+   },
+   {
+    "key": "temp:TMP-3BHK-NEW",
+    "label": "TMP-3BHK-NEW, a 3 BHK temporary home",
+    "from": "temp",
+    "units": 50,
+    "payable": 1200000
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 50,
+    "payable": 1439973
+   }
+  ],
+  "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53": [
+   {
+    "key": "kapoor",
+    "label": "Aisha & Vikram Kapoor",
+    "from": "brief",
+    "units": 121,
+    "payable": 3741036
+   },
+   {
+    "key": "temp:TMP-PLAN-WHATSAPP-IMAGE-2026-04-21-AT-23-34",
+    "label": "TMP-PLAN-WHATSAPP-IMAGE-2026-04-21-AT-23-34, a  temporary home",
+    "from": "temp",
+    "units": 72,
+    "payable": 1249553
+   },
+   {
+    "key": "baseline",
+    "label": "No brief yet: the baseline",
+    "from": "baseline",
+    "units": 90,
+    "payable": 1649666
+   }
+  ]
+ }
+}

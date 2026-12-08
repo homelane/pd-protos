@@ -100,7 +100,7 @@
     // cladding over the whole wall, in the theme's panel shade, read as stripes behind the theme's TV wall): a TV wall they
     // said yes to, or the theme's, brings its own panel and the wall takes the feature colour; the brief's TV wall panelling
     // is left off, as one treatment goes on a wall behind a bed
-    appliances(s); curtains(s); panelling((likedTv || themeTv) ? Object.assign({}, s, { decor:Object.assign({}, s.decor, { panelling:((s.decor||{}).panelling||[]).filter(p=>p.wall!=='tv') }) }) : s); tvWallDone(s, likedTv); partitions(s); internals(s); liked(s); livingSet(s); story(s); if(s.theme && window.SCLivingThemes && SCLivingThemes.livingPaper) try{ const lp=SCLivingThemes.livingPaper(s.theme); if(lp && lp.did.length) note(`Living: ${lp.did.join('; ')}.`); }catch(e){ console.warn('[rules] living paper', e); } sitOnTv(); try{ const w=wholeWall(); if(w) note(`Feature walls: carried along ${w} part${w>1 ? 's' : ''} of the same wall.`); }catch(e){ console.warn('[rules] whole wall', e); } finish(s); HL_CLOSE_JOINTS(); ceilings(s); fixtures(s); glassLooks();
+    appliances(s); curtains(s); panelling((likedTv || themeTv) ? Object.assign({}, s, { decor:Object.assign({}, s.decor, { panelling:((s.decor||{}).panelling||[]).filter(p=>p.wall!=='tv') }) }) : s); tvWallDone(s, likedTv); partitions(s); internals(s); liked(s); livingSet(s); story(s); if(s.theme && window.SCLivingThemes && SCLivingThemes.livingPaper) try{ const lp=SCLivingThemes.livingPaper(s.theme); if(lp && lp.did.length) note(`Living: ${lp.did.join('; ')}.`); }catch(e){ console.warn('[rules] living paper', e); } sitOnTv(); faceSitting(); bedsidesMatch(); try{ const w=wholeWall(); if(w) note(`Feature walls: carried along ${w} part${w>1 ? 's' : ''} of the same wall.`); }catch(e){ console.warn('[rules] whole wall', e); } finish(s); HL_CLOSE_JOINTS(); ceilings(s); fixtures(s); glassLooks();
     // the floor round each bed, after everything is in (PD, 22 Oct 2026: "Beds need walking space all around, and nothing
     // can block the way there"): js/space_rules.js clearBeds
     try{ SR('clearBeds'); }catch(e){ console.warn('[rules] beds', e); }
@@ -124,7 +124,8 @@
       // flush with the wardrobe's doors (PD, 22 Nov 2026, Meridian Park F2: "the filler depth is off as compared to the wardrobe
       // and the loft depth"): a handled wardrobe's depth takes in its 25 mm handles, its doors 25 mm back from it, as the loft's
       // side panel over the filler stands (js/hl_catalogue.js HL_CLOSURE, the shutter line); a push-open one's doors at its depth
-      if(!w) return; const push=/Push|PO\b|SPO/.test(role(w)+' '+(((defOf(w)||{}).hl||{}).code||'')), D=dOf(w)-(push ? 0 : 25/304.8), D0=dOf(f); if(!D || Math.abs(D-D0)*304.8<=2) return;
+      // (the 3D draws it back to its wardrobe's back too: js/view3d.js, PD 23 Nov 2026)
+      if(!w) return; const D=dOf(w)-(/Push|PO\b|SPO/.test(role(w)+" "+(((defOf(w)||{}).hl||{}).code||"")) ? 0 : 25/304.8), D0=dOf(f); if(!D || Math.abs(D-D0)*304.8<=2) return;
       const q=f.rotation()*Math.PI/180, sh=(D-D0)*F/2;
       f.setAttr('dft', D); f.offsetY(D*F/2); f.position({ x:f.x()-Math.sin(q)*sh, y:f.y()+Math.cos(q)*sh }); redrawModule(f);
       made.push(`${label(r)} ${((defOf(f)||{}).hl||{}).code} ${Math.round(D0*304.8)} to ${Math.round(D*304.8)} mm`); });
@@ -568,7 +569,11 @@
     const isChim=g=>g.getAttr('modType')==='chimney' || (defOf(g)||{}).d2==='chimney' || /chimney/i.test(roleOf(g));
     const chimneyLofts=()=>['T','R','B','L'].forEach(s=>mine().filter(c=>isChim(c) && sideOf(c)===s).forEach(c=>{ const [ca, cb]=alongWall(s, c, 300*MM) || ext(s, c);
       const lf=mine().find(l=>isLoft(l) && sideOf(l)===s && (([p,q])=>(p+q)/2>ca && (p+q)/2<cb)(ext(s, l))); if(!lf) return;
-      mine().filter(f=>/WallFiller$/.test(roleOf(f)) && sideOf(f)===s && !mine().some(l=>l!==lf && isLoft(l) && sideOf(l)===s && (([p,q], [u,v])=>Math.min(q,v)-Math.max(p,u)>tol)(ext(s, l), ext(s, f)))).sort((p,q)=>Math.abs((ext(s, p)[0]+ext(s, p)[1])/2-(ca+cb)/2)-Math.abs((ext(s, q)[0]+ext(s, q)[1])/2-(ca+cb)/2)).forEach(f=>{ const [fa, fb]=ext(s, f), [la, lb]=ext(s, lf);
+      // (never a filler against a side wall: the loft stops over the hood's gap and the side panel, made to the filler, stands
+      // over it, so every loft joint is over a joint below; PD, 6 Dec 2026, the fix loop: the loft ran on over a 66 mm filler
+      // to the wall, its joint under the loft's middle)
+      const atSideWall=f=>{ const [fa, fb]=ext(s, f); return fa<=wh+tol || fb>=sideLen(room, s)-wh-tol; };
+      mine().filter(f=>/WallFiller$/.test(roleOf(f)) && sideOf(f)===s && !atSideWall(f) && !mine().some(l=>l!==lf && isLoft(l) && sideOf(l)===s && (([p,q], [u,v])=>Math.min(q,v)-Math.max(p,u)>tol)(ext(s, l), ext(s, f)))).sort((p,q)=>Math.abs((ext(s, p)[0]+ext(s, p)[1])/2-(ca+cb)/2)-Math.abs((ext(s, q)[0]+ext(s, q)[1])/2-(ca+cb)/2)).forEach(f=>{ const [fa, fb]=ext(s, f), [la, lb]=ext(s, lf);
         if((Math.abs(fa-cb)<=tol || Math.abs(fa-lb)<=tol) && fb>lb+MM){ setSpan(s, lf, la, fb); joined++; } else if((Math.abs(fb-ca)<=tol || Math.abs(fb-la)<=tol) && fa<la-MM){ setSpan(s, lf, fa, lb); joined++; } }); }));
     // 0. the wall row continuous over the counter (PD, 21 Nov 2026, Aston Park E7: "The entire cabinetry, wall cabinets at
     //    the top, should be continuous, right, just like the base units"): 212 mm stood open between the chimney and the
@@ -589,7 +594,12 @@
         if(w>sw.max+0.5 || w<(ub-ua)/MM+0.5 || want-w>25) return false; if(e==='b') setSpan(s, u, ua, ua+w*MM); else setSpan(s, u, ub-w*MM, ub); return true; };
       ['T','R','B','L'].forEach(s=>{ const cs=counterOn(s); if(!cs.length) return;
         for(let guard=0; guard<16; guard++){
-          const row=mine().filter(atWall).map(g=>({ g, iv:sideOf(g)===s ? ext(s, g) : alongWall(s, g, 300*MM) })).filter(x=>x.iv).sort((p,q)=>p.iv[0]-q.iv[0]);
+          // the chimney takes the gap the reveal left it, the width of the loft over it (the hob unit's: js/hl_reveal.js chim),
+          // not its hood's (PD, 6 Dec 2026, the fix loop: on test-1bhk-640 a wall unit was made 150 mm wider and a filler laid
+          // into a 916 mm gap round a 616 mm hood, under the chimney's loft, the loft over both their joints)
+          const chimIv=(g, iv)=>{ if(!iv || !isChim(g)) return iv; const lf=mine().find(l=>isLoft(l) && sideOf(l)===s && (([p,q])=>(p+q)/2>iv[0] && (p+q)/2<iv[1])(ext(s, l)));
+            return lf ? [Math.min(iv[0], ext(s, lf)[0]), Math.max(iv[1], ext(s, lf)[1])] : iv; };
+          const row=mine().filter(atWall).map(g=>({ g, iv:chimIv(g, sideOf(g)===s ? ext(s, g) : alongWall(s, g, 300*MM)) })).filter(x=>x.iv).sort((p,q)=>p.iv[0]-q.iv[0]);
           let gap=null; for(let i=0, end=-Infinity, last=null; i<row.length; i++){ const x=row[i];
             if(last && x.iv[0]-end>3*MM && !seen.some(q=>Math.abs(q.a-end)<MM && Math.abs(q.b-x.iv[0])<MM) && cs.some(([a,b])=>end>=a-tol && x.iv[0]<=b+tol)
               && !(room.openings||[]).some(o=>o.getAttr('side')===s && Math.abs(o.getAttr('off')-(end+x.iv[0])/2)<((o.getAttr('wpx')||0)+x.iv[0]-end)/2)){ gap={ a:end, b:x.iv[0], L:last, R:x.g }; break; }
@@ -712,6 +722,10 @@
           const g=placeModAt(lid, room, s, (ra+rb)/2); if(!g) return;
           g.setAttrs({ finish:x.g.getAttr('finish'), grade:x.g.getAttr('grade') }); makeWidth(g, (rb-ra)/F); made++; return; }
         if(fl) return;                                                                   // a filler there already
+        // a kitchen filler is 50 mm at most (PD, 6 Dec 2026: "the fillers are too wide - it needs to be 50mm at MAX"), so none is
+        // laid as wide as the side panel and no unit is narrowed for one: the panel stands past the unit where the wall is clear
+        // (js/hl_reveal.js loftClosures), beside the open chimney too ("the chimney should be left completely open")
+        if(P/MM > ((window.KITCHEN_RULES||{}).kitchenFillerMaxMm || 50) + 0.5) return;
         const fid=fillerAt(u); if(!fid) return;
         const D=(MODULES[fid].depthFt||1)*F, [ua, ub]=ext(s, u), m0=mount(u), t0=top(u);
         let span=end==='a' ? [ua-P, ua] : [ub, ub+P];
@@ -949,7 +963,19 @@
     const burners=id=>{ const m=String((MODULES[id]||{}).n||'').match(/(\d)\s*-?\s*burner/i); return m ? +m[1] : null; };
     const hobId=hob && s.hobBurners && burners(U[hob])!==s.hobBurners ? (all.filter(id=>burners(id)===s.hobBurners).sort((x,y)=>Math.abs(MODULES[x].price-MODULES[U[hob]].price)-Math.abs(MODULES[y].price-MODULES[U[hob]].price))[0] || U[hob]) : hob && U[hob];
     layer.find('.modular').filter(g=>g.getAttr('modType')==='hob').forEach(g=>{ if(hobId && swapUnit(g, hobId)) done.push(MODULES[hobId].n); });
-    layer.find('.modular').filter(g=>g.getAttr('modType')==='chimney').forEach(g=>{ if(chim && swapUnit(g, U[chim])) done.push(MODULES[U[chim]].n); });
+    // a slanted chimney (PD, 6 Dec 2026: "Instead of doing the straight chimney, you should do the slanted one"; the wall over
+    // it left open): of the store's wall chimneys drawn inclined or vertical glass, the width nearest the hob unit under it,
+    // then the price nearest the one the budget picks. A chimney the brief names, a filterless one asked for, stays as asked
+    const chimNamed=(s.appliances||[]).map(String).some(a=>/^chimney./.test(a) && a!=="chimneyIsland");   // a plain "chimney" names no model
+    const SLANT=/inclined|vertical|slant|angled|tilt/i;
+    const slanted=g=>{ if(!chim || chimNamed || chim==='chimneyFilterless') return null;
+      const L=[].concat(...['chimneyStraight60','chimneyCurved90'].map(r=>(window.HL_APPLIANCE_UNITS||{})[r]||[])).filter(id=>{ const d=MODULES[id], a=(d&&d.hlAppliance)||{};
+        return d && SLANT.test(d.n||'') && !/\bhob\b|burner/i.test(d.n||'') && (a.glb || a.glb_url); });
+      if(!L.length) return null;
+      const c={ x:g.x(), y:g.y() }, hobU=layer.find('.modular').find(b=>/Hob$/.test(((defOf(b)||{}).hl||{}).role||'') && (r=>c.x>=r.x-2 && c.x<=r.x+r.w+2 && c.y>=r.y-2 && c.y<=r.y+r.h+2)(boxOfN(b)));
+      const want=hobU ? Math.round((hobU.getAttr('wft')||defOf(hobU).wFt)*304.8) : 900, ref=+(MODULES[U[chim]]||{}).price||0, w=id=>Math.round(MODULES[id].wFt*304.8);
+      return L.slice().sort((x,y)=>(w(x)>want+5)-(w(y)>want+5) || Math.abs(w(x)-want)-Math.abs(w(y)-want) || Math.abs(MODULES[x].price-ref)-Math.abs(MODULES[y].price-ref) || x.localeCompare(y))[0]; };
+    layer.find('.modular').filter(g=>g.getAttr('modType')==='chimney').forEach(g=>{ const id=slanted(g) || (chim && U[chim]); if(id && swapUnit(g, id)) done.push(MODULES[id].n); });
     // the sink from the store too: a double bowl where the brief asks for one, else a single (21 Oct 2026)
     const sinkR=((s.appliances||[]).map(String).includes('sinkDouble') || /double bowl|two bowl|2 bowl|double sink/.test(words(s))) && U.sinkDouble ? 'sinkDouble' : U.sinkSingle ? 'sinkSingle' : null;
     // no wider than the sink unit it sits on, so its bowl stands inside the carcass (PD, 16 Nov 2026, Eaton Park A2a: an
@@ -1227,7 +1253,11 @@
             redrawModule(g); repriceModule(g); did.push(`${label(room)}: ${MODULES[id].hl.code} ${why}`); return true; };
         const med=(H.livingGlassMedium||[]).find(x=>MODULES[x]), wall=(H.wallGlass1||[]).filter(x=>MODULES[x]).sort((x,y)=>MODULES[x].wFt-MODULES[y].wFt)[0];
         const mw=med ? MODULES[med].wFt*F : 0, ww=wall ? MODULES[wall].wFt*F : 0;
-        const tries=[...(med ? [[med, hi+gap+mw/2, 'beside the TV unit, floating'], [med, lo-gap-mw/2, 'beside the TV unit, floating']] : []),
+        // never a second tall glass unit in the space (the rules' one-glass, PD 8 Nov 2026: the open-kitchen 3BHK's living nook
+        // had the crockery unit's glass and this one, 23 Nov 2026)
+        const GT=window.HL_GLASS_TALL || /^(crockery|crockeryTall1|display)$/, sp=window.SCSpace ? SCSpace.of(room) : [room];
+        const tallGlass=layer.find('.modular').some(g=>sp.includes(roomOf(g)) && GT.test(((defOf(g)||{}).hl||{}).role||''));
+        const tries=[...(med && !(tallGlass && GT.test(((MODULES[med]||{}).hl||{}).role||'')) ? [[med, hi+gap+mw/2, 'beside the TV unit, floating'], [med, lo-gap-mw/2, 'beside the TV unit, floating']] : []),
           // (no glass hung over the unit's end: PD, 22 Nov 2026, "leave the glass out if it can't stand beside")
           ];
         if(!tries.some(([id, c, why])=>put(id, c, why))) did.push(`${label(room)}: no glass cabinet fits the TV wall (${why_.join('; ')})`);
@@ -1684,7 +1714,16 @@
     const before0=SR('levels');                                                          // the walkways with the TV unit it replaces
     const units=layer.find('.modular').filter(g=>roomOf(g)===room && TV_UNIT.test(((defOf(g)||{}).hl||{}).role||'') && !/Panel$/.test(((defOf(g)||{}).hl||{}).role||''));
     const tvs=layer.find('.sku').filter(n=>roomOf(n)===room && !n.getAttr('prop') && /^(tv|hlf_tv)/.test(n.getAttr('skuId')||''));
-    const host=units[0] || tvs[0]; const side=host ? sideOf(host) : (typeof bestClearWall==='function' && bestClearWall(room, 3) || {}).side; if(!side) return null;
+    // with no TV laid, the wall the sofa faces, near enough to watch from (23 Nov 2026, the compact 2BHK: laid on the clearest
+    // wall, it stood beside the sofa, the TV turned away from it); none within reach, and the TV wall is a choice to add
+    let faced=null; if(!units[0] && !tvs[0]){ const sp=window.SCSpace ? SCSpace.of(room) : [room];
+      const so=layer.find('.sku').find(n=>!n.getAttr('prop') && sp.includes(roomOf(n)) && isSofaN(n));
+      if(so){ const r=so.rotation()*Math.PI/180, fx=Math.round(-Math.sin(r)), fy=Math.round(Math.cos(r)), sd=fy<0 ? 'T' : fy>0 ? 'B' : fx<0 ? 'L' : fx>0 ? 'R' : null, b=boxOfN(so);
+        const wallAt=sd==='T' ? room.y() : sd==='B' ? room.y()+room.height() : sd==='L' ? room.x() : sd==='R' ? room.x()+room.width() : null, front=sd==='T' ? b.y : sd==='B' ? b.y+b.h : sd==='L' ? b.x : b.x+b.w;
+        const maxFt=((((window.HL_CATALOGUE||{}).rules||{}).space||{}).tv||{}).maxFt || 11;
+        if(!sd || wallAt==null || Math.abs(wallAt-front)/F>maxFt){ note(`${label(room)}: the TV wall they said yes to (${P.name.replace(/^TV wall: /, '')}) has no wall across from the sofa within ${maxFt} ft: it is a choice to add by hand.`); return null; }
+        faced=sd; } }
+    const host=units[0] || tvs[0]; const side=host ? sideOf(host) : (faced || (typeof bestClearWall==='function' && bestClearWall(room, 3) || {}).side); if(!side) return null;
     // centred on the TV there, kept to the wall's clear stretch (its doors and their swings: Type B3's TV unit sits near a
     // corner, and the 2.7 m TV wall ran past the wall), else to the wall
     const L=sideLen(room, side), W=mm(P.w_mm)/2, [ca0, cb0]=typeof longestClearOnSide==='function' ? longestClearOnSide(room, side) : [wh, L-wh];
@@ -2050,6 +2089,36 @@
           if(!a){ p.setAttr('accent', copy); n++; more=true; } else if(!b){ p.setAttr('accent2', copy); n++; more=true; } }); }); }); }
     return n;
   }
+  // every easy chair in a living space turned to the centre table it sits with (else the sofa), once the sitting is laid,
+  // swapped and moved onto the TV's line (PD, 23 Nov 2026, Avalon Park G2: "the single seat is facing the other direction for
+  // some reason"): HomeLane's furniture faces +Z, and the chair kept the rotation it was laid with before the table it was
+  // turned to was swapped for the theme's and the sitting moved
+  // each bedroom's bedsides in one finish with the room (PD, 23 Nov 2026: "the side tables that we are placing in the bedroom
+  // they are all following the same standard finish ... we should adhere to, ideally, the bed, or, if it's not the bed ...
+  // the wardrobes. Just keep it uniform in the room"): the bed's wood where it names one, else the room's wardrobe shutters
+  function bedsidesMatch(){
+    if(typeof layer==='undefined') return; const WOOD={ walnut:'laminate-dark-walnut', classic_planked_walnut:'laminate-dark-walnut', sheesham:'laminate-warm-teak', teak:'laminate-warm-teak', oak:'laminate-natural-oak', black:'cfs-lf-su-rt-1177' };
+    const role=g=>(((defOf(g)||{}).hl||{}).role||''), did=[];
+    rooms().filter(r=>rtype(r)==='bed').forEach(r=>{
+      const sides=layer.find('.modular').filter(g=>roomOf(g)===r && role(g)==='bedside'); if(!sides.length) return;
+      const bed=layer.find('.sku').find(n=>roomOf(n)===r && isBedSku(n.getAttr('skuId'))), p=bed ? (((typeof SKU_META!=='undefined' && SKU_META[bed.getAttr('skuId')])||{}).hl||{}).params||{} : {};
+      const code=WOOD[String(p.wood||'').toLowerCase()] || WOOD[String(p.finish||'').toLowerCase()];
+      if(code && window.SCFinishes && SCFinishes.paint){ const res=SCFinishes.paint(code, 'selected', { quiet:true, units:sides }); if(res && res.count){ did.push(`${label(r)} the bed's ${String(p.wood||p.finish).replace(/_/g, ' ')}`); return; } }
+      const ward=layer.find('.modular').find(g=>roomOf(g)===r && /^wardrobe/.test(role(g)) && !/Filler|Loft|loft|Panel/.test(role(g)) && g.getAttr('finish'));
+      if(!ward) return; const fin=ward.getAttr('finish');
+      sides.forEach(g=>{ g.setAttr('finish', fin); redrawModule(g); repriceModule(g); }); did.push(`${label(r)} the wardrobe's shutters`); });
+    if(did.length) note(`Bedsides in one finish with their room: ${did.join(', ')}.`);
+  }
+  function faceSitting(){
+    if(typeof layer==='undefined') return; const meta=n=>((typeof SKU_META!=='undefined' && SKU_META[n.getAttr('skuId')])||{}).hl||{}, txt=n=>(n.getAttr('skuId')||'')+' '+((SKUS[n.getAttr('skuId')]||{}).name||'')+' '+(meta(n).category||'')+' '+(meta(n).name||'');
+    const inLiving=n=>{ const r=roomOf(n); return r && ['living','dining'].includes(rtype(r)); };
+    const pieces=layer.find('.sku').filter(n=>!n.getAttr('prop') && inLiving(n));
+    const chairs=pieces.filter(n=>/accent ?chair|lounge|arm ?chair|one[- ]seater|1 seater|\b1s\b|easy chair|barrel/i.test(txt(n)) && !/dining|office|study|\bbar\b|desk/i.test(txt(n)) && (!isSofaN(n) || /one[- ]seater|1 seater/i.test(txt(n))));   // (a sofa with a lounger is a sofa)
+    const tables=pieces.filter(n=>/coffee|centre table|center table|LF-CT-/i.test(txt(n))), sofas=pieces.filter(n=>isSofaN(n));
+    chairs.forEach(n=>{ const sp=window.SCSpace ? SCSpace.of(roomOf(n)) : [roomOf(n)], near=list=>list.filter(t=>sp.includes(roomOf(t))).sort((p,q)=>Math.hypot(p.x()-n.x(), p.y()-n.y())-Math.hypot(q.x()-n.x(), q.y()-n.y()))[0];
+      const t=near(tables) || near(sofas); if(!t) return;
+      const r=Math.atan2(-(t.x()-n.x()), t.y()-n.y())*180/Math.PI; n.rotation(((Math.round(r/90)*90)%360+360)%360); });
+  }
   function sitOnTv(){
     if(typeof layer==='undefined') return; const F=FTpx();
     const isSofa=n=>/sofa|sectional/i.test((n.getAttr('skuId')||'')+' '+((SKUS[n.getAttr('skuId')]||{}).name||'')) && !/bed/i.test(n.getAttr('skuId')||'');
@@ -2115,13 +2184,17 @@
       const one=x=>x.line && x.fabric && x.line.config==='1s' && x.fabric.id===sofa.fabric.id && fits(x, m, 200);
       const f=F.find(x=>one(x) && x.line.design===sofa.line.design) || F.filter(one).sort((a,b)=>a.code.localeCompare(b.code))[0]
         || F.filter(x=>kindOf(x)==='chair' && fits(x, m, 200) && /^#[0-9a-f]{6}$/i.test((x.params||{}).fabric||'')).sort((a,b)=>dist(a.params.fabric, sofa.fabric.hex)-dist(b.params.fabric, sofa.fabric.hex))[0];
-      if(f && swap(n, f)) did.push(f.fabric && f.fabric.id===sofa.fabric.id ? `a one-seater in the same fabric` : `an easy chair near the sofa's colour`); });
+      if(f && swap(n, f)){ did.push(f.fabric && f.fabric.id===sofa.fabric.id ? `a one-seater in the same fabric` : `an easy chair near the sofa's colour`);
+        } });
     // the centre table and the dining set: nearest the theme's wood, in a top it takes, varied among the closest three
     const near=(kind, n, more)=>{ const m=metaOf(n), a=(m.w_mm||1)*(m.d_mm||1);
       const c=F.filter(f=>kindOf(f)===kind && (more ? more(f, m) : true) && (f.w_mm||0)*(f.d_mm||0)>=0.6*a && fits(f, m, 0) && tone(f))
         .map(f=>({ f, sc:dist(tone(f), L.wood)+(L.tops.includes(topOf(f)) ? 0 : 90) })).sort((x,y)=>x.sc-y.sc || x.f.code.localeCompare(y.f.code)).slice(0, 3);
       return c.length ? c[hash(kind)%c.length].f : null; };
-    nodes.filter(n=>n.getParent() && kindOf(metaOf(n))==='coffee' && !own(metaOf(n).code)).slice(0, 1).forEach(n=>{ const f=near('coffee', n); if(f && swap(n, f)) did.push(`a ${String(f.name).replace(/\s*(by|-)\s+[A-Z][^,]*$/, '').toLowerCase()}`); });
+    nodes.filter(n=>n.getParent() && kindOf(metaOf(n))==='coffee' && !own(metaOf(n).code)).slice(0, 1).forEach(n=>{ const f=near('coffee', n), was=n.getAttr('skuId'); if(!f || !swap(n, f)) return;
+      // never on the floor kept in front of the TV (23 Nov 2026: Lakeside's theme table, larger than the one laid, stood 2.2 ft from the TV unit)
+      const g=layer.find('.sku').filter(x=>x.getAttr('skuId')===f.id).slice(-1)[0]; if(g && !offTvFloor(g)){ swap(g, { id:was }); return; }
+      did.push(`a ${String(f.name).replace(/\s*(by|-)\s+[A-Z][^,]*$/, '').toLowerCase()}`); });
     // the dining set: any of the catalogue's sets for as many, up to 200 mm larger than the one the rules laid where the floor
     // takes it (clear of every piece and of the ways through the home), the five nearest the theme's wood and tops, varied
     // home to home, always a set with its chairs (PD, 22 Nov 2026: "the dining table is very standard ... the same thing that's getting put everywhere":
@@ -2205,6 +2278,9 @@
       // a centre table only in front of the sofa, where the rules laid one: with no floor there, it is a choice, never laid
       // wherever there is room
       if(kind==='coffee' && !old){ note(`${f.name.replace(/,.*$/, '')}: no floor in front of the sofa for a centre table, left as a choice to add by hand.`); return; }
+      // a TV only on the TV unit the rules laid: with none, it is a choice, never stood on the open floor (23 Nov 2026, the compact
+      // 2BHK: a liked 50-inch TV stood 0.9 ft in front of the sofa)
+      if(tvLike && !old){ note(`${f.name.replace(/,.*$/, '')}: no TV unit for it in the living room, left as a choice to add by hand.`); return; }
       // the ways reached before it comes in (22 Oct 2026: measured after it was added, where it first stood, a 6-seater that
       // shut off three bedrooms counted as shutting off nothing new)
       const before0=old && window.SpaceRules && SpaceRules.unreached ? SpaceRules.unreached() : [];

@@ -41,6 +41,8 @@
       if (!look) return false
       if (typeof look === 'string') return !!SCStyles.apply(look, { quiet: true, ...(r ? { room: r } : fam === 'kitchen' ? {} : { all: true }) })
       const inScope = (g) => !r || roomOf(g) === r
+      if (fam === 'kitchen' && look.style) { const ok = !!SCStyles.apply(look.style, { quiet: true })   // a room style's kitchen: its HomeLane style, then its own fronts
+        return [ok, ...['base', 'wall', 'tall', 'loft'].map((p) => shade(look[p], p))].some(Boolean) }
       if (fam === 'kitchen' && look.theme) { if (look.counter) SCStyles.apply(look.counter, { quiet: true })
         return ['base', 'wall', 'tall', 'loft'].map((p) => shade(look[p], p)).some(Boolean) }
       if (fam === 'tv' && look.theme) { if (look.style) SCStyles.apply(look.style, { quiet: true, ...(r ? { room: r } : { all: true }) })
@@ -304,6 +306,99 @@
     const out = { pack: await b64(blob), meta: { rooms, centre, wallH: WALL_H, wallT: WALL_T, cuts, stairs, meshes, missing, painted, lap, looks: { toks, finishes, mods, styles, walls } }, picture: pic }
     if (typeof setView === 'function') setView('2d')   // the next home builds afresh
     return out
+  }
+  // ---- renders (PD, 23 Nov 2026: photoreal renders a visitor asks for with a credit, made in Blender on this Mac): the home
+  // as the 3D draws it, in the looks asked for, written as one GLB (glTF 2.0, metres) for Blender, with what the render
+  // needs to know besides (each room's place, the walls' height, the home's lights)
+  function writeGLB(root) {
+    root.updateMatrixWorld(true)
+    const chunks = [], views = [], accessors = [], meshes = [], nodes = [], materials = [], textures = [], images = [], samplers = [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }]
+    let len = 0; const FT2M = 0.3048
+    const view = (arr, target) => { const pad = (4 - (len % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); len += pad }
+      const bytes = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); chunks.push(bytes); views.push({ buffer: 0, byteOffset: len, byteLength: bytes.byteLength, ...(target ? { target } : {}) }); len += bytes.byteLength; return views.length - 1 }
+    const acc = (arr, type, comp, n, minmax) => { const a = { bufferView: view(arr, comp === 5125 ? 34963 : 34962), componentType: comp, count: n, type }; if (minmax) Object.assign(a, minmax); accessors.push(a); return accessors.length - 1 }
+    const texOf = new Map(), matOf = new Map(), imgCanvas = document.createElement('canvas'), ctx2 = imgCanvas.getContext('2d')
+    const imageIndex = (tex) => { if (texOf.has(tex.uuid)) return texOf.get(tex.uuid); const im = tex.image; let idx = null
+      try { if (im && (im.width || im.videoWidth)) { const w = Math.min(1024, im.width || 512), h = Math.min(1024, im.height || 512); imgCanvas.width = w; imgCanvas.height = h; ctx2.clearRect(0, 0, w, h); ctx2.drawImage(im, 0, 0, w, h)
+          const b = atob(imgCanvas.toDataURL('image/jpeg', 0.88).split(',')[1]), u8 = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i)
+          images.push({ bufferView: view(u8), mimeType: 'image/jpeg' }); textures.push({ source: images.length - 1, sampler: 0 }); idx = textures.length - 1 } } catch (e) {}
+      texOf.set(tex.uuid, idx); return idx }
+    const matIndex = (m) => { if (matOf.has(m.uuid)) return matOf.get(m.uuid)
+      const c = m.color || new THREE.Color(1, 1, 1), op = m.transparent ? (m.opacity ?? 1) : 1
+      const pbr = { baseColorFactor: [c.r, c.g, c.b, op], metallicFactor: m.metalness ?? 0, roughnessFactor: m.roughness ?? 0.8 }
+      if (m.map) { const t = imageIndex(m.map); if (t != null) pbr.baseColorTexture = { index: t } }
+      const out = { name: String(m.name || '').slice(0, 40), pbrMetallicRoughness: pbr, doubleSided: m.side === THREE.DoubleSide }
+      // the surface relief a model carries (fabric weave, wood grain, tufting): without it a render reads as plastic
+      if (m.normalMap) { const t = imageIndex(m.normalMap); if (t != null) out.normalTexture = { index: t, scale: m.normalScale ? m.normalScale.x : 1 } }
+      if (m.sheen) { out.extensions = { ...(out.extensions || {}), KHR_materials_sheen: { sheenColorFactor: m.sheenColor ? [m.sheenColor.r, m.sheenColor.g, m.sheenColor.b] : [1, 1, 1], sheenRoughnessFactor: m.sheenRoughness ?? 0.6 } } }
+      if (op < 0.999) out.alphaMode = 'BLEND'
+      if (m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.01) out.emissiveFactor = [m.emissive.r, m.emissive.g, m.emissive.b].map((v) => Math.min(1, v * (m.emissiveIntensity ?? 1)))
+      if (m.transmission) out.extensions = { ...(out.extensions || {}), KHR_materials_transmission: { transmissionFactor: m.transmission } }
+      materials.push(out); matOf.set(m.uuid, materials.length - 1); return materials.length - 1 }
+    const v = new THREE.Vector3(), nm = new THREE.Matrix3(); writeGLB.skipped = { n: { all: 0, written: 0, nonFinite: 0, noPrims: 0, noPos: 0 } }
+    // a quantized model's attributes (V2's models: KHR_mesh_quantization, integers read as -1..1) as the GPU reads them: this
+    // three.js hands back the raw integers, so a bed came out hundreds of metres long
+    const den = (A) => { if (!A || !A.normalized) return 1; const a = A.array || (A.data && A.data.array); return a instanceof Int8Array ? 1 / 127 : a instanceof Uint8Array ? 1 / 255 : a instanceof Int16Array ? 1 / 32767 : a instanceof Uint16Array ? 1 / 65535 : 1 }
+    const rd = (A, i, out) => { const k = den(A); out.set(A.getX(i) * k, A.getY(i) * k, A.itemSize > 2 ? A.getZ(i) * k : 0); if (k !== 1) { out.x = Math.max(-1, out.x); out.y = Math.max(-1, out.y); out.z = Math.max(-1, out.z) } return out }
+    root.traverse((o) => {
+      if (o.isMesh) writeGLB.skipped.n.all++
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) { if (o.isMesh) writeGLB.skipped.n.noPos++; return }
+      let vis = true; for (let p = o; p; p = p.parent) if (p.visible === false) { vis = false; break } if (!vis) { return }
+      const g = o.geometry, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, mats = [].concat(o.material), inst = o.isInstancedMesh ? o.count : 1
+      for (let k = 0; k < inst; k++) {
+        const M = new THREE.Matrix4().copy(o.matrixWorld); if (o.isInstancedMesh) { const im = new THREE.Matrix4(); o.getMatrixAt(k, im); M.multiply(im) }
+        nm.getNormalMatrix(M)
+        const n = P.count, pos = new Float32Array(n * 3), nor = N ? new Float32Array(n * 3) : null, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]
+        for (let i = 0; i < n; i++) { rd(P, i, v).applyMatrix4(M).multiplyScalar(FT2M); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z
+          for (let j = 0; j < 3; j++) { const x = pos[i * 3 + j]; if (x < lo[j]) lo[j] = x; if (x > hi[j]) hi[j] = x }
+          if (nor) { rd(N, i, v).applyMatrix3(nm).normalize(); nor[i * 3] = v.x; nor[i * 3 + 1] = v.y; nor[i * 3 + 2] = v.z } }
+        if (!isFinite(lo[0])) { writeGLB.skipped.n.nonFinite++; continue }
+        const attrs = { POSITION: acc(pos, 'VEC3', 5126, n, { min: lo, max: hi }) }; if (nor) attrs.NORMAL = acc(nor, 'VEC3', 5126, n)
+        const groups = g.groups && g.groups.length ? g.groups : [{ start: 0, count: g.index ? g.index.count : n, materialIndex: 0 }], prims = []
+        for (const gr of groups) {
+          // (a glow the 3D view fakes with an added-light plane, a cove's or a lamp's, is left to Blender's own lights)
+          const m = mats[gr.materialIndex || 0] || mats[0]; if (!m || m.visible === false || (m.opacity === 0) || m.blending === THREE.AdditiveBlending || (m.transparent && m.depthWrite === false && m.emissive && m.emissive.getHex() > 0)) continue
+          const a = { ...attrs }
+          if (U) { const t = m.map, uv = new Float32Array(U.count * 2); const ku = den(U); for (let i = 0; i < U.count; i++) { let x = U.getX(i) * ku, y = U.getY(i) * ku; if (t) { x = x * t.repeat.x + t.offset.x; y = y * t.repeat.y + t.offset.y } uv[i * 2] = x; uv[i * 2 + 1] = 1 - y } a.TEXCOORD_0 = acc(uv, 'VEC2', 5126, U.count) }
+          let idx
+          if (g.index) { const src = g.index.array.subarray(gr.start, gr.start + Math.min(gr.count, g.index.count - gr.start)); idx = acc(Uint32Array.from(src), 'SCALAR', 5125, src.length) }
+          else { const s = gr.start, c = Math.min(gr.count, n - s), ix = new Uint32Array(c); for (let i = 0; i < c; i++) ix[i] = s + i; idx = acc(ix, 'SCALAR', 5125, c) }
+          prims.push({ attributes: a, indices: idx, material: matIndex(m), mode: 4 })
+        }
+        if (!prims.length) { writeGLB.skipped.n.noPrims++; continue }
+        writeGLB.skipped.n.written++
+        meshes.push({ primitives: prims }); nodes.push({ mesh: meshes.length - 1, name: String(o.name || '').slice(0, 40) })
+      }
+    })
+    const gltf = { asset: { version: '2.0', generator: 'SpaceCraft v4 for visitors' }, scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }], nodes, meshes, materials, accessors, bufferViews: views, buffers: [{ byteLength: len }],
+      ...(textures.length ? { textures, images, samplers } : {}), ...(materials.some((m) => m.extensions) ? { extensionsUsed: [...new Set(materials.flatMap((m) => Object.keys(m.extensions || {})))] } : {}) }
+    let js = new TextEncoder().encode(JSON.stringify(gltf)); const jpad = (4 - (js.length % 4)) % 4; if (jpad) { const t = new Uint8Array(js.length + jpad).fill(0x20); t.set(js); js = t }
+    const bpad = (4 - (len % 4)) % 4, total = 12 + 8 + js.length + 8 + len + bpad, out = new Uint8Array(total), dv = new DataView(out.buffer)
+    dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true); dv.setUint32(12, js.length, true); dv.setUint32(16, 0x4E4F534A, true); out.set(js, 20)
+    let at = 20 + js.length; dv.setUint32(at, len + bpad, true); dv.setUint32(at + 4, 0x004E4942, true); at += 8; for (const c of chunks) { out.set(c, at); at += c.byteLength }
+    return out
+  }
+  window.SC4X_GLB = async (job) => {
+    window.SC4X_STEP = 'open'; if (typeof setView === 'function') setView('2d')
+    // every piece the home names known to the page first (SKU Creator V2's beds and sofas are registered a little after the
+    // page opens: opened before, a fresh Chrome dropped them, and Eaton Park B3 came out with one bed of four and no sofa)
+    { const want = (job.skus || []).filter(Boolean), end = Date.now() + 8000; while (want.some((id) => !SKUS[id]) && Date.now() < end) await sleep(300) }
+    await SCHomes.openHome(job.id)
+    window.SC4X_STEP = 'looks'; paintLooks(job.looks)
+    window.SC4X_STEP = 'models'; const missingN = await models()
+    window.SC4X_STEP = '3d'; setView('3d'); await sleep(60)
+    if (!v3_scene) throw new Error('the 3D view did not build')
+    v3_scene.children.filter((c) => c.isGroup && c.children.length && c.children.every((k) => k.userData && k.userData.below)).forEach((c) => v3_scene.remove(c))
+    if (window.HL_FALSE_CEILINGS) try { const g = new THREE.Group(); HL_FALSE_CEILINGS(g, _layoutCenter(), WALL_H); if (g.children.length) v3_scene.add(g) } catch (e) {}
+    // the pieces' models arrive after the view builds (a bed, a sofa: loaded as it draws): wait until the scene stops growing
+    window.SC4X_STEP = 'pieces'
+    { const count = () => { let n = 0; v3_scene.traverse((o) => { if (o.isMesh) n++ }); return n }; let last = -1, still = 0
+      for (let i = 0; i < 60 && still < 3; i++) { await sleep(500); const n = count(); still = n === last ? still + 1 : 0; last = n } }
+    window.SC4X_STEP = 'glb'
+    const lights = []; v3_scene.updateMatrixWorld(true); v3_scene.traverse((o) => { if (o.isPointLight || o.isSpotLight) { const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld).multiplyScalar(0.3048); lights.push({ kind: o.isSpotLight ? 'spot' : 'point', at: [p.x, p.y, p.z], color: '#' + o.color.getHexString(), power: o.intensity }) } })
+    const glb = writeGLB(v3_scene), rooms = roomsOf(), centre = _layoutCenter()
+    if (typeof setView === 'function') setView('2d')
+    return { glb: await b64(new Blob([glb])), meta: { rooms, centre, wallH: WALL_H, wallT: WALL_T, lights, ft: 0.3048, meshes: writeGLB.skipped.n, missing: missingN } }
   }
   // a catalogue model on its own, for a photo a visitor says yes to (SKU Creator's preset made as one: a TV wall, a foyer
   // unit): front on and a little from above, in soft light, on a floor against a wall. The model's file (metres, origin at

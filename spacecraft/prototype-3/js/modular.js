@@ -96,7 +96,10 @@ function drawModule2D(g, def, Lpx, Dpx, fk){
   add(new Konva.Rect({x:0,y:Dpx-3.5,width:Lpx,height:3.5,fill:f.edge}));            // front edge
   const n = Math.max(1, Math.round((Lpx/FT)/(def.shutterFt||1.7)));
   for(let i=1;i<n;i++){ const x=Lpx*i/n; add(new Konva.Line({points:[x,0,x,Dpx],stroke:f.edge,strokeWidth:1})); }
-  for(let i=0;i<n;i++){ const x=Lpx*(i+0.5)/n; add(new Konva.Rect({x:x-5,y:Dpx-8,width:10,height:2.4,fill:f.edge})); }
+  // each door's handle mark, never wider than the door (PD, 6 Dec 2026, the fix loop: on a loft side panel made to a 50 mm
+  // filler the 10 px mark stood 117 mm wide, and the plan and the design check read the panel that wide)
+  const hw=Math.min(10, Lpx/n*0.6);
+  for(let i=0;i<n;i++){ const x=Lpx*(i+0.5)/n; add(new Konva.Rect({x:x-hw/2,y:Dpx-8,width:hw,height:2.4,fill:f.edge})); }
   if(def.counter) add(new Konva.Rect({x:-3,y:-3,width:Lpx+6,height:Dpx+6,stroke:"#8a8f96",strokeWidth:1,dash:[5,3]}));
 }
 

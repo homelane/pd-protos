@@ -62,7 +62,9 @@
   const swingOf=()=>window.SpaceRules && (SpaceRules.inSwing || SpaceRules._inSwing);
   // where it may stand: inside its room (or the open space its room is part of), on nothing else, out of every door's swing
   function clearAt(n, room){
-    const b=boxN(n), grp=room.getAttr('group'), rs=layer.find('.room').filter(r=>r===room || (grp && r.getAttr('group')===grp)), t=0.2*FT;
+    // inside the room as the rules judge it (js/rules.js fit.inside: its open space's parts), not its whole group: a dining set
+    // moved out of a door's swing stood 0.9 ft into the kitchen beside it (23 Nov 2026, the compact 2BHK)
+    const b=boxN(n), grp=room.getAttr('group'), rs=window.SCSpace ? SCSpace.of(room) : layer.find('.room').filter(r=>r===room || (grp && r.getAttr('group')===grp)), t=0.2*FT;
     const inside=(x,y)=>rs.some(r=>x>=r.x()-1 && x<=r.x()+r.width()+1 && y>=r.y()-1 && y<=r.y()+r.height()+1);
     if(![[b.x+t,b.y+t],[b.x+b.w-t,b.y+t],[b.x+t,b.y+b.h-t],[b.x+b.w-t,b.y+b.h-t]].every(([x,y])=>inside(x,y))) return false;
     if(layer.find('.modular').concat(layer.find('.sku')).some(o=>o!==n && onFloor(o) && over(b, boxN(o), 2))) return false;

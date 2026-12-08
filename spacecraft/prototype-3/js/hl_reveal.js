@@ -216,9 +216,11 @@
             const left=Math.abs(p-at); if(toMm(left)>=KITCHEN_RULES.fillerMinMm) keepF.push(right ? [at, p, 'between'] : [p, at, 'between']);
             if(right){ a=H.b; } else { b=H.a; } r=toMm(b-a); } } }
       // still too wide, and the oil pull-out's width with at most a filler: a pull-out in it (Eden Park A3, a small U kitchen:
-      // 200 mm between a corner unit and the hob, with nothing beside it to move), never a bare slot under the counter
+      // 200 mm between a corner unit and the hob, with nothing beside it to move), never a bare slot under the counter; set
+      // against the unit beside the gap, what is left at the run's end, where its end filler goes (23 Nov 2026: Lakeside's
+      // pull-out stood at the wall end and left 150 mm bare beside its blind corner unit)
       if(r>KITCHEN_RULES.fillerMaxMm && MADE_PULL){ const pw=mmw(MADE_PULL), rest=r-pw;   // (the pull-out closing it to the wall needs no filler there)
-        if(rest>=-1 && rest<=KITCHEN_RULES.fillerMaxMm){ const wp=toPx(pw), atLo=L.length || !R.length, it=atLo ? { id:MADE_PULL, a, b:a+wp, kind:'base' } : { id:MADE_PULL, a:b-wp, b, kind:'base' };
+        if(rest>=-1 && rest<=KITCHEN_RULES.fillerMaxMm){ const wp=toPx(pw), atLo=gp.e==='hi' ? true : gp.e==='lo' ? false : (L.length || !R.length), it=atLo ? { id:MADE_PULL, a, b:a+wp, kind:'base' } : { id:MADE_PULL, a:b-wp, b, kind:'base' };
           if(!sp.items.some(o=>o.a<it.b-1 && o.b>it.a+1)){ sp.items.push(it); if(atLo) a=it.b; else b=it.a; r=toMm(b-a); } } }
       if(r>=KITCHEN_RULES.fillerMinMm){ if(r<=KITCHEN_RULES.fillerMaxMm) keepF.push([a, b, gp.e]); else keepW.push([a, b, gp.e]); }
     });
@@ -377,8 +379,8 @@
 
   // what a planned kitchen comes to in the quote at its leanest, roughly: what the budget fit can bring it to (js/budget_fit.js
   // kitchenShare: its tall units and lofts out, each unit at its lowest grade). Its base and corner units, wall units over
-  // three quarters of its base run, the counter, the store's plainest hob, chimney and sink, at the default woodwork
-  // discount, with the design fee
+  // three quarters of its base run and the counter, at the default woodwork discount: woodwork only, as the budget is measured
+  // (PD, 6 Dec 2026: "Measure the budget against woodwork only"; the hob, chimney, sink and design fee are on top of it)
   function planCost(P, kit){
     const cp=(typeof currentParams!=='undefined' && currentParams) || {}, G=window.GRADE_ORDER||['standard'];
     const price=(id, mm)=>{ const d=MODULES[id]; if(!d || typeof unitPrice!=='function') return 0;
@@ -388,14 +390,16 @@
     const w=kit.wall.map(pick).filter(Boolean)[0], wmm=w ? ((MODULES[w].hl||{}).w_mm || mmw(w)) : 0;
     if(wmm) list+=price(w, wmm)/wmm*run*0.75;
     if(MODULES.hlCounter) list+=price('hlCounter', run);
-    const U=window.HL_APPLIANCE_UNIT||{}, plainest=re=>{ const v=Object.keys(U).filter(r=>re.test(r)).map(r=>+(MODULES[U[r]]||{}).price||0).filter(v=>v>0); return v.length ? Math.min(...v) : 0; };
-    list+=plainest(/^hob\d|^inductionHob$/)+plainest(/^chimney/)+plainest(/^sink/);
-    const POL=window.HL_POLICY||{}, d=((((POL.classes||{}).modular||{}).discount)||{}).min, fee=(POL.design_fee||{}).pct;
-    return list*(1-(d!=null ? d : 0.25)+(fee!=null ? fee : 0.1));
+    const POL=window.HL_POLICY||{}, d=((((POL.classes||{}).modular||{}).discount)||{}).min;
+    return list*(1-(d!=null ? d : 0.25));
   }
 
   function kitchen(K, plan){
     const kit=KIT[plan.gola ? 'gola' : 'handle'], KR=KITCHEN_RULES;
+    // what homes like this one have at this budget (PD, 6 Dec 2026: "make the planner lay what real homes have"; js/budget_fit.js
+    // HL_SHARE.real, engine/room_budget.js R8): the shape nearest their base run, wall units to about their wall run, a tall
+    // unit, glass and lofts only where most of them have one. None for a kitchen alone, a wet kitchen or without the model
+    const RT=!plan.wet && window.HL_SHARE && HL_SHARE.real ? HL_SHARE.real() : null, RK=RT && RT.kitchen;
     // the base run (PD, 22 Nov 2026: "All kitchens, by default, should have the pull-out drawers under the hob and one oil
     // pull-out, the thin one, but the rest should balance and try for more shutters, especially in smaller homes, because they
     // are cheaper to do"): the hob's drawer unit, one 200 mm oil pull-out beside it, and shutter units for the rest, made to
@@ -489,7 +493,13 @@
     // the walls a layout chosen for this kitchen runs on (js/room_layouts.js), while each still takes a run
     if(forced && forced.every(s=>use.has(s))) S.forEach(s=>{ if(!forced.includes(s)){ use.delete(s); cand[s]=[]; } });
     // an L: the two walls that meet with the most run on them (else the longest wall)
-    else if(maxWalls && use.size>maxWalls){ const ws=[...use];
+    // a U (three walls: the one with least run left out) or a parallel kitchen (the two facing walls with most run), tried
+    // where the fullest plan leaves no end for the fridge or the tall units (PD, 23 Nov 2026, below)
+    else if(maxWalls===3 && use.size>3){ const ws=[...use].sort((a,b)=>total(a)-total(b)); use.delete(ws[0]); cand[ws[0]]=[]; }
+    else if(maxWalls==='par' && use.size>2){ const pair=[['T','B'],['L','R']].filter(([p,q])=>use.has(p) && use.has(q)).sort((x,y)=>total(y[0])+total(y[1])-total(x[0])-total(x[1]))[0];
+      if(pair) [...use].forEach(s=>{ if(!pair.includes(s)){ use.delete(s); cand[s]=[]; } }); }
+    else if(maxWalls===1 && use.size>1){ const keep=[...use].sort((a,b)=>total(b)-total(a))[0]; [...use].forEach(s=>{ if(s!==keep){ use.delete(s); cand[s]=[]; } }); }
+    else if(maxWalls===2 && use.size>maxWalls){ const ws=[...use];
       const pairs=ws.flatMap(a=>ws.filter(b=>b>a && Hs(a)!==Hs(b)).map(b=>[a, b])).sort((p,q)=>total(q[0])+total(q[1])-total(p[0])-total(p[1]));
       const keep=new Set(pairs[0] || [ws.sort((a,b)=>total(b)-total(a))[0]]);
       ws.forEach(s=>{ if(!keep.has(s)){ use.delete(s); cand[s]=[]; } }); }
@@ -497,7 +507,7 @@
     const R=cand, all=()=>[...use].flatMap(s=>R[s]);
 
     // 2. the corner units first, where two runs meet; the runs continue from them
-    const cornersUsed=[];
+    const cornersUsed=[], cornerOther=[];                                       // (each corner unit's other run, checked once the runs are filled)
     CORNERS.forEach(c=>{
       const h=atCorner(c.host, c.hAt), o=atCorner(c.other, c.oAt); if(!h || !o || !use.has(c.host) || !use.has(c.other)) return;
       const Lh=sideLen(K, c.host), Lo=sideLen(K, c.other);
@@ -506,7 +516,7 @@
         h.items.push({ id:corner, a:at, b:at+cw, kind:'corner' });
         if(c.hAt===0){ h.lo=at+cw; h.end.lo='corner'; } else { h.hi=at; h.end.hi='corner'; }
         if(c.oAt===0){ o.lo=WALL_HALF+cw; o.end.lo='corner'; o.counter.lo=WALL_HALF+cD; } else { o.hi=Lo-WALL_HALF-cw; o.end.hi='corner'; o.counter.hi=Lo-WALL_HALF-cD; }
-        cornersUsed.push(c.k);
+        cornersUsed.push(c.k); cornerOther.push(o);
       } else {                                                                      // no room for it: the other run stops short (a blind corner)
         // the run that goes through takes a blind corner unit, its blind part behind the other run; with none, that
         // stretch is dead (only a plain base unit, never the hob or the sink)
@@ -514,7 +524,7 @@
         if(bid && h.b-h.a>=bw){ const at = c.hAt===0 ? WALL_HALF : Lh-WALL_HALF-bw;
           h.items.push({ id:bid, a:at, b:at+bw, kind:'corner' });
           if(c.hAt===0){ h.lo=at+bw; h.end.lo='corner'; } else { h.hi=at; h.end.hi='corner'; }
-          cornersUsed.push(c.k+', blind'); }
+          cornersUsed.push(c.k+', blind'); cornerOther.push(o); }
         else if(c.hAt===0) h.end.lo='blind'; else h.end.hi='blind';
         // the other run meets the blind corner unit's front, not the counter's 600 mm: stopped there, it left a 46 mm gap
         // by the unit (and 22 mm of it under its counter) that no filler closed (PD, 15 Nov 2026: "in the base cabinet on
@@ -532,7 +542,8 @@
     // the slim pull-out of the kit's own line: a Gola kitchen takes GOLA-T1SPOJC (release 59), the handle one only from
     // a catalogue without it (on the Gola plinth then: the cut list sets its legs)
     const slim=()=>pick(kit.slim) || pick('kTallPullout');
-    const tallIds=[pick(kit.tall), plan.pantry && !plan.gola ? pick('kPantry') : slim()].filter(Boolean);
+    const tallIds = RK && RK.withTall<0.5 && !plan.pantry ? []
+      : [pick(kit.tall), plan.pantry && !plan.gola ? pick('kPantry') : slim()].filter(Boolean);
     const endsNow=()=>all().flatMap(sp=>['lo','hi'].filter(e=>sp.end[e]==='wall' || sp.end[e]==='door').map(e=>({ sp, e })))
       .sort((p,q)=>(p.sp.end[p.e]==='wall' ? 0 : 1)-(q.sp.end[q.e]==='wall' ? 0 : 1));
     const roomAt=({sp, e})=>{ const fixed=sp.items.filter(i=>i.kind==='hob' || i.kind==='sink');
@@ -561,7 +572,14 @@
       if(e==='hi'){ sp.hi=p; sp.end.hi='tall'; sp.counter.hi=p; } else { sp.lo=p; sp.end.lo='tall'; sp.counter.lo=p; }
       sp.stacked=true; };
     const clearOfWindow=({sp, e}, w)=>{ const a = e==='hi' ? sp.hi-w : sp.lo, b=a+w; return !wins(sp.side).some(o=>{ const c=o.getAttr('off'), ow=o.getAttr('wpx'); return c+ow/2>a && c-ow/2<b; }); };
-    const fits=(x, w)=>clearOfWindow(x, w) && roomAt(x)>=w;
+    // a stack faces the kitchen: the floor in front of it (a counter's depth and a walkway) clear of every other run, so a
+    // tall unit at the end of a short run is never boxed in by the run that turns beside it (PD, 23 Nov 2026, Avalon Park
+    // G2: "the tall unit is facing the side instead of the front, which is illogical and should have been front-facing")
+    const frontClear=({sp, e}, w)=>{ const a = e==='hi' ? sp.hi-w : sp.lo, b=a+w, deep=band+toPx(900), X=K.x(), Y=K.y(), W=K.width(), Hh=K.height();
+      const z = sp.side==='T' ? {x0:X+a, x1:X+b, y0:Y+band, y1:Y+deep} : sp.side==='B' ? {x0:X+a, x1:X+b, y0:Y+Hh-deep, y1:Y+Hh-band}
+              : sp.side==='L' ? {x0:X+band, x1:X+deep, y0:Y+a, y1:Y+b} : {x0:X+W-deep, x1:X+W-band, y0:Y+a, y1:Y+b};
+      return !all().some(o=>{ if(o===sp || o.b-o.a<1) return false; const r=rectOf(o); return r.x0<z.x1-1 && r.x1>z.x0+1 && r.y0<z.y1-1 && r.y1>z.y0+1; }); };
+    const fits=(x, w)=>clearOfWindow(x, w) && roomAt(x)>=w && frontClear(x, w);
     let tallDone=false, fridgeDone=null;
     function stacks(onlyFridge){
       // a fridge the brief names takes its bay before a smaller one would: beside the tall units where both fit, else on its own
@@ -651,7 +669,10 @@
     // the base units (never right beside the hob or sink: they keep a unit's counter beside them)
     const slimId=slim(), slimMm=slimId ? mmw(slimId) : 0;
     const endCost=(sp, e, mm, slimOK)=>{ const kind=endKind(sp, e, mm), c=plainCost(kind, mm);
-      if(!slimId || !slimOK || sp.end[e]!=='tall' || mm<slimMm) return { c, slim:false };
+      // only beside a tall unit of its own stack, never beside the fridge alone (PD, 7 Dec 2026: "this tall pull out also makes no
+      // sense": a 150 mm janitor pull-out stood by itself between the fridge and the corner, its side bare, the counter into it)
+      const st=(sp.stackSpan||{})[e], withTall=!!st && sp.items.some(i=>i.kind==='tall' && i.id!==slimId && i.a>=Math.min(...st)-1 && i.b<=Math.max(...st)+1);
+      if(!slimId || !slimOK || sp.end[e]!=='tall' || !withTall || mm<slimMm) return { c, slim:false };
       const k2=endKind(sp, e, mm-slimMm), c2=2+plainCost(k2==='bay' || k2==='shift' ? k2 : 'filler', mm-slimMm);
       return c2<c ? { c:c2, slim:true } : { c, slim:false }; };
     const fillers=[], wide=[], between=[], bays=[]; let settleCost=0;
@@ -753,12 +774,22 @@
     const baseMm=all().reduce((t,sp)=>t+sp.items.filter(i=>i.kind!=='tall').reduce((u,i)=>u+(i.b-i.a),0),0)/MMPX;
     const underWin = sinkIt && wins(sinkIt.sp.side).some(o=>{ const c=o.getAttr('off'), w=o.getAttr('wpx'); return c+w/2>sinkIt.a && c-w/2<sinkIt.b; });
     const score=(hobAt ? 1000 : 0) + (sinkIt ? 1000 : 0) + (hobAt && hobAt.solid ? 300 : 0) + (underWin ? 300 : 0)
-      + (tallDone ? 60 : 0) + (fridgeDone ? 200 + fridgeDone.wMm/20 : 0) + baseMm/10 + cornersUsed.length*40 - settleCost;
-    return { R, use, avail, all, cornersUsed, sinkIt, hobAt, tallDone, fridgeDone, fillers, wide, between, bays, notes, score, underWin };
+      // the fridge and the tall units are the kitchen's key pieces, placed before the runs fill (PD, 23 Nov 2026, Avalon Park
+      // G2: "The fridge is in the utility, which is outside the kitchen ... you should also place it along with the key
+      // elements there, and then place everything else around it"): a plan that keeps the fridge in the kitchen beats one with more base run
+      + (tallDone ? 60 : 0) + (fridgeDone ? 900 + fridgeDone.wMm/20 : 0) + baseMm/10 + cornersUsed.length*40 - settleCost
+      // a corner unit with no base run on its other wall (the fridge took it all) turns into nothing: never laid so (PD, 7 Dec
+      // 2026, the 10 x 10 kitchen: a blind corner's blind side faced 390 mm of open floor by the fridge)
+      - 2000*cornerOther.filter(o=>!o.items.some(i=>i.kind!=='tall' && i.kind!=='corner')).length;
+    const deadCorners=cornerOther.filter(o=>!o.items.some(i=>i.kind!=='tall' && i.kind!=='corner')).length;
+    return { R, use, avail, all, cornersUsed, sinkIt, hobAt, tallDone, fridgeDone, fillers, wide, between, bays, notes, score, underWin, baseMm, deadCorners };
     };
     const variants=[new Set()].concat(CORNERS.map(c=>new Set([c.k])), [new Set(CORNERS.map(c=>c.k))]).flatMap(o=>[[o,false],[o,true]]).flatMap(v=>small ? [v.concat(false), v.concat(true)] : [v.concat(false)]);
     const best_=list=>list.reduce((b,p)=>!b || p.score>b.score+0.5 ? p : b, null);
     const t0=performance.now(); let P=best_(variants.map(planK));
+    // the fullest plan left the fridge out: the same with fewer walls (a U, a parallel kitchen) too
+    // (or left a corner unit facing no run: PD, 7 Dec 2026, the 10 x 10 kitchen)
+    if(!forced && P && (!P.fridgeDone || P.deadCorners)) P=best_([P, ...variants.flatMap(v=>[3, 'par'].map(m=>planK([v[0], v[1], v[2], m])))]);
     // a whole home's kitchen keeps to its share of the budget (PD, 24 Oct 2026: "it is okay to give up to 45% of the value
     // to the kitchen. Ideally, it should be at the 40% mark"; js/budget_fit.js HL_SHARE): a U or G kitchen that would come to
     // more than that even at its leanest is planned as the L that seats the sink and the hob best. The fit then brings what
@@ -768,6 +799,20 @@
       if(was>cap){ const L_=best_(variants.map(v=>planK([v[0], v[1], v[2], 2])));
         if(L_ && L_.score>=0 && L_.hobAt && L_.sinkIt){ const shape=wallsOf(P)===4 ? 'a G' : 'a U'; P=L_;
           kNote(`Kitchen: an L, not ${shape}, to keep it within ${Math.round(100*SH.split().kitchenMax)}% of the ₹${(Math.round(B_/10000)/10).toLocaleString('en-IN')}L budget (at its leanest that kitchen comes to about ₹${(Math.round(was/10000)/10).toLocaleString('en-IN')}L, this one about ₹${(Math.round(planCost(L_, kit)/10000)/10).toLocaleString('en-IN')}L).`); } } }
+    // the shape whose base run is nearest what homes like this one have at this budget: the fullest plan unless a smaller one
+    // (a U, a parallel kitchen, an L, one wall) comes 10% of that run nearer, still seating the hob and the sink (and the fridge
+    // where the fullest did). A layout chosen for the kitchen stays
+    // ... but only where the fullest can't be paid for even at its plainest (PD, 6 Dec 2026: "if there is space available in the
+    // kitchen, why wouldn't we build it? Keep it more threadbare, keep it lower-costed"): the walls are built, the budget fit
+    // then taking the grades down; a smaller layout only when the fullest at its leanest comes to more than the kitchen's money
+    // (the whole budget for a kitchen alone, its share of a whole home's), and then the fullest of those that fits
+    const kCap=B_ ? (SH.whole() ? B_*SH.split().kitchenMax : B_) : null;
+    if(RK && RK.baseRunM && P && P.score>=0 && !forced && !(kCap && planCost(P, kit)<=kCap)){ const want=RK.baseRunM*1000, off=p=>Math.abs(p.baseMm-want)/want;
+      const ok=p=>p && p.score>=0 && p.hobAt && p.sinkIt && (!P.fridgeDone || p.fridgeDone);
+      const smaller=[3, 'par', 2, 1].map(m=>best_(variants.map(v=>planK([v[0], v[1], v[2], m])))).filter(ok), fits=kCap ? smaller.filter(p=>planCost(p, kit)<=kCap) : [];
+      const near=fits.length ? fits.reduce((b,p)=>p.baseMm>b.baseMm ? p : b) : smaller.reduce((b,p)=>off(p)<off(b)-0.1 ? p : b, P);
+      if(near!==P){ const was=Math.round(P.baseMm/100)/10; P=near;
+        kNote(`Kitchen: a smaller layout than the walls take (${was} m of base units there): at its plainest that kitchen comes to more than the budget allows it${fits.length ? '' : `, and ${RT.who} at this budget (${RT.says}) have about ${RK.baseRunM} m`}.`); } }
     P.ms=Math.round(performance.now()-t0);
     P.notes.forEach(t=>kNote(t));
     if(P.score<0) return;
@@ -822,10 +867,15 @@
     const extent=s=>{ const list=(R[s]||[]).filter(sp=>sp.items.some(i=>i.kind!=='tall')); if(!list.length) return null;
       const cnr=e=>e==='corner' || e==='blind';
       return [Math.min(...list.map(sp=>cnr(sp.end.lo) ? WALL_HALF : sp.counter.lo)), Math.max(...list.map(sp=>cnr(sp.end.hi) ? sideLen(K,s)-WALL_HALF : sp.counter.hi))]; };
-    const chim = hobAt ? { side:hobAt.sp.side, a:hobAt.c-gap, b:hobAt.c+gap } : null;
+    // the chimney's gap in the wall row is the hob unit's own width, edge to edge (PD, 24 Nov 2026: "lay SpaceCraft's own
+    // kitchens on this grid too"), so the wall units either side meet it on the base joints; the old 450 mm either side of the
+    // hob's centre when the hob unit can't be found
+    const hobUnit = hobAt && hobAt.sp.items.find(i=>i.kind==='hob' && i.a<=hobAt.c+1 && i.b>=hobAt.c-1);
+    const chim = hobAt ? (hobUnit && hobUnit.b-hobUnit.a>=toPx(600)-1 ? { side:hobAt.sp.side, a:hobUnit.a, b:hobUnit.b } : { side:hobAt.sp.side, a:hobAt.c-gap, b:hobAt.c+gap }) : null;
     const wallCorner=kit.wallCorner && wpick(kit.wallCorner), wcw=wallCorner ? wpx(wallCorner) : 0;
+    let rowWalls=null;                                                                // the walls that take wall units (all, unless cut to real homes' wall run below)
     const upper=(depth, useCorner, skipChimney)=>{
-      const sp2={}; [...use].forEach(s=>{ const ex=extent(s); if(!ex) return;
+      const sp2={}; [...use].filter(s=>!rowWalls || rowWalls.has(s)).forEach(s=>{ const ex=extent(s); if(!ex) return;
         sp2[s]=freeSpans(K, s, depth, true, 0).map(([a,b])=>[Math.max(a, ex[0]), Math.min(b, ex[1])]).filter(([a,b])=>b-a>0)
           .flatMap(([a,b])=>skipChimney && chim && chim.side===s ? subtract(a, b, [[chim.a, chim.b]], 0) : [[a,b]])
           // never over a tall unit on the same wall (15 Nov 2026: Evergreen G1 and Avalon Park G2 had wall units 150 to 411 mm
@@ -846,12 +896,30 @@
         if(c.oAt===0){ o.lo=Math.max(o.lo, WALL_HALF+d); o.end.lo='corner'; } else { o.hi=Math.min(o.hi, L(c.other)-WALL_HALF-d); o.end.hi='corner'; } });
       return sp2;
     };
+    // wall units to about what homes like this one have at this budget: the hob's wall first (the chimney's), then the walls
+    // with the most wall run while the row stays within a fifth over theirs; a wall left out keeps its wall bare, the row on
+    // the next wall running into the corner
+    if(RK && RK.wallRunM){ const dry=upper(wD, true, true), len=s=>(dry[s]||[]).reduce((t,x)=>t+x.items.reduce((u,i)=>u+i.b-i.a, 0)+Math.max(0, x.hi-x.lo), 0)/MMPX;
+      const want=RK.wallRunM*1000, order=Object.keys(dry).sort((a,b)=>(chim && b===chim.side) - (chim && a===chim.side) || len(b)-len(a)), keep=new Set(); let tot=0;
+      order.forEach(s=>{ if(!keep.size || tot+len(s)<=want*1.2){ keep.add(s); tot+=len(s); } });
+      if(keep.size<order.length){ rowWalls=keep;
+        kNote(`Kitchen: wall units on the ${[...keep].map(s=>WALL_NAME[s]).join(' and ')} only (about ${Math.round(tot/100)/10} m): ${RT.who} at this budget have about ${RK.wallRunM} m of them.`); } }
     const placedWall=[], wallGaps=[], wf=wpick('kWallFiller');
     // the kit's narrowest wall unit made to measure (a Gola one-shutter unit, 300 to 600 mm): what the catalogue's widths
     // leave on a stretch, from its least width, takes one made to it
     const mnOf=id=>((MODULES[id].sizes||{}).w||{}).min||mmw(id), narrowW=wallIds.filter(id=>MODULES[id].sizes && MODULES[id].sizes.w).sort((x,y)=>mnOf(x)-mnOf(y))[0];
+    // beside a tall unit the wall row stops a filler short (Floor Standing Kitchen CID: 100 mm beside tall units), so the tall
+    // unit's deeper loft keeps its whole width and the side panel that closes its side stands over that filler, outside it,
+    // every loft joint over a joint below (PD, 6 Dec 2026: "Fix the loft alignment bug too"; the panel was laid inside the
+    // tall unit's loft, which was made 118 mm short of it, its joint over the middle of the tall unit)
+    const ftw=toPx(KR.fillerLeastTallMm || 100), wfw=wf ? ((MODULES[wf].sizes||{}).w||{}) : {}, wfOk=!!wf && (wfw.min||0)<=toMm(ftw)+0.5 && (wfw.max||KR.fillerMaxMm)>=toMm(ftw)-0.5;
     Object.entries(upper(wD, true, true)).forEach(([s, list])=>list.forEach(sp=>{
       sp.items.forEach(it=>{ const g=placeModAt(it.id, K, s, (it.a+it.b)/2); placedWall.push(Object.assign({ side:s, g }, it)); });
+      if(wfOk){ const talls=all().filter(b=>b.side===s).flatMap(b=>b.items.filter(i=>i.kind==='tall'));
+        ['lo','hi'].forEach(e=>{ const at = e==='lo' ? sp.lo : sp.hi; if(!talls.some(t=>Math.abs((e==='lo' ? t.b : t.a)-at)<toPx(5))) return;
+          if(sp.hi-sp.lo<ftw+toPx(300)) return;                                          // too short to give it up: as before
+          const a = e==='lo' ? sp.lo : sp.hi-ftw; placeModAt(wf, K, s, a+ftw/2, ftw/FT); wallFillers.push(Math.round(toMm(ftw))); wallGaps.push(Math.round(toMm(ftw)));
+          if(e==='lo') sp.lo+=ftw; else sp.hi-=ftw; }); }
       // a stretch under 400 mm (between the chimney and the corner, say) takes one wall unit made down to it where the
       // kit's narrowest unit is made that narrow (a Gola one-shutter unit from 300 mm), so the row and the lofts over it
       // run on to the corner: it stood open, the wall and the ceiling showing between the chimney's loft and the next wall's
@@ -878,6 +946,40 @@
       // units at most 346 (Gola) or 371, so it stood 100 mm proud of the row; the row is wall units of one depth, and the
       // microwave goes on the counter (js/rules_complete.js appliances: a countertop one on a free stretch)
       const micro = null;
+      // on the grid (PD, 24 Nov 2026: "lay SpaceCraft's own kitchens on this grid too", the Showroom's clean modules): the
+      // stretch split where the base units below are joined, each piece one wall unit made to it, so every joint of the wall
+      // row and of the lofts over it runs straight down to a base joint. A piece too narrow for any wall unit joins the one
+      // beside it, one too wide is split in equal parts; a side wall's end keeps its filler. Where a piece can't be made in
+      // the kit's widths, the stretch is filled as before
+      const aligned=(()=>{
+        const range=id=>{ const z=window.HL_SIZES && HL_SIZES(MODULES[id], 'w'); return z ? [z.min, z.max] : [mmw(id), mmw(id)]; };
+        const kinds=wallIds.filter(id=>!/aqua|WAQ/i.test(id+((MODULES[id].hl||{}).role||''))), lo0=Math.min(...kinds.map(id=>range(id)[0])), hi0=Math.max(...kinds.map(id=>range(id)[1]));
+        if(!kinds.length || !isFinite(lo0)) return null;
+        // (flush at the end that ranks higher, as the old fill was; the CID's filler only at the other end, against a side
+        //  wall or a corner unit: never under a loft's side panel at the end it starts from)
+        const fl=toPx(KR.fillerLeastMm), farLo=!fromLo && (tLo==='wall' || tLo==='corner'), farHi=fromLo && (tHi==='wall' || tHi==='corner');
+        const A=sp.lo+(farLo ? fl : 0), B=sp.hi-(farHi ? fl : 0);
+        const joints=[...new Set(all().filter(b=>b.side===s).flatMap(b=>b.items.filter(i=>i.kind!=='tall').flatMap(i=>[i.a, i.b])))]
+          .filter(j=>j>A+toPx(lo0)-1 && j<B-toPx(lo0)+1).sort((x,y)=>x-y);
+        let cuts=[A, ...joints, B], merged=true;
+        while(merged){ merged=false;   // (the narrowest piece under the least joins its narrower neighbour)
+          for(let i=0;i<cuts.length-1;i++){ if(cuts[i+1]-cuts[i]>=toPx(lo0)-1) continue;
+            const L=i>0 ? cuts[i]-cuts[i-1] : Infinity, Rr=i<cuts.length-2 ? cuts[i+2]-cuts[i+1] : Infinity;
+            if(L===Infinity && Rr===Infinity) return null;
+            cuts.splice(L<=Rr ? i : i+1, 1); merged=true; break; } }
+        const pieces=[]; for(let i=0;i<cuts.length-1;i++){ const w=cuts[i+1]-cuts[i], n=Math.ceil(toMm(w)/hi0-1e-6); for(let k=0;k<n;k++) pieces.push(w/n); }
+        const ids=[], ws=[];
+        for(const w of pieces){ const mm=toMm(w), id=kinds.find(x=>{ const [a,b]=range(x); return mm>=a-0.5 && mm<=b+0.5; }); if(!id) return null; ids.push(id); ws.push(w); }
+        return { ids, ws, A, B, farLo, farHi };
+      })();
+      if(aligned){
+        aligned.ids.forEach((id, i)=>{ const w=aligned.ws[i], a=aligned.A+aligned.ws.slice(0, i).reduce((t,x)=>t+x, 0), g=placeModAt(id, K, s, a+w/2); if(!g) return;
+          if(Math.abs(w-wpx(id))>0.5){ g.setAttr('wft', w/FT); g.offsetX(w/2); redrawModule(g); repriceModule(g); made.push({ code:MODULES[id].hl.code, from:mmw(id), to:Math.round(toMm(w)) }); }
+          placedWall.push({ side:s, id, a, b:a+w, g }); });
+        [[sp.lo, aligned.A, aligned.farLo], [aligned.B, sp.hi, aligned.farHi]].forEach(([wa, wb, far])=>{ const mm=Math.round(toMm(wb-wa));
+          if(far && mm>=KR.fillerMinMm){ wallGaps.push(mm); if(wf && mm<=KR.fillerMaxMm){ placeModAt(wf, K, s, (wa+wb)/2, (wb-wa)/FT); wallFillers.push(mm); } } });
+        return;
+      }
       const f=fillUnits(sp.hi-sp.lo, wallIds, micro, null), ids=f.ids.slice();
       if(micro && wpick(kit.glass)){ const i=ids.lastIndexOf(wpick(kit.wall[0])); if(i>0) ids[i]=wpick(kit.glass); }
       if(micro && !fromLo) ids.reverse();                                            // laid from the far end, the microwave unit still ends by the chimney
@@ -904,7 +1006,7 @@
     // hob's wall; else the widest. A plain wall unit at a width the two-shutter glass unit is made in, and a corner unit,
     // each in its glass twin, keeps its place and its width, and its loft is made to it (two shutters over two glass doors).
     // KR.glassWallUnits (how many) stands in until SKU Creator's kitchen rules send it
-    const glassId=wpick(kit.glass), cornerGlass=kit.wallCorner ? wpick(kit.wallCorner+'Glass') : null, nGlass=KR.glassWallUnits ?? 2, plainIds=kit.wall.slice(0, 2).map(wpick).filter(Boolean);
+    const glassId=wpick(kit.glass), cornerGlass=kit.wallCorner ? wpick(kit.wallCorner+'Glass') : null, nGlass=RK && RK.glass<0.5 ? 0 : (KR.glassWallUnits ?? 2), plainIds=kit.wall.slice(0, 2).map(wpick).filter(Boolean);
     const hadGlass=placedWall.filter(w=>w.id===glassId).length;                      // the one at the far end of a microwave run
     if(nGlass>hadGlass && (glassId || cornerGlass)){
       const fits=(id, w)=>{ const S=(MODULES[id].hl.sizes||{}).w||{}; return w.b-w.a>=toPx(S.min||mmw(id))-0.5 && w.b-w.a<=toPx(S.max||mmw(id))+0.5; };
@@ -930,22 +1032,34 @@
     { const openId=wpick('openWallShelf') || wpick('shelfOpen'), talls=all().flatMap(sp=>sp.items.filter(i=>i.kind==='tall').map(i=>({ side:sp.side, a:i.a, b:i.b })));
       const sizeOk=(id, w)=>{ const S=((MODULES[id]||{}).hl||{}).sizes ? MODULES[id].hl.sizes.w||{} : (MODULES[id]||{}).sizes ? MODULES[id].sizes.w||{} : {}; return w.b-w.a>=toPx(S.min||mmw(id))-0.5 && w.b-w.a<=toPx(S.max||mmw(id))+0.5; };
       let n=0;
-      talls.forEach(t=>{ const w=placedWall.find(x=>x.side===t.side && x.g && !x.corner && !x.glass && (Math.abs(x.a-t.b)<toPx(30) || Math.abs(x.b-t.a)<toPx(30))); if(!w) return;
-        let id=openId && sizeOk(openId, w) ? openId : (glassId && sizeOk(glassId, w) ? glassId : null); if(!id) return;
+      const near=toPx(30)+(wfOk ? ftw : 0);                                          // (past the filler beside the tall unit)
+      talls.forEach(t=>{ const w=placedWall.find(x=>x.side===t.side && x.g && !x.corner && !x.glass && (Math.abs(x.a-t.b)<near || Math.abs(x.b-t.a)<near)); if(!w) return;
+        let id=openId && sizeOk(openId, w) ? openId : (glassId && nGlass && sizeOk(glassId, w) ? glassId : null); if(!id) return;
         // hung on the wall units' line (the open unit's own mount is higher)
         const m0=Math.round(((MODULES[w.id]||{}).mountFt||0)*304.8), m1=Math.round(((MODULES[id]||{}).mountFt||0)*304.8);
         if(m0 && Math.abs(m0-m1)>2 && typeof HL_LINE_MADE==='function'){ const made=HL_LINE_MADE(id, m0); if(made && MODULES[made]) id=made; }
+        // its top on the row's line too (an open unit 590 mm high stood 10 mm under the wall units' 600, the lofts over the
+        // row out of line): else the glass unit, else it stays as it is
+        const topOf=x=>((MODULES[x]||{}).mountFt||0)+((MODULES[x]||{}).heightFt||0), w0=topOf(w.id);
+        if(Math.abs(topOf(id)-w0)>3/304.8){ id = glassId && nGlass && sizeOk(glassId, w) && Math.abs(topOf(glassId)-w0)<=3/304.8 ? glassId : null; if(!id) return; }
         const L=w.b-w.a; w.g.destroy(); const g=placeModAt(id, K, w.side, (w.a+w.b)/2); if(!g) return;
         if(Math.abs(L-wpx(id))>0.5){ g.setAttr('wft', L/FT); g.offsetX(L/2); redrawModule(g); repriceModule(g); }
         w.g=g; w.id=id; if(id===glassId || /ags/.test(id)) w.glass=true; else w.open=true; n++; });
       if(n) kNote(`Kitchen: the wall unit beside the tall unit${n>1 ? 's' : ''} ${openId && placedWall.some(w=>w.open) ? 'in open shelves' : 'in glass'}, to break the run.`); }
     const loftLine={ depthFt:wD/FT, topFt:wallTop };                                 // one loft line over the wall units, microwave and corner units included
-    placedWall.forEach(w=>{ loftOn(K, w.side, w.id, w.a, w.b, Object.assign(w.corner ? { shutters:1 } : {}, loftLine));
+    const lofts=!(RK && RK.withLofts<0.5);                                            // (no lofts where most homes at this budget have none)
+    if(!lofts) kNote(`Kitchen: no lofts: most ${RT.who} at this budget have none.`);
+    if(lofts) placedWall.forEach(w=>{ loftOn(K, w.side, w.id, w.a, w.b, Object.assign(w.corner ? { shutters:1 } : {}, loftLine));
       if(w.ret) loftOn(K, w.ret.side, w.id, w.ret.a, w.ret.b, Object.assign({ shutters:1 }, loftLine)); });
-    if(chim && placedWall.some(w=>w.side===chim.side)){ const ex=extent(chim.side);
-      if(ex && chim.a>=ex[0]-1 && chim.b<=ex[1]+1 && freeSpans(K, chim.side, wD, true, 0).some(([a,b])=>a<=chim.a+1 && b>=chim.b-1))
-        loftOn(K, chim.side, wallIds[0], chim.a, chim.b, Object.assign({ shutters:2 }, loftLine)); }
-    all().forEach(sp=>sp.items.filter(i=>i.kind==='tall').forEach(i=>loftOn(K, sp.side, i.id, i.a, i.b)));
+    // nothing over the chimney (PD, 6 Dec 2026: "the chimney should be left completely open. That's what a lot of modern homes
+    // do"): no loft, so no loft base or top filler there either; the lofts either side close with their side panels
+    // a tall unit too narrow for a loft of its own (the 150 mm pull-out beside the oven tower) shares the loft of the tall unit
+    // beside it, one loft over both (PD, 22 Nov 2026: the pull-out stood open to the ceiling; 6 Dec 2026, the fix loop: laid
+    // unit by unit it had none, the tower's loft ended at an open edge and its side panel stood inside it)
+    if(lofts) all().forEach(sp=>{ const talls=sp.items.filter(i=>i.kind==='tall').sort((p,q)=>p.a-q.a), groups=[];
+      talls.forEach(i=>{ const g=groups[groups.length-1], narrow=x=>x.b-x.a<toPx(250);
+        if(g && Math.abs(i.a-g.b)<toPx(5) && (narrow(i) || g.items.every(narrow))){ g.b=i.b; g.items.push(i); } else groups.push({ a:i.a, b:i.b, items:[i] }); });
+      groups.forEach(g=>{ const main=g.items.slice().sort((p,q)=>(q.b-q.a)-(p.b-p.a))[0]; loftOn(K, sp.side, main.id, g.a, g.b); }); });
 
     // what was planned, for the Space plan box
     const walls=[...use].filter(s=>R[s].some(sp=>sp.items.some(i=>i.kind!=='tall'))), opp2=walls.length===2 && walls[0]===oppSide(walls[1]);
@@ -1110,7 +1224,13 @@
   // a wardrobe run's filler at a wall and the least leftover left open (SKU Creator's sc.wardrobe.run, sent in the catalogue)
   const SENT_W=(((window.HL_CATALOGUE||{}).rules||{}).space||{}).wardrobe||{};
   const WARDROBE_FILLER_MM=SENT_W.wallFillerMm ?? 50, WARDROBE_OPEN_LEAST_MM=SENT_W.openLeastMm ?? 600;
+  // what homes like this one have at this budget (js/budget_fit.js HL_SHARE.real, PD 6 Dec 2026): a piece most of them
+  // have (has: 'Crockery unit', 'Study unit', 'Foyer unit' ...), or yes without the model or for a room alone
+  const realTier=()=>window.HL_SHARE && HL_SHARE.real ? HL_SHARE.real() : null;
+  const realHas=name=>{ const t=realTier(); return !t || !t.has || t.has[name]==null || t.has[name]>=0.5; };
   function wardrobeOn(room, side, maxFt, plan){
+    // a wardrobe about as wide as homes like this one have at this budget (a fifth over theirs at most)
+    { const t=realTier(), m=t && t.bedrooms && t.bedrooms.wardrobeM; if(m) maxFt=Math.min(maxFt, m*1.2/0.3048); }
     const [a,b]=longestClearOnSide(room, side), L=sideLen(room, side), inset=WALL_PX+2, fl=toPx(WARDROBE_FILLER_MM);
     const wallLo=a<=inset+1, wallHi=b>=L-inset-1;
     const lo=wallLo ? WALL_HALF+fl : a+0.15*FT, hi=wallHi ? L-WALL_HALF-fl : b-0.15*FT;
@@ -1436,7 +1556,8 @@
         used.push(tw.side);
       }
       const cw=bestClearWall(LV,3,['T','B','L'].filter(s=>!used.includes(s)));
-      if(cw){ single(LV, cw.side, pick('crockery')); used.push(cw.side); }
+      // a crockery unit where most homes at this budget have one, or the brief asks
+      if(cw && (realHas('Crockery unit') || /crockery/.test(plan.brief||''))){ single(LV, cw.side, pick('crockery')); used.push(cw.side); }
       // the east wall takes the glass display (bigger budgets) at the corner nearest the foyer, or else the puja unit
       const [r0,r1]=longestClearOnSide(LV,'R'), vest=neighborsAll(LV).filter(n=>n.rtype==='vestibule')[0], toFoyer=(vest&&vest.side)==='T';
       // one tall glass unit in a living room: the display only where it has no crockery unit (PD, 8 Nov 2026: "two of these
@@ -1543,10 +1664,11 @@
     const studyIn=r=>{ if(!r || (window.SpaceRules && SpaceRules.small && SpaceRules.small.bedroom(r))) return false; const p=planBedroom(r), free=['T','B','R','L'].filter(s=>s!==p.bedSide&&s!==p.wardrobeSide), id=pick('study');
       const len=s=>{ const [a,b]=longestClearOnSide(r, s); return b-a; };
       return free.filter(s=>len(s)>=4*FT).sort((x,y)=>len(y)-len(x)).some(s=>!!singleClear(r, s, id)); };
-    const SB=B3||B2; if(!studyIn(SB) && plan.study && ![B2, M].filter(r=>r && r!==SB).some(studyIn) && window.SpaceRules && SpaceRules.note)
+    // (where most homes at this budget have a study unit, or the brief asks)
+    const SB=B3||B2; if((realHas('Study unit') || plan.study) && !studyIn(SB) && plan.study && ![B2, M].filter(r=>r && r!==SB).some(studyIn) && window.SpaceRules && SpaceRules.note)
       SpaceRules.note('The brief asks for a desk: no bedroom is big enough for a study table (120 sq ft and 10.5 ft wide), or has a free wall for one. Add one by hand (Furniture), or ask the design chat where it can go.');
     const VB=roomByLabel('Vestibule') || layer.find('.room').find(r=>r.getAttr('rtype')==='vestibule');   // the foyer, whatever the plan calls it
-    if(VB){ const w=bestClearWall(VB,3); if(w) single(VB, w.side, pick('shoeRack')); }
+    if(VB && (realHas('Foyer unit') || /shoe|foyer/.test(plan.brief||''))){ const w=bestClearWall(VB,3); if(w) single(VB, w.side, pick('shoeRack')); }
     try{ loftClosures(); }catch(e){ console.warn('loft closures', e); }
   };
 
@@ -1580,7 +1702,10 @@
     info.slice().sort((p,q)=>p.a-q.a).forEach(x=>{ const r=runs.find(r=>r.room===x.room && r.side===x.side && Math.abs(x.a-r.b)<=tol && vOverlap(r.items[r.items.length-1], x));
       if(r){ r.items.push(x); r.b=x.b; } else runs.push({ room:x.room, side:x.side, a:x.a, b:x.b, items:[x] }); });
     const usedFills=[];
-    runs.forEach(run=>{
+    // the deeper run first: a filler between a tall unit's loft and the wall units' takes the deeper loft's panel, which
+    // closes the side that shows (PD, 6 Dec 2026: the loft alignment)
+    const deepest=r=>Math.max(...r.items.map(x=>x.d.depthFt||0));
+    runs.slice().sort((p,q)=>deepest(q)-deepest(p)).forEach(run=>{
       const L=sideLen(run.room, run.side), dir=(run.side==='T'||run.side==='R') ? 1 : -1, panels=[];      // where its side panels stand
       [['a', run.items[0]], ['b', run.items[run.items.length-1]]].forEach(([end, x])=>{
         const at=run[end];
@@ -1602,10 +1727,24 @@
           .map(u=>{ const w=(u.getAttr('wft')||defOf(u).wFt)*FT, c0=Hs(run.side) ? u.x()-run.room.x() : u.y()-run.room.y(); return [c0-w/2, c0+w/2]; });
         // about the panel's width, or up to a step over it where the wardrobe beside it comes in 50 mm steps (28 Oct 2026):
         // the panel is then made to the filler, both cut to the site, so the loft keeps its own size and is not cut short
-        const fill=fills.find(([p,q])=>q-p>=2*half-25*MM && q-p<=2*half+60*MM && (end==='a' ? Math.abs(q-at)<=tol : Math.abs(p-at)<=tol));
+        // a filler against the wall narrower than the panel, down to the CID's 50 mm, where the wardrobe beside it couldn't
+        // step down for it (a 4DSF slider is made at 1600 or 2400 only; rules_complete.js HL_LOFT_ALIGN tries first): the
+        // panel made to the filler too, so it stays outside the loft and every loft joint is over a joint below (PD, 6 Dec
+        // 2026: "Fix the Dress wardrobe loft joints too"; the panel stood inside the end loft, its joint over the slider)
+        const atWallF=([p,q])=>end==='a' ? p<=WALL_HALF+tol : q>=L-WALL_HALF-tol;
+        const fill=fills.find(([p,q])=>(q-p>=2*half-25*MM || (atWallF([p,q]) && q-p>=50*MM-2*MM)) && q-p<=2*half+60*MM && (end==='a' ? Math.abs(q-at)<=tol : Math.abs(p-at)<=tol));
         // a filler between two loft runs (a kitchen's, beside the chimney's) takes one panel, which closes both
         if(fill && usedFills.some(([p,q,r,s])=>r===run.room && s===run.side && Math.abs(p-fill[0])<1 && Math.abs(q-fill[1])<1)) return; if(fill) usedFills.push([fill[0], fill[1], run.room, run.side]);
-        const c = fill ? (fill[0]+fill[1])/2 : toWall ? (end==='a' ? WALL_HALF+half : L-WALL_HALF-half) : end==='a' ? at+half : at-half;
+        // a kitchen's open end with no filler under it (beside the open chimney, or a run ending in open wall): the panel past
+        // the box's end where the wall is clear at the loft's height, so the loft keeps the box's width, its joints over the
+        // box's (PD, 6 Dec 2026: "The loft is fixed size which should not be the case"; fillers 50 mm at most, so no
+        // panel-wide filler is laid under it any more, and the chimney stands open: "the chimney should be left completely open")
+        const kOut=!fill && !toWall && run.room.getAttr('rtype')==='kitchen' && (()=>{ const p0=end==='a' ? at-2*half : at, p1=end==='a' ? at : at+2*half;
+          if(p0<WALL_HALF-1 || p1>L-WALL_HALF+1) return false;
+          return !all.some(u=>{ const d=defOf(u); if(!d || u===x.g || roomOf(u)!==run.room || SIDE[((Math.round(u.rotation())%360)+360)%360]!==run.side) return false;
+            const y0=d.mountFt||0, y1=y0+(u.getAttr('hft')||d.heightFt||0); if(Math.min(y1, x.y1)-Math.max(y0, x.y0)<=0.05) return false;
+            const w=(u.getAttr('wft')||d.wFt)*FT, cu=Hs(run.side) ? u.x()-run.room.x() : u.y()-run.room.y(); return Math.min(cu+w/2, p1)-Math.max(cu-w/2, p0)>1*MM; }); })();
+        const c = fill ? (fill[0]+fill[1])/2 : toWall ? (end==='a' ? WALL_HALF+half : L-WALL_HALF-half) : kOut ? (end==='a' ? at-half : at+half) : end==='a' ? at+half : at-half;
         const pg=placeModAt(id, run.room, run.side, c), ph=fill ? (fill[1]-fill[0])/2 : half;
         if(pg && fill && Math.abs(ph-half)>0.5*MM){ pg.setAttr('wft', 2*ph/FT); pg.offsetX(ph); redrawModule(pg); repriceModule(pg); }
         like(pg, x); panels.push([c-ph, c+ph]); sides++;

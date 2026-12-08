@@ -39,7 +39,7 @@
   const RULES = window.SPACE_RULES = SENT ? sentRules(SENT) : {
     compactHomeSqft: 750,                     // carpet area below which a home is compact
     standardMinSideFt: 14,                    // the standard living layout needs a living room at least this deep both ways
-    clear: { walkway:3.0, minWalkway:2.5, tight:2.0, sofaToTable:1.5, aroundDining:2.0, inFrontOfStorage:3.0, inFrontOfTv:2.5 },   // walkway is the aim; a piece is taken out only below minWalkway
+    clear: { walkway:3.0, minWalkway:1.5, tight:2.0, sofaToTable:1.5, aroundDining:2.0, inFrontOfStorage:3.0, inFrontOfTv:2.5 },   // walkway is the aim; a piece is taken out only below minWalkway
     // the sitting zone by its floor area: the first row it is under
     sitting: [
       { size:'XS', underSqft:80,       sofa:['hlf_sofa_2s'],            table:'side',  tv:false,  chair:false, rug:false, plant:false },
@@ -877,8 +877,24 @@
     // no TV wall in the sitting zone: a wall of the open space across from the sofa, in another part of it, takes a wall-hung
     // unit and its TV and panel where it is 5 to 11 ft from the sofa and in front of it (a TV unit in every living room, PD
     // 21 Oct 2026; 15 Nov 2026: Evergreen's 1 BHK and B1A had none, their TV walls across the open edge of the sitting part)
+    // a TV unit in every living room (PD, 15 Nov 2026): when the only wall across is a little past the farthest a TV may
+    // be (tv.maxFt, up to 2 ft more: the compact 2BHK, a sofa on a 5 ft strip facing the dining part's far wall 12.7 ft
+    // off), the sitting comes forward by that much where the floor ahead is clear and every walkway kept, then the TV goes there
+    let fwd=0;
     if(!placed.tv && window.HL_TV_CONSOLE && window.SCSpace){
-      const front={ T:sb.y, B:sb.y+sb.height, L:sb.x, R:sb.x+sb.width }[O], c=H(O) ? sc.x : sc.y, sw=(H(O) ? sb.width : sb.height)/2, min=(window.HL_TV_CONSOLE_MIN && HL_TV_CONSOLE_MIN(true)) || 900;
+      const f0={ T:sb.y, B:sb.y+sb.height, L:sb.x, R:sb.x+sb.width }[O], parts=SCSpace.of(room);
+      const near=parts.filter(isLivingType).map(P=>{ const R=rectOf(P), w={ T:R.y, B:R.y+R.h, L:R.x, R:R.x+R.w }[O]; return (O==='T' || O==='L') ? (w<f0 ? (f0-w)/FT-0.2 : null) : (w>f0 ? (w-f0)/FT-0.2 : null); })
+        .filter(d=>d!=null && d>=RULES.tv.minFt).sort((x,y)=>x-y)[0];
+      const by=near!=null && near>RULES.tv.maxFt && near<=RULES.tv.maxFt+2 ? (near-RULES.tv.maxFt+0.1)*FT : 0;
+      if(by){ const [dx, dy]={ T:[0,-by], B:[0,by], L:[-by,0], R:[by,0] }[O], ns=Object.values(placed).filter(n=>n && n.getLayer && n.getLayer());
+        ns.forEach(n=>n.position({ x:n.x()+dx, y:n.y()+dy }));
+        const others=layer.find('.sku').filter(n=>!ns.includes(n) && !n.getAttr('prop') && roomOf(n) && parts.includes(roomOf(n)) && !/fan|_ac_|light|cur_|curtain/i.test(n.getAttr('skuId')||''));
+        const ok=ns.every(n=>roomOf(n) && parts.includes(roomOf(n)) && !others.some(m=>overlapsRect(boxOf(n), boxOf(m)))) && !narrows(base, sp);
+        if(ok){ fwd=(O==='T' || O==='L') ? -by : by; note(`Sitting area: the sofa brought ${(by/FT).toFixed(1)} ft forward, so the TV goes on the wall across.`); }
+        else ns.forEach(n=>n.position({ x:n.x()-dx, y:n.y()-dy })); }
+    }
+    if(!placed.tv && window.HL_TV_CONSOLE && window.SCSpace){
+      const front={ T:sb.y, B:sb.y+sb.height, L:sb.x, R:sb.x+sb.width }[O]+fwd, c=H(O) ? sc.x : sc.y, sw=(H(O) ? sb.width : sb.height)/2, min=(window.HL_TV_CONSOLE_MIN && HL_TV_CONSOLE_MIN(true)) || 900;
       const cands=SCSpace.of(room).filter(isLivingType).map(P=>{ const R=rectOf(P), wall={ T:R.y, B:R.y+R.h, L:R.x, R:R.x+R.w }[O], dist=Math.abs(wall-front)/FT-0.2;
         if(dist<RULES.tv.minFt || dist>RULES.tv.maxFt || (O==='T' || O==='L' ? wall>front : wall<front)) return null;
         const half=(min+200)/304.8*FT/2, sp2=clearSpans(P, O, null, true).map(([a,b])=>({ a, b, seat:Math.max(a+half, Math.min(b-half, c)) })).filter(x=>x.b-x.a>=2*half && Math.abs(x.seat-c)<=sw+0.75*FT);
@@ -1416,7 +1432,18 @@
       if(clashes([bed]).length) note(`${name}: the bed is in a door's swing or a wardrobe's front: move it by hand.`);
       // the floor round the bed (PD, 22 Oct 2026): what stands there moves off it, else comes out
       clearBedWays(room);
-      if(F.fixedWays()) note(`${name}: the bed keeps less than ${+(bedAround()/FT).toFixed(1)} ft of floor along a side or at its foot (a wall or the wardrobe): a smaller bed, or a hand check.`);
+      // a smaller bed where this one cannot keep its floor (23 Nov 2026: Lakeside's 12 ft Bedroom 2, wardrobes along one wall,
+      // a 5.5 ft queen stood 1.9 ft off the wall to keep 2.5 ft before the wardrobes): the widest narrower bed that does, its
+      // own design first
+      if(F.fixedWays()){ const was=bed.getAttr('skuId'), w0=(SKUS[was]||{}).w||0, word=String((SKUS[was]||{}).name||'').split(/[\s,-]+/)[0].toLowerCase();
+        const cands=Object.keys(SKUS).filter(id=>id!==was && isBedSku(id) && !SKUS[id].closed && !SKUS[id].discontinued && (SKUS[id].w||0)<w0-0.15 && (SKUS[id].w||0)>=4.4
+          && !/single|kid|child|bunk|junior|cot|crib/i.test(String(SKUS[id].name||'')+' '+String((((typeof SKU_META!=='undefined' && SKU_META[id])||{}).hl||{}).category||'')))   // (a double or a queen, never a child's)
+          .sort((p,q)=>(SKUS[q].w-SKUS[p].w) || ((String(SKUS[q].name||'').toLowerCase().startsWith(word) ? 1 : 0)-(String(SKUS[p].name||'').toLowerCase().startsWith(word) ? 1 : 0)))
+          .filter((id, i, all)=>!all.slice(0, i).some(x=>Math.abs(SKUS[x].w-SKUS[id].w)<0.05)).slice(0, 8);   // (one a width, widest first)
+        const at0={ x:bed.x(), y:bed.y() }; let kept=null; for(const id of cands){ const g=placeSkuAt(id, at0.x, at0.y, bed.rotation()); if(!g) continue; bed.visible(false); bed.position({ x:-1e4, y:-1e4 });
+          const G=bedFit(room, g); G.bestShift(); if(!G.fixedWays() && !G.clashes([g]).length){ kept=g; break; } g.destroy(); bed.position(at0); bed.visible(true); }
+        if(kept){ bed.destroy(); note(`${name}: a ${String((SKUS[kept.getAttr('skuId')]||{}).name||'smaller bed').replace(/,.*$/, '')} in place of the ${String((SKUS[was]||{}).name||'bed').replace(/,.*$/, '')}, so the bed keeps its floor all round.`); }
+        else note(`${name}: the bed keeps less than ${+(bedAround()/FT).toFixed(1)} ft of floor along a side or at its foot (a wall or the wardrobe): a smaller bed, or a hand check.`); }
     });
   }
 

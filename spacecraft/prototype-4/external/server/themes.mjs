@@ -34,6 +34,19 @@ export function themes() {
   return THEMES
 }
 export const themeById = (id) => themes().find((t) => t.id === id) || null
+// the room styles (prototype-3/js/room_styles.js, PD 23 Nov 2026: fifteen curated styles a room type, a room laid in one),
+// read from v3's file as the themes are, never copied
+let ROOM_STYLES = null
+export function roomStyles() {
+  if (ROOM_STYLES) return ROOM_STYLES
+  const win = {}
+  try { vm.runInNewContext(readFileSync(path.join(V3, 'js/room_styles.js'), 'utf8'), { window: win, console }, { timeout: 5000 }) } catch { return (ROOM_STYLES = []) }
+  const S = win.SCRoomStyles
+  ROOM_STYLES = S ? JSON.parse(JSON.stringify(S.list().map(({ id }) => S.style(id)))) : []
+  return ROOM_STYLES
+}
+export const roomStyleById = (id) => roomStyles().find((s) => s.id === id) || null
+
 // the catalogue's furniture as its file has it, closed pieces and every field included (v5's loadCatalogue keeps only the
 // open pieces' public fields): a theme's sofa line in its fabric is read from it (server/brief.mjs sofaOf)
 let RAW = null

@@ -13,7 +13,8 @@
   const ov = (a, b) => Math.min(a[1], b[1]) - Math.max(a[0], b[0])
   const run = (a, b) => a !== b && roomOf(a) && roomOf(a) === roomOf(b) && sideOf(a) === sideOf(b) && Math.abs(perp(a) - perp(b)) < 1.6
   const isPanel = n => /Panel$|^wallPanel|^tvPanel|^tvWallPanel|^flutedPanel|^wallTrim|^dado/.test(role(n)) || H(n).group === 'Wall panelling'
-  const isLoft = n => /^loft|Loft$/.test(role(n)) && !D(n).closureOf
+  // (a kitchen loft is the wall unit's box at loft height since 7 Dec 2026: js/kitchen_kit.js HL_KITCHEN_LOFT_BOX)
+  const isLoft = n => (/^loft|Loft$/.test(role(n)) && !D(n).closureOf) || !!(window.HL_KITCHEN_LOFT_BOX && HL_KITCHEN_LOFT_BOX(n))
   const solid = n => (D(n).d2 === 'hl' || D(n).d2 === 'hlfill') && !D(n).closureOf && !isPanel(n)
   const done = (bad, n, say) => ({ ok: !bad.length && n > 0, found: bad.length ? `${bad.length} of ${n}: ${[...new Set(bad)].slice(0, 5).join('; ')}` : n ? say : 'nothing to check here' })
   let bom = null; const B = () => bom || (bom = SCBom.compute(SCHomes.snapshot()))
@@ -97,7 +98,7 @@
       layer.find('.room').filter(r => r.getAttr('rtype') === 'kitchen').forEach(r => {
         const own = all.filter(g => roomOf(g) === r && D(g).d2 === 'hl' && !D(g).closureOf), gola = own.some(g => /^gola/.test(role(g)))
         const TL = window.HL_TOP_LINE || null, line = TL ? (gola ? TL.gola : TL.handle) : null
-        const tops = own.filter(g => H(g).group === 'Tall' || (H(g).group === 'Wall' && role(g) !== 'kMicro')), lofts = own.filter(isLoft)
+        const tops = own.filter(g => H(g).group === 'Tall' || (H(g).group === 'Wall' && role(g) !== 'kMicro' && !isLoft(g))), lofts = own.filter(isLoft)
         if (!tops.length) return; n++
         const want = line || Math.max(...tops.map(g => mm(band(g)[1])))
         tops.filter(g => Math.abs(mm(band(g)[1]) - want) > 3).forEach(g => bad.push(`${at(g)} tops at ${mm(band(g)[1])} mm, the line ${want}`))

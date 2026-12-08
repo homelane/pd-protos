@@ -108,8 +108,19 @@ export function createRenderer({ dir = process.env.SC4X_SCENES || path.join(home
       const f = fileOf(key, 'webp'), tmp = fileOf(key, `tmp${process.pid}`); writeFileSync(tmp, Buffer.from(b64, 'base64')); renameSync(tmp, f)
       return f
     }
-    const id = `sc4x-${key.slice(0, 16)}`
+    const id = `sc4x-${key.replace(/^glb:/, "g").slice(0, 16)}`
     homes.set(id, { ...job.home, id })
+    if (item.glb) {   // a home for a render: its 3D as one GLB (server/renders.mjs takes it to Blender)
+      const key = item.key.slice(4)
+      try {
+        const skus = [...new Set((((job.home || {}).design || {}).skus || []).map((x) => x && (x.id || x.skuId || x.sku)).filter(Boolean))]
+        const out = await page().eval(`SC4X_GLB(${JSON.stringify({ id, looks: job.looks || null, skus })})`, { timeoutMs })
+        const bin = Buffer.from(out.glb, 'base64'); if (bin.length < 20 || bin.toString('latin1', 0, 4) !== 'glTF') throw new Error('the GLB came back empty')
+        const tmp = fileOf(key, `tmp${process.pid}`); writeFileSync(tmp, bin); renameSync(tmp, fileOf(key, 'glb'))
+        writeFileSync(fileOf(key, 'glb.json'), JSON.stringify({ ...out.meta, bytes: bin.length, at: new Date().toISOString() }))
+        return { glb: fileOf(key, 'glb'), meta: out.meta }
+      } catch (e) { await restart(L); throw e } finally { homes.delete(id) }
+    }
     try {
       const out = await page().eval(`SC4X_BAKE(${JSON.stringify({ id, looks: job.looks || null, styles: job.styles || null, salt: job.salt || '', picture })})`, { timeoutMs })
       const bin = Buffer.from(out.pack, 'base64')
@@ -170,6 +181,15 @@ export function createRenderer({ dir = process.env.SC4X_SCENES || path.join(home
     },
     has,
     meta,
+    /** A home's 3D as one GLB for a render (job: { home, looks }), made now or found: { glb: its file, meta }. Behind every
+        visitor's scene, as a draft is. */
+    glb(key, job) {
+      if (existsSync(fileOf(key, 'glb')) && existsSync(fileOf(key, 'glb.json'))) return Promise.resolve({ glb: fileOf(key, 'glb'), meta: JSON.parse(readFileSync(fileOf(key, 'glb.json'), 'utf8')) })
+      const k = `glb:${key}`; if (waiting.has(k)) return waiting.get(k)
+      const p = new Promise((resolve, reject) => { queue.push({ key: k, job, glb: true, low: 'pre', resolve, reject }); next() })
+      waiting.set(k, p); p.catch(() => {})
+      return p
+    },
     /** A finish's picture, by its token: the file, or null. */
     finish(tok) { const f = /^[0-9a-f]{16}$/.test(tok) ? path.join(dir, 'fin', `${tok}.webp`) : null; return f && existsSync(f) ? f : null },
     /** A catalogue model's picture (a preset's photo for a visitor), drawn once and kept: the file. */

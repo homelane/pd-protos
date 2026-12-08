@@ -1,0 +1,330 @@
+{
+ "checked_at": "2026-10-21T12:54:41.999Z",
+ "catalogue": {
+  "release": 49,
+  "rules": "2026-10-21.bca6b2c0"
+ },
+ "plans": [
+  {
+   "id": "open-kitchen-3bhk",
+   "name": "Open-kitchen 3 BHK",
+   "status": "checked",
+   "practice": true,
+   "rooms": 13,
+   "bedrooms": 3,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [],
+   "designs": [
+    {
+     "brief": "mehta",
+     "units": 93,
+     "pieces": 27,
+     "must": 0,
+     "good": 1,
+     "rules": [],
+     "payable": 3145915
+    },
+    {
+     "brief": "rao",
+     "units": 80,
+     "pieces": 23,
+     "must": 0,
+     "good": 0,
+     "rules": [],
+     "payable": 1795855
+    },
+    {
+     "brief": "kapoor",
+     "units": 82,
+     "pieces": 25,
+     "must": 0,
+     "good": 1,
+     "rules": [],
+     "payable": 3187955
+    },
+    {
+     "brief": "reddy",
+     "units": 81,
+     "pieces": 25,
+     "must": 0,
+     "good": 1,
+     "rules": [],
+     "payable": 1199913
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "lakeside-3bhk",
+   "name": "Lakeside 3 BHK",
+   "status": "checked",
+   "practice": true,
+   "rooms": 18,
+   "bedrooms": 3,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [
+    "4 rooms are named Sit out and they don't touch. Parts of one room must touch (then they are read as one); else rename one."
+   ],
+   "designs": [
+    {
+     "brief": "kapoor",
+     "units": 129,
+     "pieces": 30,
+     "must": 1,
+     "good": 2,
+     "rules": [
+      "bed.wardrobe-front"
+     ],
+     "payable": 3739297
+    },
+    {
+     "brief": "rao",
+     "units": 109,
+     "pieces": 28,
+     "must": 1,
+     "good": 0,
+     "rules": [
+      "bed.wardrobe-front"
+     ],
+     "payable": 1799645
+    },
+    {
+     "brief": "mehta",
+     "units": 135,
+     "pieces": 30,
+     "must": 1,
+     "good": 1,
+     "rules": [
+      "walk.min"
+     ],
+     "payable": 3241549
+    },
+    {
+     "brief": "reddy",
+     "units": 62,
+     "pieces": 28,
+     "must": 0,
+     "good": 1,
+     "rules": [],
+     "payable": 1199953
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "test-2bhk-1180",
+   "name": "2 BHK, 1,180 sq ft",
+   "status": "checked",
+   "practice": true,
+   "rooms": 11,
+   "bedrooms": 2,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [],
+   "designs": [
+    {
+     "brief": "menon",
+     "units": 81,
+     "pieces": 22,
+     "must": 0,
+     "good": 3,
+     "rules": [],
+     "payable": 1850000
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "test-1bhk-640",
+   "name": "1 BHK, 640 sq ft",
+   "status": "checked",
+   "practice": true,
+   "rooms": 9,
+   "bedrooms": 1,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [
+    "2 rooms are named Balcony and they don't touch. Parts of one room must touch (then they are read as one); else rename one."
+   ],
+   "designs": [
+    {
+     "brief": "rahul",
+     "units": 61,
+     "pieces": 18,
+     "must": 0,
+     "good": 4,
+     "rules": [],
+     "payable": 1050000
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "compact-2bhk",
+   "name": "Compact 2 BHK",
+   "status": "checked",
+   "practice": false,
+   "rooms": 11,
+   "bedrooms": 2,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [],
+   "designs": [
+    {
+     "brief": "menon",
+     "units": 40,
+     "pieces": 15,
+     "must": 2,
+     "good": 1,
+     "rules": [
+      "walk.min",
+      "living.tv-unit"
+     ],
+     "payable": 990623
+    },
+    {
+     "brief": "sheikh",
+     "units": 37,
+     "pieces": 13,
+     "must": 2,
+     "good": 0,
+     "rules": [
+      "walk.min",
+      "living.tv-unit"
+     ],
+     "payable": 502587
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "type-b3",
+   "name": "Type B3 3 BHK (hand-drawn)",
+   "status": "checked",
+   "practice": false,
+   "rooms": 13,
+   "bedrooms": 3,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [],
+   "designs": [
+    {
+     "brief": "kapoor",
+     "units": 70,
+     "pieces": 25,
+     "must": 0,
+     "good": 8,
+     "rules": [],
+     "payable": 2766951
+    },
+    {
+     "brief": "rao",
+     "units": 68,
+     "pieces": 23,
+     "must": 0,
+     "good": 7,
+     "rules": [],
+     "payable": 1750000
+    },
+    {
+     "brief": "mehta",
+     "units": 74,
+     "pieces": 26,
+     "must": 0,
+     "good": 7,
+     "rules": [],
+     "payable": 2816662
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": "plan-chatgpt-image-aug-3-2026-11-42-20-pm-uoocq",
+   "name": "3 BHK, new plan (traced, TMP-3BHK-NEW)",
+   "status": "fix",
+   "practice": false,
+   "rooms": 15,
+   "bedrooms": 4,
+   "kitchens": 0,
+   "errors": [],
+   "warnings": [
+    "No kitchen on the plan."
+   ],
+   "designs": [
+    {
+     "brief": "rao",
+     "units": 53,
+     "pieces": 24,
+     "must": 0,
+     "good": 1,
+     "rules": [],
+     "payable": 1750000
+    }
+   ],
+   "ok": false
+  },
+  {
+   "id": "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53",
+   "name": "Lakeside (traced)",
+   "status": "fix",
+   "practice": false,
+   "rooms": 23,
+   "bedrooms": 4,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [
+    "Sit Out 2 is smaller than the plan prints (23'0\"x4'9\"). Check its walls against the plan."
+   ],
+   "designs": [
+    {
+     "brief": "kapoor",
+     "units": 118,
+     "pieces": 28,
+     "must": 4,
+     "good": 4,
+     "rules": [
+      "fit.no-clash",
+      "plan.bedroom-size"
+     ],
+     "payable": 3739219
+    }
+   ],
+   "ok": false
+  },
+  {
+   "id": "plan-type-b3-3bhk-1498sft-gog88",
+   "name": "Type B3 (traced, TMP-B3-WING4)",
+   "status": "retired",
+   "practice": false,
+   "rooms": 13,
+   "bedrooms": 3,
+   "kitchens": 1,
+   "errors": [],
+   "warnings": [],
+   "designs": [
+    {
+     "brief": "rao",
+     "units": 67,
+     "pieces": 23,
+     "must": 1,
+     "good": 4,
+     "rules": [
+      "bed.wardrobe-front"
+     ],
+     "payable": 1790307
+    }
+   ],
+   "ok": true
+  },
+  {
+   "id": null,
+   "name": "Wonderwall 2 BHK",
+   "status": "no-version",
+   "practice": false,
+   "checked": false,
+   "note": "Blurry: its sizes cannot be read reliably, so it is a test of the plan reader only"
+  }
+ ]
+}

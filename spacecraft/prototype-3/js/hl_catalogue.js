@@ -17,6 +17,10 @@
   const ids = [];
   const closedRole = {};                     // role -> closed module ids (below)
   cat.items.forEach(it=>{
+    // a kitchen unit's plinth where the catalogue leaves it out: the skirting it stands on, as the catalogue sends it
+    // (SKU Creator V2's units from Nucleus carry their skirting, 100 mm, and no plinth_mm), so the cut list sets every
+    // unit's legs at one plinth and HomeLane's filler and skirting checks have a plinth to read (PD, 6 Dec 2026; case 10)
+    if(it.plinth_mm==null && /^(Base|Tall)$/.test(it.group||'') && /^(k|gola)/.test(it.role||'') && it.skirting && +it.skirting.h_mm>0) it.plinth_mm=+it.skirting.h_mm;
     const def = {
       id: it.id, n: it.name, room: it.room, kind: 'unit', d2: 'hl',
       wFt: it.w_mm*MM_FT, depthFt: it.d_mm*MM_FT, heightFt: it.h_mm*MM_FT, mountFt: (it.mount_mm||0)*MM_FT,
@@ -352,6 +356,10 @@
   window.HL_PRICE = function(def, L, H, D, fk){
     const lines=[]; let k=1;
     if(def.toWidth && L && def.wFt){ k*=L/def.wFt; }                                                   // a loft or closure made to width: pro rata
+    // a loft side panel made to the filler under it, narrower or wider than its 118 mm (PD, 6 Dec 2026: "Price the panel by
+    // its width"; js/hl_reveal.js loftClosures): pro rata, as a closure made to width is (it has no cut list of its own)
+    else if(def.closureOf && /^loftSide/.test((def.hl||{}).role||'') && L && def.wFt && Math.abs(L-def.wFt)*304.8>1){ const x=L/def.wFt; k*=x;
+      lines.push(`${Math.round(L*304.8)} wide, made to the filler under it (catalogue ${Math.round(def.wFt*304.8)}): ${pct(x)} pro rata`); }
     const lh=def.toWidth && !def.closureOf && def.src && def.sizes && def.sizes.h, lmm=lh ? Math.round(def.heightFt*304.8) : 0;
     if(lh && Math.abs(lmm-lh.built)>1){ const at=def.sizes.at_h, ok=at && at.length>1, x=ok ? costAt(at, lmm)/costAt(at, lh.built) : lmm/lh.built; k*=x;   // a loft made lower or higher
       lines.push(`loft ${lmm} high (catalogue ${lh.built}): ${pct(x)} ${ok ? 'by its cut-list cost' : 'pro rata'}`); }
@@ -790,6 +798,11 @@
     // along every such run (PD, 11 Nov 2026: "There also seems to be a gap in the loft above")
     else if(def.toWidth && L && def.sizes && def.sizes.shape && def.sizes.shape.x) reshape(obj, def, { x:mm(L), y:def.sizes.shape.y ? mm(H) : null });
     else if(def.d2==='hlfill' || (def.toWidth && L)) obj.scale.x *= L/def.wFt;   // a filler stretched to its gap; a loft to its unit
+    // a loft's frame and shutters stop the Loft CID's 100 mm under the top it is made to, where its top filler starts
+    // (js/hl_catalogue.js HL_CLOSURE); SKU Creator V2's loft models are a box the whole stated height, so a kitchen's
+    // push-to-open lofts ran 100 mm into their top filler (PD, 6 Dec 2026; the gate's 3D joinery check, design case 18)
+    if(def.toWidth && !def.closureOf && /^loft|Loft$/.test((def.hl||{}).role||'') && H){ obj.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(obj), want=H-100/304.8;
+      if(isFinite(bb.max.y) && bb.max.y-bb.min.y > want+3/304.8){ const k=want/(bb.max.y-bb.min.y); obj.scale.y*=k; obj.position.y += (bb.min.y-obj.position.y)*(1-k); } }
     if(def.fit && def.src){ const S=MODULES[def.src];                       // a loft closure made to its loft
       if(def.fitY) obj.scale.y *= def.heightFt/S.heightFt; if(def.fitZ!==false) obj.scale.z *= def.depthFt/S.depthFt;
       // a loft's side panel over a wall's filler is made to the filler (js/hl_reveal.js loftClosures): drawn at its own
@@ -828,6 +841,30 @@
       // panel is still missing in open volume units": its grain through the opening read as the fluted panel behind it)
       { const BB=new THREE.Box3().setFromObject(obj); obj.traverse(o=>{ if(!o.isMesh || o.material!==shut) return; const b=new THREE.Box3().setFromObject(o);
           const dz=BB.max.z-BB.min.z; if(dz>0 && (b.max.z-b.min.z)<0.12*dz && b.max.z<BB.min.z+0.3*dz){ const k=shut.uuid; let m=_backOf[k]; if(!m){ m=_backOf[k]=shut.clone(); m.color=(shut.color||new THREE.Color(1,1,1)).clone().multiplyScalar(0.62); m.roughness=Math.max(0.7, shut.roughness||0); m.envMapIntensity=0.2; m.userData=Object.assign({}, shut.userData, { back:true }); } o.material=m; } }); }
+      // an open part closed behind and under (PD, 23 Nov 2026, on a bedside's open shelf over its drawer: "the back panel and
+      // the base panel for the open drawer are both missing. This also is universal and needs a universal fix"): where a
+      // unit's fronts stop short of its top (HLJ-ST1DR's drawer front reaches 274 mm of its 509) and its model has no board
+      // behind or under that opening, a back panel in the back's tone and a base in the face colour are drawn there (drawing
+      // only: the cut list and the price are SKU Creator's). A wardrobe's shutters cover it whole, so it takes none
+      // (nor a vanity, whose open top is the basin's; a Gola unit's channel; a loft; a trim or a panel)
+      if(!/^wardrobe|^vanity|^gola|^kLoft|^loft|Loft$|^wallTrim|^dado|Panel$/i.test(def.hl.role||'') && !/wardrobe|vanity/i.test(def.hl.group||'')) try{
+        obj.updateMatrixWorld(true);
+        const B=new THREE.Box3().setFromObject(obj), u=1/304.8, W=B.max.x-B.min.x, Dp=B.max.z-B.min.z, boxes=[];
+        obj.traverse(o=>{ if(o.isMesh && o.material && !o.material.transparent && o.name!=='reveals') boxes.push({ o, b:new THREE.Box3().setFromObject(o) }); });
+        const fr=boxes.filter(x=>x.o.material===shut && (x.b.max.z-x.b.min.z)<Math.min(x.b.max.x-x.b.min.x, x.b.max.y-x.b.min.y) && x.b.max.z>B.max.z-0.3*Dp).map(x=>x.b);
+        const tops=boxes.filter(x=>(x.b.max.y-x.b.min.y)<=30*u && x.b.max.y>=B.max.y-3*u && (x.b.max.x-x.b.min.x)>=0.6*W).map(x=>x.b.min.y);
+        const ceil=tops.length ? Math.min(...tops) : B.max.y;
+        if(fr.length){ const y0=Math.max(...fr.map(b=>b.max.y)), zF=Math.min(...fr.map(b=>b.min.z));
+          if(ceil-y0>=80*u && y0>B.min.y+50*u){
+            const sideT=Math.min(18*u, 0.05*W), x0=B.min.x+sideT, x1=B.max.x-sideT, over=(a0, a1, b0, b1)=>Math.max(0, Math.min(a1, b1)-Math.max(a0, b0));
+            const hasBack=boxes.some(x=>(x.b.max.z-x.b.min.z)<=25*u && x.b.max.z<B.min.z+0.4*Dp && over(x.b.min.x, x.b.max.x, x0, x1)>=0.6*(x1-x0) && over(x.b.min.y, x.b.max.y, y0, ceil)>=0.6*(ceil-y0));
+            const hasBase=boxes.some(x=>(x.b.max.y-x.b.min.y)<=30*u && Math.abs(x.b.max.y-y0)<=25*u && over(x.b.min.x, x.b.max.x, x0, x1)>=0.6*(x1-x0) && over(x.b.min.z, x.b.max.z, B.min.z, zF)>=0.5*(zF-B.min.z));
+            const add=(m, xa, xb, ya, yb, za, zb)=>{ const g=new THREE.Mesh(new THREE.BoxGeometry(xb-xa, yb-ya, zb-za), m); g.position.set((xa+xb)/2, (ya+yb)/2, (za+zb)/2); g.castShadow=g.receiveShadow=true; g.userData.closed=true; g.updateMatrixWorld(true); obj.attach(g); };
+            if(!hasBack){ let m=_backOf[shut.uuid]; if(!m){ m=_backOf[shut.uuid]=shut.clone(); m.color=(shut.color||new THREE.Color(1,1,1)).clone().multiplyScalar(0.62); m.roughness=Math.max(0.7, shut.roughness||0); m.envMapIntensity=0.2; m.userData=Object.assign({}, shut.userData, { back:true }); }
+              add(m, x0, x1, y0, ceil, B.min.z, B.min.z+8*u); }
+            if(!hasBase) add(side, x0, x1, y0, y0+18*u, B.min.z+(hasBack ? 0 : 8*u), zF);
+          } }
+      }catch(e){ console.warn('[hl] open part closed', e); }
       const fronts=[]; obj.traverse(o=>{ if(o.isMesh && o.material===shut) fronts.push(new THREE.Box3().setFromObject(o)); });
       const tol=0.03;                                                                                     // ft: 9 mm
       obj.traverse(o=>{ if(!o.isMesh || !o.material || o.material===shut || (o.material.userData||{}).back || !o.material.color || o.material.transparent || o.material.metalness>0.5) return;
@@ -842,7 +879,7 @@
       // stay; a glass-fronted or open unit keeps what shows through it
       if(fronts.length && !def.hl.glass && !/glass|mirror/.test(fk||'')){
         const B=new THREE.Box3().setFromObject(obj), t=0.05, drop=[], wardrobe=/^wardrobe/i.test(def.hl.role||'') || /wardrobe/i.test(def.hl.group||'');
-        obj.traverse(o=>{ if(!o.isMesh || o.material===shut || o.material.transparent) return; const b=new THREE.Box3().setFromObject(o), cx=(b.min.x+b.max.x)/2, cy=(b.min.y+b.max.y)/2;
+        obj.traverse(o=>{ if(!o.isMesh || o.material===shut || o.material.transparent || o.userData.closed) return; const b=new THREE.Box3().setFromObject(o), cx=(b.min.x+b.max.x)/2, cy=(b.min.y+b.max.y)/2;
           const inside=b.min.x>B.min.x+t && b.max.x<B.max.x-t && b.min.y>B.min.y+t && b.max.y<B.max.y-t && b.min.z>B.min.z+0.03 && b.max.z<B.max.z-0.03;
           // a back panel stays on every unit but a wardrobe (PD, 22 Nov 2026: "add back panels to visible units ... in
           // wardrobes, you can take out back panels, but need to keep it everywhere else ... Especially the TV unit")
@@ -902,6 +939,10 @@
     G.traverse(o=>{ if(sk || !o.isMesh || !o.material || o.userData.plinthReturn) return;
       const b=new THREE.Box3().setFromObject(o), h=b.max.y-b.min.y;
       if(b.min.y-all.min.y<0.05 && h>0.2 && h<=0.5 && b.max.x-b.min.x>=0.5*w && b.max.z-b.min.z<0.15 && all.max.z-b.max.z<0.6){ sk=o; sb=b; } });   // its skirting, along the front
+    // (an L corner's skirting runs along its front leg only, under half its width: the front-most low strip then, so its open
+    // end is closed too; 7 Dec 2026, a corner unit at the end of a short run stood on its legs)
+    if(!sk) G.traverse(o=>{ if(!o.isMesh || !o.material || o.userData.plinthReturn) return; const b=new THREE.Box3().setFromObject(o), h=b.max.y-b.min.y;
+      if(b.min.y-all.min.y<0.05 && h>0.2 && h<=0.5 && b.max.x-b.min.x>=0.25*w && b.max.z-b.min.z<0.15 && (!sb || b.max.z>sb.max.z)){ sk=o; sb=b; } });
     if(!sk) return;
     const t=Math.max(0.03, sb.max.z-sb.min.z), back=all.min.z, len=sb.min.z-back; if(len<0.3) return;
     [['lo', all.min.x+t/2], ['hi', all.max.x-t/2]].forEach(([k, x])=>{ if(!ends[k]) return;

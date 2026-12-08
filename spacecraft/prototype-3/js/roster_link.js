@@ -115,6 +115,14 @@
       const ft = (v) => Math.round((v || 0) * 304.8);
       // curtains and blinds are furnishings (quoted at the loose discount, js/hl_complete.js), not woodwork to cut
       const appliance = ['hob', 'sink', 'chimney'].includes(def.d2), furnishing = def.d2 === 'hlcurtain', c = !appliance && !furnishing && typeof moduleCost === 'function' ? moduleCost(g) : null;
+      // SpaceCraft's own tops over a run (the kitchen's counter, a vanity's, a TV unit's: js/hl_catalogue.js, priced by the
+      // running foot) are no catalogue unit: HomeLane's quotes carry them as a Countertop line, so Send gives Homebook that
+      // (PD, 6 Dec 2026, the fix loop: Homebook's catalogue doesn't know hlCounter). It keeps its place in the quote's order
+      // of units (the discounts are counted over them, engine/quote.js unitDisc)
+      if (def.kind === 'run' && !def.hl && ['hlslab', 'hlvtop', 'hlboard'].includes(def.d2)) {
+        put(room, { _at: at++, top: true, kind: 'service', service: 'countertop', code: mt, name: def.n || 'Counter top', group: 'Countertop', w: ft(g.getAttr('wft')), d: ft(g.getAttr('dft') || def.depthFt), h: ft(g.getAttr('hft') || def.heightFt), qty: 1, price: g.getAttr('price') || 0, unit: 'run', cost: c || undefined });
+        return;
+      }
       put(room, { _at: at++, kind: appliance ? 'appliance' : furnishing ? 'furnishing' : 'module', uid: g.getAttr('uid') || undefined, code: hl.code || mt, module: hl.code && hl.id !== mt ? mt : undefined, sku: hl.sku_id || null, name: hl.name || def.n || mt, group: hl.group || null, w: ft(g.getAttr('wft')), d: ft(g.getAttr('dft')), h: ft(g.getAttr('hft') || def.heightFt), qty: 1, price: g.getAttr('price') || 0, materials: hl.materials || null, finish: appliance ? undefined : finishOf(g) || undefined, cost: c || undefined });
     });
     layer.find('.sku').forEach((g) => { if (g.getAttr('accepted')) put(roomOf(g) ? roomOf(g).getAttr('roomLabel') : 'Living', { kind: 'furniture', code: g.getAttr('skuId'), name: g.getAttr('skuName'), price: g.getAttr('price') || 0, qty: 1 }); });
@@ -125,9 +133,9 @@
     const q = typeof quoteTotals === 'function' ? quoteTotals() : null;
     // each unit's own discount (the quote holds the margin floor unit by unit, engine/quote.js unitDisc): the quote's
     // woodwork units are the canvas's modular units in the same order, less appliances and furnishings
-    if (q && Array.isArray(q.unitDisc)) Object.values(byRoom).flat().filter((it) => it.kind === 'module')
+    if (q && Array.isArray(q.unitDisc)) Object.values(byRoom).flat().filter((it) => it.kind === 'module' || it.top)
       .sort((a, b) => a._at - b._at).forEach((it, i) => { if (q.unitDisc[i] != null) it.disc = Math.round(q.unitDisc[i] * 1e4) / 1e4; });
-    Object.values(byRoom).flat().forEach((it) => { delete it._at; });
+    Object.values(byRoom).flat().forEach((it) => { delete it._at; delete it.top; });
     const rooms = Object.entries(byRoom).map(([room, list]) => ({ room, items: list }));
     const t = q ? fromQuote(q) : totals(rooms, null);
     return { rooms, totals: t };

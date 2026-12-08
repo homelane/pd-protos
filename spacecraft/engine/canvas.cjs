@@ -11,6 +11,8 @@ const P3 = process.env.SC_ENGINE_SCRIPTS || path.join(ROOT, 'prototype-3')
 // what the canvas page loads that the engine has no use for: 3D, the photo renders, the chat and the hub's UI helpers
 const SKIP = new Set(['js/view3d.js', 'js/walk3d.js', 'js/light3d.js', 'js/edit3d.js', 'js/photoreal.js', 'js/claude_client.js', 'js/chat.js',
   'js/finder.js', 'js/journey.js', 'js/real3d.js', 'js/look3d.js', 'js/catalogue_sync.js', 'js/catalogue_menu.js', 'js/drawings_export.js'])   // quote_summary.js loads (its page work is inside functions): SCQuote.rooms() is the two-level quote the customer app leads with (18 Oct 2026)   // plantrace.js stays: opening a home clears the last plan through it
+// files a copy may not have: Atom's room budget model is this Mac's only (engine/room-budgets.mjs); without it the old split
+const OPTIONAL = new Set(['data/room_budgets.js', 'data/kitchen_kit.js'])   // and the kitchen kit, from Atom's usage (6 Dec 2026): without it the kitchen panel has no boxes
 const noop = () => {}
 // a stand-in is in no document: walking up its parents (Konva does, removing a layer's canvas) ends at once
 const NO_PARENT = new Set(['parentNode', 'parentElement', 'ownerDocument', 'nextSibling', 'previousSibling', 'firstChild', 'lastChild', 'offsetParent'])
@@ -86,7 +88,7 @@ function load(opts = {}) {
     const v2 = process.env.SC_CATALOGUE !== 'v1' && path.join(P3, 'data/v2/hl_catalogue.engine.js')
     const alt = rel === 'data/hl_catalogue.js' && (opts.catalogue || process.env.SC_CATALOGUE_FILE || (v2 && fs.existsSync(v2) ? v2 : null))
     const file = alt && fs.existsSync(alt) ? alt : path.join(P3, rel)
-    if (!fs.existsSync(file)) { failed.push({ rel, error: 'missing' }); continue }
+    if (!fs.existsSync(file)) { if (OPTIONAL.has(rel)) { skipped.push(rel); continue } failed.push({ rel, error: 'missing' }); continue }
     try { vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: rel }); loaded.push(rel) } catch (e) { failed.push({ rel, error: String(e && e.message || e).slice(0, 220), at: String(e && e.stack || '').split('\n')[1] }) }
     // the 3D model loader: the editor measures each furniture model to size its footprint (loadSKUs parses them one by
     // one, in SKU_META order). Each parse here hands back a box of the size the catalogue states for that piece, so the

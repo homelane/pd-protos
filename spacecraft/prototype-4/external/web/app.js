@@ -1357,7 +1357,9 @@
       drawChips()
       if (r.show) S.afterLoad = () => showRoom(r.show)
       const k = r.scenes && r.scenes.map((x) => x.key).join('+')
-      if (k && k !== S.scene) loadScene(r.scenes, r.design ? 'change' : 'paint'); else { const f = S.afterLoad; S.afterLoad = null; f?.() }
+      // a look asked for in words swaps the finishes on the scene already here, as a look tapped does (PD, 23 Nov 2026, Avalon Park
+      // G2: "I changed it to modern Indian sage and cane, but that colour actually did not change on the front")
+      if (k && k !== S.scene) loadScene(r.scenes, r.design ? 'change' : 'paint'); else { lookNow(); const f = S.afterLoad; S.afterLoad = null; f?.() }
     } catch (e) { wait.remove(); say('us', e.message) } finally { S.busy = false; $('send').disabled = false; $('q').focus({ preventScroll: true }) }
   }
   // what to ask: drawn from this home's rooms, the layouts each can take, and what is in it

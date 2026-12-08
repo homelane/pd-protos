@@ -320,7 +320,15 @@ function build3DScene(){
       || mods.filter(o=>wall(o) && beside(o) && gapTo(o)<0.25).sort((a,b)=>gapTo(a)-gapTo(b))[0];
     if(!ref) return;
     const want=frontOf(ref._grp, Hz, dir), now=frontOf(m._grp, Hz, dir); if(want==null || now==null) return;
-    const delta=want-now; if(Math.abs(delta)>0.001 && Math.abs(delta)<0.35){ if(Hz) m._grp.position.z+=delta; else m._grp.position.x+=delta; } });
+    const delta=want-now; if(Math.abs(delta)>0.001 && Math.abs(delta)<0.35){ if(Hz) m._grp.position.z+=delta; else m._grp.position.x+=delta; }
+    // a filler drawn back to its neighbour's back, its face kept on the doors (PD, 23 Nov 2026: "The filler depth in the
+    // wardrobes is also less than the wardrobe itself": made to the shutter line, 25 mm short of a handled wardrobe's depth,
+    // it stood off the wall once its face was on the doors). The plan's footprint, the price and the cut list are SKU Creator's
+    if(d.d2==='hlfill'){ const box=g=>new THREE.Box3().setFromObject(g), lo=b=>Hz ? b.min.z : b.min.x, hi=b=>Hz ? b.max.z : b.max.x;
+      const rb=box(ref._grp), mb=box(m._grp), back=b=>dir>0 ? lo(b) : hi(b), face=b=>dir>0 ? hi(b) : lo(b);
+      const gap=(back(mb)-back(rb))*dir, depth=Math.abs(face(mb)-back(mb));
+      if(gap>0.005 && gap<0.3 && depth>0.01){ const f0=face(mb); m._grp.scale.z*=(depth+gap)/depth; m._grp.updateMatrixWorld(true);
+        const d1=f0-face(box(m._grp)); if(Hz) m._grp.position.z+=d1; else m._grp.position.x+=d1; } } });
   // out of the wall: only what vanished in it, the thin wall panels, then the pieces (a TV), clear of those panels.
   // A cabinet stays where the plan lays it: its back a little into the wall never shows, while moving it broke the
   // plan's alignment at a corner (a corner unit's return stood 26 mm inside the unit on the next wall, 14 Oct 2026)

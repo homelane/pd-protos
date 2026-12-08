@@ -232,13 +232,13 @@
 <script src="js/hldata.js?v=1"></script>
 <script src="data/catalogue.js?v=1"></script>
 <script src="data/personas.js?v=7"></script>
-<script src="js/modular.js?v=4"></script>
+<script src="js/modular.js?v=5"></script>
 <script src="js/materials.js?v=9"></script>
 <script src="data/hl_catalogue.js?v=r62"></script>
 <!-- The catalogue this page prices on, on this Mac only, never in the deployed build (PD, 8 Nov 2026: the top bar's Catalogue menu, js/catalogue_menu.js). Since 15 Nov 2026 V2 by default (PD: "bring all of V2 ... this is what will actually run ultimately in the platform"): SKU Creator V2's whole catalogue, data/v2/hl_catalogue.js (its npm run spacecraft:export), loaded over V1's release above, which stays if V2's file is missing; V1 alone when the menu or ?catalogue=v1 says so. ?catalogue=v2patch is the old way: V2's patch from its server on :4192 (or ?v2=http://127.0.0.1:<port>). -->
 <script>(function(){ var q=new URLSearchParams(location.search), v=q.get('v2'), c=q.get('catalogue'); if(window.SC_DEPLOY || c==='demo' || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; if(c!=='v1' && c!=='v2' && c!=='v2patch'){ try{ c=localStorage.getItem('spacecraft.catalogue'); }catch(e){} } if(c!=='v1' && c!=='v2patch') c='v2'; window.SC_CATALOGUE_PICK=c==='v1' ? 'v1' : 'v2'; if(c==='v1') return; if(c==='v2'){ document.write('<scr'+'ipt src="data/v2/hl_catalogue.js?t='+Math.floor(Date.now()/60000)+'" onerror="window.SC_V2_DOWN=1"><\/scr'+'ipt>'); return; } window.SC_V2=(v && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(v)) ? v : 'http://127.0.0.1:4192'; document.write('<scr'+'ipt src="'+window.SC_V2+'/spacecraft/patch.js" onerror="window.SC_V2_DOWN=1"><\/scr'+'ipt>'); /* split, so no tool reading this page's script tags takes it for one */ })();</script>
-<script src="js/hl_catalogue.js?v=45"></script>
-<script src="js/hl_complete.js?v=15"></script>
+<script src="js/hl_catalogue.js?v=48"></script>
+<script src="js/hl_complete.js?v=16"></script>
 <script src="js/brain.js?v=16"></script>
 <script src="data/roster_ids.js?v=7"></script>
 <!-- the single design engine (SpaceCraft Alterego/engine): the quote maths, before the editor that calls it -->
@@ -247,7 +247,7 @@
 <script src="js/editor.js?v=122"></script>
 <script src="js/view3d.js?v=48"></script>
 <script src="js/reveal.js?v=11"></script>
-<script src="js/hl_reveal.js?v=73"></script>
+<script src="js/hl_reveal.js?v=81"></script>
 <!-- HomeLane units by material grade (the quoted price is Premium), so Fit to budget can re-grade them -->
 <script src="js/hl_grades.js?v=9"></script>
 <!-- Claude: design chat + floor-plan tracing (the API key is entered in the page and kept in this browser) -->
@@ -268,8 +268,8 @@
 <!-- precise plan editing: snap to walls and the drawing, inside sizes, drag walls, draw over a room to cut it -->
 <script src="js/planedit.js?v=12"></script>
 <script src="data/temp_homes.js?v=1"></script>
-<script src="js/homes.js?v=75"></script>
-<script src="js/planlib.js?v=24"></script>
+<script src="js/homes.js?v=76"></script>
+<script src="js/planlib.js?v=26"></script>
 <!-- photoreal renders for the quotation (3D views + prompts out, photoreal images back in) -->
 <script src="js/photoreal.js?v=8"></script>
 <script src="js/walk3d.js?v=13"></script>
@@ -279,7 +279,7 @@
 <script src="js/light3d.js?v=10"></script>
 <!-- change the design in 3D: click a unit or a piece to select it, a card to replace, refinish, duplicate or delete it; the view stays put -->
 <script src="js/edit3d.js?v=6"></script>
-<script src="js/roster_link.js?v=13"></script>
+<script src="js/roster_link.js?v=14"></script>
 <!-- lock the quotation; its BOM and cut list; send the locked version to Homebook -->
 <!-- the cut optimised for this home: 8 x 6 ft sheets, one board and shade to a sheet, grain kept, 13 nests tried (an intelligence pack for the BOM) -->
 <script src="js/cutopt.js?v=4"></script>
@@ -290,7 +290,7 @@
 <!-- kitchen styles from SKU Creator: a kitchen painted by role (base, wall, loft, tall, open shelves, counter), picked by the brief -->
 <script src="js/kitchen_styles.js?v=18"></script>
 <!-- replace a unit with an alternate, copy and paste (Ctrl+C, Ctrl+V), undo and redo (Ctrl+Z, Ctrl+Shift+Z) -->
-<script src="js/unit_tools.js?v=29"></script>
+<script src="js/unit_tools.js?v=38"></script>
 <!-- the finish library from SKU Creator: every laminate, high gloss, acrylic, PU, membrane, metallic, veneer, pre-lam and glass shade, on the whole kitchen, its places or unit by unit (PD, 21 Oct 2026) -->
 <script src="js/finish_library.js?v=1"></script>
 <!-- glass and mirror fronts: a unit's doors in mirror or clear, frosted, fluted or bronze glass, a real reflection in 3D, and Look at it -->
@@ -310,11 +310,14 @@
 <script src="js/journey.js?v=3"></script>
 <script src="js/brief_ai.js?v=4"></script>
 <!-- the first cut fits the budget: every fresh design (reveal, template, confirmed plan) lands within ₹50,000 / 5% of it (PD, 15 Oct 2026). Loaded last: it wraps buildDesign -->
-<script src="js/rules_complete.js?v=36"></script>
+<script src="js/rules_complete.js?v=39"></script>
 <!-- AC, fans and wall lights hung where they are fixed, with their wiring; curtain fabrics; Paint walls (PD, 17 Oct 2026) -->
 <script src="js/room_finish.js?v=10"></script>
-<script src="js/budget_fit.js?v=15"></script>
-<script src="js/rules.js?v=18"></script>          <!-- the rule registry and its review (moved from v4, 21 Oct 2026) -->
+<script src="js/room_styles.js?v=1"></script>   <!-- room styles: a room laid in one of its curated styles, its bed, set, shades, paint and rug (PD, 23 Nov 2026) -->
+<script src="data/room_budgets.js?v=1"></script>   <!-- Atom's room budget model, made by engine/room-budgets.mjs (this Mac only; missing elsewhere, then the old split) -->
+<script src="js/engine_room_budget.js?v=1"></script>   <!-- the room budget rules: homes like this one split the budget (PD, 6 Dec 2026) -->
+<script src="js/budget_fit.js?v=22c"></script>
+<script src="js/rules.js?v=19"></script>          <!-- the rule registry and its review (moved from v4, 21 Oct 2026) -->
 <script src="js/design_check.js?v=12"></script>   <!-- the design check: the review after every change, with its fixes -->
 <script src="js/agents.js?v=2"></script>   <!-- the agents as settings, until SpaceCraft Control holds them (PD, 12 Nov 2026) -->
 <script src="js/quality_agent.js?v=4"></script>   <!-- the quality checker: every rule and DQC check, where, why, how to correct it (PD, 12 Nov 2026) -->
@@ -327,6 +330,8 @@
 <script src="js/front_door.js?v=9"></script>   <!-- the front door: a conversation that gets you started, the test plans beside it (PD, 21 Oct 2026) -->
 <script src="js/ideas.js?v=4"></script>   <!-- ideas for the home open now, in the right panel; Claude on demand (PD, 21 Oct 2026) -->
 <script src="js/room_layouts.js?v=5"></script>   <!-- each room's layouts and their colours, the designer opens them in front of the customer (PD, 24 Oct 2026) -->
+<script src="data/kitchen_kit.js?v=2"></script>   <!-- the kitchen kit: box and facades (engine/kitchen-kit.mjs; this Mac only, missing elsewhere, then Replace as before) -->
+<script src="js/kitchen_kit.js?v=18"></script>   <!-- the kitchen's units as box and facade, the facade changed in place (PD, 6 Dec 2026) -->
 <script src="js/practice.js?v=10"></script>
 <script src="js/floors.js?v=1"></script>   <!-- a home on two floors: one on the canvas at a time, the staircase and the cutout over it (PD, 2 Nov 2026) -->
 <script>

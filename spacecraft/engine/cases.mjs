@@ -217,7 +217,7 @@ const CHECKS = {
     const defOf=g=>MODULES[g.getAttr('modType')]||{}, role=g=>((defOf(g).hl)||{}).role||'', all=layer.find('.modular'), bad=[], ok=[];
     const mount=g=>defOf(g).mountFt||0, top=g=>mount(g)+(g.getAttr('hft')||defOf(g).heightFt||0);
     const ext=g=>{ const r=roomOf(g), s=sideOf(g), c=(s==='T'||s==='B') ? g.x()-r.x() : g.y()-r.y(), w=(g.getAttr('wft')||defOf(g).wFt||0)*FT; return [c-w/2, c+w/2]; };
-    const loft=g=>!!defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g));
+    const loft=g=>(window.HL_KITCHEN_LOFT_BOX && HL_KITCHEN_LOFT_BOX(g)) || (!!defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g)));
     all.filter(g=>roomOf(g) && roomOf(g).getAttr('rtype')==='kitchen' && defOf(g).hl && !loft(g) && !defOf(g).closureOf && !/Filler$|^loft/.test(role(g)) && mount(g)>=1000/304.8).forEach(w=>{
       const r=roomOf(w), s=sideOf(w), [a,b]=ext(w), over=all.filter(g=>roomOf(g)===r && sideOf(g)===s && (loft(g) || /^loftSide/.test(role(g))) && Math.abs(mount(g)-top(w))<=60/304.8).map(ext)
         .filter(([p,q])=>Math.min(q,b)-Math.max(p,a)>0 || Math.abs(p-b)<3*MM || Math.abs(q-a)<3*MM); if(!over.some(([p,q])=>Math.min(q,b)-Math.max(p,a)>0)) return;
@@ -273,7 +273,7 @@ const CHECKS = {
       const wd=mine.filter(g=>(defOf(g).hl||{}).group==='Wardrobe' && !/Loft$|^wardrobeLoft|^loft|Panel$/.test(role(g)) && (defOf(g).mountFt||0)<1);
       // (a loft over the chimney comes down to its hood, its top on the line: PD, 22 Nov 2026)
       const hood=g=>{ const b=g.getClientRect({ relativeTo:layer }); return mine.some(c=>defOf(c).d2==='chimney' && Math.abs(at(c)+hOf(c)-at(g))<=10 && (q=>q.x<b.x+b.width-1 && q.x+q.width>b.x+1 && q.y<b.y+b.height-1 && q.y+q.height>b.y+1)(c.getClientRect({ relativeTo:layer }))); };
-      const lofts=mine.filter(g=>defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g)) && !hood(g));
+      const lofts=mine.filter(g=>((window.HL_KITCHEN_LOFT_BOX && HL_KITCHEN_LOFT_BOX(g)) || (defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g)))) && !hood(g));
       const tf=mine.filter(g=>/^loftTopFiller/.test(role(g))); if(!wd.length && !lofts.length) return;
       const why=[], wh=set(wd.map(hOf)), lm=set(lofts.map(at)), lh=set(lofts.map(hOf)), short=lofts.filter(g=>Math.abs(at(g)+hOf(g)-C)>1).map(g=>at(g)+hOf(g)), th=set(tf.map(hOf));
       if(wh.length>1) why.push('wardrobes '+wh.join(', ')+' mm high');
@@ -402,7 +402,7 @@ const CHECKS = {
   // the case's budget takes the kitchen's lofts, so the check sees them go together
   loftsEven: (x) => run(`(x => { const defOf=g=>MODULES[g.getAttr('modType')]||{}, role=g=>((defOf(g).hl)||{}).role||'', all=layer.find('.modular'), box=g=>g.getClientRect({ relativeTo:layer });
     const mount=g=>defOf(g).mountFt||0, top=g=>mount(g)+(g.getAttr('hft')||defOf(g).heightFt||0), t=0.05*FT;
-    const loft=g=>!!defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g));
+    const loft=g=>(window.HL_KITCHEN_LOFT_BOX && HL_KITCHEN_LOFT_BOX(g)) || (!!defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g)));
     const lap=(a, b)=>Math.min(a.x+a.width, b.x+b.width)-Math.max(a.x, b.x)>t && Math.min(a.y+a.height, b.y+b.height)-Math.max(a.y, b.y)>t;
     const out=[]; let bad=false;
     layer.find('.room').filter(r=>r.getAttr('rtype')==='kitchen').forEach(r=>{
@@ -487,7 +487,8 @@ const CHECKS = {
                      : [{ x:b.x-100*MM, y:b.y+b.height*0.3, width:100*MM, height:b.height*0.4, d:'lo' }, { x:b.x+b.width, y:b.y+b.height*0.3, width:100*MM, height:b.height*0.4, d:'hi' }];
       strips.forEach(s=>{ let near=Infinity, by=null; list.forEach(o=>{ if(o===g) return; const c=box(o); if(c.x>=s.x+s.width || c.x+c.width<=s.x || c.y>=s.y+s.height || c.y+c.height<=s.y) return;
           const d=r ? (s.d==='lo' ? b.y-(c.y+c.height) : c.y-(b.y+b.height)) : (s.d==='lo' ? b.x-(c.x+c.width) : c.x-(b.x+b.width)); if(d>-2*MM && d<near){ near=d; by=o; } });
-        if(near>3*MM && near<100*MM) bad.push(what+': a '+Math.round(near/MM)+' mm gap between '+(hl(g).code||defOf(g).n||g.getAttr('modType'))+' and '+(hl(by).code||defOf(by).n||by.getAttr('modType'))); }); });
+        // (the chimney's opening is left open beside the hood: PD, 6 Dec 2026, "the chimney should be left completely open")
+        if(near>3*MM && near<100*MM && defOf(g).d2!=='chimney' && !(by && defOf(by).d2==='chimney')) bad.push(what+': a '+Math.round(near/MM)+' mm gap between '+(hl(g).code||defOf(g).n||g.getAttr('modType'))+' and '+(hl(by).code||defOf(by).n||by.getAttr('modType'))); }); });
     layer.find('.room').filter(r=>r.getAttr('rtype')==='kitchen').forEach(K=>{
       const mine=layer.find('.modular').filter(g=>roomOf(g)===K && defOf(g).hl && !defOf(g).closureOf);
       const base=mine.filter(g=>mount(g)<0.5 && /^(Base|Filler)$/.test(hl(g).group||'') || (mount(g)<0.5 && /^(golaFiller|kFiller)$/.test(hl(g).role||'')));
@@ -575,7 +576,9 @@ const CHECKS = {
         [['wall units', g=>mount(g)>=1200 && mount(g)<=1900], ['lofts', g=>mount(g)>=1900 && mount(g)<2400 && !/^loftBase/.test((defOf(g).hl||{}).role||'')]].forEach(([what, at])=>{
           const row=mods.filter(at).map(g=>({ g, iv:along(s, g) })).filter(x=>x.iv).sort((p,q)=>p.iv[0]-q.iv[0]); if(!row.length) return;
           let end=-Infinity, last=null, n=0;
-          row.forEach(x=>{ if(last && x.iv[0]-end>tol && merged.some(([a,b])=>end>=a-30*MM && x.iv[0]<=b+30*MM)) bad.push(K.getAttr('roomLabel')+' '+s+' '+what+': '+Math.round((x.iv[0]-end)/MM)+' mm open between '+name(last)+' and '+name(x.g));
+          // (nothing over the hood: the chimney's opening is left open to the ceiling, PD 6 Dec 2026)
+          const hoods=mods.filter(g=>defOf(g).d2==='chimney').map(g=>along(s, g)).filter(Boolean), overHood=(p, q)=>hoods.some(([a,b])=>p>=a-100*MM && q<=b+100*MM);
+          row.forEach(x=>{ if(last && x.iv[0]-end>tol && merged.some(([a,b])=>end>=a-30*MM && x.iv[0]<=b+30*MM) && !(what==='lofts' && overHood(end, x.iv[0]))) bad.push(K.getAttr('roomLabel')+' '+s+' '+what+': '+Math.round((x.iv[0]-end)/MM)+' mm open between '+name(last)+' and '+name(x.g));
             if(x.iv[1]>end){ end=x.iv[1]; last=x.g; } n++; });
           row.forEach(x=>{ if(!merged.some(([a,b])=>x.iv[0]>=a-30*MM && x.iv[1]<=b+30*MM)) bad.push(K.getAttr('roomLabel')+' '+s+' '+what+': '+name(x.g)+' past the counter');
             const b=foot(x.g); fridge.forEach(f=>{ const c=f.getClientRect({ relativeTo:layer }); if(Math.min(b.x+b.width, c.x+c.width)-Math.max(b.x, c.x)>5*MM && Math.min(b.y+b.height, c.y+c.height)-Math.max(b.y, c.y)>5*MM) bad.push(K.getAttr('roomLabel')+' '+s+' '+what+': '+name(x.g)+' over the fridge'); }); });

@@ -130,7 +130,21 @@
       feature:{ look:'wood', panel:'laminate-nero-marble', fluted:'laminate-dark-walnut', metal:'#2b2b2b' },
       dining:{ 6:'LF-DIN-6', 4:'LF-DIN-4', 2:'LF-DIN-2' }, glass:'T1AGS-S', crockery:'low' },
   ];
-  const themeOf = id => THEMES.find(t=>t.id===id) || null;
+  // a living room style (js/room_styles.js, PD 23 Nov 2026) is the home's theme with its living keys replaced: made by
+  // derive and found by its id as any theme, never listed among the whole-home themes
+  const DERIVED = new Map();
+  const themeOf = id => THEMES.find(t=>t.id===id) || DERIVED.get(id) || null;
+  function derive(homeId, living, id, name){
+    const t0=themeOf(homeId) || THEMES[0]; if(!t0 || !living) return null;
+    const t=JSON.parse(JSON.stringify(t0)), L=living;
+    ['presets', 'tvLook', 'sofa', 'sofaFabric', 'coffee', 'chair', 'side', 'living', 'feature', 'dining', 'glass', 'crockery', 'rug', 'curtain'].forEach(k=>{ if(L[k]!==undefined) t[k]=JSON.parse(JSON.stringify(L[k])); });
+    if('wallpaper' in L) t.wallpaper=L.wallpaper ? Object.assign({}, L.wallpaper) : null;
+    // the living space's paint and TV wall shades; the bedrooms' paint and the kitchen's and wardrobes' shades stay the home's
+    if(L.walls) t.walls=Object.assign({}, t.walls, { body:L.walls.body || t.walls.body, accent:L.walls.accent || t.walls.accent });
+    t.cabinets=Object.assign({}, t.cabinets, L.tv ? { tv:L.tv } : {}, L.tvPanel ? { tvPanel:L.tvPanel } : {});
+    t.id=id || (t0.id+'~living'); t.name=name || t0.name; t.derivedFrom=t0.id;
+    DERIVED.set(t.id, t); return t;
+  }
   const cat = () => (typeof HL_CATALOGUE!=='undefined' && HL_CATALOGUE) || {};
   const FTpx = () => (typeof FT!=='undefined' ? FT : 26);
   const MM = mm => mm/304.8*FTpx(), toMm = px => px/FTpx()*304.8;
@@ -331,6 +345,14 @@
     n.position(set.position()); n.rotation(set.rotation());
     const keep=furnitureKeepouts().filter(k=>!overlapsRect(boxOf(set), k));
     if(worse(before) || keep.some(k=>overlapsRect(boxOf(n), k))){ n.destroy(); did.push(`Dining: ${seats}-seater kept (the theme's would narrow a way)`); return; }
+    // inside its room's space and clear of every door's swing, as the rules judge it (23 Nov 2026: the compact 2BHK's round
+    // 4-seater, 5.9 ft with its chairs, stood in the dining room's door swing, and the design check moved it into the wall)
+    { const b=boxOf(n), parts=window.SCSpace && roomOf(set) ? SCSpace.of(roomOf(set)) : [roomOf(set)].filter(Boolean), t=0.2*FT;
+      const inside=(x, y)=>parts.some(r=>x>=r.x()-1 && x<=r.x()+r.width()+1 && y>=r.y()-1 && y<=r.y()+r.height()+1);
+      const sw=window.SpaceRules && (SpaceRules.inSwing || SpaceRules._inSwing);
+      const out=![[b.x+t,b.y+t],[b.x+b.w-t,b.y+t],[b.x+t,b.y+b.h-t],[b.x+b.w-t,b.y+b.h-t]].every(([x, y])=>inside(x, y));
+      const swing=!!sw && parts.some(r=>(r.openings||[]).some(o=>o.getAttr && o.getAttr('openType')==='door' && sw(b, r, o)));
+      if(out || swing){ n.destroy(); did.push(`Dining: ${seats}-seater kept (the theme's ${out ? 'runs past the walls' : "stands in a door's swing"})`); return; } }
     set.destroy(); did.push(`Dining: the theme's ${seats}-seater`);
   }
 
@@ -543,5 +565,5 @@
   // the living room's paper, after its paints (js/rules_complete.js story): on the dining wall, the room's second feature where
   // the TV wall keeps its accent colour (PD, 22 Nov 2026)
   function livingPaper(id){ const t=themeOf(id); if(!t || typeof layer==='undefined') return null; const sp=space(); if(!sp) return null; const did=[]; accent(t, sp, did); return { did }; }
-  window.SCLivingThemes = { livingPaper, list:()=>THEMES.map(t=>({ id:t.id, name:t.name })), brief, dress, tvWall:tvWallOnly, tvWallWidths, theme:themeOf, tiers:TIERS, home, dressHome };
+  window.SCLivingThemes = { derive, livingPaper, list:()=>THEMES.map(t=>({ id:t.id, name:t.name })), brief, dress, tvWall:tvWallOnly, tvWallWidths, theme:themeOf, tiers:TIERS, home, dressHome };
 })();

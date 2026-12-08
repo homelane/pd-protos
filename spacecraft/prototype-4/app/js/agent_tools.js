@@ -250,7 +250,8 @@
   }
   function budgetFit(){
     const r=window.SCBudgetFit && SCBudgetFit.last; if(!r || r.home!==((window.SC_HOME||{}).id||null)) return null;   // only this home's fit
-    return { budget:inr(r.target), may_run_over_by:inr(r.allow), [r.what==='First cut' ? 'first_cut_was' : 'was']:inr(r.before), now:inr(r.after), within_budget:r.met, over_by:r.after>r.target ? inr(r.after-r.target) : null,
+    // the budget is the woodwork after its discount (PD, 6 Dec 2026); the whole order (appliances, furniture, services, design fee) is on top
+    return { budget:inr(r.target), measured_on:r.measure==='woodwork' ? 'the woodwork after its discount; appliances, loose furniture, services and the design fee are on top' : 'the whole order', whole_order:r.payable!=null ? inr(r.payable) : undefined, may_run_over_by:inr(r.allow), [r.what==='First cut' ? 'first_cut_was' : 'was']:inr(r.before), now:inr(r.after), within_budget:r.met, over_by:r.after>r.target ? inr(r.after-r.target) : null,
       changes:r.steps.map(s=>s.what+(s.items.length ? ` (${s.items.reduce((a,i)=>a+(i.n||1),0)})` : '')),
       note:r.met ? 'Fitted to the budget. Tell the customer what was left out and that any of it can come back, at its price. Do not add it back yourself: only when the designer or customer asks, and say what it adds.' : 'The brief needs more than the budget allows even at its leanest: say so, and ask about scope or budget.' };
   }

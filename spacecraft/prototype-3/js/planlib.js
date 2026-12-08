@@ -288,6 +288,12 @@
   // the brief asks or the bedroom is small, js/editor.js wardrobeSlides), the TV unit on the floor or wall-hung
   const suits=(room, L)=>{ const u=(L.units||[]).filter(x=>MODULES[x.t]), P=window.HL_PLAN||{}, t=room.getAttr('rtype');
     if((L.units||[]).some(x=>offNow(MODULES[x.t]))) return false;
+    // a unit this catalogue doesn't have (6 Dec 2026: Lakeside's kitchen learned in G-profile, whose units the engine's
+    // catalogue leaves out, came back as a tall unit and its fillers alone): the rules lay the room
+    if((L.units||[]).some(x=>!MODULES[x.t] && !(window.HL_RESOLVE && HL_RESOLVE(x.t)) && !(typeof SKUS!=='undefined' && SKUS[x.t]))) return false;
+    // no microwave unit in a kitchen's wall row (PD, 22 Nov 2026: one depth for the row; js/hl_reveal.js lays none): a lesson
+    // learned before then (test-1bhk-640's, from journey 04 on 11 Oct) is left, and the rules lay the kitchen
+    if(t==='kitchen' && u.some(x=>roleOf(x.t)==='kMicro')) return false;
     if(t==='kitchen' && u.length && u.some(x=>/^gola/.test(roleOf(x.t)))!==!!P.gola) return false;
     const wr=u.filter(x=>/^wardrobe/.test(roleOf(x.t)) && !/(Loft|Filler)$/.test(roleOf(x.t)));
     if(wr.length && wr.some(x=>/Sliding$/.test(roleOf(x.t)))!==!!(P.sliding || (typeof wardrobeSlides==='function' && wardrobeSlides(room)))) return false;

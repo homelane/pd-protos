@@ -133,6 +133,7 @@
         glass:g.getAttr('glass')||undefined,
         feature:g.getAttr('feature')||undefined,                                         // a TV feature wall's piece: its look and metal, for the 3D (js/living_themes.js feature)                                             // a glass unit's glass shade, clear, tinted or fluted (js/rules_complete.js glassLooks)
         sides:g.getAttr('sides')||undefined,                                             // the side panels at its open ends, priced on it (js/hl_complete.js)
+        hand:g.getAttr('hand')||undefined,                                               // a single door hinged on the other side: its model mirrored (js/kitchen_kit.js)
         price:g.getAttr('price') })),                                                   // what it is quoted at, kept when the home opens again (js/kept_prices.js)
       skus:layer.find('.sku').map(n=>({ id:n.getAttr('skuId'), x:F(n.x()), y:F(n.y()), rot:n.rotation()||0, mount:n.getAttr('mountFt')||0, prop:!!n.getAttr('prop'),
         accepted:!!n.getAttr('accepted'), fridgeBay:!!n.getAttr('fridgeBay'), housedIn:n.getAttr('housedIn')||undefined, price:n.getAttr('price'), turn:n.getAttr('turn')||undefined })),
@@ -243,7 +244,7 @@
     if(SC_UNDRAWN.modules.length || SC_UNDRAWN.skus.length){ const n=SC_UNDRAWN.modules.length+SC_UNDRAWN.skus.length, ids=[...new Set(SC_UNDRAWN.modules.map(m=>m.t).concat(SC_UNDRAWN.skus.map(s=>s.id)))];
       setTimeout(()=>toast(`${n} item${n>1?'s':''} in this home ${n>1?'are':'is'} not in the catalogue any more (${esc(ids.join(', '))}): kept with the home but not drawn. Put the units it needs back by hand; the quotation can't be locked until then.`, 9000), 600); }
     (d.modules||[]).forEach(m=>{ if(!MODULES[m.t]) return; addModule(m.t); const g=layer.find('.modular').slice(-1)[0];
-      g.setAttrs({ uid:m.uid||g.getAttr('uid'), wft:m.wft, dft:m.dft, hft:m.hft, finish:m.finish, grade:m.grade, brands:m.brands||{}, made:m.made||null, mountFt:m.mount!=null ? m.mount : undefined, internals:m.internals||null, sides:m.sides||null, glass:m.glass||null, feature:m.feature||null });
+      g.setAttrs({ uid:m.uid||g.getAttr('uid'), wft:m.wft, dft:m.dft, hft:m.hft, finish:m.finish, grade:m.grade, brands:m.brands||{}, made:m.made||null, mountFt:m.mount!=null ? m.mount : undefined, internals:m.internals||null, sides:m.sides||null, glass:m.glass||null, feature:m.feature||null, hand:m.hand||null });
       g.offsetX(m.wft*FT/2); g.offsetY(m.dft*FT/2); g.position({ x:m.x*FT, y:m.y*FT }); g.rotation(m.rot||0);
       if(window.HL_SETTLE) HL_SETTLE(g);                                                        // sizes not made to measure: the catalogue's
       redrawModule(g); repriceModule(g); });

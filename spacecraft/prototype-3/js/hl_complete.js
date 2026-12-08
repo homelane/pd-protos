@@ -701,7 +701,8 @@
   const _build3D = window.buildModule3D;
   window.buildModule3D = function(def, L, D, H, fk, grade, rec){
     const G=buildModule3DOwn(def, L, D, H, fk, grade, rec);
-    if(def && def.d2==='chimney' && G) try{ coverDuct(G, def, L, rec, D); }catch(e){ console.warn('[hl] chimney cover', e); }
+    // the chimney left open, its duct uncovered (PD, 6 Dec 2026: "the chimney should be left completely open"); coverDuct kept for a later choice
+    if(def && def.d2==='chimney' && G && window.SC_CHIMNEY_COVER) try{ coverDuct(G, def, L, rec, D); }catch(e){ console.warn('[hl] chimney cover', e); }
     return G;
   };
   // a chimney's duct boxed in from its hood up to the loft over it (else the ceiling), in the kitchen's wall-unit finish

@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash, createHmac } from 'node:crypto'
 import os from 'node:os'
 import { loadCatalogue } from '../../../prototype-5/server/catalogue.mjs'
-import { themes, themeById, shade, plainName, bedroomWardrobes, TIERS } from './themes.mjs'
+import { themes, themeById, shade, plainName, bedroomWardrobes, TIERS, roomStyleById } from './themes.mjs'
 import { planKey, toCanvas, canvasFt, MM } from '../../../prototype-5/server/public/plan.mjs'
 import { createDesigner } from '../../../prototype-5/server/public/designer.mjs'
 import { publicLooks, token } from '../../../prototype-5/server/public/looks.mjs'
@@ -204,6 +204,13 @@ function v3Looks(st, labels, own = null) {
   const out = { kitchen: pick('kitchen'), wardrobe: { '*': pick('wardrobe') }, tv: { '*': pick('tv') } }
   // each bedroom its own wardrobe, the biggest first (a look the visitor picked for wardrobes, or for a room, wins)
   if (x && !st.family?.wardrobe && own && own.design && own.labels) bedroomsOf(own.design).forEach((y, i) => { const label = own.labels.get(y.id); if (label) out.wardrobe[label] = paint(src.get(x.wardrobes[i % x.wardrobes.length])) })
+  // a room laid in a room style (js/room_styles.js) shows its style's shades: a bedroom's wardrobe, the living space's TV wall
+  for (const [label, sid] of Object.entries((own && own.styles) || {})) { const S = roomStyleById(sid); if (!S) continue
+    if (S.kind === 'bed' && Array.isArray(S.wardrobe)) out.wardrobe[label] = { finish: S.wardrobe[0], loft: S.wardrobe[1] || S.wardrobe[0] }
+    if (S.kind === 'living' && S.theme) out.tv['*'] = { theme: (out.tv['*'] && out.tv['*'].theme) || null, style: S.theme.tvLook || null, units: S.theme.tv || null, panels: S.theme.tvPanel || null }
+    // and the kitchen its HomeLane kitchen style (worktop, splash and fronts), then any front the style changes (the
+    // visitor's home look painted it over before: Avalon D1's greige kitchen came out mint)
+    if (S.kind === 'kitchen' && S.ks) out.kitchen = { style: S.ks, base: S.fronts?.base || null, wall: S.fronts?.wall || null, tall: S.fronts?.tall || null, loft: S.fronts?.wall || null } }
   for (const [rid, m] of Object.entries(st.room || {})) {
     const label = labels && labels.get(rid); if (!label) continue
     for (const f of ['wardrobe', 'tv']) if (src.get(m[f])) out[f][label] = paint(src.get(m[f]))
@@ -256,6 +263,16 @@ function sceneFor(r, looks, base = 0, level = 0, low = false) {
     R.bake(key, { home: r.home, looks: v3, styles, salt: FIN_SALT, names }, { low }).catch((e) => console.warn('[v4 external] 3D:', e.message))
   }
   return key
+}
+/** A home's 3D as one GLB for a render (server/renders.mjs): its first draft (or a design given), in the looks the page
+ *  shows. { glb: file, meta, key }, or null with no 3D here. */
+export async function homeGlb(slug, id, flip = false, looks = null, r0 = null) {
+  const R = r3(); if (!R) return null
+  let r = r0; if (!r) { const cut = Cuts.read(slug, id, flip); if (!cut || !cut.r) return null; r = Cuts.unpack(cut.r) }
+  if (!r.home || !r.labels) return null
+  const own = r.tier ? { tier: r.tier, design: r.design, labels: r.labels, styles: r.roomStyles || null } : null, L = looks ? cleanLooks(looks) : firstLooks()
+  const v3 = v3Looks(L, r.labels, own), key = `render-${sceneKey(r.home, { v3 })}`
+  return { ...(await R.glb(key, { home: r.home, looks: v3 })), key }
 }
 async function sendScene(req, res, key, part) {
   const R = r3(); if (!R) return sendJson(req, res, 404, { error: 'No 3D here.' })
@@ -436,9 +453,13 @@ export async function designLayout(info, home, lay = {}, uses = {}, answers = {}
   // has the wallpaper behind each bed in its quote (v3's js/rules_complete.js story; docs/25_baseline_rules.md)
   const brief = briefOf(answers)
   brief.signals.homeSqft = (info.layout && info.layout.carpetSqft) || undefined; if (info.floors) brief.signals.villa = true
+  // the rooms laid in a room style, by label (js/room_styles.js; PD, 23 Nov 2026): only the styles there are
+  const styles = answers && answers.roomStyles && typeof answers.roomStyles === 'object' ? Object.fromEntries(Object.entries(answers.roomStyles).filter(([l, id]) => typeof l === 'string' && l.length < 60 && roomStyleById(id))) : null
+  if (styles && Object.keys(styles).length) brief.signals.roomStyles = styles
   const r = await designFloors(info, home, lay, uses, brief)
   r.design.catalogue = whatIsIn(r.design)
   r.tier = homeTier(info)   // the home's own look, by its size: its 3D's wardrobes, kitchen and TV wall (v3Looks)
+  if (brief.signals.roomStyles) r.roomStyles = brief.signals.roomStyles
   return r
 }
 // what the home holds from the catalogue, counted as a visitor reads it, and the pieces they liked that did not fit
