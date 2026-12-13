@@ -1,0 +1,903 @@
+{
+ "generated": "2026-11-11T10:54:35.840Z",
+ "source": "https://www.prestigeconstructions.com/residential-projects (each project's own picture, ProjectImage)",
+ "note": "The builder's photographs, kept on this Mac (data/photos/ is not in git). Putting them online needs the builder's say-so.",
+ "photos": {
+  "aspen-greens": {
+   "by": "Prestige Group",
+   "project": "aspen-greens",
+   "w": 912,
+   "h": 513,
+   "bytes": 209352,
+   "from": "https://dsc1bri60i31v.cloudfront.net/projectimage/691b8102-3d1f-4635-821b-e7701a916b3d.jpeg"
+  },
+  "aston-park": {
+   "by": "Prestige Group",
+   "project": "aston-park",
+   "w": 672,
+   "h": 378,
+   "bytes": 142312,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/9864874c-c073-4a37-8c19-e3ec7f2c380d.jpeg"
+  },
+  "avalon-park": {
+   "by": "Prestige Group",
+   "project": "avalon-park",
+   "w": 610,
+   "h": 343,
+   "bytes": 106485,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/196ed91f-5cc4-482c-b57c-9b28875bc96b.jpeg"
+  },
+  "eaton-park": {
+   "by": "Prestige Group",
+   "project": "eaton-park",
+   "w": 672,
+   "h": 377,
+   "bytes": 136504,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/1c54270b-7a91-4fd9-86f5-8ba24cd4b33c.jpeg"
+  },
+  "eden-park": {
+   "by": "Prestige Group",
+   "project": "eden-park",
+   "w": 610,
+   "h": 343,
+   "bytes": 100261,
+   "from": "https://dsc1bri60i31v.cloudfront.net/projectimage/0872787a-6a70-4cf3-b34d-7c6fc32f9065.jpeg"
+  },
+  "evergreen": {
+   "by": "Prestige Group",
+   "project": "evergreen-prestige-raintree-park",
+   "w": 672,
+   "h": 490,
+   "bytes": 122803,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/96c73ca0-8667-438e-9573-2ce0efa1fd30.jpeg"
+  },
+  "fernvale": {
+   "by": "Prestige Group",
+   "project": "fernvale",
+   "w": 500,
+   "h": 502,
+   "bytes": 84851,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/8bb23624-50ea-4672-b4e0-ff904d01c2fb.jpeg"
+  },
+  "meridian-park": {
+   "by": "Prestige Group",
+   "project": "meridian-park",
+   "w": 672,
+   "h": 378,
+   "bytes": 127701,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/8760abf6-2a20-476e-b0b1-6b1e9688d61a.jpeg"
+  },
+  "prestige-pine-forest": {
+   "by": "Prestige Group",
+   "project": "prestige-pine-forest",
+   "w": 672,
+   "h": 378,
+   "bytes": 110741,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5e4a7c7c-6876-40dd-ac01-5754523f6d02.jpeg"
+  },
+  "prestige-raintree-park": {
+   "by": "Prestige Group",
+   "project": "prestige-raintree-park",
+   "w": 672,
+   "h": 378,
+   "bytes": 133893,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d08e72e3-b82b-46b4-8108-20d472bcf966.jpeg"
+  },
+  "prestige-southern-star": {
+   "by": "Prestige Group",
+   "project": "prestige-southern-star",
+   "w": 672,
+   "h": 378,
+   "bytes": 186066,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/6ab865b3-33ce-49e4-b47a-9a24c5023d84.jpeg"
+  },
+  "clover-leaf": {
+   "by": "Prestige Group",
+   "project": "clover-leaf",
+   "w": 672,
+   "h": 378,
+   "bytes": 80972,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5482210b-ebf3-48cf-aece-07f9bb4516a8.jpeg"
+  },
+  "garden-breeze": {
+   "by": "Prestige Group",
+   "project": "garden-breeze",
+   "w": 960,
+   "h": 540,
+   "bytes": 296902,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/e194f1cf-388e-4de1-a3b8-66b28af6f1bb.jpeg"
+  },
+  "prestige-augusta-golf-village": {
+   "by": "Prestige Group",
+   "project": "prestige-augusta-golf-village",
+   "w": 672,
+   "h": 378,
+   "bytes": 130328,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/8feb13ce-dbc6-4742-b6da-0796fb1ecb4b.jpeg"
+  },
+  "prestige-bagamane-temple-bells": {
+   "by": "Prestige Group",
+   "project": "prestige-bagamane-temple-bells",
+   "w": 610,
+   "h": 343,
+   "bytes": 111934,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/7331088f-b4a1-4b45-b9e6-52216e98bc04.jpeg"
+  },
+  "prestige-botanique": {
+   "by": "Prestige Group",
+   "project": "prestige-botanique",
+   "w": 672,
+   "h": 378,
+   "bytes": 123079,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/99219b6f-52f6-49df-be0f-e1b44eab3b20.jpeg"
+  },
+  "prestige-boulevard": {
+   "by": "Prestige Group",
+   "project": "prestige-boulevard",
+   "w": 672,
+   "h": 378,
+   "bytes": 142103,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/9355683f-9b29-4b0f-a869-d80b7e2eea76.jpeg"
+  },
+  "prestige-brooklyn-heights": {
+   "by": "Prestige Group",
+   "project": "prestige-brooklyn-heights",
+   "w": 672,
+   "h": 378,
+   "bytes": 101704,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/04309b06-9616-49e3-a1f2-a8b96c18acf1.jpeg"
+  },
+  "prestige-camden-gardens": {
+   "by": "Prestige Group",
+   "project": "prestige-camden-gardens",
+   "w": 672,
+   "h": 373,
+   "bytes": 109359,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/912d15fd-c772-40f5-a995-e84b8958d307.jpeg"
+  },
+  "prestige-deja-vu": {
+   "by": "Prestige Group",
+   "project": "prestige-deja-vu",
+   "w": 672,
+   "h": 378,
+   "bytes": 142724,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d43b5d39-d21a-41cb-b817-096e031b5ad3.jpeg"
+  },
+  "prestige-dew-drops": {
+   "by": "Prestige Group",
+   "project": "prestige-dew-drops",
+   "w": 672,
+   "h": 384,
+   "bytes": 68637,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/a9244a16-247b-4fa7-a4ad-e8a4ee98d16a.jpeg"
+  },
+  "prestige-dolce-vita": {
+   "by": "Prestige Group",
+   "project": "prestige-dolce-vita",
+   "w": 672,
+   "h": 378,
+   "bytes": 126120,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/ceb9121c-3c6d-4833-974a-0cdef986282f.jpeg"
+  },
+  "prestige-edwardian": {
+   "by": "Prestige Group",
+   "project": "prestige-edwardian",
+   "w": 672,
+   "h": 378,
+   "bytes": 122157,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/cccf67c9-a674-4291-8793-190ae2c3ffb5.jpeg"
+  },
+  "prestige-elm-park": {
+   "by": "Prestige Group",
+   "project": "prestige-elm-park",
+   "w": 912,
+   "h": 513,
+   "bytes": 309282,
+   "from": "https://dsc1bri60i31v.cloudfront.net/projectimage/d4a4364d-9629-42dd-b412-cdc31ba5fea5.jpeg"
+  },
+  "prestige-elysian": {
+   "by": "Prestige Group",
+   "project": "prestige-elysian",
+   "w": 672,
+   "h": 378,
+   "bytes": 100152,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/732e1cc2-99e1-418a-862e-a9436df5f777.jpeg"
+  },
+  "prestige-fairfield": {
+   "by": "Prestige Group",
+   "project": "prestige-fairfield",
+   "w": 672,
+   "h": 378,
+   "bytes": 112288,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5ba4f1a9-1053-486a-a681-0e02aed7ebf0.jpeg"
+  },
+  "prestige-falcon-city": {
+   "by": "Prestige Group",
+   "project": "prestige-falcon-city",
+   "w": 355,
+   "h": 355,
+   "bytes": 55532,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/dba59838-e9f6-4695-a592-bfa478d43048.jpeg"
+  },
+  "prestige-ferns-residency": {
+   "by": "Prestige Group",
+   "project": "prestige-ferns-residency",
+   "w": 672,
+   "h": 378,
+   "bytes": 134809,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/bcff41ef-7b90-4f6e-a86e-afeb754d1335.jpeg"
+  },
+  "hyde": {
+   "by": "Prestige Group",
+   "project": "hyde",
+   "w": 672,
+   "h": 378,
+   "bytes": 135968,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/945bf1ee-2065-48b1-bdf7-3b027ff36275.jpeg"
+  },
+  "regent": {
+   "by": "Prestige Group",
+   "project": "regent",
+   "w": 672,
+   "h": 378,
+   "bytes": 132056,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/7a8951d8-8b91-45ba-8a63-566299714a21.jpeg"
+  },
+  "prestige-fontaine-bleau": {
+   "by": "Prestige Group",
+   "project": "prestige-fontaine-bleau",
+   "w": 672,
+   "h": 378,
+   "bytes": 129872,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5d427b21-c719-4b0d-8917-05e7d11071b5.jpeg"
+  },
+  "prestige-glenbrook": {
+   "by": "Prestige Group",
+   "project": "prestige-glenbrook",
+   "w": 672,
+   "h": 378,
+   "bytes": 99088,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/96b9f030-abe9-467e-81ac-ac614d783936.jpeg"
+  },
+  "prestige-glenwood": {
+   "by": "Prestige Group",
+   "project": "prestige-glenwood",
+   "w": 672,
+   "h": 378,
+   "bytes": 125634,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/7afb33f2-3f59-49f5-a3f4-de3870f745ce.jpeg"
+  },
+  "prestige-golfshire": {
+   "by": "Prestige Group",
+   "project": "prestige-golfshire",
+   "w": 355,
+   "h": 355,
+   "bytes": 40410,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/ca079e06-10cb-43cb-ad09-8156a7a42ba7.jpeg"
+  },
+  "prestige-green-gables": {
+   "by": "Prestige Group",
+   "project": "prestige-green-gables",
+   "w": 672,
+   "h": 378,
+   "bytes": 147100,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/f90aaf77-44f5-455f-8d7d-c73b3d877457.jpeg"
+  },
+  "prestige-gulmohar": {
+   "by": "Prestige Group",
+   "project": "prestige-gulmohar",
+   "w": 672,
+   "h": 378,
+   "bytes": 127594,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5d4b75db-e1e9-4b34-ba99-5b43f6541142.jpeg"
+  },
+  "prestige-hermitage": {
+   "by": "Prestige Group",
+   "project": "prestige-hermitage",
+   "w": 672,
+   "h": 378,
+   "bytes": 159538,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/e5093cb7-fdb0-46f9-81bb-29945f9f8552.jpeg"
+  },
+  "prestige-jindal-city": {
+   "by": "Prestige Group",
+   "project": "prestige-jindal-city",
+   "w": 355,
+   "h": 355,
+   "bytes": 49896,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/e659b5e4-0ff8-4a74-a921-68a8cd5adb7e.jpeg"
+  },
+  "prestige-kenilworth": {
+   "by": "Prestige Group",
+   "project": "prestige-kenilworth",
+   "w": 610,
+   "h": 343,
+   "bytes": 108786,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/fc92ff50-2492-43cf-9f85-89e576a57f3d.jpeg"
+  },
+  "prestige-kew-gardens": {
+   "by": "Prestige Group",
+   "project": "prestige-kew-gardens",
+   "w": 610,
+   "h": 343,
+   "bytes": 117411,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/e162f27a-621f-4ee1-806c-b96d46c2b2a4.jpeg"
+  },
+  "prestige-lake-ridge": {
+   "by": "Prestige Group",
+   "project": "prestige-lake-ridge",
+   "w": 610,
+   "h": 343,
+   "bytes": 104990,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/419337de-6a80-4764-b84d-29b72d3162b5.jpeg"
+  },
+  "prestige-lakeside-habitat-apartments": {
+   "by": "Prestige Group",
+   "project": "prestige-lakeside-habitat",
+   "w": 672,
+   "h": 378,
+   "bytes": 121613,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/01c14c61-b24a-47fb-ad4d-53256087dc2a.jpeg"
+  },
+  "prestige-lakeside-habitat-villas": {
+   "by": "Prestige Group",
+   "project": "prestige-lakeside-habitat",
+   "w": 672,
+   "h": 378,
+   "bytes": 121613,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/01c14c61-b24a-47fb-ad4d-53256087dc2a.jpeg"
+  },
+  "prestige-lavender-fields": {
+   "by": "Prestige Group",
+   "project": "prestige-lavender-fields",
+   "w": 672,
+   "h": 384,
+   "bytes": 69676,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/f2f48094-e56f-4148-a0f8-f4b8cd53f2ff.jpeg"
+  },
+  "prestige-leela-residences": {
+   "by": "Prestige Group",
+   "project": "prestige-leela-residences",
+   "w": 672,
+   "h": 378,
+   "bytes": 151891,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/ba71903e-0674-4d55-8e93-2064ab948f9a.jpeg"
+  },
+  "prestige-misty-waters": {
+   "by": "Prestige Group",
+   "project": "prestige-misty-waters",
+   "w": 672,
+   "h": 378,
+   "bytes": 143796,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/66e2037b-a72e-414f-9acc-93cdc1c56949.jpeg"
+  },
+  "prestige-misty-waters-vista-tower": {
+   "by": "Prestige Group",
+   "project": "prestige-misty-waters-vista-tower",
+   "w": 672,
+   "h": 378,
+   "bytes": 143986,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/46475170-2e0e-4efd-8e87-210bf5d760d9.jpeg"
+  },
+  "prestige-msr": {
+   "by": "Prestige Group",
+   "project": "prestige-msr",
+   "w": 672,
+   "h": 378,
+   "bytes": 114423,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d2dfbfcd-a827-4ae4-bd1b-b87e99119461.jpeg"
+  },
+  "prestige-northpoint": {
+   "by": "Prestige Group",
+   "project": "prestige-northpoint",
+   "w": 672,
+   "h": 378,
+   "bytes": 109056,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d3fd1224-6d7a-4c10-b3c7-f1ca74f33670.jpeg"
+  },
+  "prestige-park-square": {
+   "by": "Prestige Group",
+   "project": "prestige-park-square",
+   "w": 610,
+   "h": 343,
+   "bytes": 116784,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/46677c5c-ab5f-49b3-8cf3-76ee89c0ebce.jpeg"
+  },
+  "prestige-parklane": {
+   "by": "Prestige Group",
+   "project": "prestige-parklane",
+   "w": 960,
+   "h": 639,
+   "bytes": 242624,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/71a509c2-93e3-42b7-b8ba-16c0c92c4a54.jpeg"
+  },
+  "prestige-pinewood": {
+   "by": "Prestige Group",
+   "project": "prestige-pinewood",
+   "w": 672,
+   "h": 378,
+   "bytes": 147205,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/b8dbc31a-5296-48af-b927-9012c4dc7f96.jpeg"
+  },
+  "prestige-primrose-hills": {
+   "by": "Prestige Group",
+   "project": "prestige-primrose-hills",
+   "w": 672,
+   "h": 378,
+   "bytes": 121738,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/250b8d6c-0137-4c81-b4af-7401e3dc838d.jpeg"
+  },
+  "prestige-rapperswil": {
+   "by": "Prestige Group",
+   "project": "prestige-rapperswil",
+   "w": 672,
+   "h": 378,
+   "bytes": 108959,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/ffeb8044-48f8-4dd7-b9ac-d22d06d30adf.jpeg"
+  },
+  "prestige-royale-gardens": {
+   "by": "Prestige Group",
+   "project": "prestige-royale-gardens",
+   "w": 610,
+   "h": 343,
+   "bytes": 110427,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/6286f15c-857b-49d0-af75-fde26dcd8d4a.jpeg"
+  },
+  "prestige-sanctuary": {
+   "by": "Prestige Group",
+   "project": "prestige-sanctuary",
+   "w": 672,
+   "h": 378,
+   "bytes": 161853,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/f7d17ad3-67c3-4dd0-b9af-efb7c6192aeb.jpeg"
+  },
+  "prestige-serenity-shores": {
+   "by": "Prestige Group",
+   "project": "prestige-serenity-shores",
+   "w": 672,
+   "h": 384,
+   "bytes": 109533,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/945713b6-5374-4cd4-880a-7da662418292.jpeg"
+  },
+  "prestige-silver-oak": {
+   "by": "Prestige Group",
+   "project": "prestige-silver-oak",
+   "w": 610,
+   "h": 343,
+   "bytes": 108027,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/c4e1bf18-9586-4987-b1a9-f2ec44fe421f.jpeg"
+  },
+  "prestige-somerville": {
+   "by": "Prestige Group",
+   "project": "prestige-somerville",
+   "w": 672,
+   "h": 368,
+   "bytes": 121778,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d71149a4-0a52-4878-926f-3a353fa51379.jpeg"
+  },
+  "prestige-song-of-the-south": {
+   "by": "Prestige Group",
+   "project": "prestige-song-of-the-south",
+   "w": 672,
+   "h": 378,
+   "bytes": 146450,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/6026b042-6d1c-4dd5-b5f2-6d21b2a3ce9d.jpeg"
+  },
+  "prestige-song-of-the-south-phase-2": {
+   "by": "Prestige Group",
+   "project": "prestige-song-of-the-south-phase-2",
+   "w": 672,
+   "h": 378,
+   "bytes": 109153,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/fbbd34dc-0ac3-461e-924f-97f3dcc4b5ad.jpeg"
+  },
+  "prestige-spencer-heights": {
+   "by": "Prestige Group",
+   "project": "prestige-spencer-heights",
+   "w": 672,
+   "h": 378,
+   "bytes": 98471,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/3eb039c1-973e-442a-a0c3-e2d847535bca.jpeg"
+  },
+  "prestige-suncrest": {
+   "by": "Prestige Group",
+   "project": "prestige-suncrest",
+   "w": 672,
+   "h": 378,
+   "bytes": 161519,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/60db9768-ba2a-404d-8c8f-c74f0122c71e.jpeg"
+  },
+  "prestige-sunrise-park": {
+   "by": "Prestige Group",
+   "project": "prestige-sunrise-park",
+   "w": 672,
+   "h": 378,
+   "bytes": 158424,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/51d72146-fa96-4836-9de6-44c09a87ae74.jpeg"
+  },
+  "prestige-tech-vista": {
+   "by": "Prestige Group",
+   "project": "prestige-tech-vista",
+   "w": 672,
+   "h": 378,
+   "bytes": 132358,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d4e780f8-417c-4082-9ab4-693442a46cef.jpeg"
+  },
+  "prestige-tranquility": {
+   "by": "Prestige Group",
+   "project": "prestige-tranquility",
+   "w": 672,
+   "h": 378,
+   "bytes": 158144,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d1e642c5-a6f5-4b44-b849-2714e64a4b7b.jpeg"
+  },
+  "prestige-waterford": {
+   "by": "Prestige Group",
+   "project": "prestige-waterford",
+   "w": 672,
+   "h": 374,
+   "bytes": 101962,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/bae5b3e6-6bff-482a-842b-34fe2157f9fc.jpeg"
+  },
+  "prestige-west-woods": {
+   "by": "Prestige Group",
+   "project": "prestige-west-woods",
+   "w": 672,
+   "h": 378,
+   "bytes": 102059,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/8986e1b6-fa7d-4b19-a6e9-75346793194d.jpeg"
+  },
+  "prestige-white-meadows-villas": {
+   "by": "Prestige Group",
+   "project": "prestige-white-meadows",
+   "w": 672,
+   "h": 378,
+   "bytes": 121553,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/04ece4f6-6b6a-433d-ad60-df42292871d4.jpeg"
+  },
+  "prestige-willow-tree": {
+   "by": "Prestige Group",
+   "project": "prestige-willow-tree",
+   "w": 912,
+   "h": 513,
+   "bytes": 199660,
+   "from": "https://dsc1bri60i31v.cloudfront.net/projectimage/c037fe5d-de5e-4e58-88f3-5969ad8627cc.jpeg"
+  },
+  "prestige-woodland-park": {
+   "by": "Prestige Group",
+   "project": "prestige-woodland-park",
+   "w": 672,
+   "h": 378,
+   "bytes": 167056,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/afa7f8e2-8e50-4a2a-a8df-9074ce8ac650.jpeg"
+  },
+  "prestige-woodside": {
+   "by": "Prestige Group",
+   "project": "prestige-woodside",
+   "w": 610,
+   "h": 343,
+   "bytes": 102114,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/a14b1cd3-6fd7-44a5-8083-bd5c9a7693c0.jpeg"
+  },
+  "the-residences": {
+   "by": "Prestige Group",
+   "project": "the-residences",
+   "w": 672,
+   "h": 384,
+   "bytes": 77431,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/f653d341-b0ca-4222-a491-4348df065745.jpeg"
+  },
+  "the-willows": {
+   "by": "Prestige Group",
+   "project": "the-willows",
+   "w": 672,
+   "h": 378,
+   "bytes": 129090,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5a99a668-4fb8-4e66-8463-88f5720d853b.jpeg"
+  },
+  "prestige-bella-vista": {
+   "by": "Prestige Group",
+   "project": "prestige-bella-vista",
+   "w": 672,
+   "h": 378,
+   "bytes": 145787,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/1fd7b10d-5ad1-4551-90a0-fb7df072e8b4.jpeg"
+  },
+  "prestige-courtyards": {
+   "by": "Prestige Group",
+   "project": "prestige-courtyards",
+   "w": 672,
+   "h": 378,
+   "bytes": 129436,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/46ac6cbf-3806-4927-b152-92f82bbc67c6.jpeg"
+  },
+  "prestige-pallavaram-gardens": {
+   "by": "Prestige Group",
+   "project": "prestige-pallavaram-gardens",
+   "w": 672,
+   "h": 378,
+   "bytes": 125647,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/32a661f5-9d6a-44df-97d6-6a61e26fb34d.jpeg"
+  },
+  "prestige-palm-court": {
+   "by": "Prestige Group",
+   "project": "prestige-palm-court",
+   "w": 960,
+   "h": 798,
+   "bytes": 259268,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/e8ecfd1c-a0ec-4546-9cb7-859d419058f0.jpeg"
+  },
+  "prestige-silver-spring": {
+   "by": "Prestige Group",
+   "project": "prestige-silver-spring",
+   "w": 912,
+   "h": 513,
+   "bytes": 245501,
+   "from": "https://dsc1bri60i31v.cloudfront.net/projectimage/9a750b3b-b80e-464f-8fac-05479ead17ae.jpeg"
+  },
+  "prestige-windsor-park": {
+   "by": "Prestige Group",
+   "project": "prestige-windsor-park",
+   "w": 672,
+   "h": 378,
+   "bytes": 132704,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d423ff0d-9de6-42ae-b470-c78f304044e8.jpeg"
+  },
+  "mayflower": {
+   "by": "Prestige Group",
+   "project": "mayflower",
+   "w": 672,
+   "h": 378,
+   "bytes": 132259,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/16d1d923-3fac-481f-ae3a-11373a42a54f.jpeg"
+  },
+  "mulberry": {
+   "by": "Prestige Group",
+   "project": "mulberry",
+   "w": 672,
+   "h": 378,
+   "bytes": 125008,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d89d92ae-20a0-4f93-a3eb-a26b50d2aa39.jpeg"
+  },
+  "oakwood": {
+   "by": "Prestige Group",
+   "project": "oakwood",
+   "w": 672,
+   "h": 378,
+   "bytes": 149037,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/0d86d6f8-5635-4c85-b6ac-90699833557b.jpeg"
+  },
+  "prestige-ocean-crest": {
+   "by": "Prestige Group",
+   "project": "prestige-ocean-crest",
+   "w": 672,
+   "h": 378,
+   "bytes": 146000,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/445d6901-abfc-48e6-be89-01b472e3ce09.jpeg"
+  },
+  "bellagio": {
+   "by": "Prestige Group",
+   "project": "bellagio",
+   "w": 672,
+   "h": 378,
+   "bytes": 145496,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/a82bdb0c-1933-423c-b15a-9bab95aebe2f.jpeg"
+  },
+  "prestige-beverly-hills": {
+   "by": "Prestige Group",
+   "project": "prestige-beverly-hills",
+   "w": 672,
+   "h": 384,
+   "bytes": 92497,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/4f4f6889-3c4b-4ffa-8d80-3a9037ad8c31.jpeg"
+  },
+  "prestige-clairemont": {
+   "by": "Prestige Group",
+   "project": "prestige-clairemont",
+   "w": 672,
+   "h": 384,
+   "bytes": 78241,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/0fbd6ff4-5e73-4931-a648-6160811e5f98.jpeg"
+  },
+  "prestige-golden-grove": {
+   "by": "Prestige Group",
+   "project": "prestige-golden-grove",
+   "w": 672,
+   "h": 375,
+   "bytes": 160493,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/82cfb5b7-8503-4535-9c61-749d3695a2b3.jpeg"
+  },
+  "prestige-high-fields": {
+   "by": "Prestige Group",
+   "project": "prestige-high-fields",
+   "w": 672,
+   "h": 378,
+   "bytes": 157353,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/1d30a18c-017a-495d-97dc-6e4f6a57fc07.jpeg"
+  },
+  "prestige-ivy-league": {
+   "by": "Prestige Group",
+   "project": "prestige-ivy-league",
+   "w": 672,
+   "h": 378,
+   "bytes": 172930,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/b3baaa44-6542-40f3-9f1f-af7e9b59f3f5.jpeg"
+  },
+  "prestige-royal-woods": {
+   "by": "Prestige Group",
+   "project": "prestige-royal-woods",
+   "w": 672,
+   "h": 378,
+   "bytes": 114981,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/4ae48ef4-fd2e-4c78-b282-1a899cd308ce.jpeg"
+  },
+  "prestige-spring-heights": {
+   "by": "Prestige Group",
+   "project": "prestige-spring-heights",
+   "w": 672,
+   "h": 378,
+   "bytes": 109063,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/775b59bf-2504-4f00-a428-916683fe2f14.jpeg"
+  },
+  "prestige-tranquil": {
+   "by": "Prestige Group",
+   "project": "prestige-tranquil",
+   "w": 672,
+   "h": 378,
+   "bytes": 117167,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/6e5f8751-7610-4663-af91-c64d8c67e6f6.jpeg"
+  },
+  "prestige-vaishnaoi-rainbow-waters": {
+   "by": "Prestige Group",
+   "project": "prestige-vaishnaoi-rainbow-waters",
+   "w": 672,
+   "h": 384,
+   "bytes": 53598,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/935fa811-5538-4e45-bd65-1454ace52066.jpeg"
+  },
+  "the-prestige-city-apartments": {
+   "by": "Prestige Group",
+   "project": "the-prestige-city-sarjapur",
+   "w": 672,
+   "h": 378,
+   "bytes": 95265,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d2fb44ba-6b74-48d4-9569-dea08fbf68c0.jpeg"
+  },
+  "prestige-cityscape": {
+   "by": "Prestige Group",
+   "project": "prestige-cityscape",
+   "w": 672,
+   "h": 378,
+   "bytes": 137028,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/88ba9b9e-4c86-431b-975c-ec976db92ed0.jpeg"
+  },
+  "prestige-eden-garden": {
+   "by": "Prestige Group",
+   "project": "prestige-eden-garden",
+   "w": 672,
+   "h": 378,
+   "bytes": 112528,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/3a172ddd-8ced-4836-871c-d4b8b8e1f539.jpeg"
+  },
+  "apartments-in-kakkanad": {
+   "by": "Prestige Group",
+   "project": "apartments-in-kakkanad",
+   "w": 672,
+   "h": 378,
+   "bytes": 105277,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/178b4cf0-3f98-49a6-b085-0995ffd9efca.jpeg"
+  },
+  "villa-in-kakkanad": {
+   "by": "Prestige Group",
+   "project": "villa-in-kakkanad",
+   "w": 672,
+   "h": 378,
+   "bytes": 108179,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/0b8b666f-ccd3-4caf-a92b-7c8f65ece9a6.jpeg"
+  },
+  "prestige-neptunes-courtyard": {
+   "by": "Prestige Group",
+   "project": "prestige-neptunes-courtyard",
+   "w": 672,
+   "h": 378,
+   "bytes": 117966,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/8940d05c-18c9-49a3-ad6a-1092429b5866.jpeg"
+  },
+  "prestige-panorama": {
+   "by": "Prestige Group",
+   "project": "prestige-panorama",
+   "w": 610,
+   "h": 343,
+   "bytes": 82098,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/35dbb712-2197-4f9a-98e9-a6b49b4461a5.jpeg"
+  },
+  "prestige-ocean-pearl": {
+   "by": "Prestige Group",
+   "project": "prestige-ocean-pearl",
+   "w": 672,
+   "h": 378,
+   "bytes": 103917,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/7189f2da-0276-4f87-8158-9423fbcc0b82.jpeg"
+  },
+  "prestige-palm-residences": {
+   "by": "Prestige Group",
+   "project": "prestige-palm-residences",
+   "w": 672,
+   "h": 378,
+   "bytes": 132920,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/cb87fd60-79b7-40c2-827d-f2d0ae7d0089.jpeg"
+  },
+  "prestige-valley-crest": {
+   "by": "Prestige Group",
+   "project": "prestige-valley-crest",
+   "w": 672,
+   "h": 378,
+   "bytes": 92403,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/7dfed8f4-8ba2-457c-ac14-63791437ea89.jpeg"
+  },
+  "bellanza": {
+   "by": "Prestige Group",
+   "project": "bellanza",
+   "w": 912,
+   "h": 513,
+   "bytes": 113726,
+   "from": "https://dsc1bri60i31v.cloudfront.net/projectimage/33075423-ab24-4d50-b395-c35e0b8f5c32.jpeg"
+  },
+  "forest-hills": {
+   "by": "Prestige Group",
+   "project": "forest-hills",
+   "w": 672,
+   "h": 378,
+   "bytes": 119531,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/e6b52d08-5755-442b-bc91-b265143b7592.jpeg"
+  },
+  "prestige-daffodils": {
+   "by": "Prestige Group",
+   "project": "prestige-daffodils",
+   "w": 672,
+   "h": 396,
+   "bytes": 156542,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/d4f6c7b2-694f-41b9-ae9f-6164b15517d8.jpeg"
+  },
+  "prestige-garden-trails": {
+   "by": "Prestige Group",
+   "project": "prestige-garden-trails",
+   "w": 672,
+   "h": 378,
+   "bytes": 98156,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/27471c5a-be6f-4b5f-b510-69a82fb3b5f2.jpeg"
+  },
+  "prestige-jasdan-classic": {
+   "by": "Prestige Group",
+   "project": "prestige-jasdan-classic",
+   "w": 672,
+   "h": 378,
+   "bytes": 101192,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/5a45b81e-9ff4-4960-beb9-ef9d6798cee1.jpeg"
+  },
+  "prestige-nautilus": {
+   "by": "Prestige Group",
+   "project": "prestige-nautilus",
+   "w": 672,
+   "h": 378,
+   "bytes": 138078,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/af94f8c2-8b0e-4bd7-a248-ea2aa6af9ed6.jpeg"
+  },
+  "prestige-ocean-towers": {
+   "by": "Prestige Group",
+   "project": "prestige-ocean-towers",
+   "w": 672,
+   "h": 315,
+   "bytes": 103714,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/9cd149f5-50ad-461a-a1fa-0b1f39b32a3d.jpeg"
+  },
+  "siesta": {
+   "by": "Prestige Group",
+   "project": "siesta",
+   "w": 672,
+   "h": 384,
+   "bytes": 102903,
+   "from": "https://d1t2fddy6amcvs.cloudfront.net/projectimage/8b2d498b-6381-4925-b405-a36eed91a5c0.jpeg"
+  }
+ }
+}

@@ -1,0 +1,1641 @@
+{
+  "about": "SpaceCraft's design cases (PD, 26 Oct 2026: \"We'll have to build cases around figuring out where we place and manage things\"). Each is something PD saw on a design, written up in prototype-3/docs/22_design_cases.md, and what must hold so it cannot come back. engine/cases.mjs designs each case's plan for each customer it names, as a fresh home lays it, and checks every expectation; the release gate runs it. Customers: temp:<TMP id> (the temporary home's starting budget), baseline (no brief), a sample brief's key, or a brief of the case's own ({ id, name, signals }).",
+  "cases": [
+    {
+      "id": "dining-open-floor",
+      "n": 1,
+      "seen": "2026-10-26",
+      "what": "On the live open-kitchen 3 BHK, the dining set stood beside the sofa and the Dining part, the open floor in the middle of the home, was empty",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "temp:TMP-OPEN-KITCHEN",
+        "baseline"
+      ],
+      "expect": [
+        {
+          "dining": {
+            "in": "Dining"
+          },
+          "say": "the dining set stands in the part named Dining"
+        },
+        {
+          "dining": {
+            "behind": "sofa"
+          },
+          "say": "the dining set stands behind the sofa, not beside it"
+        }
+      ]
+    },
+    {
+      "id": "tv-longest-wall",
+      "n": 3,
+      "seen": "2026-10-26",
+      "what": "On the live 2 BHK 1,180, the dining set took the living room's 13 ft wall and the TV a 7 ft stretch by the foyer opening, the sofa facing it",
+      "plan": "test-2bhk-1180",
+      "for": [
+        "temp:TMP-2BHK-1180",
+        "baseline"
+      ],
+      "expect": [
+        {
+          "tv": {
+            "of": "Living cum dining"
+          },
+          "say": "the TV stands on the living space's longest wall with no door, window or opening"
+        },
+        {
+          "sofa": {
+            "faces": "tv"
+          },
+          "say": "the sofa faces the TV"
+        },
+        {
+          "doors": {
+            "of": "Living cum dining"
+          },
+          "say": "nothing stands in front of the living space's doors (the balcony's sliding doors 2.5 ft)"
+        }
+      ]
+    },
+    {
+      "id": "ceiling-whole-room",
+      "n": 2,
+      "seen": "2026-10-26",
+      "what": "On the live open-kitchen 3 BHK, a false ceiling put on one part of the living and dining space covered that part only, with a thick band along the dotted line",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "do": [
+        {
+          "ceiling": {
+            "on": "Dining"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "ceiling": {
+            "covers": "space",
+            "of": "Dining"
+          },
+          "say": "a false ceiling put on the Dining part covers every part of its space"
+        },
+        {
+          "ceiling": {
+            "openAtLine": true,
+            "of": "Dining"
+          },
+          "say": "a peripheral ceiling has no band along the line between two parts"
+        },
+        {
+          "ceiling": {
+            "pricedAsOne": true,
+            "of": "Dining"
+          },
+          "say": "the parts' ceiling lines add up to one ceiling's price"
+        }
+      ]
+    },
+    {
+      "id": "loft-closures-finish",
+      "n": 4,
+      "seen": "2026-10-28",
+      "what": "On the open-kitchen 3 BHK's Bedroom 2, the wardrobe's fillers were in its shutters' colour, but the loft's side panels were walnut and its top filler a tan of its own",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "temp:TMP-OPEN-KITCHEN",
+        "baseline"
+      ],
+      "expect": [
+        {
+          "lofts": {},
+          "say": "every loft side panel, top filler and base is in the finish of the loft it closes"
+        }
+      ]
+    },
+    {
+      "id": "loft-closures-finish-saved",
+      "n": 4,
+      "seen": "2026-10-28",
+      "what": "A home saved before the fix keeps its loft side panels and top fillers off their loft's finish",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "do": [
+        {
+          "reopen": {
+            "closuresAsBefore": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "lofts": {},
+          "say": "a home saved with them off their loft's finish has them in it again when it opens"
+        }
+      ]
+    },
+    {
+      "id": "paint-whole-space",
+      "n": 5,
+      "seen": "2026-10-28",
+      "what": "On the live open-kitchen home, a paint put on the Living Cum Dining stayed on that part: its strip of the same name by the utility kept the builder's paint (and the Wide Passage open to it, which is a room of its own)",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "do": [
+        {
+          "paint": {
+            "on": "Living cum dining",
+            "shade": "paint-terracotta"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "paint": {
+            "of": "Living cum dining",
+            "on": [
+              "Dining",
+              "Living nook"
+            ]
+          },
+          "say": "a paint on the Living cum dining is on every part of its space (Dining, Living nook), each painted (quoted or a suggestion)"
+        },
+        {
+          "paint": {
+            "of": "Living cum dining",
+            "not": [
+              "Passage",
+              "Foyer",
+              "Kitchen",
+              "M. Bedroom",
+              "Bedroom 2",
+              "Bathroom 1"
+            ]
+          },
+          "say": "the passage and foyer open to it keep their own paint until the designer paints them the same, and rooms behind a wall or door keep theirs"
+        }
+      ]
+    },
+    {
+      "id": "paint-alongside",
+      "n": 5,
+      "seen": "2026-10-28",
+      "what": "PD: the passage and foyer painted with the living space or apart, as the designer chooses (\"we should have the option of both being together or separate\"); on the 2 BHK 1,180, whose kitchen opens along the living room",
+      "plan": "test-2bhk-1180",
+      "for": [
+        "baseline"
+      ],
+      "do": [
+        {
+          "paint": {
+            "on": "Living cum dining",
+            "shade": "paint-terracotta"
+          }
+        },
+        {
+          "alongside": {
+            "of": "Living cum dining"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "paint": {
+            "of": "Living cum dining",
+            "on": [
+              "Passage",
+              "Foyer"
+            ]
+          },
+          "say": "Paint the same puts the living space's paint on the passage and foyer open to it, each painted (quoted or a suggestion)"
+        },
+        {
+          "paint": {
+            "of": "Living cum dining",
+            "not": [
+              "Kitchen",
+              "M. Bedroom",
+              "Bedroom 2"
+            ]
+          },
+          "say": "an open kitchen and the rooms behind a door keep their own paint"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-open-end",
+      "n": 8,
+      "seen": "2026-11-07",
+      "what": "On the Lakeside 3 BHK's Bedroom 2 and Bedroom 3 (4 Nov 2026), each wardrobe run's open end had a 150 mm filler under the loft's side panel, the end wardrobe made narrower for it, and the filler had no side. From 4 Nov the filler was left out and the side panel stood inside the end loft, so that loft was 118 mm narrower than the wardrobe door under it: on Aston Park C1 (7 Nov 2026) a 382 mm loft over a 500 mm door, their joints and handles apart. A run's open end under lofts now ends in a filler as wide as the side panel, its side closed, the panel over it and each loft made to its wardrobe",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "temp:TMP-LAKESIDE",
+        "baseline"
+      ],
+      "expect": [
+        {
+          "wardrobes": {},
+          "say": "a wardrobe run's open end under lofts ends in a filler as wide as the loft's side panel, the panel over it, the filler's side closed"
+        },
+        {
+          "loftJoints": {},
+          "say": "each wardrobe's edges under a loft's edge, the joints and handles in line"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-open-end-saved",
+      "n": 8,
+      "seen": "2026-11-07",
+      "what": "A home saved from 4 to 7 Nov 2026 has no filler at a wardrobe run's open end; it opens as it was saved (a saved design keeps what it was quoted with)",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "do": [
+        {
+          "openEndBare": {}
+        },
+        {
+          "reopen": {}
+        }
+      ],
+      "expect": [
+        {
+          "wardrobes": {
+            "kept": true
+          },
+          "say": "a home saved without the end filler opens with its end wardrobe as it was and no filler laid"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-wall-ends",
+      "n": 9,
+      "seen": "2026-11-04",
+      "what": "On the plan of journey 02, the Dress room's wardrobe run between two walls had a 47 mm filler at one wall with the loft side panel (118 mm) standing 71 mm out over the wardrobe beside it: that wardrobe (HW2SED-2S) comes at 900 or 1200 only, and with a wall at both ends the run could not move",
+      "plan": "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53",
+      "for": [
+        "mehta",
+        "sheikh"
+      ],
+      "expect": [
+        {
+          "wallFillers": {},
+          "say": "every wardrobe filler at a wall at least the loft side panel's width, the panel over it exactly its width"
+        }
+      ]
+    },
+    {
+      "id": "dqc-lakeside",
+      "n": 10,
+      "seen": "2026-11-05",
+      "what": "HomeLane's design quality checks (the DQC sheet) on the Lakeside 3 BHK: the cut list made every side in the carcass liner where the 3D showed an open side in the fronts' colour, and had no wardrobe skirting; a room's PVC skirting left out the fillers between its units and the shoe rack's; Gola kitchens took the handle line's tall pull-out on a 110 mm plinth beside their 130 mm units, and every kitchen filler stood from 100 mm; two curtain boxes crossed at the master bedroom's corner",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "mehta",
+        "kapoor"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 1
+          },
+          "say": "every side the 3D shows (an open end) is a visible side panel in the cut list, in the fronts' shade"
+        },
+        {
+          "dqc": {
+            "rule": 24
+          },
+          "say": "every standing wardrobe has its skirting board in the cut list, its whole width, and every room with units on legs its PVC skirting"
+        },
+        {
+          "dqc": {
+            "rule": 22
+          },
+          "say": "a room's PVC skirting runs the whole width of its units on legs and the floor fillers between them"
+        },
+        {
+          "dqc": {
+            "rule": 12
+          },
+          "say": "a wardrobe's internals in the order are the ones the quote prices, none more for one whose module holds its own"
+        },
+        {
+          "dqc": {
+            "rule": 17
+          },
+          "say": "one plinth along a kitchen's units (the skirting zone height check)"
+        },
+        {
+          "dqc": {
+            "rule": 3
+          },
+          "say": "no two units in one another's space (curtain boxes stop at each other's face)"
+        }
+      ]
+    },
+    {
+      "id": "dqc-kitchen-filler",
+      "n": 10,
+      "seen": "2026-12-06",
+      "what": "The filler-height check of case 10 (a kitchen's base filler on the plinth of the units beside it) on a kitchen that has a base filler: since the planner laid Lakeside's kitchens from real homes (3 Dec 2026) they have none, so the check there found nothing to check. SKU Creator V2's units send no plinth_mm, only the skirting they stand on; the canvas reads the plinth from it (6 Dec 2026).",
+      "plan": "compact-2bhk",
+      "for": [
+        "mehta",
+        "kapoor"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 5
+          },
+          "say": "a kitchen's base filler stands on the plinth of the units beside it, its top not over theirs"
+        },
+        {
+          "dqc": {
+            "rule": 17
+          },
+          "say": "one plinth along a kitchen's units (the skirting zone height check)"
+        },
+        {
+          "dqc": {
+            "rule": 16
+          },
+          "say": "every loft top filler on its lofts' frame top, its ends and joints on theirs"
+        }
+      ]
+    },
+    {
+      "id": "dqc-internals-own",
+      "n": 10,
+      "seen": "2026-11-05",
+      "what": "On journey 02's plan, the Dress room's split-drawer wardrobe (HW2SED-2S), whose module holds its own drawers and fixed shelves, was ordered a long hanging bay and a drawer bay the quote does not price",
+      "plan": "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53",
+      "for": [
+        "mehta"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 12
+          },
+          "say": "a wardrobe's internals in the order are the ones the quote prices, none more for one whose module holds its own"
+        },
+        {
+          "dqc": {
+            "rule": 1
+          },
+          "say": "every side the 3D shows (an open end) is a visible side panel in the cut list, in the fronts' shade"
+        },
+        {
+          "dqc": {
+            "rule": 24
+          },
+          "say": "every standing wardrobe has its skirting board in the cut list, its whole width, and every room with units on legs its PVC skirting"
+        }
+      ]
+    },
+    {
+      "id": "dqc-wall-panels",
+      "n": 10,
+      "seen": "2026-11-05",
+      "what": "On the open-kitchen 3 BHK a second Salvis TV panel was laid over the first, and over the brief's grooved cladding",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "kapoor",
+        "menon"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 32
+          },
+          "say": "no wall panel over another panel, a window or a door"
+        }
+      ]
+    },
+    {
+      "id": "dqc-wall-panels-1180",
+      "n": 10,
+      "seen": "2026-11-05",
+      "what": "On the 2 BHK 1,180 a Salvis TV panel was laid over the brief's fluted cladding, and over another TV panel",
+      "plan": "test-2bhk-1180",
+      "for": [
+        "mehta",
+        "kapoor"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 32
+          },
+          "say": "no wall panel over another panel, a window or a door"
+        }
+      ]
+    },
+    {
+      "id": "dqc-loft-top-filler",
+      "n": 10,
+      "seen": "2026-11-05",
+      "what": "On Type B3 two-door lofts levelled to their run's 650 mm kept the top fillers of their 600, 50 mm low",
+      "plan": "type-b3",
+      "for": [
+        "sheikh"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 16
+          },
+          "say": "a loft top filler stands on its lofts' frame top, its joints on theirs"
+        }
+      ]
+    },
+    {
+      "id": "dqc-loft-top-filler-640",
+      "n": 10,
+      "seen": "2026-11-05",
+      "what": "On the 1 BHK 640 five single lofts took two equal top fillers, joined over a loft's middle",
+      "plan": "test-1bhk-640",
+      "for": [
+        "mehta"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 16
+          },
+          "say": "a loft top filler stands on its lofts' frame top, its joints on theirs"
+        }
+      ]
+    },
+    {
+      "id": "release59-kitchen-line",
+      "n": 11,
+      "seen": "2026-11-06",
+      "what": "On the Lakeside 3 BHK's Gola kitchens a tall unit's loft sat at 2130 mm beside wall units' lofts at 2000 (HomeLane's design check, the loft line), and the handle line's slim pull-out stood among the Gola units, as no Gola one was made",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "kapoor",
+        "rao"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": 38
+          },
+          "say": "a kitchen's tall units, wall units and lofts on one top line (2130 mm in a Gola kitchen)"
+        },
+        {
+          "dqc": {
+            "rule": "gola-slim"
+          },
+          "say": "a Gola kitchen takes the Gola slim pull-out, never the handle line's"
+        }
+      ]
+    },
+    {
+      "id": "release59-inserts",
+      "n": 11,
+      "seen": "2026-11-06",
+      "what": "The wardrobe styles' mirror and glass inserts showed in 3D but were neither priced in the quote nor ordered",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "rao",
+        "reddy"
+      ],
+      "expect": [
+        {
+          "dqc": {
+            "rule": "inserts"
+          },
+          "say": "a wardrobe with a glass or mirror insert carries it in its price, and the order cuts each pane"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-filler-skirting",
+      "n": 12,
+      "seen": "2026-11-07",
+      "what": "On Aston Park C1 in SpaceCraft v4 for visitors, the M. Bedroom's wardrobe fillers ran to the floor and the wardrobes' skirting stopped at each (PD: \"shouldn't the filler also come above the skirting, right? The skirting covers end to end\")",
+      "plan": "aston-park-c1",
+      "for": [
+        "baseline",
+        "mehta"
+      ],
+      "expect": [
+        {
+          "fillerSkirting": {},
+          "say": "every wardrobe filler stands on the run's skirting, cut a skirting shorter with its own length of skirting"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-open-end-aston",
+      "n": 12,
+      "seen": "2026-11-07",
+      "what": "On Aston Park C1's M. Bedroom the one-door loft at the run's open end was 382 mm over the 500 mm wardrobe door, the loft's side panel inside it (PD: \"we have given a filler in the loft, but there is no filler in the core wardrobe shutter\")",
+      "plan": "aston-park-c1",
+      "for": [
+        "baseline",
+        "mehta"
+      ],
+      "expect": [
+        {
+          "wardrobes": {},
+          "say": "the open end under lofts ends in a filler as wide as the loft's side panel, the panel over it, its side closed and priced"
+        },
+        {
+          "sidesPriced": {},
+          "say": "every side panel cut at an open end priced on its unit (a bedside's and a vanity's apart), and none that isn't cut"
+        },
+        {
+          "loftJoints": {},
+          "say": "each wardrobe's edges under a loft's edge"
+        }
+      ]
+    },
+    {
+      "id": "ac-clear",
+      "n": 12,
+      "seen": "2026-11-07",
+      "what": "On Aston Park C1's M. Bedroom the split AC hung on the wall beside the wardrobe run, into its loft and the loft's side panel round the corner, its top 147 mm up into the false ceiling's band (PD: \"The AC is also getting stuck inside the space instead of ideally having a cutout in the false ceiling ... it's getting merged into the wall\")",
+      "plan": "aston-park-c1",
+      "for": [
+        "baseline",
+        "mehta"
+      ],
+      "expect": [
+        {
+          "acs": {
+            "rooms": [
+              "M. Bedroom",
+              "Bedroom 2"
+            ]
+          },
+          "say": "each AC clear of every unit at its height, round the corner too, its top 150 mm under the ceiling over its whole length (a false ceiling's band cut out round it)"
+        }
+      ]
+    },
+    {
+      "id": "loft-closures-ceiling",
+      "n": 13,
+      "seen": "2026-11-07",
+      "what": "On journey 02's Option C, Bedroom 2's wardrobe elevation in the material deck: the loft's side panel past the ceiling line, its top filler stepping from 93 to 143 mm and the end loft 332 mm over a 450 mm door (PD: \"the filler panel at the top looks off, and the side unit in the loft is weirdly shaped, along with the filler, whereas the wardrobe shutter doesn't have it. Is this the correct construction?\"). A fresh design's side panels still stood past the ceiling: 7 mm on a 650 mm loft at 2100",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "expect": [
+        {
+          "loftsToCeiling": {},
+          "say": "every loft side panel up to the ceiling and not past it, no top filler past it, a wardrobe wall's top fillers at one height"
+        },
+        {
+          "loftJoints": {},
+          "say": "each wardrobe's edges under a loft's edge"
+        }
+      ]
+    },
+    {
+      "id": "loft-closures-ceiling-aston",
+      "n": 13,
+      "seen": "2026-11-07",
+      "what": "Case 13 on Aston Park C1, whose kitchen lofts at 2130 mm had their side panels up to 47 mm past the ceiling; and its kitchen, as journey 02's Option D laid it (PD: \"yes to the kitchen\"): at each open end of a wall-unit run the side panel stood inside the end loft, 482 mm over a 600 mm wall unit, and the one- and two-door lofts stopped 10 mm apart",
+      "plan": "aston-park-c1",
+      "for": [
+        "mehta"
+      ],
+      "expect": [
+        {
+          "loftsToCeiling": {},
+          "say": "every loft side panel up to the ceiling and not past it, no top filler past it, a wardrobe wall's top fillers at one height"
+        },
+        {
+          "kitchenLofts": {},
+          "say": "each kitchen wall unit under lofts with a loft or side panel edge over both its edges and no panel over its doors; the kitchen's lofts at one height"
+        }
+      ]
+    },
+    {
+      "id": "fc-clear-of-loft-doors",
+      "n": 14,
+      "seen": "2026-11-08",
+      "what": "On journey 02's Option E kitchen in the walkthrough, the false ceiling's band hung at 2443 mm (a 300 mm drop) right in front of the lofts, whose shutters ran to 2690 mm behind it, so they could not open (PD: \"Why will the loft extend beyond the false ceiling? Because then the unit becomes unusable, so we need to manage the height accordingly\"; then: \"whatever is more appropriate and true based on construction principles and structural integrity\"). A loft fits 313 mm under that ceiling, its least is 400, so the joinery runs to the slab and the false ceiling is cut back clear of its doors",
+      "plan": "aston-park-c1",
+      "for": [
+        "mehta"
+      ],
+      "do": [
+        {
+          "ceiling": {
+            "on": "Kitchen"
+          }
+        },
+        {
+          "ceiling": {
+            "on": "M. Bedroom"
+          }
+        },
+        {
+          "ceiling": {
+            "on": "Bedroom 2"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "fcDoors": {
+            "rooms": [
+              "Kitchen"
+            ]
+          },
+          "say": "the kitchen's false ceiling clear of the swing of every door that reaches above its underside (the lofts over the wall units), the slab over them"
+        },
+        {
+          "fcDoors": {
+            "rooms": [
+              "Kitchen",
+              "M. Bedroom",
+              "Bedroom 2"
+            ]
+          },
+          "say": "no false ceiling in the home hangs within the swing of a door that reaches above it"
+        }
+      ]
+    },
+    {
+      "id": "one-line-every-room",
+      "n": 15,
+      "seen": "2026-11-08",
+      "what": "On journey 02's Option E (designed on SKU Creator V2), Bedroom 2's wardrobe wall had a 485 mm HW-1S-S at 1800 mm beside two HW-2S-S at 1825, so the loft over the narrow one was 25 mm taller and the side panels stood at two heights; the Dress's 650 mm lofts on 1825 mm wardrobes stopped 268 mm under the slab; on V1 lofts at their SKUs' own 600, 650 and 660 mm left top fillers of 43 to 143 mm (PD: \"The fillers are tall, but then the panels are all up and down ... We can't have differential height of wardrobe shutters and loft shutters anywhere in any room\")",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "expect": [
+        {
+          "oneLine": {},
+          "say": "in every room the wardrobes and fillers at one height, the lofts at one height on one line up to the ceiling, every top filler 100 mm"
+        }
+      ]
+    },
+    {
+      "id": "living-limits",
+      "n": 16,
+      "seen": "2026-11-08",
+      "what": "Journey 02's living room (Option E, and a fresh V1 design of the same brief): a crockery unit and a glass display unit (a second crockery unit in a nook on V2), the coffee table taken out for the liked lounger sofa, a 44 mm kitchen base filler between two living units, the brief's fluted panelling cut either side of the TV wall's panel, and on V2 the TV hung at 628 mm with no unit under it and the liked ottoman bench in front of it (PD: \"this living room piece is really weird ... The centre table seems like there should be one, but it is missing ... two of these glass wardrobes unnecessarily kept ... We need to limit and fix how we place it\")",
+      "plan": "open-kitchen-3bhk",
+      "for": [
+        "temp:TMP-OPEN-KITCHEN",
+        "kapoor",
+        "mehta"
+      ],
+      "expect": [
+        {
+          "livingLimits": {},
+          "say": "one tall glass unit in the living space, a coffee table with the sofa, no kitchen filler, no panelling beside the TV panel, the TV on its unit, nothing on the floor in front of the TV"
+        }
+      ]
+    },
+    {
+      "id": "living-limits-lakeside",
+      "n": 16,
+      "seen": "2026-11-08",
+      "what": "Case 16 on the Lakeside 3 BHK and Aston Park C1, for the premium briefs that take a display unit",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "kapoor",
+        "mehta",
+        "baseline"
+      ],
+      "expect": [
+        {
+          "livingLimits": {},
+          "say": "one tall glass unit in the living space, a coffee table with the sofa, no kitchen filler, no panelling beside the TV panel, the TV on its unit, nothing on the floor in front of the TV"
+        }
+      ]
+    },
+    {
+      "id": "one-line-every-room-mixed",
+      "n": 15,
+      "seen": "2026-11-08",
+      "what": "Case 15 as SKU Creator V2 sent it: one wardrobe in a room 25 mm lower than the others (HW-1S-S at 1800 beside HW-2S-S at 1825), the room laid again by the rules",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "baseline"
+      ],
+      "do": [
+        {
+          "wardrobeOff": {
+            "of": "Bedroom 2",
+            "mm": 25
+          }
+        }
+      ],
+      "expect": [
+        {
+          "oneLine": {},
+          "say": "the lower wardrobe made to the room's height, its loft on the room's one line, every top filler 100 mm"
+        }
+      ]
+    },
+    {
+      "id": "one-line-every-room-aston",
+      "n": 15,
+      "seen": "2026-11-08",
+      "what": "Case 15 on Aston Park C1, with its kitchen's lofts over wall units and tall units, and a false ceiling on every room with joinery",
+      "plan": "aston-park-c1",
+      "for": [
+        "baseline",
+        "mehta"
+      ],
+      "do": [
+        {
+          "ceiling": {
+            "on": "Kitchen"
+          }
+        },
+        {
+          "ceiling": {
+            "on": "M. Bedroom"
+          }
+        },
+        {
+          "ceiling": {
+            "on": "Bedroom 2"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "oneLine": {},
+          "say": "in every room the wardrobes and fillers at one height, the lofts at one height on one line up to the ceiling, every top filler 100 mm"
+        },
+        {
+          "fcDoors": {
+            "rooms": [
+              "Kitchen",
+              "M. Bedroom",
+              "Bedroom 2"
+            ]
+          },
+          "say": "no false ceiling within the swing of a door that reaches above it"
+        }
+      ]
+    },
+    {
+      "id": "washrooms-by-the-sheet",
+      "n": 17,
+      "seen": "2026-11-08",
+      "what": "Case 17 on Meridian Park E8, its washrooms' WC, basin, shower area and tap-line wall read off the builder's sheet",
+      "plan": "meridian-park-e8",
+      "for": [
+        "baseline",
+        "mehta"
+      ],
+      "do": [],
+      "expect": [
+        {
+          "washrooms": {},
+          "say": "in every washroom nothing on the WC or in the shower area, the vanity on the basin the sheet draws, and a cabinet over the WC set in the wall, from 1200 to 2100 mm"
+        }
+      ]
+    },
+    {
+      "id": "one-dining-housed-oven",
+      "n": 19,
+      "seen": "2026-11-14",
+      "what": "Case 19, PD on a visitor's Avalon Park G1 (a couple with children, Rs 10L to 15L, photos said yes to): two dining sets in the living space, and a built-in oven hanging in the air where the budget took its tall unit",
+      "plan": "lakeside-3bhk",
+      "for": [
+        {
+          "id": "bench-set-no-budget",
+          "name": "A visitor who said yes to the marble set with a bench",
+          "signals": {
+            "grade": "premium",
+            "budgetPeak": 100000000,
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "mustHaves": [
+              "kids",
+              "storage"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [
+              "LF-SOFA-3S-TRACK",
+              "LF-CT-WALNUT",
+              "LF-CHAIR-LOUNGE",
+              "LF-DIN-4-MARBLE-BENCH"
+            ]
+          }
+        },
+        {
+          "id": "bench-set-15l",
+          "name": "A visitor who said yes to the marble set with a bench, with Rs 15L",
+          "signals": {
+            "grade": "premium",
+            "budgetPeak": 1500000,
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "mustHaves": [
+              "kids",
+              "storage"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [
+              "LF-SOFA-3S-TRACK",
+              "LF-CT-WALNUT",
+              "LF-CHAIR-LOUNGE",
+              "LF-DIN-4-MARBLE-BENCH"
+            ]
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "diningSets": {
+            "most": 1,
+            "least": 1
+          },
+          "say": "one dining set: the one they said yes to in the rules' place, never a second beside it"
+        },
+        {
+          "housed": {},
+          "say": "every built-in oven and microwave in its housing, none in the air"
+        }
+      ]
+    },
+    {
+      "id": "eaton-park-b3",
+      "n": 20,
+      "seen": "2026-11-14",
+      "what": "Case 20, PD on a visitor's Eaton Park B3 (4 BHK, its whole-home look): a wardrobe run ending at the open edge of a bedroom's door strip with its loft's side panel and none of its own; the same brown wallpaper behind every bed with the feature wall's paint round it, and a feature wall in the strip; some kitchen wall units with a loft and some without; no glass; the base run's open ends with their legs showing and the blind corners' fillers standing proud",
+      "plan": "eaton-park-b3",
+      "for": [
+        {
+          "id": "theme-no-budget",
+          "name": "A visitor in a classy theme, with no budget",
+          "signals": {
+            "budgetPeak": 100000000,
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "mustHaves": [
+              "kids",
+              "storage"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "decor": {
+              "paint": {
+                "*": "paint-greige"
+              },
+              "accentPaint": {
+                "living": "paint-midnight-blue",
+                "bedrooms": [
+                  "paint-deep-teal",
+                  "paint-midnight-blue",
+                  "paint-dusty-rose",
+                  "paint-olive"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "theme-tight",
+          "name": "A visitor in a classy theme, on a budget the kitchen's lofts go to",
+          "signals": {
+            "budgetPeak": 1500000,
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "mustHaves": [
+              "kids",
+              "storage"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "decor": {
+              "paint": {
+                "*": "paint-greige"
+              },
+              "accentPaint": {
+                "living": "paint-midnight-blue",
+                "bedrooms": [
+                  "paint-deep-teal",
+                  "paint-midnight-blue",
+                  "paint-dusty-rose",
+                  "paint-olive"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "openEdges": {
+            "least": 1
+          },
+          "say": "a run's end at a doorway or the open edge between two parts of one room shows, and takes its side panel"
+        },
+        {
+          "accents": {
+            "every": true,
+            "distinct": true
+          },
+          "say": "each bedroom's feature wall behind its bed, in its own colour; none in a part of the room with no bed"
+        },
+        {
+          "bedPapers": {
+            "quoted": false
+          },
+          "say": "the accent paint over the whole wall behind each bed, the catalogue's nearest wallpaper (a different one in each bedroom) a suggestion, not in the payable, in a larger home too (PD, 16 Nov 2026: one treatment over one complete wall)"
+        },
+        {
+          "loftsEven": {},
+          "say": "a kitchen's wall units all with a loft over them, or none: the budget takes a kitchen's lofts together"
+        },
+        {
+          "glassWall": {
+            "least": 2
+          },
+          "say": "two of the kitchen's wall units in glass with aluminium frames"
+        },
+        {
+          "dqc": {
+            "rule": 1
+          },
+          "say": "every open end in 3D a visible side panel in the cut list"
+        },
+        {
+          "dqc": {
+            "rule": 22
+          },
+          "say": "the room's PVC skirting the units' whole width and round the open ends"
+        }
+      ]
+    },
+    {
+      "id": "centre-table-small-living",
+      "n": 21,
+      "seen": "2026-11-14",
+      "what": "Case 21, PD on a visitor's Eden Park B3 (2 bedrooms, 640 sq ft): the centre table at the side of the sofa, not in front of it; the same bed everywhere",
+      "plan": "eden-park-b3",
+      "for": [
+        {
+          "id": "luxe-pieces",
+          "name": "A visitor in the luxe theme: its centre table and beds",
+          "signals": {
+            "budgetPeak": 100000000,
+            "liked": [
+              "LF-CT-TRESTLE-GLASS"
+            ],
+            "bedLines": [
+              "STELLA",
+              "GEMMA",
+              "MAXIMUS"
+            ],
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "decor": {
+              "paint": {
+                "*": "paint-greige"
+              },
+              "accentPaint": {
+                "living": "paint-midnight-blue",
+                "bedrooms": [
+                  "paint-deep-teal",
+                  "paint-midnight-blue",
+                  "paint-dusty-rose",
+                  "paint-olive"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "centreTable": {},
+          "say": "a centre table in front of the sofa, within its width, or none where there is no floor in front of it; never at its side"
+        },
+        {
+          "bedsDistinct": {
+            "least": 2
+          },
+          "say": "a different bed in each bedroom"
+        },
+        {
+          "bedPapers": {
+            "quoted": false
+          },
+          "say": "a smaller home: the accent paint on the wall behind each bed, the nearest wallpaper a suggestion, not in the payable"
+        }
+      ]
+    },
+    {
+      "id": "centre-table-large-living",
+      "n": 21,
+      "seen": "2026-11-14",
+      "what": "Case 21 on Eaton Park B3's large living space: the centre table they said yes to stands in front of the sofa",
+      "plan": "eaton-park-b3",
+      "for": [
+        {
+          "id": "luxe-pieces",
+          "name": "A visitor in the luxe theme: its centre table and beds",
+          "signals": {
+            "budgetPeak": 100000000,
+            "liked": [
+              "LF-CT-TRESTLE-GLASS"
+            ],
+            "bedLines": [
+              "STELLA",
+              "GEMMA",
+              "MAXIMUS"
+            ],
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "decor": {
+              "paint": {
+                "*": "paint-greige"
+              },
+              "accentPaint": {
+                "living": "paint-midnight-blue",
+                "bedrooms": [
+                  "paint-deep-teal",
+                  "paint-midnight-blue",
+                  "paint-dusty-rose",
+                  "paint-olive"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "centreTable": {},
+          "say": "a centre table in front of the sofa, within its width"
+        },
+        {
+          "bedsDistinct": {
+            "least": 4
+          },
+          "say": "four bedrooms, four different beds, the theme's three lines first"
+        }
+      ]
+    },
+    {
+      "id": "beds-four-bedrooms",
+      "n": 21,
+      "seen": "2026-11-14",
+      "what": "Case 21 on Avalon Park G1 (4 bedrooms) in the japandi theme's three bed lines: one line had been laid in three bedrooms",
+      "plan": "avalon-park-g1",
+      "for": [
+        {
+          "id": "japandi-beds",
+          "name": "A visitor in the japandi theme",
+          "signals": {
+            "budgetPeak": 100000000,
+            "bedLines": [
+              "APEX",
+              "ENGWOOD",
+              "HALO"
+            ],
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "decor": {
+              "paint": {
+                "*": "paint-greige"
+              },
+              "accentPaint": {
+                "living": "paint-midnight-blue",
+                "bedrooms": [
+                  "paint-deep-teal",
+                  "paint-midnight-blue",
+                  "paint-dusty-rose",
+                  "paint-olive"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "bedsDistinct": {
+            "least": 4
+          },
+          "say": "four bedrooms, four different beds, the theme's lines first"
+        }
+      ]
+    },
+    {
+      "id": "centre-table-space",
+      "n": 22,
+      "seen": "2026-11-15",
+      "what": "Case 22, the tiers sweep of 15 Nov 2026 (PD: \"see if there's space. That's what should determine the rule\"): on Prestige Southern Star C1 (907 sq ft) the centre table a visitor liked took ours, stood in the way in from the foyer and was left out, and the sofa had none with 8 ft of floor in front of it",
+      "plan": "southern-star-c1",
+      "for": [
+        {
+          "id": "own-look",
+          "name": "A visitor in the home's own look, its centre table liked (v4's first draft)",
+          "persona": {
+            "analyst": 0.5,
+            "visionary": 0.3,
+            "sprinter": 0.2
+          },
+          "signals": {
+            "grade": "premium",
+            "budgetPeak": 100000000,
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [
+              "HL-SOFA-SIENA-3S",
+              "LF-CT-NEST-MARBLE",
+              "LF-CHAIR-BARREL",
+              "LF-DIN-6"
+            ],
+            "bedLines": [
+              "LYNORA",
+              "CHANNEL",
+              "HALO"
+            ],
+            "decor": {
+              "curtains": [
+                "living",
+                "bed"
+              ],
+              "falseCeiling": [
+                "living",
+                "master"
+              ],
+              "ceilingLook": {
+                "living": "peripheral",
+                "master": "peripheral"
+              },
+              "lighting": [
+                "living",
+                "bed"
+              ],
+              "panelling": [
+                {
+                  "room": "living",
+                  "wall": "tv",
+                  "look": "fluted"
+                }
+              ],
+              "painting": [
+                "living",
+                "bed",
+                "dining",
+                "kitchen",
+                "study",
+                "dress"
+              ],
+              "curtainLook": {
+                "living": {
+                  "look": "pleat",
+                  "colour": "#c9b994"
+                },
+                "master": {
+                  "look": "blackout",
+                  "colour": "#91856b"
+                },
+                "bed": {
+                  "look": "blackout",
+                  "colour": "#91856b"
+                }
+              },
+              "paint": {
+                "living": "paint-sand-beige",
+                "dining": "paint-sand-beige",
+                "kitchen": "paint-sand-beige",
+                "bedrooms": [
+                  "paint-sand-beige"
+                ],
+                "study": "paint-sand-beige",
+                "dress": "paint-sand-beige",
+                "*": "paint-sand-beige"
+              },
+              "rug": {
+                "living": "#b9a27a",
+                "bed": "#b9a27a"
+              },
+              "accentPaint": {
+                "living": "paint-sage-green",
+                "bedrooms": [
+                  "paint-olive",
+                  "paint-sage-green",
+                  "paint-dusty-rose",
+                  "paint-powder-blue"
+                ]
+              }
+            },
+            "homeSqft": 907
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "centreTable": {
+            "space": true
+          },
+          "say": "a centre table in front of the sofa wherever the floor allows one; never at its side"
+        }
+      ]
+    },
+    {
+      "id": "avalon-d1-kitchen",
+      "n": 23,
+      "seen": "2026-11-15",
+      "what": "Case 23, PD on 15 Nov 2026 on Avalon Park 3 Bed Classic (D1) in v4 for visitors, on SKU Creator V2: a wardrobe filler flickering through its loft side panel; on the kitchen, the right wall glass units overlapping (900 mm models in 600 mm places), a gap between the hob unit and the blind corner unit, a 29 mm filler hung 130 mm under the wall units by the chimney, an open stretch of wall between the chimney and the corner, the panel over the chimney set back, no skirting under the base filler, no dado, and no appliances but the hob, chimney, sink and fridge",
+      "plan": "avalon-park-d1",
+      "for": [
+        {
+          "id": "own-look",
+          "name": "A visitor in the home's own look who cooks every day (v4's first draft)",
+          "persona": {
+            "analyst": 0.5,
+            "visionary": 0.3,
+            "sprinter": 0.2
+          },
+          "signals": {
+            "budgetPeak": 100000000,
+            "theme": "sage-cane",
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [],
+            "bedLines": [
+              "LYNORA",
+              "CHANNEL",
+              "HALO"
+            ],
+            "decor": {
+              "curtains": [
+                "living",
+                "bed"
+              ],
+              "falseCeiling": [
+                "living",
+                "master"
+              ],
+              "ceilingLook": {
+                "living": "peripheral",
+                "master": "peripheral"
+              },
+              "lighting": [
+                "living",
+                "bed"
+              ],
+              "panelling": [
+                {
+                  "room": "living",
+                  "wall": "tv",
+                  "look": "fluted"
+                }
+              ],
+              "painting": [
+                "living",
+                "bed",
+                "dining",
+                "kitchen",
+                "study",
+                "dress"
+              ],
+              "curtainLook": {
+                "living": {
+                  "look": "pleat",
+                  "colour": "#c9b994"
+                },
+                "master": {
+                  "look": "blackout",
+                  "colour": "#91856b"
+                },
+                "bed": {
+                  "look": "blackout",
+                  "colour": "#91856b"
+                }
+              },
+              "paint": {
+                "living": "paint-sand-beige",
+                "dining": "paint-sand-beige",
+                "kitchen": "paint-sand-beige",
+                "bedrooms": [
+                  "paint-sand-beige"
+                ],
+                "study": "paint-sand-beige",
+                "dress": "paint-sand-beige",
+                "*": "paint-sand-beige"
+              },
+              "rug": {
+                "living": "#b9a27a",
+                "bed": "#b9a27a"
+              },
+              "accentPaint": {
+                "living": "paint-sage-green",
+                "bedrooms": [
+                  "paint-olive",
+                  "paint-sage-green",
+                  "paint-dusty-rose",
+                  "paint-powder-blue"
+                ]
+              }
+            },
+            "homeSqft": 904
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "kitchenFit": {},
+          "say": "the kitchen fitted as it is made: base units, fillers and the wall row meet with no gap, a corner unit's front included; each wall filler level with its units; a wardrobe run's end filler as high as its wardrobes"
+        },
+        {
+          "kitchenAppliances": {},
+          "say": "a microwave, a water purifier and a small appliance for how they cook, as suggestions"
+        },
+        {
+          "tvWall": {
+            "inch": 50
+          },
+          "say": "the TV wall a primary piece: a panel or cladding as wide as the unit behind it, glass on the wall where it can stand beside the unit (PD, 22 Nov 2026), a TV the space takes (50-inch at 6.4 ft)"
+        }
+      ]
+    },
+    {
+      "id": "eaton-a2a-living",
+      "n": 24,
+      "seen": "2026-11-16",
+      "what": "Case 24, PD on 16 Nov 2026 on Eaton Park Type A2a in v4 for visitors, on SKU Creator V2: in the 13 x 24 ft living cum dining the sofa stood at one end and the theme's TV wall at the other, the 6-seater dining set pushed against it (\"If we have placed the TV unit on a wall, the sofa should be in front of it, and the table should be separate\"). The sitting rules had planned for the narrowest TV console; the theme's wider TV wall, laid after, went to the longer part of the wall, past the way in from the foyer, behind the dining set",
+      "plan": "eaton-park-a2a",
+      "for": [
+        {
+          "id": "own-look",
+          "name": "A visitor in the home's own look (v4's first draft)",
+          "persona": {
+            "analyst": 0.5,
+            "visionary": 0.3,
+            "sprinter": 0.2
+          },
+          "signals": {
+            "budgetPeak": 100000000,
+            "theme": "terracotta",
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [],
+            "bedLines": [],
+            "decor": {
+              "curtains": [
+                "living",
+                "bed"
+              ],
+              "falseCeiling": [
+                "living",
+                "master"
+              ],
+              "ceilingLook": {
+                "living": "peripheral",
+                "master": "peripheral"
+              },
+              "lighting": [
+                "living",
+                "bed"
+              ],
+              "panelling": [
+                {
+                  "room": "living",
+                  "wall": "tv",
+                  "look": "fluted"
+                }
+              ],
+              "painting": [
+                "living",
+                "bed",
+                "dining",
+                "kitchen",
+                "study",
+                "dress"
+              ]
+            },
+            "homeSqft": 1180
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "livingLayout": {},
+          "say": "the TV unit across from the sofa (its middle within the sofa's length, give or take 1.5 ft), no dining set between them, the TV wall's low pieces 2.5 ft clear of the dining set"
+        },
+        {
+          "tvWall": {
+            "inch": 50
+          },
+          "say": "the theme's TV wall laid across from the sofa: a panel as wide as the unit, glass on the wall, a TV the space takes"
+        }
+      ]
+    },
+    {
+      "id": "aston-e7-wall-row",
+      "n": 26,
+      "seen": "2026-11-21",
+      "what": "Case 26, PD on 21 Nov 2026 on Aston Park Type E7 in v4 for visitors: on the hob's wall the wall units stopped at the chimney and 212 mm stood open to the corner unit, with the loft row broken over it (\"The entire cabinetry, wall cabinets at the top, should be continuous, right, just like the base units. Why is it not continuous?\"), and on the sink's wall a wall filler and the loft's side panel hung 118 mm past the base units, 45 mm into the fridge (\"above the refrigerator, there is a cutout kind of thing ... it can end before the refrigerator starts\"). 212 mm is wider than the 150 mm a run's filler is laid to and under the 300 mm the narrowest wall unit is made to, so the reveal left it; the loft rule's open-end filler checked only units, not the fridge or the counter's end.",
+      "plan": "aston-park-e7",
+      "for": [
+        {
+          "id": "own-look",
+          "name": "A visitor in the home's own look (v4's first draft)",
+          "persona": {
+            "analyst": 0.5,
+            "visionary": 0.3,
+            "sprinter": 0.2
+          },
+          "signals": {
+            "budgetPeak": 100000000,
+            "theme": "terracotta",
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [],
+            "bedLines": [],
+            "decor": {
+              "curtains": [
+                "living",
+                "bed"
+              ],
+              "falseCeiling": [
+                "living",
+                "master"
+              ],
+              "ceilingLook": {
+                "living": "peripheral",
+                "master": "peripheral"
+              },
+              "lighting": [
+                "living",
+                "bed"
+              ],
+              "panelling": [
+                {
+                  "room": "living",
+                  "wall": "tv",
+                  "look": "fluted"
+                }
+              ],
+              "painting": [
+                "living",
+                "bed",
+                "dining",
+                "kitchen",
+                "study",
+                "dress"
+              ]
+            },
+            "homeSqft": 1112
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "wallRow": {},
+          "say": "the wall units and the lofts over them run with no gap over 25 mm along every counter (a gap closed by the unit beside it made wider, a wall filler to 200 mm, or a narrow unit), and nothing at either height past the counter or over the fridge"
+        },
+        {
+          "kitchenFit": {},
+          "say": "the kitchen fitted as it is made: units and fillers end to end, on the line, drawn at their widths"
+        },
+        {
+          "appliancesApart": {},
+          "say": "the kitchen's appliances apart: the water purifier never over the microwave or anything on the counter"
+        },
+        {
+          "livingSet": {},
+          "say": "the living room as one set: the sofa in one of the theme's fabrics, the easy chair in the same fabric"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4017 @@
+{
+ "v": 1,
+ "plan": {
+  "id": "plan-chatgpt-image-aug-3-2026-11-42-20-pm-uoocq",
+  "kind": "library"
+ },
+ "stamp": "28abf9d5",
+ "made": {
+  "at": "2026-11-07T12:32:26",
+  "release": 60,
+  "rules": "2026-11-06.ec699504"
+ },
+ "designs": [
+  {
+   "key": "rao",
+   "label": "Nikhil & Meera Rao",
+   "from": "brief",
+   "briefSig": "334a7631",
+   "planSig": "e02d30cb",
+   "budget": 1750000,
+   "units": 58,
+   "payable": 1750000,
+   "design": {
+    "modules": [
+     {
+      "uid": "u-mw6dyr2v-wlh69",
+      "t": "hlCounter",
+      "x": 34.367,
+      "y": 3.408,
+      "rot": 0,
+      "wft": 7.452726832222894,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 5217
+     },
+     {
+      "uid": "u-mw6dyr4b-qe1w3",
+      "t": "hlCounter",
+      "x": 31.625,
+      "y": 5.462,
+      "rot": 270,
+      "wft": 2.1405208964264086,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 1498
+     },
+     {
+      "uid": "u-mw6dyr5z-kbup0",
+      "t": "hlCounter",
+      "x": 39.077,
+      "y": 4.31,
+      "rot": 90,
+      "wft": 3.772965879265092,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 2641
+     },
+     {
+      "uid": "u-mw6dyrbi-cep89",
+      "t": "hl_4dsf_1600",
+      "x": 5.435,
+      "y": 21.801,
+      "rot": 0,
+      "wft": 5.2493438320209975,
+      "dft": 2.1095800524934383,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "premium",
+      "brands": {},
+      "internals": [
+       {
+        "role": "drawers",
+        "w": 773
+       },
+       {
+        "role": "hanging",
+        "w": 773
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         576,
+         1439
+        ]
+       ],
+       "sqft": 8.92,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 3657
+      },
+      "sides": 1,
+      "price": 201574
+     },
+     {
+      "uid": "u-mw6dyrd2-47y16",
+      "t": "hl_inswf_50",
+      "x": 2.617,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.38713910761154746,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "premium",
+      "brands": {},
+      "price": 3373
+     },
+     {
+      "uid": "u-mw6dyrdf-vkcg6",
+      "t": "hl_insw_3dr_2400",
+      "x": 24.365,
+      "y": 29.098,
+      "rot": 90,
+      "wft": 7.709973753280839,
+      "dft": 2.050524934383202,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "economy",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "drawers",
+        "w": 776
+       },
+       {
+        "role": "hanging",
+        "w": 776
+       },
+       {
+        "role": "longHang",
+        "w": 776
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         564,
+         1439
+        ]
+       ],
+       "sqft": 8.73,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 3581
+      },
+      "price": 142068
+     },
+     {
+      "uid": "u-mw6dyrfg-uncma",
+      "t": "hl_inswf_50",
+      "x": 24.442,
+      "y": 25.048,
+      "rot": 90,
+      "wft": 0.3910761154855656,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "premium",
+      "brands": {},
+      "price": 3373
+     },
+     {
+      "uid": "u-mw6dyrft-qrwm9",
+      "t": "hl_insw_3dr_2400",
+      "x": 35.831,
+      "y": 29.098,
+      "rot": 90,
+      "wft": 7.709973753280839,
+      "dft": 2.050524934383202,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "economy",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "drawers",
+        "w": 776
+       },
+       {
+        "role": "hanging",
+        "w": 776
+       },
+       {
+        "role": "longHang",
+        "w": 776
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         564,
+         1439
+        ]
+       ],
+       "sqft": 8.73,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 3581
+      },
+      "price": 142068
+     },
+     {
+      "uid": "u-mw6dyri0-m3n5n",
+      "t": "hl_inswf_50",
+      "x": 35.908,
+      "y": 25.048,
+      "rot": 90,
+      "wft": 0.3910761154855656,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "premium",
+      "brands": {},
+      "price": 3373
+     },
+     {
+      "uid": "u-mw6dyrif-rtvn9",
+      "t": "hl_vssb2s_v1_800",
+      "x": 23.887,
+      "y": 15.998,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.02755905511811,
+      "hft": 1.8700787401574803,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 36320
+     },
+     {
+      "uid": "u-mw6dyrja-py1un",
+      "t": "hl_vw1ags_600",
+      "x": 23.887,
+      "y": 15.301,
+      "rot": 0,
+      "wft": 1.968503937007874,
+      "dft": 0.6332020997375328,
+      "hft": 1.968503937007874,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 18700
+     },
+     {
+      "uid": "u-mw6dyrk6-fsyxn",
+      "t": "hl_vssb2s_v1_800",
+      "x": 9.558,
+      "y": 15.998,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.02755905511811,
+      "hft": 1.8700787401574803,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 36320
+     },
+     {
+      "uid": "u-mw6dyrl2-7d89e",
+      "t": "hl_vw1ags_600",
+      "x": 9.558,
+      "y": 15.301,
+      "rot": 0,
+      "wft": 1.968503937007874,
+      "dft": 0.6332020997375328,
+      "hft": 1.968503937007874,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 18700
+     },
+     {
+      "uid": "u-mw6dyrwb-iadzd",
+      "t": "hl_sr2fd1td_900",
+      "x": 40.826,
+      "y": 13.694,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.0662729658792651,
+      "hft": 3.4448818897637796,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "sides": 2,
+      "price": 53030
+     },
+     {
+      "uid": "u-mw6dyrzb-m570f",
+      "t": "hl_tvc_round_2700",
+      "x": 48.434,
+      "y": 24.365,
+      "rot": 90,
+      "wft": 6.8897637795275575,
+      "dft": 1.4107611548556431,
+      "hft": 1.3779527559055118,
+      "finish": "ks:ts_tv_tinge_of_earth:base",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "sides": 2,
+      "price": 96032
+     },
+     {
+      "uid": "u-mw6dys1r-bc6nc",
+      "t": "hl_swptv46_50_59_1800",
+      "x": 49.097,
+      "y": 24.365,
+      "rot": 90,
+      "wft": 5.905511811023622,
+      "dft": 0.08530183727034121,
+      "hft": 3.937007874015748,
+      "finish": "ks:ts_tv_tinge_of_earth:wall",
+      "grade": "premium",
+      "brands": {},
+      "price": 28800
+     },
+     {
+      "uid": "u-mw6dysav-2ov3z",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 28.015,
+      "y": 13.198,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "sides": 2,
+      "price": 124188
+     },
+     {
+      "uid": "u-mw6dysxo-fi9lf",
+      "t": "hl_hlj_st1dr_500",
+      "x": 3.112,
+      "y": 25.75,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dysys-ssss7",
+      "t": "hl_hlj_st1dr_500",
+      "x": 3.112,
+      "y": 32.75,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyszv-vf1iq",
+      "t": "hl_hlj_st1dr_500",
+      "x": 14.228,
+      "y": 27,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyt0y-hqe2x",
+      "t": "hl_hlj_st1dr_500",
+      "x": 14.228,
+      "y": 35,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyt20-fv573",
+      "t": "hl_hlj_st1dr_500",
+      "x": 26.31,
+      "y": 27.75,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyt34-tlfxl",
+      "t": "hl_hlj_st1dr_500",
+      "x": 26.31,
+      "y": 34.75,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dythm-vlc91",
+      "t": "hlm_apl_hob_kaff_hbr783b",
+      "x": 36.546,
+      "y": 3.323,
+      "rot": 0,
+      "wft": 2.559055118110236,
+      "dft": 1.8,
+      "hft": 0.1,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 22990
+     },
+     {
+      "uid": "u-mw6dyti3-wbmwm",
+      "t": "hlm_apl_chm_glen_6071tsbl90",
+      "x": 36.546,
+      "y": 3.123,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.4,
+      "hft": 1.5,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 17498
+     },
+     {
+      "uid": "u-mw6dytil-vei2m",
+      "t": "hlm_hls_app_0188_000056_000",
+      "x": 31.44,
+      "y": 5.548,
+      "rot": 270,
+      "wft": 2.6673228346456694,
+      "dft": 1.6666666666666667,
+      "hft": 0.1,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 12557
+     },
+     {
+      "uid": "u-mw6dytjh-68f2g",
+      "t": "hlc_cur_pleat_ginstmott_grey",
+      "x": 44.177,
+      "y": 32.298,
+      "rot": 180,
+      "wft": 8.777999999999999,
+      "dft": 0.5249343832020997,
+      "hft": 7.44,
+      "finish": "#9a7b5a",
+      "grade": "premium",
+      "brands": {},
+      "mount": 0.06,
+      "price": 9345
+     },
+     {
+      "uid": "u-mw6dytkh-m4cr6",
+      "t": "hl_pel_curtain_box_lam",
+      "x": 44.177,
+      "y": 32.265,
+      "rot": 180,
+      "wft": 8.779527559055119,
+      "dft": 0.5905511811023622,
+      "hft": 0.6561679790026247,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "price": 14489
+     },
+     {
+      "uid": "u-mw6dytlu-o6z7v",
+      "t": "hlc_cur_blackout_majgull_green",
+      "x": 8.808,
+      "y": 36.872,
+      "rot": 180,
+      "wft": 7.5,
+      "dft": 0.5249343832020997,
+      "hft": 7.44,
+      "finish": "#5b4a3a",
+      "grade": "premium",
+      "brands": {},
+      "mount": 0.06,
+      "price": 9343
+     },
+     {
+      "uid": "u-mw6dytn0-gajza",
+      "t": "hlc_cur_blackout_majgull_green",
+      "x": 19.174,
+      "y": 36.871,
+      "rot": 180,
+      "wft": 7.5,
+      "dft": 0.5249343832020997,
+      "hft": 7.44,
+      "finish": "#5b4a3a",
+      "grade": "premium",
+      "brands": {},
+      "mount": 0.06,
+      "price": 9343
+     },
+     {
+      "uid": "u-mw6dyto6-bml27",
+      "t": "hlc_cur_blackout_majgull_green",
+      "x": 30.006,
+      "y": 36.871,
+      "rot": 180,
+      "wft": 7.5,
+      "dft": 0.5249343832020997,
+      "hft": 7.44,
+      "finish": "#5b4a3a",
+      "grade": "premium",
+      "brands": {},
+      "mount": 0.06,
+      "price": 9343
+     },
+     {
+      "uid": "u-mw6dytpd-m99a6",
+      "t": "hlc_cur_pleat_ginstmott_grey",
+      "x": 30.903,
+      "y": 5.558,
+      "rot": 270,
+      "wft": 2.75,
+      "dft": 0.5249343832020997,
+      "hft": 7.44,
+      "finish": "#9a7b5a",
+      "grade": "premium",
+      "brands": {},
+      "mount": 0.06,
+      "price": 4866
+     },
+     {
+      "uid": "u-mw6dytqd-by2jn",
+      "t": "hl_pel_curtain_box_lam",
+      "x": 30.936,
+      "y": 5.558,
+      "rot": 270,
+      "wft": 2.749343832020997,
+      "dft": 0.5905511811023622,
+      "hft": 0.6561679790026247,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "price": 4474
+     },
+     {
+      "uid": "u-mw6dyts2-afzul",
+      "t": "hl_floret_h_1800",
+      "x": 2.466,
+      "y": 28.941,
+      "rot": 270,
+      "wft": 5.905511811023622,
+      "dft": 0.08530183727034121,
+      "hft": 3.937007874015748,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 28800
+     },
+     {
+      "uid": "u-mw6dyttx-qm1nl",
+      "t": "hl_wp_beaded_dado_duco",
+      "x": 40.006,
+      "y": 14.183,
+      "rot": 90,
+      "wft": 3.444881889763779,
+      "dft": 0.1115485564304462,
+      "hft": 3.4448818897637796,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "price": 29267
+     },
+     {
+      "uid": "u-mw6dyu7w-rzllg",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 37.863,
+      "y": 26.521,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "price": 96900
+     },
+     {
+      "uid": "u-mw6dyu94-add3c",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 37.863,
+      "y": 29.474,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "oak",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 110544
+     },
+     {
+      "uid": "u-mw6dyuqd-r4pjq",
+      "t": "hl_lf_s_2s_1000-d643-t2100",
+      "x": 4.123,
+      "y": 21.801,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.1095800524934383,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 16240
+     },
+     {
+      "uid": "u-mw6dyuqr-ni2r9",
+      "t": "hl_lf_s_2s_1000-d643-t2100",
+      "x": 6.554,
+      "y": 21.801,
+      "rot": 0,
+      "wft": 2.23753280839895,
+      "dft": 2.1095800524934383,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 13845
+     },
+     {
+      "uid": "u-mw6dyurg-lqy7l",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d643-t2100",
+      "x": 2.617,
+      "y": 21.76,
+      "rot": 0,
+      "wft": 0.38713910761154857,
+      "dft": 2.02755905511811,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dyury-pwlow",
+      "t": "hl_lsp_right_665@hl_lf_s_2s_1000-d643-t2100",
+      "x": 7.866,
+      "y": 21.76,
+      "rot": 0,
+      "wft": 0.38713910761154857,
+      "dft": 2.02755905511811,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dyusd-f57dq",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d643-t2100",
+      "x": 5.242,
+      "y": 21.76,
+      "rot": 0,
+      "wft": 4.86220472440945,
+      "dft": 2.02755905511811,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 4150
+     },
+     {
+      "uid": "u-mw6dyuu5-acqda",
+      "t": "hl_inswf_50",
+      "x": 24.442,
+      "y": 33.147,
+      "rot": 90,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 22362
+     },
+     {
+      "uid": "u-mw6dyuv2-xy570",
+      "t": "hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.365,
+      "y": 26.528,
+      "rot": 90,
+      "wft": 2.5688976377952755,
+      "dft": 2.050524934383202,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 15895
+     },
+     {
+      "uid": "u-mw6dyuvg-grbrp",
+      "t": "hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.365,
+      "y": 29.098,
+      "rot": 90,
+      "wft": 2.5688976377952755,
+      "dft": 2.050524934383202,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 15895
+     },
+     {
+      "uid": "u-mw6dyuvt-mig9r",
+      "t": "hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.365,
+      "y": 31.668,
+      "rot": 90,
+      "wft": 2.5688976377952755,
+      "dft": 2.050524934383202,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 15895
+     },
+     {
+      "uid": "u-mw6dyuwk-klvfr",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.406,
+      "y": 25.048,
+      "rot": 90,
+      "wft": 0.3910761154855656,
+      "dft": 1.968503937007874,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dyux3-3dvxn",
+      "t": "hl_lsp_right_665@hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.406,
+      "y": 33.147,
+      "rot": 90,
+      "wft": 0.38713910761154857,
+      "dft": 1.968503937007874,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dyuxh-0j7a3",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.406,
+      "y": 27.813,
+      "rot": 90,
+      "wft": 5.13888888888889,
+      "dft": 1.968503937007874,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 4386
+     },
+     {
+      "uid": "u-mw6dyuxv-rxd4g",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d625-t2100",
+      "x": 24.406,
+      "y": 31.668,
+      "rot": 90,
+      "wft": 2.5699912510936147,
+      "dft": 1.968503937007874,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 2193
+     },
+     {
+      "uid": "u-mw6dyuzg-x71jg",
+      "t": "hl_inswf_50",
+      "x": 35.908,
+      "y": 33.147,
+      "rot": 90,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_tinge_of_earth:shutter",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 22362
+     },
+     {
+      "uid": "u-mw6dyv0e-99yja",
+      "t": "hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.831,
+      "y": 26.528,
+      "rot": 90,
+      "wft": 2.5688976377952755,
+      "dft": 2.050524934383202,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 15895
+     },
+     {
+      "uid": "u-mw6dyv0s-2tflp",
+      "t": "hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.831,
+      "y": 29.098,
+      "rot": 90,
+      "wft": 2.5688976377952755,
+      "dft": 2.050524934383202,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 15895
+     },
+     {
+      "uid": "u-mw6dyv16-isi56",
+      "t": "hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.831,
+      "y": 31.668,
+      "rot": 90,
+      "wft": 2.5688976377952755,
+      "dft": 2.050524934383202,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 15895
+     },
+     {
+      "uid": "u-mw6dyv1x-yial6",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.872,
+      "y": 25.048,
+      "rot": 90,
+      "wft": 0.3910761154855656,
+      "dft": 1.968503937007874,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dyv2h-g6s8n",
+      "t": "hl_lsp_right_665@hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.872,
+      "y": 33.147,
+      "rot": 90,
+      "wft": 0.38713910761154857,
+      "dft": 1.968503937007874,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dyv2v-dlfd7",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.872,
+      "y": 27.813,
+      "rot": 90,
+      "wft": 5.13888888888889,
+      "dft": 1.968503937007874,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 4386
+     },
+     {
+      "uid": "u-mw6dyv39-xm5tm",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d625-t2100",
+      "x": 35.872,
+      "y": 31.668,
+      "rot": 90,
+      "wft": 2.5699912510936147,
+      "dft": 1.968503937007874,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_tinge_of_earth:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 2193
+     }
+    ],
+    "skus": [
+     {
+      "id": "hla_apl_frg_2d_396",
+      "x": 38.745,
+      "y": 7.921,
+      "rot": 90,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": true,
+      "price": 56884
+     },
+     {
+      "id": "hlf_tv_43",
+      "x": 49,
+      "y": 24.5,
+      "rot": 90,
+      "mount": 2.5262467191601052,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 27500
+     },
+     {
+      "id": "hlf_side_table",
+      "x": 41,
+      "y": 29,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 12740
+     },
+     {
+      "id": "w_dining",
+      "x": 33.231,
+      "y": 18.262,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": true,
+      "fridgeBay": false,
+      "price": 38900
+     },
+     {
+      "id": "plantTall",
+      "x": 12.09,
+      "y": 25.949,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 9125
+     },
+     {
+      "id": "hlf_hl_bed_oaklyn_q",
+      "x": 17.116,
+      "y": 31,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 68459
+     },
+     {
+      "id": "hlf_hl_bed_apex_q",
+      "x": 29.143,
+      "y": 31.25,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 67895
+     },
+     {
+      "id": "hlf_hl_bed_channel_q_810",
+      "x": 6.035,
+      "y": 29.25,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 74431
+     },
+     {
+      "id": "hlf_hl_sofa_zenith_3s",
+      "x": 40.631,
+      "y": 24.365,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": true,
+      "fridgeBay": false,
+      "price": 31544
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 7.866,
+      "y": 28.941,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 2.753,
+      "y": 25.84,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 2.753,
+      "y": 32.66,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 12.954,
+      "y": 30.995,
+      "rot": 90,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 19.465,
+      "y": 30.993,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 13.869,
+      "y": 27.36,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 13.869,
+      "y": 34.64,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 19.538,
+      "y": 36.779,
+      "rot": 180,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 31.239,
+      "y": 30.993,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 25.951,
+      "y": 27.775,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 25.951,
+      "y": 34.725,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 31.12,
+      "y": 36.779,
+      "rot": 180,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 44.716,
+      "y": 24.365,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 47.541,
+      "y": 16.525,
+      "rot": 0,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     }
+    ],
+    "rugs": [],
+    "priced": {
+     "release": 60,
+     "releaseAt": "2026-11-07T06:05:59.118Z",
+     "at": "2026-11-07T18:04:58",
+     "services": [
+      {
+       "cat": "falseCeiling",
+       "lbl": "Dining",
+       "qty": 120,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 29547
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Dining",
+       "qty": 120,
+       "unit": "sq ft",
+       "code": null,
+       "v": 7199
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Dining",
+       "qty": 120,
+       "unit": "sq ft",
+       "code": null,
+       "v": 2640
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Living",
+       "qty": 150.9,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 37157
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Living",
+       "qty": 150.9,
+       "unit": "sq ft",
+       "code": null,
+       "v": 9053
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Living",
+       "qty": 150.9,
+       "unit": "sq ft",
+       "code": null,
+       "v": 3319
+      },
+      {
+       "cat": "wallpaper",
+       "lbl": "Living",
+       "qty": 116.3,
+       "unit": "sq ft",
+       "code": "WP-LNC-SAANJH",
+       "v": 20477
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Dining",
+       "qty": 62.4,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 15361
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Dining",
+       "qty": 62.4,
+       "unit": "sq ft",
+       "code": null,
+       "v": 3743
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Dining",
+       "qty": 62.4,
+       "unit": "sq ft",
+       "code": null,
+       "v": 1372
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Living",
+       "qty": 25.4,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 6266
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Living",
+       "qty": 25.4,
+       "unit": "sq ft",
+       "code": null,
+       "v": 1527
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Living",
+       "qty": 25.4,
+       "unit": "sq ft",
+       "code": null,
+       "v": 560
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Bedroom 1",
+       "qty": 184.7,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 52278
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Bedroom 1",
+       "qty": 184.7,
+       "unit": "sq ft",
+       "code": null,
+       "v": 11084
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Bedroom 1",
+       "qty": 184.7,
+       "unit": "sq ft",
+       "code": null,
+       "v": 4064
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Bedroom 2",
+       "qty": 151.2,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 41738
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Bedroom 2",
+       "qty": 151.2,
+       "unit": "sq ft",
+       "code": null,
+       "v": 9070
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Bedroom 2",
+       "qty": 151.2,
+       "unit": "sq ft",
+       "code": null,
+       "v": 3326
+      },
+      {
+       "cat": "wallpaper",
+       "lbl": "Bedroom 2",
+       "qty": 87.6,
+       "unit": "sq ft",
+       "code": "WP-LNC-VANYA",
+       "v": 15415
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Bedroom 3",
+       "qty": 143.5,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 40455
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Bedroom 3",
+       "qty": 143.5,
+       "unit": "sq ft",
+       "code": null,
+       "v": 8608
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Bedroom 3",
+       "qty": 143.5,
+       "unit": "sq ft",
+       "code": null,
+       "v": 3156
+      },
+      {
+       "cat": "wallpaper",
+       "lbl": "Bedroom 3",
+       "qty": 87.6,
+       "unit": "sq ft",
+       "code": "WP-LNC-VANYA",
+       "v": 15415
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Kitchen",
+       "qty": 96.5,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 23767
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Kitchen",
+       "qty": 96.5,
+       "unit": "sq ft",
+       "code": null,
+       "v": 5791
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Kitchen",
+       "qty": 96.5,
+       "unit": "sq ft",
+       "code": null,
+       "v": 2123
+      },
+      {
+       "cat": "wallpaper",
+       "lbl": "Kitchen",
+       "qty": 70,
+       "unit": "sq ft",
+       "code": "WP-LNC-SAANJH",
+       "v": 12319
+      },
+      {
+       "cat": "falseCeiling",
+       "lbl": "Bedroom 1",
+       "qty": 11.9,
+       "unit": "sq ft",
+       "code": "FC-PER-COVE",
+       "v": 3380
+      },
+      {
+       "cat": "lighting",
+       "lbl": "Bedroom 1",
+       "qty": 11.9,
+       "unit": "sq ft",
+       "code": null,
+       "v": 717
+      },
+      {
+       "cat": "electrical",
+       "lbl": "Bedroom 1",
+       "qty": 11.9,
+       "unit": "sq ft",
+       "code": null,
+       "v": 263
+      }
+     ]
+    }
+   },
+   "notes": [
+    "Kitchen: U-shaped, 4 m of base units, built out from the corner units (top-left, blind; top-right, blind), the sink under the window, the fridge (Samsung 396 L double door refrigerator) in a 751 mm bay.",
+    "Kitchen: the base units run end to end; 1 filler panel (GBF, 52 mm) close the run ends against a wall, a corner unit or a tall unit.",
+    "Kitchen: each loft is made to the wall or tall unit under it, so the loft joints and shutters line up with the units below.",
+    "Bedroom 1: 75 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (INSWF).",
+    "Bedroom 2: 69 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (INSWF).",
+    "Bedroom 3: 69 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (INSWF).",
+    "Bathroom 2: the vanity in front of the door, on the wall it faces.",
+    "Bathroom 1: the vanity in front of the door, on the wall it faces.",
+    "Lofts: 10 loft side panels close the open ends of the loft runs, up to the ceiling (Loft CID).",
+    "Lofts: 1 loft base under the lofts with no unit below (Loft CID).",
+    "Lofts: 6 loft top fillers close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Foyer: a shoe rack beside the main door, clear of its swing.",
+    "Open living space: Living, Dining, Kitchen as one space; the dining by the kitchen and off the walkways, the sitting where a wall takes the TV, the walkways from the main door kept first.",
+    "Sitting area: the TV on TVC-ROUND-2700, made 2100 mm to the TV wall, wall-hung (the stretch is short for a floor console), SWPTV46-50-59 behind the TV.",
+    "Sitting area 171 sq ft (M): 3-seater sofa facing the TV wall, its back to the dining and a side table, a TV unit across from it with a 43-inch TV (6.7 ft away).",
+    "Crockery unit on a dining wall, 2.5 ft clear of the chairs.",
+    "Dining: 6-seater.",
+    "Bedroom 3: the bed sits 0.25 ft off where it was laid, to keep the door and the wardrobe clear and the floor round the bed.",
+    "Bedroom 3: the study table pencile drawer left out: no place in the room keeps 2 ft of floor round the bed.",
+    "Bedroom 1: the bed sits 0.25 ft off where it was laid, to keep the door and the wardrobe clear and the floor round the bed.",
+    "Walkways: 3 ft clear from the main door to every room, the balcony and the hob.",
+    "Kitchen appliances from the catalogue: KAFF 78 cm 3 burner built-in hob, brass burners, 8 mm black glass (HBR 783 B), Glen 90 cm curved glass chimney, touch sensor, baffle filters, 1250 m3/h, black (6071 TS BL 90), Ruhe Handmade Single Bowl SS 304 Sink 32in x 20in x 10in (13-0103-07) (the oven, microwave and OTG as suggestions, as the fridge).",
+    "Curtains and blinds made to 5 windows (Living, Bedroom 1, Bedroom 2, Bedroom 3, Kitchen), from the rod to the floor, a blind in the window; priced by SKU Creator at each width.",
+    "Bedroom 1: the panelling takes wall L, so the wallpaper planned there is left out.",
+    "Dining: the panelling takes wall R, so the wallpaper planned there is left out.",
+    "Wall panelling as the brief asks: Bedroom 1: Wall Panel - Floret Horizontal/Squar Panel -Front Paneling on wall L; Dining: Beaded MDF wainscoting (dado) on wall R.",
+    "Partition: the opening to the foyer is 1622 mm wide, too narrow for a screen and a way through.",
+    "Wardrobe internals: 8 bays in 3 wardrobes (hanging, shelves, drawers), priced inside each wardrobe's price.",
+    "Bedroom 1: the Aurora Bed they said yes to does not fit here (it leaves under 2 ft of floor beside it or at its foot): the room keeps its vertical channel bed; it is a choice to add by hand.",
+    "The pieces they said yes to: Zenith 3 seater sofa.",
+    "Living: the nook in its wall takes a crockery tall 2 glass shutter 2 shutter made to it.",
+    "Dining: too small for a wallpaper of its own, left painted.",
+    "Living: too small for a wallpaper of its own, left painted.",
+    "Bedroom 1: too small for a wallpaper of its own, left painted.",
+    "Kitchen: a kitchen unit (GOLA-BBC1S-LEFT-450W-S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-B1SPO) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-H3DR-V1) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-SB1S-V1) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GBF) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-T1SPOJC) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-W1S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-WAQ1S) taken out: kitchen units stand in a kitchen.",
+    "AC, fans and wall lights from the HomeLane Store (Bedroom 1: a 1400 mm fan, wall lights either side of the bed, an AC on wall R; Bedroom 2: a 1400 mm fan, wall lights either side of the bed, an AC on wall B, over the window; Bedroom 3: a 1400 mm fan, wall lights either side of the bed, an AC on wall B, over the window; Living: a 1400 mm fan, an AC on wall T); all suggestions, each with its wiring point.",
+    "Bedroom 1: a loft made to each wardrobe (2).",
+    "Lofts: 2 loft side panels close the open ends of the loft runs, up to the ceiling (Loft CID).",
+    "Lofts: 1 loft top filler close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Bedroom 2: a loft made to each wardrobe (3).",
+    "Lofts: 2 loft top fillers close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Bedroom 3: a loft made to each wardrobe (3).",
+    "Kitchen: took out 5 lofts with nothing under them and 8 loft panels with no loft (a loft stands on a wardrobe or a tall unit).",
+    "Design check fixed 1: Kitchen: take it out."
+   ]
+  },
+  {
+   "key": "temp:TMP-3BHK-NEW",
+   "label": "TMP-3BHK-NEW, a 3 BHK temporary home",
+   "from": "temp",
+   "briefSig": "2dd3980d",
+   "planSig": "e02d30cb",
+   "budget": 1200000,
+   "units": 50,
+   "payable": 1200000,
+   "design": {
+    "modules": [
+     {
+      "uid": "u-mw6dyw21-c9qzf",
+      "t": "hlCounter",
+      "x": 34.367,
+      "y": 3.408,
+      "rot": 0,
+      "wft": 7.452726832222894,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 5217
+     },
+     {
+      "uid": "u-mw6dyw2e-rwf74",
+      "t": "hlCounter",
+      "x": 31.625,
+      "y": 5.294,
+      "rot": 270,
+      "wft": 1.8044619422572181,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 1263
+     },
+     {
+      "uid": "u-mw6dyw35-j4922",
+      "t": "hlCounter",
+      "x": 39.077,
+      "y": 5.788,
+      "rot": 90,
+      "wft": 6.7297692307692305,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 4711
+     },
+     {
+      "uid": "u-mw6dyw6i-vqxfs",
+      "t": "hl_hw_2s_1000_2",
+      "x": 4.556,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 3.2808398950131235,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 523
+       },
+       {
+        "role": "shelves",
+        "w": 523
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         500,
+         100
+        ],
+        [
+         500,
+         100
+        ]
+       ],
+       "sqft": 1.08,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 441
+      },
+      "price": 102142
+     },
+     {
+      "uid": "u-mw6dyw7c-6k1hc",
+      "t": "hl_hw_1s_500",
+      "x": 6.852,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 1.3123359580052494,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 514
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         400,
+         100
+        ]
+       ],
+       "sqft": 0.43,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 176
+      },
+      "price": 50172
+     },
+     {
+      "uid": "u-mw6dyw7v-g63qe",
+      "t": "hl_hwf_50",
+      "x": 2.669,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.49187361195235096,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "price": 2900
+     },
+     {
+      "uid": "u-mw6dyw90-r3n8n",
+      "t": "hl_hw_2s_1000_2",
+      "x": 24.401,
+      "y": 26.802,
+      "rot": 90,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 448
+       },
+       {
+        "role": "shelves",
+        "w": 448
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         450,
+         100
+        ],
+        [
+         450,
+         100
+        ]
+       ],
+       "sqft": 0.97,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 397
+      },
+      "price": 95169
+     },
+     {
+      "uid": "u-mw6dyw9m-1eu9b",
+      "t": "hl_hw_2s_1000_2",
+      "x": 24.401,
+      "y": 29.837,
+      "rot": 90,
+      "wft": 3.116797900262467,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 448
+       },
+       {
+        "role": "shelves",
+        "w": 448
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         475,
+         100
+        ],
+        [
+         475,
+         100
+        ]
+       ],
+       "sqft": 1.02,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 419
+      },
+      "price": 99010
+     },
+     {
+      "uid": "u-mw6dywa8-aa130",
+      "t": "hl_hw_1s_500",
+      "x": 24.401,
+      "y": 32.133,
+      "rot": 90,
+      "wft": 1.4763779527559053,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 414
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         450,
+         100
+        ]
+       ],
+       "sqft": 0.48,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 198
+      },
+      "price": 53033
+     },
+     {
+      "uid": "u-mw6dywat-ntcje",
+      "t": "hl_hwf_50",
+      "x": 24.442,
+      "y": 25.089,
+      "rot": 90,
+      "wft": 0.47309711286089084,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "price": 2900
+     },
+     {
+      "uid": "u-mw6dywc0-7r5k9",
+      "t": "hl_hw_2s_1000_2",
+      "x": 27.645,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 473
+       },
+       {
+        "role": "shelves",
+        "w": 473
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         450,
+         100
+        ],
+        [
+         450,
+         100
+        ]
+       ],
+       "sqft": 0.97,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 397
+      },
+      "price": 95169
+     },
+     {
+      "uid": "u-mw6dywco-3qrs1",
+      "t": "hl_hw_1s_500",
+      "x": 29.695,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 1.1482939632545932,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 464
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         350,
+         100
+        ]
+       ],
+       "sqft": 0.38,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 154
+      },
+      "price": 47311
+     },
+     {
+      "uid": "u-mw6dywd8-xszik",
+      "t": "hl_hwf_50",
+      "x": 25.895,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.5469366040783356,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "price": 2900
+     },
+     {
+      "uid": "u-mw6dywdi-tkjag",
+      "t": "hl_vssb2s_v1_800",
+      "x": 23.887,
+      "y": 15.998,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.02755905511811,
+      "hft": 1.8700787401574803,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 31721
+     },
+     {
+      "uid": "u-mw6dywdw-0mo7j",
+      "t": "hl_vw1ags_600",
+      "x": 23.887,
+      "y": 15.301,
+      "rot": 0,
+      "wft": 1.968503937007874,
+      "dft": 0.6332020997375328,
+      "hft": 1.968503937007874,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 16672
+     },
+     {
+      "uid": "u-mw6dywe8-92qnf",
+      "t": "hl_vssb2s_v1_800",
+      "x": 9.558,
+      "y": 15.998,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.02755905511811,
+      "hft": 1.8700787401574803,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 31721
+     },
+     {
+      "uid": "u-mw6dywel-1osud",
+      "t": "hl_vw1ags_600",
+      "x": 9.558,
+      "y": 15.301,
+      "rot": 0,
+      "wft": 1.968503937007874,
+      "dft": 0.6332020997375328,
+      "hft": 1.968503937007874,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 16672
+     },
+     {
+      "uid": "u-mw6dywo6-ig0i9",
+      "t": "hl_sr2fd1td_900",
+      "x": 40.826,
+      "y": 13.694,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.0662729658792651,
+      "hft": 3.4448818897637796,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "sides": 2,
+      "price": 46690
+     },
+     {
+      "uid": "u-mw6dywq3-t7ku2",
+      "t": "hl_tvc_round_2700",
+      "x": 48.434,
+      "y": 24.365,
+      "rot": 90,
+      "wft": 6.8897637795275575,
+      "dft": 1.4107611548556431,
+      "hft": 1.3779527559055118,
+      "finish": "ks:ts_tv_artemis:base",
+      "grade": "standard",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "sides": 2,
+      "price": 79848
+     },
+     {
+      "uid": "u-mw6dywrb-689po",
+      "t": "hl_swptv46_50_59_1800",
+      "x": 49.097,
+      "y": 24.365,
+      "rot": 90,
+      "wft": 5.905511811023622,
+      "dft": 0.08530183727034121,
+      "hft": 3.937007874015748,
+      "finish": "ks:ts_tv_artemis:base",
+      "grade": "standard",
+      "brands": {},
+      "price": 21365
+     },
+     {
+      "uid": "u-mw6dywx5-6aryu",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 28.015,
+      "y": 13.198,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "sides": 2,
+      "price": 111429
+     },
+     {
+      "uid": "u-mw6dyx8s-z79sk",
+      "t": "hl_hlj_st1dr_500",
+      "x": 3.112,
+      "y": 26,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyx98-kpy9l",
+      "t": "hl_hlj_st1dr_500",
+      "x": 3.112,
+      "y": 33,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyx9o-svh7c",
+      "t": "hl_hlj_st1dr_500",
+      "x": 14.228,
+      "y": 27.5,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyxa4-p99rf",
+      "t": "hl_hlj_st1dr_500",
+      "x": 14.228,
+      "y": 34.5,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyxay-pyo7k",
+      "t": "hl_hlj_st1dr_500",
+      "x": 26.31,
+      "y": 35.5,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dyxz5-gmcs4",
+      "t": "hlm_apl_hob_glen_bh1095sqdbtr",
+      "x": 35.89,
+      "y": 3.323,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.8,
+      "hft": 0.1,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 32197
+     },
+     {
+      "uid": "u-mw6dyxzi-jg7x4",
+      "t": "hlm_apl_chm_glen_6071tsbl90",
+      "x": 35.89,
+      "y": 3.123,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.4,
+      "hft": 1.5,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 17498
+     },
+     {
+      "uid": "u-mw6dyxzv-d6x2l",
+      "t": "hlm_hls_app_0188_000056_000",
+      "x": 39.262,
+      "y": 7.509,
+      "rot": 90,
+      "wft": 2.6673228346456694,
+      "dft": 1.6666666666666667,
+      "hft": 0.1,
+      "finish": "walnut",
+      "grade": "standard",
+      "brands": {},
+      "price": 12557
+     },
+     {
+      "uid": "u-mw6dyy1q-rgn1d",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 37.863,
+      "y": 26.521,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 96900
+     },
+     {
+      "uid": "u-mw6dyy29-0kl2z",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 37.863,
+      "y": 29.474,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 110544
+     },
+     {
+      "uid": "u-mw6dyyf4-jbe9o",
+      "t": "hl_hwf_50",
+      "x": 7.702,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "sides": 1,
+      "price": 19226
+     },
+     {
+      "uid": "u-mw6dyyfq-yclrs",
+      "t": "hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 4.556,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 3.2808398950131235,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 17660
+     },
+     {
+      "uid": "u-mw6dyyfv-dsp4l",
+      "t": "hl_lf_s_1s_525_t-d603-t2100",
+      "x": 6.852,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 1.3123359580052494,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 10243
+     },
+     {
+      "uid": "u-mw6dyygc-9u3dj",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 2.669,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.49187361195235096,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6049
+     },
+     {
+      "uid": "u-mw6dyygm-6acq7",
+      "t": "hl_lsp_right_665@hl_lf_s_1s_525_t-d603-t2100",
+      "x": 7.702,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.38713910761154857,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6049
+     },
+     {
+      "uid": "u-mw6dyygr-3apoe",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 5.212,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 4.593175853018374,
+      "dft": 1.8963254593175853,
+      "hft": 0.30577427821522285,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 3920
+     },
+     {
+      "uid": "u-mw6dyyi7-2mfj7",
+      "t": "hl_hwf_50",
+      "x": 24.442,
+      "y": 33.065,
+      "rot": 90,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "sides": 1,
+      "price": 19226
+     },
+     {
+      "uid": "u-mw6dyyiu-m90o1",
+      "t": "hl_lf_s_2s_1000",
+      "x": 24.401,
+      "y": 26.802,
+      "rot": 90,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 15289
+     },
+     {
+      "uid": "u-mw6dyyj0-ysm15",
+      "t": "hl_lf_s_2s_1000",
+      "x": 24.401,
+      "y": 29.837,
+      "rot": 90,
+      "wft": 3.1167979002624673,
+      "dft": 1.9783464566929134,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 16139
+     },
+     {
+      "uid": "u-mw6dyyj6-iyo4b",
+      "t": "hl_lf_s_1s_525_t-d603-t2100-h600",
+      "x": 24.401,
+      "y": 32.133,
+      "rot": 90,
+      "wft": 1.4763779527559056,
+      "dft": 1.9783464566929134,
+      "hft": 1.9685039370078738,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 11150
+     },
+     {
+      "uid": "u-mw6dyyjn-4e34i",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000",
+      "x": 24.442,
+      "y": 25.089,
+      "rot": 90,
+      "wft": 0.47309711286089084,
+      "dft": 1.8963254593175853,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6049
+     },
+     {
+      "uid": "u-mw6dyyjx-znqt7",
+      "t": "hl_lsp_right_665@hl_lf_s_1s_525_t-d603-t2100-h600",
+      "x": 24.442,
+      "y": 33.065,
+      "rot": 90,
+      "wft": 0.38713910761154857,
+      "dft": 1.8963254593175853,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6049
+     },
+     {
+      "uid": "u-mw6dyyk2-mop04",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000",
+      "x": 24.442,
+      "y": 29.098,
+      "rot": 90,
+      "wft": 7.545931758530184,
+      "dft": 1.8963254593175853,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6440
+     },
+     {
+      "uid": "u-mw6dyyla-856hu",
+      "t": "hl_hwf_50",
+      "x": 30.463,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "standard",
+      "brands": {},
+      "sides": 1,
+      "price": 19226
+     },
+     {
+      "uid": "u-mw6dyylx-ba75e",
+      "t": "hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 27.645,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 15894
+     },
+     {
+      "uid": "u-mw6dyym3-e8b94",
+      "t": "hl_lf_s_1s_525_t-d603-t2100",
+      "x": 29.695,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 1.1482939632545932,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 8962
+     },
+     {
+      "uid": "u-mw6dyyml-ff6nl",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 25.895,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.5469366040783356,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6049
+     },
+     {
+      "uid": "u-mw6dyymv-rmpql",
+      "t": "hl_lsp_right_665@hl_lf_s_1s_525_t-d603-t2100",
+      "x": 30.463,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.38713910761154857,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 6049
+     },
+     {
+      "uid": "u-mw6dyyn0-jvova",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 28.219,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 4.1010498687664,
+      "dft": 1.8963254593175853,
+      "hft": 0.30577427821522285,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "standard",
+      "brands": {},
+      "price": 3500
+     }
+    ],
+    "skus": [
+     {
+      "id": "w_sofa3",
+      "x": 40.796,
+      "y": 24.365,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 44900
+     },
+     {
+      "id": "hlf_tv_43",
+      "x": 49,
+      "y": 24.5,
+      "rot": 90,
+      "mount": 2.5262467191601052,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 27500
+     },
+     {
+      "id": "hlf_side_table",
+      "x": 41,
+      "y": 29,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 12740
+     },
+     {
+      "id": "w_dining",
+      "x": 33.231,
+      "y": 18.262,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 38900
+     },
+     {
+      "id": "hlf_hl_bed_alora_q",
+      "x": 5.96,
+      "y": 29.5,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 49886
+     },
+     {
+      "id": "plantTall",
+      "x": 12.09,
+      "y": 25.949,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 9125
+     },
+     {
+      "id": "hlf_hl_bed_aurora_q",
+      "x": 17.076,
+      "y": 31,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 49790
+     },
+     {
+      "id": "hlf_hl_bed_liora_q",
+      "x": 29.158,
+      "y": 32,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 49790
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 7.866,
+      "y": 28.941,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 2.753,
+      "y": 26.045,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 2.753,
+      "y": 32.955,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 12.954,
+      "y": 30.995,
+      "rot": 90,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 19.465,
+      "y": 30.993,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 13.869,
+      "y": 27.545,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 13.869,
+      "y": 34.455,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 19.538,
+      "y": 36.779,
+      "rot": 180,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 31.239,
+      "y": 30.993,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 25.951,
+      "y": 28.545,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 25.951,
+      "y": 35.455,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 36.502,
+      "y": 31.101,
+      "rot": 90,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 44.716,
+      "y": 24.365,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 47.541,
+      "y": 16.525,
+      "rot": 0,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     }
+    ],
+    "rugs": [],
+    "priced": {
+     "release": 60,
+     "releaseAt": "2026-11-07T06:05:59.118Z",
+     "at": "2026-11-07T18:05:04",
+     "services": []
+    }
+   },
+   "notes": [
+    "Kitchen: SB2S-V1 can't be made 830 mm high: the counter steps over it.",
+    "Kitchen: U-shaped, 4.5 m of base units, built out from the corner units (top-left; top-right, blind).",
+    "Kitchen: the base units run end to end, with no gaps and no filler panels.",
+    "Kitchen: each loft is made to the wall or tall unit under it, so the loft joints and shutters line up with the units below.",
+    "Kitchen: no run end left for a fridge bay: plan the fridge in the dining or utility.",
+    "Bedroom 1: wardrobes made to the wall, HW-2S at 1100 mm + HW-1S at 550 mm (3 doors of about 550 mm), a loft on each.",
+    "Bedroom 1: 50 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (HWF).",
+    "Bedroom 2: wardrobes made to the wall, HW-2S at 950 mm + HW-2S at 950 mm + HW-1S at 450 mm (5 doors of about 470 mm), a loft on each.",
+    "Bedroom 2: 94 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (HWF).",
+    "Bedroom 3: wardrobes made to the wall, HW-2S at 1000 mm + HW-1S at 500 mm (3 doors of about 500 mm), a loft on each.",
+    "Bedroom 3: 67 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (HWF).",
+    "Bathroom 2: the vanity in front of the door, on the wall it faces.",
+    "Bathroom 1: the vanity in front of the door, on the wall it faces.",
+    "Lofts: 11 loft side panels close the open ends of the loft runs, up to the ceiling (Loft CID).",
+    "Lofts: 1 loft base under the lofts with no unit below (Loft CID).",
+    "Lofts: 10 loft top fillers close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Foyer: a shoe rack beside the main door, clear of its swing.",
+    "Open living space: Living, Dining, Kitchen as one space; the dining by the kitchen and off the walkways, the sitting where a wall takes the TV, the walkways from the main door kept first.",
+    "Sitting area: the TV on TVC-ROUND-2700, made 2100 mm to the TV wall, wall-hung (the stretch is short for a floor console), SWPTV46-50-59 behind the TV.",
+    "Sitting area 171 sq ft (M): 3-seater sofa facing the TV wall, its back to the dining and a side table, a TV unit across from it with a 43-inch TV (6.7 ft away).",
+    "Crockery unit on a dining wall, 2.5 ft clear of the chairs.",
+    "Dining: 6-seater.",
+    "Bedroom 3: one bedside left out: no place beside the bed clear of the door and the wardrobe.",
+    "Bedroom 3: the study table pencile drawer left out: no place in the room keeps 2 ft of floor round the bed.",
+    "Bedroom 1: the bed sits 0.5 ft off where it was laid, to keep the door and the wardrobe clear and the floor round the bed.",
+    "Walkways: 3 ft clear from the main door to every room, the balcony and the hob.",
+    "Kitchen appliances from the catalogue: Glen 90 cm 5 burner built-in glass hob, forged brass double ring and triple ring burners (1095 SQDBTR), Glen 90 cm curved glass chimney, touch sensor, baffle filters, 1250 m3/h, black (6071 TS BL 90), Ruhe Handmade Single Bowl SS 304 Sink 32in x 20in x 10in (13-0103-07) (the oven, microwave and OTG as suggestions, as the fridge).",
+    "Wardrobe internals: 11 bays in 7 wardrobes (hanging, shelves), priced inside each wardrobe's price.",
+    "Living: the nook in its wall takes a crockery tall 2 glass shutter 2 shutter made to it.",
+    "Kitchen: a kitchen unit (BLC2S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (B1SPO) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (H3DR) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (BBC1S-LEFT-450W-S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (SB2S-V1) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (WBC-LEFT) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (WLC2S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (W1S) taken out: kitchen units stand in a kitchen.",
+    "AC, fans and wall lights from the HomeLane Store (Bedroom 1: a 1400 mm fan, wall lights either side of the bed, an AC on wall R; Bedroom 2: a 1400 mm fan, wall lights either side of the bed, an AC on wall B, over the window; Bedroom 3: a 1400 mm fan, wall lights either side of the bed, an AC on wall R; Living: a 1400 mm fan, an AC on wall T); all suggestions, each with its wiring point.",
+    "Bedroom 1: a loft made to each wardrobe (2).",
+    "Lofts: 2 loft side panels close the open ends of the loft runs, up to the ceiling (Loft CID).",
+    "Lofts: 1 loft top filler close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Bedroom 2: a loft made to each wardrobe (3).",
+    "Bedroom 3: a loft made to each wardrobe (2).",
+    "Kitchen: took out 6 lofts with nothing under them and 11 loft panels with no loft (a loft stands on a wardrobe or a tall unit).",
+    "Design check fixed 1: Kitchen: take it out."
+   ]
+  },
+  {
+   "key": "baseline",
+   "label": "No brief yet: the baseline",
+   "from": "baseline",
+   "briefSig": "e0f53bf8",
+   "planSig": "e02d30cb",
+   "budget": 1600000,
+   "units": 50,
+   "payable": 1439973,
+   "design": {
+    "modules": [
+     {
+      "uid": "u-mw6dyzdq-2nqzs",
+      "t": "hlCounter",
+      "x": 34.367,
+      "y": 3.408,
+      "rot": 0,
+      "wft": 7.452726832222894,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 5217
+     },
+     {
+      "uid": "u-mw6dyzea-ug8ql",
+      "t": "hlCounter",
+      "x": 31.625,
+      "y": 5.462,
+      "rot": 270,
+      "wft": 2.1405208964264086,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 1498
+     },
+     {
+      "uid": "u-mw6dyzeu-idpen",
+      "t": "hlCounter",
+      "x": 39.077,
+      "y": 4.31,
+      "rot": 90,
+      "wft": 3.772965879265092,
+      "dft": 1.968503937007874,
+      "hft": 0.06561679790026247,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 2641
+     },
+     {
+      "uid": "u-mw6dyzhv-fukxx",
+      "t": "hl_hw_2s_1000_2",
+      "x": 4.556,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 3.2808398950131235,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 523
+       },
+       {
+        "role": "shelves",
+        "w": 523
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         500,
+         100
+        ],
+        [
+         500,
+         100
+        ]
+       ],
+       "sqft": 1.08,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 441
+      },
+      "price": 119461
+     },
+     {
+      "uid": "u-mw6dyzii-hjh5c",
+      "t": "hl_hw_1s_500",
+      "x": 6.852,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 1.3123359580052494,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 514
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         400,
+         100
+        ]
+       ],
+       "sqft": 0.43,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 176
+      },
+      "price": 58466
+     },
+     {
+      "uid": "u-mw6dyziy-uusbt",
+      "t": "hl_hwf_50",
+      "x": 2.669,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.49187361195235096,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "price": 2900
+     },
+     {
+      "uid": "u-mw6dyzk1-ke8aj",
+      "t": "hl_hw_2s_1000_2",
+      "x": 24.401,
+      "y": 26.802,
+      "rot": 90,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 448
+       },
+       {
+        "role": "shelves",
+        "w": 448
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         450,
+         100
+        ],
+        [
+         450,
+         100
+        ]
+       ],
+       "sqft": 0.97,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 397
+      },
+      "price": 111308
+     },
+     {
+      "uid": "u-mw6dyzkk-kcduh",
+      "t": "hl_hw_2s_1000_2",
+      "x": 24.401,
+      "y": 29.837,
+      "rot": 90,
+      "wft": 3.116797900262467,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 448
+       },
+       {
+        "role": "shelves",
+        "w": 448
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         475,
+         100
+        ],
+        [
+         475,
+         100
+        ]
+       ],
+       "sqft": 1.02,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 419
+      },
+      "price": 115799
+     },
+     {
+      "uid": "u-mw6dyzl3-yr8g9",
+      "t": "hl_hw_1s_500",
+      "x": 24.401,
+      "y": 32.133,
+      "rot": 90,
+      "wft": 1.4763779527559053,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 414
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         450,
+         100
+        ]
+       ],
+       "sqft": 0.48,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 198
+      },
+      "price": 61798
+     },
+     {
+      "uid": "u-mw6dyzlk-5k1mm",
+      "t": "hl_hwf_50",
+      "x": 24.442,
+      "y": 25.089,
+      "rot": 90,
+      "wft": 0.47309711286089084,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "price": 2900
+     },
+     {
+      "uid": "u-mw6dyzmo-7006n",
+      "t": "hl_hw_2s_1000_2",
+      "x": 27.645,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 473
+       },
+       {
+        "role": "shelves",
+        "w": 473
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 2,
+       "panes": [
+        [
+         450,
+         100
+        ],
+        [
+         450,
+         100
+        ]
+       ],
+       "sqft": 0.97,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 397
+      },
+      "price": 111308
+     },
+     {
+      "uid": "u-mw6dyzn9-zbskp",
+      "t": "hl_hw_1s_500",
+      "x": 29.695,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 1.1482939632545932,
+      "dft": 1.9783464566929134,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "internals": [
+       {
+        "role": "hanging",
+        "w": 464
+       }
+      ],
+      "inserts": {
+       "name": "Mirror",
+       "code": "mirror-plain-mirror",
+       "mirror": true,
+       "n": 1,
+       "panes": [
+        [
+         350,
+         100
+        ]
+       ],
+       "sqft": 0.38,
+       "m": 0,
+       "framed": false,
+       "per_sqft": 410,
+       "frame_per_m": 1050,
+       "price": 154
+      },
+      "price": 55134
+     },
+     {
+      "uid": "u-mw6dyznr-vwizm",
+      "t": "hl_hwf_50",
+      "x": 25.895,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.5469366040783356,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "price": 2900
+     },
+     {
+      "uid": "u-mw6dyznz-w9d2g",
+      "t": "hl_vssb2s_v1_800",
+      "x": 23.887,
+      "y": 15.998,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.02755905511811,
+      "hft": 1.8700787401574803,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 36320
+     },
+     {
+      "uid": "u-mw6dyzo9-21cpx",
+      "t": "hl_vw1ags_600",
+      "x": 23.887,
+      "y": 15.301,
+      "rot": 0,
+      "wft": 1.968503937007874,
+      "dft": 0.6332020997375328,
+      "hft": 1.968503937007874,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 18700
+     },
+     {
+      "uid": "u-mw6dyzoj-xb8tj",
+      "t": "hl_vssb2s_v1_800",
+      "x": 9.558,
+      "y": 15.998,
+      "rot": 0,
+      "wft": 2.6246719160104988,
+      "dft": 2.02755905511811,
+      "hft": 1.8700787401574803,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 36320
+     },
+     {
+      "uid": "u-mw6dyzou-ippfe",
+      "t": "hl_vw1ags_600",
+      "x": 9.558,
+      "y": 15.301,
+      "rot": 0,
+      "wft": 1.968503937007874,
+      "dft": 0.6332020997375328,
+      "hft": 1.968503937007874,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 18700
+     },
+     {
+      "uid": "u-mw6dyzvy-5mlv1",
+      "t": "hl_sr2fd1td_900",
+      "x": 40.826,
+      "y": 13.694,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.0662729658792651,
+      "hft": 3.4448818897637796,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "sides": 2,
+      "price": 53030
+     },
+     {
+      "uid": "u-mw6dyzxq-jn6br",
+      "t": "hl_tvc_round_2700",
+      "x": 48.434,
+      "y": 24.365,
+      "rot": 90,
+      "wft": 6.8897637795275575,
+      "dft": 1.4107611548556431,
+      "hft": 1.3779527559055118,
+      "finish": "ks:ts_tv_artemis:base",
+      "grade": "premium",
+      "brands": {},
+      "made": {
+       "w": true
+      },
+      "sides": 2,
+      "price": 96032
+     },
+     {
+      "uid": "u-mw6dyzz6-bg7ur",
+      "t": "hl_swptv46_50_59_1800",
+      "x": 49.097,
+      "y": 24.365,
+      "rot": 90,
+      "wft": 5.905511811023622,
+      "dft": 0.08530183727034121,
+      "hft": 3.937007874015748,
+      "finish": "ks:ts_tv_artemis:base",
+      "grade": "premium",
+      "brands": {},
+      "price": 28800
+     },
+     {
+      "uid": "u-mw6dz03k-oglas",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 28.015,
+      "y": 13.198,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "sides": 2,
+      "price": 124188
+     },
+     {
+      "uid": "u-mw6dz0gt-v11fe",
+      "t": "hl_hlj_st1dr_500",
+      "x": 3.112,
+      "y": 26,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dz0h7-xpnak",
+      "t": "hl_hlj_st1dr_500",
+      "x": 3.112,
+      "y": 33,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dz0hj-aa1q9",
+      "t": "hl_hlj_st1dr_500",
+      "x": 14.228,
+      "y": 27.5,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dz0hx-13t2g",
+      "t": "hl_hlj_st1dr_500",
+      "x": 14.228,
+      "y": 34.5,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dz0ip-9qc7s",
+      "t": "hl_hlj_st1dr_500",
+      "x": 26.31,
+      "y": 36.25,
+      "rot": 270,
+      "wft": 1.6404199475065617,
+      "dft": 1.223753280839895,
+      "hft": 1.9028871391076114,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 24920
+     },
+     {
+      "uid": "u-mw6dz15t-cz2uf",
+      "t": "hlm_apl_hob_kaff_hbr783b",
+      "x": 36.546,
+      "y": 3.323,
+      "rot": 0,
+      "wft": 2.559055118110236,
+      "dft": 1.8,
+      "hft": 0.1,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 22990
+     },
+     {
+      "uid": "u-mw6dz163-zz331",
+      "t": "hlm_apl_chm_glen_6071tsbl90",
+      "x": 36.546,
+      "y": 3.123,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.4,
+      "hft": 1.5,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 17498
+     },
+     {
+      "uid": "u-mw6dz16e-o33aw",
+      "t": "hlm_hls_app_0188_000056_000",
+      "x": 31.44,
+      "y": 5.548,
+      "rot": 270,
+      "wft": 2.6673228346456694,
+      "dft": 1.6666666666666667,
+      "hft": 0.1,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 12557
+     },
+     {
+      "uid": "u-mw6dz181-dhzjx",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 37.863,
+      "y": 26.521,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "price": 96900
+     },
+     {
+      "uid": "u-mw6dz18i-9ei4y",
+      "t": "hl_c_t2gs2s_s_900",
+      "x": 37.863,
+      "y": 29.474,
+      "rot": 270,
+      "wft": 2.952755905511811,
+      "dft": 1.5518372703412073,
+      "hft": 6.889763779527559,
+      "finish": "walnut",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 110544
+     },
+     {
+      "uid": "u-mw6dz1kr-a091u",
+      "t": "hl_hwf_50",
+      "x": 7.702,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 19226
+     },
+     {
+      "uid": "u-mw6dz1lb-msx3s",
+      "t": "hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 4.556,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 3.2808398950131235,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 21103
+     },
+     {
+      "uid": "u-mw6dz1lh-6qf8l",
+      "t": "hl_lf_s_1s_525_t-d603-t2100",
+      "x": 6.852,
+      "y": 21.736,
+      "rot": 0,
+      "wft": 1.3123359580052494,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 12109
+     },
+     {
+      "uid": "u-mw6dz1lw-2z4dw",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 2.669,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.49187361195235096,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dz1m6-dyyjr",
+      "t": "hl_lsp_right_665@hl_lf_s_1s_525_t-d603-t2100",
+      "x": 7.702,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 0.38713910761154857,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dz1mb-7hfnq",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 5.212,
+      "y": 21.695,
+      "rot": 0,
+      "wft": 4.593175853018374,
+      "dft": 1.8963254593175853,
+      "hft": 0.30577427821522285,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 3920
+     },
+     {
+      "uid": "u-mw6dz1nn-8hqxy",
+      "t": "hl_hwf_50",
+      "x": 24.442,
+      "y": 33.065,
+      "rot": 90,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 19226
+     },
+     {
+      "uid": "u-mw6dz1o9-g1ss1",
+      "t": "hl_lf_s_2s_1000",
+      "x": 24.401,
+      "y": 26.802,
+      "rot": 90,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 18270
+     },
+     {
+      "uid": "u-mw6dz1oe-6at8t",
+      "t": "hl_lf_s_2s_1000",
+      "x": 24.401,
+      "y": 29.837,
+      "rot": 90,
+      "wft": 3.1167979002624673,
+      "dft": 1.9783464566929134,
+      "hft": 1.968503937007874,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 19285
+     },
+     {
+      "uid": "u-mw6dz1oj-bwjyk",
+      "t": "hl_lf_s_1s_525_t-d603-t2100-h600",
+      "x": 24.401,
+      "y": 32.133,
+      "rot": 90,
+      "wft": 1.4763779527559056,
+      "dft": 1.9783464566929134,
+      "hft": 1.9685039370078738,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 13181
+     },
+     {
+      "uid": "u-mw6dz1p0-v2r7v",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000",
+      "x": 24.442,
+      "y": 25.089,
+      "rot": 90,
+      "wft": 0.47309711286089084,
+      "dft": 1.8963254593175853,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dz1p9-r7rms",
+      "t": "hl_lsp_right_665@hl_lf_s_1s_525_t-d603-t2100-h600",
+      "x": 24.442,
+      "y": 33.065,
+      "rot": 90,
+      "wft": 0.38713910761154857,
+      "dft": 1.8963254593175853,
+      "hft": 2.1102362204724407,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dz1pe-ijr5y",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000",
+      "x": 24.442,
+      "y": 29.098,
+      "rot": 90,
+      "wft": 7.545931758530184,
+      "dft": 1.8963254593175853,
+      "hft": 0.469816272965879,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 6440
+     },
+     {
+      "uid": "u-mw6dz1qk-rd7lr",
+      "t": "hl_hwf_50",
+      "x": 30.463,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.3871391076115485,
+      "dft": 1.8963254593175853,
+      "hft": 6.889763779527559,
+      "finish": "ks:ws_w_green_meadow:shutter",
+      "grade": "premium",
+      "brands": {},
+      "sides": 1,
+      "price": 19226
+     },
+     {
+      "uid": "u-mw6dz1r6-68yvh",
+      "t": "hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 27.645,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 2.952755905511811,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 18993
+     },
+     {
+      "uid": "u-mw6dz1rb-90xih",
+      "t": "hl_lf_s_1s_525_t-d603-t2100",
+      "x": 29.695,
+      "y": 25.842,
+      "rot": 0,
+      "wft": 1.1482939632545932,
+      "dft": 1.9783464566929134,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 10595
+     },
+     {
+      "uid": "u-mw6dz1rr-a2qo1",
+      "t": "hl_lsp_left_665@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 25.895,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.5469366040783356,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dz1s1-dxks4",
+      "t": "hl_lsp_right_665@hl_lf_s_1s_525_t-d603-t2100",
+      "x": 30.463,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 0.38713910761154857,
+      "dft": 1.8963254593175853,
+      "hft": 2.1325459317585302,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 7800
+     },
+     {
+      "uid": "u-mw6dz1s6-4xus5",
+      "t": "hl_ltf_1000@hl_lf_s_2s_1000-d603-t2100-h650",
+      "x": 28.219,
+      "y": 25.801,
+      "rot": 0,
+      "wft": 4.1010498687664,
+      "dft": 1.8963254593175853,
+      "hft": 0.30577427821522285,
+      "finish": "ks:ws_w_green_meadow:loft",
+      "grade": "premium",
+      "brands": {},
+      "price": 3500
+     }
+    ],
+    "skus": [
+     {
+      "id": "hla_apl_frg_2d_396",
+      "x": 38.745,
+      "y": 7.921,
+      "rot": 90,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": true,
+      "price": 56884
+     },
+     {
+      "id": "w_sofa3",
+      "x": 40.796,
+      "y": 24.365,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 44900
+     },
+     {
+      "id": "hlf_tv_43",
+      "x": 49,
+      "y": 24.5,
+      "rot": 90,
+      "mount": 2.5262467191601052,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 27500
+     },
+     {
+      "id": "hlf_side_table",
+      "x": 41,
+      "y": 29,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 12740
+     },
+     {
+      "id": "w_dining",
+      "x": 33.231,
+      "y": 18.262,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 38900
+     },
+     {
+      "id": "hlf_hl_bed_ardenwood_q",
+      "x": 6,
+      "y": 29.5,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 64730
+     },
+     {
+      "id": "plantTall",
+      "x": 12.09,
+      "y": 25.949,
+      "rot": 0,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 9125
+     },
+     {
+      "id": "hlf_hl_bed_apex_q",
+      "x": 17.061,
+      "y": 31,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 67895
+     },
+     {
+      "id": "hlf_hl_bed_oaklyn_q",
+      "x": 29.198,
+      "y": 32.25,
+      "rot": 270,
+      "mount": 0,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 68459
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 7.866,
+      "y": 28.941,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 2.753,
+      "y": 26.09,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 2.753,
+      "y": 32.91,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 12.954,
+      "y": 30.995,
+      "rot": 90,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 19.465,
+      "y": 30.993,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 13.869,
+      "y": 27.525,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 13.869,
+      "y": 34.475,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 19.538,
+      "y": 36.779,
+      "rot": 180,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 31.239,
+      "y": 30.993,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 25.951,
+      "y": 28.61,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_lgt_wall_wipro_bw02001",
+      "x": 25.951,
+      "y": 35.89,
+      "rot": 270,
+      "mount": 5.183727034120735,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 1293
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 36.502,
+      "y": 31.101,
+      "rot": 90,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     },
+     {
+      "id": "hlx_apl_fan_kuhl_119027t",
+      "x": 44.716,
+      "y": 24.365,
+      "rot": 0,
+      "mount": 7.687664041994751,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 17199
+     },
+     {
+      "id": "hlx_apl_ac_samsung_ar50h19d1xh",
+      "x": 47.541,
+      "y": 16.525,
+      "rot": 0,
+      "mount": 7.519028871391075,
+      "prop": false,
+      "accepted": false,
+      "fridgeBay": false,
+      "price": 40986
+     }
+    ],
+    "rugs": [],
+    "priced": {
+     "release": 60,
+     "releaseAt": "2026-11-07T06:05:59.118Z",
+     "at": "2026-11-07T18:05:09",
+     "services": []
+    }
+   },
+   "notes": [
+    "Kitchen: U-shaped, 4 m of base units, built out from the corner units (top-left, blind; top-right, blind), the sink under the window, the fridge (Samsung 396 L double door refrigerator) in a 751 mm bay.",
+    "Kitchen: the base units run end to end; 1 filler panel (GBF, 52 mm) close the run ends against a wall, a corner unit or a tall unit.",
+    "Kitchen: each loft is made to the wall or tall unit under it, so the loft joints and shutters line up with the units below.",
+    "Bedroom 1: wardrobes made to the wall, HW-2S at 1100 mm + HW-1S at 550 mm (3 doors of about 550 mm), a loft on each.",
+    "Bedroom 1: 50 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (HWF).",
+    "Bedroom 2: wardrobes made to the wall, HW-2S at 950 mm + HW-2S at 950 mm + HW-1S at 450 mm (5 doors of about 470 mm), a loft on each.",
+    "Bedroom 2: 94 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (HWF).",
+    "Bedroom 3: wardrobes made to the wall, HW-2S at 1000 mm + HW-1S at 500 mm (3 doors of about 500 mm), a loft on each.",
+    "Bedroom 3: 67 mm of filler where the wardrobes meet the wall (Hinged Wardrobe CID: a filler is mandatory, at least 50 mm) (HWF).",
+    "Bathroom 2: the vanity in front of the door, on the wall it faces.",
+    "Bathroom 1: the vanity in front of the door, on the wall it faces.",
+    "Lofts: 10 loft side panels close the open ends of the loft runs, up to the ceiling (Loft CID).",
+    "Lofts: 1 loft base under the lofts with no unit below (Loft CID).",
+    "Lofts: 8 loft top fillers close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Foyer: a shoe rack beside the main door, clear of its swing.",
+    "Open living space: Living, Dining, Kitchen as one space; the dining by the kitchen and off the walkways, the sitting where a wall takes the TV, the walkways from the main door kept first.",
+    "Sitting area: the TV on TVC-ROUND-2700, made 2100 mm to the TV wall, wall-hung (the stretch is short for a floor console), SWPTV46-50-59 behind the TV.",
+    "Sitting area 171 sq ft (M): 3-seater sofa facing the TV wall, its back to the dining and a side table, a TV unit across from it with a 43-inch TV (6.7 ft away).",
+    "Crockery unit on a dining wall, 2.5 ft clear of the chairs.",
+    "Dining: 6-seater.",
+    "Bedroom 3: one bedside left out: no place beside the bed clear of the door and the wardrobe.",
+    "Bedroom 3: the bed sits 0.25 ft off where it was laid, to keep the door and the wardrobe clear and the floor round the bed.",
+    "Bedroom 3: the study table pencile drawer left out: no place in the room keeps 2 ft of floor round the bed.",
+    "Bedroom 1: the bed sits 0.5 ft off where it was laid, to keep the door and the wardrobe clear and the floor round the bed.",
+    "Walkways: 3 ft clear from the main door to every room, the balcony and the hob.",
+    "Kitchen appliances from the catalogue: KAFF 78 cm 3 burner built-in hob, brass burners, 8 mm black glass (HBR 783 B), Glen 90 cm curved glass chimney, touch sensor, baffle filters, 1250 m3/h, black (6071 TS BL 90), Ruhe Handmade Single Bowl SS 304 Sink 32in x 20in x 10in (13-0103-07) (the oven, microwave and OTG as suggestions, as the fridge).",
+    "Wardrobe internals: 11 bays in 7 wardrobes (hanging, shelves), priced inside each wardrobe's price.",
+    "Living: the nook in its wall takes a crockery tall 2 glass shutter 2 shutter made to it.",
+    "Kitchen: a kitchen unit (GOLA-BBC1S-LEFT-450W-S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-B1SPO) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-H3DR-V1) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-SB1S-V1) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GBF) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-T1SPOJC) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-W1S) taken out: kitchen units stand in a kitchen.",
+    "Kitchen: a kitchen unit (GOLA-WAQ1S) taken out: kitchen units stand in a kitchen.",
+    "AC, fans and wall lights from the HomeLane Store (Bedroom 1: a 1400 mm fan, wall lights either side of the bed, an AC on wall R; Bedroom 2: a 1400 mm fan, wall lights either side of the bed, an AC on wall B, over the window; Bedroom 3: a 1400 mm fan, wall lights either side of the bed, an AC on wall R; Living: a 1400 mm fan, an AC on wall T); all suggestions, each with its wiring point.",
+    "Bedroom 1: a loft made to each wardrobe (2).",
+    "Lofts: 2 loft side panels close the open ends of the loft runs, up to the ceiling (Loft CID).",
+    "Lofts: 1 loft top filler close the space from the shutters to the ceiling (Loft CID: filler space).",
+    "Bedroom 2: a loft made to each wardrobe (3).",
+    "Bedroom 3: a loft made to each wardrobe (2).",
+    "Kitchen: took out 5 lofts with nothing under them and 8 loft panels with no loft (a loft stands on a wardrobe or a tall unit).",
+    "Design check fixed 1: Kitchen: take it out."
+   ]
+  }
+ ]
+}

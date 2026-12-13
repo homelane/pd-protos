@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Societies | SpaceCraft v4 (internal)</title>
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .tag { margin-left: auto; background: #fff4e5; color: #b45309; border: 1px solid #f1dfbd; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+  .soc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+  .soc h2 { margin: 0; font-size: 20px; color: var(--royal); }
+  .soc .sub { color: var(--grey); font-size: 14px; margin: 4px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .lay { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .lay .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .lay .pics img, .lay .pics svg { width: 100%; height: 130px; object-fit: contain; background: var(--warm); border-radius: 8px; display: block; }
+  .lay b { font-size: 16px; }
+  .lay .meta { color: var(--grey); font-size: 13px; line-height: 1.45; }
+  .st { display: inline-block; font-size: 12px; font-weight: 900; border-radius: 999px; padding: 3px 9px; }
+  .st.untraced { background: #f1f3f7; color: #646363; } .st.draft { background: #fff4e5; color: #b45309; } .st.checked { background: #e7f5ee; color: #1a7a4d; } .st.hidden { background: #eee; color: #888; }
+  .nums { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nums i { font-style: normal; background: var(--tint); color: var(--royal); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+  .nums i.warn { background: #fff4e5; color: #b45309; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .acts button, .acts a { border: 1px solid var(--line); background: #fff; color: var(--royal); border-radius: 9px; padding: 6px 10px; font-weight: 700; font-size: 13px; text-decoration: none; }
+  .acts .go { background: var(--royal); border-color: var(--royal); color: #fff; }
+  .note { display: block; color: var(--grey); font-size: 12.5px; font-style: italic; }
+  .add { background: #fff; border: 1px dashed #c9d3e6; border-radius: 18px; padding: 16px 18px; margin-bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .add select, .add input { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; }
+  .busy { opacity: .55; pointer-events: none; }
+  #msg { color: var(--royal); font-weight: 700; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<header class="top"><a href="/admin" class="brand"><img src="/logo.svg" alt=""><b>Societies</b></a><span>SpaceCraft v4 for visitors · what they can open</span><span class="tag">Internal · builders' drawings, this Mac only</span></header>
+<main>
+  <p class="lead">Each society's layouts: Claude makes a first cut from the builder's sheet, you correct it in the plan lab and say "This plan is right", and it goes public on <a href="/">the visitor page</a>. Only checked layouts are public.</p>
+  <div class="add">
+    <b>Add a society</b>
+    <select id="proj" aria-label="Project from the plan corpus"></select>
+    <button class="primary" id="import">Add from the plan corpus</button>
+    <span class="muted">or by hand:</span>
+    <input id="hname" placeholder="Society name" aria-label="Society name"><input id="hloc" placeholder="Locality" aria-label="Locality">
+    <button class="ghost" id="addhand">Add</button>
+  </div>
+  <div class="add" id="asks" hidden></div>
+  <div id="msg"></div>
+  <div id="list"></div>
+</main>
+<script src="/admin.js" defer></script>
+</body>
+</html>

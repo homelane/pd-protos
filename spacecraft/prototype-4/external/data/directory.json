@@ -1,0 +1,2462 @@
+{
+ "generated": "2026-11-02",
+ "by": "scripts/directory.mjs",
+ "source": "plan-corpus/prestige/projects.json (crawled 2026-11-01)",
+ "zones": [
+  "north",
+  "east",
+  "south-east",
+  "south",
+  "west",
+  "central"
+ ],
+ "areas": [
+  {
+   "name": "Sarjapur Road",
+   "zone": "south-east"
+  },
+  {
+   "name": "Whitefield",
+   "zone": "east"
+  },
+  {
+   "name": "Marathahalli and ORR",
+   "zone": "east"
+  },
+  {
+   "name": "Old Airport Road",
+   "zone": "east"
+  },
+  {
+   "name": "Old Madras Road",
+   "zone": "east"
+  },
+  {
+   "name": "Hennur and Thanisandra",
+   "zone": "north"
+  },
+  {
+   "name": "Hebbal and Yelahanka",
+   "zone": "north"
+  },
+  {
+   "name": "Devanahalli",
+   "zone": "north"
+  },
+  {
+   "name": "Electronic City",
+   "zone": "south-east"
+  },
+  {
+   "name": "Bannerghatta Road",
+   "zone": "south"
+  },
+  {
+   "name": "Kanakapura Road and JP Nagar",
+   "zone": "south"
+  },
+  {
+   "name": "Central Bengaluru",
+   "zone": "central"
+  },
+  {
+   "name": "West Bengaluru",
+   "zone": "west"
+  }
+ ],
+ "societies": [
+  {
+   "slug": "aspen-greens",
+   "name": "Aspen Greens",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yamare Village",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 149,
+   "acres": 20.3,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 4
+  },
+  {
+   "slug": "aston-park",
+   "name": "Aston Park",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yamare Village",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 701,
+   "acres": 4.3,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 13
+  },
+  {
+   "slug": "avalon-park",
+   "name": "Avalon Park",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yamare Village",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 950,
+   "acres": 6.8,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 9
+  },
+  {
+   "slug": "clover-leaf",
+   "name": "Clover Leaf",
+   "township": "Prestige White Meadows",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [
+    "sky villas"
+   ],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 104,
+   "acres": 28.5,
+   "possession": "2025-11",
+   "status": "Sold Out",
+   "plans": 25
+  },
+  {
+   "slug": "eaton-park",
+   "name": "Eaton Park",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Sarjapur Road",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 366,
+   "acres": 7,
+   "possession": "2030-06",
+   "status": "New Launch",
+   "plans": 24
+  },
+  {
+   "slug": "eden-park",
+   "name": "Eden Park",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yamare Village",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2
+   ],
+   "homes": 2217,
+   "acres": 9.7,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "evergreen-prestige-raintree-park",
+   "name": "Evergreen",
+   "township": "Prestige Raintree Park",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield Main Rd, Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 2000,
+   "acres": 24,
+   "possession": "2030-06",
+   "status": "New Launch",
+   "plans": 38
+  },
+  {
+   "slug": "fernvale",
+   "name": "Fernvale",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "V. Kallahalli",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 387,
+   "acres": 4.38,
+   "possession": "2030-03",
+   "status": "Under Construction",
+   "plans": 14
+  },
+  {
+   "slug": "garden-breeze",
+   "name": "Garden Breeze",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Marathahalli Rd, Ittangur",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 655,
+   "acres": 10,
+   "possession": "2030-11",
+   "status": "New Launch",
+   "plans": 0
+  },
+  {
+   "slug": "meridian-park",
+   "name": "Meridian Park",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yamare Village",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3
+   ],
+   "homes": 2900,
+   "acres": 18.2,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 4
+  },
+  {
+   "slug": "prestige-augusta-golf-village",
+   "name": "Prestige Augusta Golf Village",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Augusta Road, Kothanur",
+   "area": "Hennur and Thanisandra",
+   "zone": "north",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 460,
+   "acres": 104,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 5
+  },
+  {
+   "slug": "prestige-bagamane-temple-bells",
+   "name": "Prestige Bagamane Temple Bells",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "RR Nagar",
+   "area": "West Bengaluru",
+   "zone": "west",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 856,
+   "acres": 13.5,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 17
+  },
+  {
+   "slug": "prestige-botanique",
+   "name": "Prestige Botanique",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "RV Road",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 34,
+   "acres": 0.6,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-boulevard",
+   "name": "Prestige Boulevard",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "ECC Road, Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 144,
+   "acres": 2.54,
+   "possession": "2030-02",
+   "status": "Sold Out",
+   "plans": 16
+  },
+  {
+   "slug": "prestige-brooklyn-heights",
+   "name": "Prestige Brooklyn Heights",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "J. P. Nagar",
+   "area": "Kanakapura Road and JP Nagar",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 94,
+   "acres": 1,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 3
+  },
+  {
+   "slug": "prestige-camden-gardens",
+   "name": "Prestige Camden Gardens",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Thanisandra Main Road",
+   "area": "Hennur and Thanisandra",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 117,
+   "acres": 1.83,
+   "possession": "2027-12",
+   "status": "Sold Out",
+   "plans": 5
+  },
+  {
+   "slug": "prestige-deja-vu",
+   "name": "Prestige Deja Vu",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Promenade Road",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 40,
+   "acres": 0.73,
+   "possession": "2023-12",
+   "status": "Sold Out",
+   "plans": 2
+  },
+  {
+   "slug": "prestige-dew-drops",
+   "name": "Prestige Dew Drops",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yelahanka",
+   "area": "Hebbal and Yelahanka",
+   "zone": "north",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 25,
+   "acres": 5,
+   "possession": "2026-03",
+   "status": "Sold Out",
+   "plans": 5
+  },
+  {
+   "slug": "prestige-dolce-vita",
+   "name": "Prestige Dolce Vita",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "ECC Road, Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 66,
+   "acres": 1.36,
+   "possession": "2024-03",
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "prestige-edwardian",
+   "name": "Prestige Edwardian",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Vasanth Nagar",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 26,
+   "acres": 0.99,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 4
+  },
+  {
+   "slug": "prestige-elm-park",
+   "name": "Prestige Elm Park",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 192,
+   "acres": 3.98,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 13
+  },
+  {
+   "slug": "prestige-elysian",
+   "name": "Prestige Elysian",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Bannerghatta Main Rd",
+   "area": "Bannerghatta Road",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 548,
+   "acres": 6,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 4
+  },
+  {
+   "slug": "prestige-fairfield",
+   "name": "Prestige Fairfield",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "RMV Stage 2",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 158,
+   "acres": 2.8,
+   "possession": "2024-03",
+   "status": "Sold Out",
+   "plans": 20
+  },
+  {
+   "slug": "prestige-falcon-city",
+   "name": "Prestige Falcon City",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Konanakunte",
+   "area": "Kanakapura Road and JP Nagar",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 2520,
+   "acres": 41,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 33
+  },
+  {
+   "slug": "prestige-ferns-residency",
+   "name": "Prestige Ferns Residency",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Harlur Main Road",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 1483,
+   "acres": 25,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 10
+  },
+  {
+   "slug": "hyde",
+   "name": "Prestige Finsbury Park - Hyde",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Gummanahalli",
+   "area": "Hennur and Thanisandra",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2
+   ],
+   "homes": 2092,
+   "acres": 15,
+   "possession": "2023-12",
+   "status": "Completed & Sold Out",
+   "plans": 25
+  },
+  {
+   "slug": "regent",
+   "name": "Prestige Finsbury Park - Regent",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Gummanahalli",
+   "area": "Hennur and Thanisandra",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3
+   ],
+   "homes": 958,
+   "acres": 10,
+   "possession": "2023-12",
+   "status": "Completed & Sold Out",
+   "plans": 17
+  },
+  {
+   "slug": "prestige-fontaine-bleau",
+   "name": "Prestige Fontaine Bleau",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "ECC Road, Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 60,
+   "acres": 1,
+   "possession": "2023-12",
+   "status": "Completed & Sold Out",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-glenbrook",
+   "name": "Prestige Glenbrook",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 285,
+   "acres": 4.5,
+   "possession": "2027-06",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-glenwood",
+   "name": "Prestige Glenwood",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Budigere",
+   "area": "Old Madras Road",
+   "zone": "east",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 116,
+   "acres": 15,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 6
+  },
+  {
+   "slug": "prestige-golfshire",
+   "name": "Prestige Golfshire",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Nandi Hills Road",
+   "area": "Devanahalli",
+   "zone": "north",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 206,
+   "acres": 275,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "prestige-green-gables",
+   "name": "Prestige Green Gables",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Panathur",
+   "area": "Marathahalli and ORR",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 406,
+   "acres": 5,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-gulmohar",
+   "name": "Prestige Gulmohar",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Horamavu",
+   "area": "Hennur and Thanisandra",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 404,
+   "acres": 3.27,
+   "possession": "2024-03",
+   "status": "Sold Out",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-hermitage",
+   "name": "Prestige Hermitage",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Kensington Road",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 23,
+   "acres": 1,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 1
+  },
+  {
+   "slug": "prestige-jindal-city",
+   "name": "Prestige Jindal City",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Tumkur Main Road",
+   "area": "West Bengaluru",
+   "zone": "west",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 3571,
+   "acres": 32,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 38
+  },
+  {
+   "slug": "prestige-kenilworth",
+   "name": "Prestige Kenilworth",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Vasanth Nagar",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3
+   ],
+   "homes": 42,
+   "acres": 1,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 2
+  },
+  {
+   "slug": "prestige-kew-gardens",
+   "name": "Prestige Kew Gardens",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Old Airport Road",
+   "area": "Old Airport Road",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 970,
+   "acres": 15,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 26
+  },
+  {
+   "slug": "prestige-lake-ridge",
+   "name": "Prestige Lake Ridge",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Uttarahalli",
+   "area": "Kanakapura Road and JP Nagar",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 1119,
+   "acres": 15.94,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 12
+  },
+  {
+   "slug": "prestige-lakeside-habitat-apartments",
+   "name": "Prestige Lakeside Habitat",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield - Sarjapur Road",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 3426,
+   "acres": 102,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 20
+  },
+  {
+   "slug": "prestige-lakeside-habitat-villas",
+   "name": "Prestige Lakeside Habitat",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield - Sarjapur Road",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 271,
+   "acres": 102,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 4
+  },
+  {
+   "slug": "prestige-lavender-fields",
+   "name": "Prestige Lavender Fields",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield - Sarjapur Rd",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 1473,
+   "acres": 18.2,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 40
+  },
+  {
+   "slug": "prestige-leela-residences",
+   "name": "Prestige Leela Residences",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "HAL Old Airport Rd",
+   "area": "Old Airport Road",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 88,
+   "acres": 3,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 17
+  },
+  {
+   "slug": "prestige-misty-waters",
+   "name": "Prestige Misty Waters",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Hebbal",
+   "area": "Hebbal and Yelahanka",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 558,
+   "acres": 6,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 14
+  },
+  {
+   "slug": "prestige-misty-waters-vista-tower",
+   "name": "Prestige Misty Waters Vista Tower",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Hebbal",
+   "area": "Hebbal and Yelahanka",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 119,
+   "acres": 2,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 2
+  },
+  {
+   "slug": "prestige-msr",
+   "name": "Prestige MSR",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Mathikere",
+   "area": "West Bengaluru",
+   "zone": "west",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 46,
+   "acres": 1,
+   "possession": "2024-03",
+   "status": "Sold Out",
+   "plans": 12
+  },
+  {
+   "slug": "prestige-northpoint",
+   "name": "Prestige North Point",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Kammanahalli",
+   "area": "Hennur and Thanisandra",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 184,
+   "acres": 1.43,
+   "possession": "2024-02",
+   "status": "Sold Out",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-park-square",
+   "name": "Prestige Park Square",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Gottigere",
+   "area": "Bannerghatta Road",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 586,
+   "acres": 8,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 7
+  },
+  {
+   "slug": "prestige-parklane",
+   "name": "Prestige Parklane",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Devanahalli",
+   "area": "Devanahalli",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 1788,
+   "acres": 11.76,
+   "possession": "2030-12",
+   "status": "New Launch",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-pine-forest",
+   "name": "Prestige Pine Forest",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 316,
+   "acres": 9,
+   "possession": "2028-12",
+   "status": "Under Construction",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-pinewood",
+   "name": "Prestige Pinewood",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Koramangala",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 256,
+   "acres": 2.56,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 11
+  },
+  {
+   "slug": "prestige-primrose-hills",
+   "name": "Prestige Primrose Hills",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Off Kanakapura Road",
+   "area": "Kanakapura Road and JP Nagar",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 1462,
+   "acres": 15,
+   "possession": "2023-12",
+   "status": "Sold Out",
+   "plans": 26
+  },
+  {
+   "slug": "prestige-raintree-park",
+   "name": "Prestige Raintree Park",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4,
+    5
+   ],
+   "homes": 1520,
+   "acres": 21,
+   "possession": "2028-12",
+   "status": "Under Construction",
+   "plans": 37
+  },
+  {
+   "slug": "prestige-rapperswil",
+   "name": "Prestige Rapperswil",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Varsova Layout",
+   "area": "Varsova Layout",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [],
+   "homes": 6,
+   "acres": 0.2,
+   "possession": null,
+   "status": "Completed & Sold Out",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-royale-gardens",
+   "name": "Prestige Royale Gardens",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yelahanka",
+   "area": "Hebbal and Yelahanka",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 1664,
+   "acres": 22.5,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 10
+  },
+  {
+   "slug": "prestige-sanctuary",
+   "name": "Prestige Sanctuary",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Nandi Hills",
+   "area": "Devanahalli",
+   "zone": "north",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 85,
+   "acres": 23,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 3
+  },
+  {
+   "slug": "prestige-serenity-shores",
+   "name": "Prestige Serenity Shores",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield - Sarjapur Rd",
+   "area": "Sarjapur Road",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 657,
+   "acres": 11.36,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 32
+  },
+  {
+   "slug": "prestige-silver-oak",
+   "name": "Prestige Silver Oak",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 146,
+   "acres": 17,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "prestige-somerville",
+   "name": "Prestige Somerville",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Marathahalli - Whitefield Road",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 306,
+   "acres": 6.5,
+   "possession": "2027-12",
+   "status": "Sold Out",
+   "plans": 5
+  },
+  {
+   "slug": "prestige-song-of-the-south",
+   "name": "Prestige Song Of The South",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Begur Road",
+   "area": "Electronic City",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 1733,
+   "acres": 33,
+   "possession": "2024-02",
+   "status": "Sold Out",
+   "plans": 43
+  },
+  {
+   "slug": "prestige-song-of-the-south-phase-2",
+   "name": "Prestige Song of The South Phase 2",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Begur Road",
+   "area": "Electronic City",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 443,
+   "acres": 33,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 18
+  },
+  {
+   "slug": "prestige-southern-star",
+   "name": "Prestige Southern Star",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Akshayanagar, Bannerghatta Road",
+   "area": "Bannerghatta Road",
+   "zone": "south",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 2130,
+   "acres": 32.5,
+   "possession": "2029-09",
+   "status": "Under Construction",
+   "plans": 67
+  },
+  {
+   "slug": "prestige-spencer-heights",
+   "name": "Prestige Spencer Heights",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Frazer Town",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3
+   ],
+   "homes": 34,
+   "acres": 0.46,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 1
+  },
+  {
+   "slug": "prestige-suncrest",
+   "name": "Prestige Suncrest",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Jigani Rd, Electronic City",
+   "area": "Electronic City",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 437,
+   "acres": 6,
+   "possession": "2028-09",
+   "status": "Sold Out",
+   "plans": 18
+  },
+  {
+   "slug": "prestige-sunrise-park",
+   "name": "Prestige Sunrise Park",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Electronic City",
+   "area": "Electronic City",
+   "zone": "south-east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 1910,
+   "acres": 25,
+   "possession": null,
+   "status": "Completed & Sold Out",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-tech-vista",
+   "name": "Prestige Tech Vista",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Kadabeesanahalli",
+   "area": "Marathahalli and ORR",
+   "zone": "east",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 30,
+   "acres": 3,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-tranquility",
+   "name": "Prestige Tranquility",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Budigere Cross",
+   "area": "Old Madras Road",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 2368,
+   "acres": 38,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 12
+  },
+  {
+   "slug": "prestige-waterford",
+   "name": "Prestige Waterford",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 689,
+   "acres": 16.6,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "prestige-west-woods",
+   "name": "Prestige Westwoods",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Rajajinagar",
+   "area": "West Bengaluru",
+   "zone": "west",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "homes": 567,
+   "acres": 7.15,
+   "possession": "2024-02",
+   "status": "Sold Out",
+   "plans": 15
+  },
+  {
+   "slug": "prestige-white-meadows-villas",
+   "name": "Prestige White Meadows",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4,
+    5
+   ],
+   "homes": 294,
+   "acres": 28.5,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-willow-tree",
+   "name": "Prestige Willow Tree",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Vidyaranyapura",
+   "area": "Hebbal and Yelahanka",
+   "zone": "north",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 451,
+   "acres": 6.73,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "prestige-woodland-park",
+   "name": "Prestige Woodland Park",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Cooke Town",
+   "area": "Central Bengaluru",
+   "zone": "central",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 166,
+   "acres": 1.5,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 10
+  },
+  {
+   "slug": "prestige-woodside",
+   "name": "Prestige Woodside",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Yelahanka",
+   "area": "Hebbal and Yelahanka",
+   "zone": "north",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 132,
+   "acres": 13.36,
+   "possession": "2024-02",
+   "status": "Sold Out",
+   "plans": 8
+  },
+  {
+   "slug": "the-residences",
+   "name": "The Residences",
+   "township": "Prestige Park Grove",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 3627,
+   "acres": 51.16,
+   "possession": "2024-02",
+   "status": "Sold Out",
+   "plans": 25
+  },
+  {
+   "slug": "the-willows",
+   "name": "The Willows",
+   "township": "Prestige Park Grove",
+   "builder": "Prestige Group",
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "area": "Whitefield",
+   "zone": "east",
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 88,
+   "acres": 20.25,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 4
+  },
+  {
+   "slug": "prestige-bella-vista",
+   "name": "Prestige Bella Vista",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Chennai",
+   "locality": "Porur",
+   "area": "Porur",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 2613,
+   "acres": 25.18,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 23
+  },
+  {
+   "slug": "prestige-courtyards",
+   "name": "Prestige Courtyards",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Chennai",
+   "locality": "Sholinganallur",
+   "area": "Sholinganallur",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 548,
+   "acres": 11.32,
+   "possession": "2023-12",
+   "status": "Sold Out",
+   "plans": 39
+  },
+  {
+   "slug": "prestige-pallavaram-gardens",
+   "name": "Prestige Pallavaram Gardens",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Chennai",
+   "locality": "Pallavaram",
+   "area": "Pallavaram",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 2069,
+   "acres": 21.84,
+   "possession": "2029-06",
+   "status": "New Launch",
+   "plans": 44
+  },
+  {
+   "slug": "prestige-palm-court",
+   "name": "Prestige Palm Court",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Chennai",
+   "locality": "Madhavaram",
+   "area": "Madhavaram",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 910,
+   "acres": 7.98,
+   "possession": "2030-12",
+   "status": "New Launch",
+   "plans": 12
+  },
+  {
+   "slug": "prestige-silver-spring",
+   "name": "Prestige Silver Springs",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Chennai",
+   "locality": "Sholinganallur",
+   "area": "Sholinganallur",
+   "zone": null,
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 127,
+   "acres": 18,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 2
+  },
+  {
+   "slug": "prestige-windsor-park",
+   "name": "Prestige Windsor Park",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Chennai",
+   "locality": "Vanagaram",
+   "area": "Vanagaram",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3
+   ],
+   "homes": 637,
+   "acres": 5.77,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 24
+  },
+  {
+   "slug": "mayflower",
+   "name": "Mayflower",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Delhi NCR",
+   "locality": "Indirapuram",
+   "area": "Indirapuram",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [
+    "sky mansions",
+    "villaments",
+    "duplexes"
+   ],
+   "bhk": [
+    3,
+    4,
+    6
+   ],
+   "homes": 620,
+   "acres": 6.63,
+   "possession": "2029-11",
+   "status": "New Launch",
+   "plans": 21
+  },
+  {
+   "slug": "mulberry",
+   "name": "Mulberry",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Delhi NCR",
+   "locality": "Indirapuram",
+   "area": "Indirapuram",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [
+    "villaments",
+    "sky mansions"
+   ],
+   "bhk": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "homes": 1719,
+   "acres": null,
+   "possession": "2029-11",
+   "status": "Under Construction",
+   "plans": 37
+  },
+  {
+   "slug": "oakwood",
+   "name": "Oakwood",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Delhi NCR",
+   "locality": "Indirapuram",
+   "area": "Indirapuram",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [
+    "villaments",
+    "sky mansions"
+   ],
+   "bhk": [
+    3,
+    4,
+    6
+   ],
+   "homes": 1701,
+   "acres": null,
+   "possession": "2029-11",
+   "status": "Under Construction",
+   "plans": 51
+  },
+  {
+   "slug": "prestige-ocean-crest",
+   "name": "Prestige Ocean Crest",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Goa",
+   "locality": "Dona Paula",
+   "area": "Dona Paula",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 106,
+   "acres": 2.05,
+   "possession": "2024-05",
+   "status": "Sold Out",
+   "plans": 18
+  },
+  {
+   "slug": "bellagio",
+   "name": "Bellagio",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Rajendra Nagar",
+   "area": "Rajendra Nagar",
+   "zone": null,
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    5
+   ],
+   "homes": 119,
+   "acres": 24,
+   "possession": "2026-08",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-beverly-hills",
+   "name": "Prestige Beverly Hills",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Kokapet",
+   "area": "Kokapet",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 816,
+   "acres": 5.85,
+   "possession": "2025-06",
+   "status": "Sold Out",
+   "plans": 6
+  },
+  {
+   "slug": "prestige-clairemont",
+   "name": "Prestige Clairemont",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Kokapet",
+   "area": "Kokapet",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 928,
+   "acres": 7.56,
+   "possession": "2026-06",
+   "status": "Under Construction",
+   "plans": 13
+  },
+  {
+   "slug": "prestige-golden-grove",
+   "name": "Prestige Golden Grove",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Tellapur",
+   "area": "Tellapur",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 5120,
+   "acres": 28.6,
+   "possession": "2031-03",
+   "status": "New Launch",
+   "plans": 27
+  },
+  {
+   "slug": "prestige-high-fields",
+   "name": "Prestige High Fields",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Nanakramguda",
+   "area": "Nanakramguda",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 2240,
+   "acres": 21.85,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 12
+  },
+  {
+   "slug": "prestige-ivy-league",
+   "name": "Prestige Ivy League",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Hitech City Road",
+   "area": "Hitech City Road",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 351,
+   "acres": 5,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 13
+  },
+  {
+   "slug": "prestige-royal-woods",
+   "name": "Prestige Royal Woods",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Appa Junction",
+   "area": "Appa Junction",
+   "zone": null,
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 152,
+   "acres": 24,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 23
+  },
+  {
+   "slug": "prestige-spring-heights",
+   "name": "Prestige Spring Heights",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Rajendranagar Mandal, Budwel",
+   "area": "Budwel",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 1656,
+   "acres": 10.59,
+   "possession": "2029-08",
+   "status": "Under Construction",
+   "plans": 15
+  },
+  {
+   "slug": "prestige-tranquil",
+   "name": "Prestige Tranquil",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Kokapet",
+   "area": "Kokapet",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3
+   ],
+   "homes": 906,
+   "acres": 7.85,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 6
+  },
+  {
+   "slug": "prestige-vaishnaoi-rainbow-waters",
+   "name": "Prestige Vaishnaoi Rainbow Waters",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Rai Durg",
+   "area": "Rai Durg",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4,
+    5
+   ],
+   "homes": 150,
+   "acres": 2.42,
+   "possession": "2026-12",
+   "status": "Under Construction",
+   "plans": 6
+  },
+  {
+   "slug": "the-prestige-city-apartments",
+   "name": "The Prestige City",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Hyderabad",
+   "locality": "Rajendra Nagar",
+   "area": "Rajendra Nagar",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 4647,
+   "acres": 31.14,
+   "possession": "2027-12",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-cityscape",
+   "name": "Prestige Cityscape",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kochi",
+   "locality": "Near Kundannoor Junction",
+   "area": "Kundannoor",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 102,
+   "acres": 1.64,
+   "possession": "2025-12",
+   "status": "Under Construction",
+   "plans": 3
+  },
+  {
+   "slug": "prestige-eden-garden",
+   "name": "Prestige Eden Garden",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kochi",
+   "locality": "Kalamassery",
+   "area": "Kalamassery",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3,
+    4
+   ],
+   "homes": 112,
+   "acres": 1.33,
+   "possession": "2024-12",
+   "status": "Ready To Move In",
+   "plans": 6
+  },
+  {
+   "slug": "apartments-in-kakkanad",
+   "name": "Prestige Hillside Gateway",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kochi",
+   "locality": "Kakkanad",
+   "area": "Kakkanad",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "homes": 602,
+   "acres": 6.47,
+   "possession": "2024-01",
+   "status": "Sold Out",
+   "plans": 12
+  },
+  {
+   "slug": "villa-in-kakkanad",
+   "name": "Prestige Hillside Gateway",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kochi",
+   "locality": "Kakkanad",
+   "area": "Kakkanad",
+   "zone": null,
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": 27,
+   "acres": 2.86,
+   "possession": "2024-01",
+   "status": "Ready To Move In",
+   "plans": 4
+  },
+  {
+   "slug": "prestige-neptunes-courtyard",
+   "name": "Prestige Neptune's Courtyard",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kochi",
+   "locality": "Goshree Bridge",
+   "area": "Goshree Bridge",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4,
+    5
+   ],
+   "homes": 366,
+   "acres": 5,
+   "possession": null,
+   "status": "Sold Out",
+   "plans": 14
+  },
+  {
+   "slug": "prestige-panorama",
+   "name": "Prestige Panorama",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kochi",
+   "locality": "Near Kundannoor Junction",
+   "area": "Kundannoor",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": 136,
+   "acres": 1.58,
+   "possession": "2025-12",
+   "status": "Under Construction",
+   "plans": 6
+  },
+  {
+   "slug": "prestige-ocean-pearl",
+   "name": "Prestige Ocean Pearl",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Kozhikode",
+   "locality": "West Hill, Beach Road",
+   "area": "Beach Road",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 530,
+   "acres": 6.5,
+   "possession": "2028-05",
+   "status": "Under Construction",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-palm-residences",
+   "name": "Prestige Palm Residences",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mangalore",
+   "locality": "Derlakatte",
+   "area": "Derlakatte",
+   "zone": null,
+   "kind": "villas",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 101,
+   "acres": 14.7,
+   "possession": "2024-03",
+   "status": "Ready To Move In",
+   "plans": 9
+  },
+  {
+   "slug": "prestige-valley-crest",
+   "name": "Prestige Valley Crest",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mangalore",
+   "locality": "Bejai",
+   "area": "Bejai",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2
+   ],
+   "homes": 510,
+   "acres": 4.75,
+   "possession": "2023-10",
+   "status": "Sold Out",
+   "plans": 3
+  },
+  {
+   "slug": "bellanza",
+   "name": "Bellanza",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Yogi Hills, Mulund",
+   "area": "Mulund",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [
+    "duplexes"
+   ],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": null,
+   "acres": 6.5,
+   "possession": "2024-12",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "forest-hills",
+   "name": "Forest Hills",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Yogi Hills, Mulund",
+   "area": "Mulund",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 630,
+   "acres": 6.5,
+   "possession": "2030-12",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-daffodils",
+   "name": "Prestige Daffodils",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Pali Hill",
+   "area": "Pali Hill",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": null,
+   "acres": 1,
+   "possession": "2024-12",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-garden-trails",
+   "name": "Prestige Garden Trails",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Mira Road East, Mira Bhayandar",
+   "area": "Mira Bhayandar",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    2,
+    3
+   ],
+   "homes": null,
+   "acres": 5.2,
+   "possession": "2030-10",
+   "status": "New Launch",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-jasdan-classic",
+   "name": "Prestige Jasdan Classic",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Mahalakshmi",
+   "area": "Mahalakshmi",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3,
+    4
+   ],
+   "homes": 233,
+   "acres": 2,
+   "possession": "2024-12",
+   "status": "OC Received",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-nautilus",
+   "name": "Prestige Nautilus",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Dr. Annie Besant Road, Worli",
+   "area": "Worli",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4,
+    5,
+    6
+   ],
+   "homes": null,
+   "acres": 1.74,
+   "possession": "2025-12",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "prestige-ocean-towers",
+   "name": "Prestige Ocean Towers",
+   "township": null,
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Marine Lines",
+   "area": "Marine Lines",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    4
+   ],
+   "homes": null,
+   "acres": 2.3,
+   "possession": "2024-12",
+   "status": "Under Construction",
+   "plans": 0
+  },
+  {
+   "slug": "siesta",
+   "name": "Siesta",
+   "township": "The Prestige City",
+   "builder": "Prestige Group",
+   "city": "Mumbai",
+   "locality": "Yogi Hills, Mulund",
+   "area": "Mulund",
+   "zone": null,
+   "kind": "apartments",
+   "forms": [],
+   "bhk": [
+    3
+   ],
+   "homes": null,
+   "acres": 1.8,
+   "possession": "2024-12",
+   "status": "Sold Out",
+   "plans": 0
+  }
+ ]
+}

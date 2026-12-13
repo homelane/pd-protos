@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SpaceCraft Canvas — 2D editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Lato:wght@0,400;0,700;0,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crimson:#E71C24;--crimson-h:#C4171E;--royal:#284180;--royal-h:#1F3466;
+    --grey:#6b7280;--ink:#1b2230;--white:#fff;--warm:#FAF9F5;--royaltint:#EAF4FB;
+    --line:#e7e9ef;--line-soft:#eef0f4;--panel:#ffffff;--bg:#f3f5f9;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    --disp:'Fraunces','Georgia',serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sh-sm:0 1px 2px rgba(20,30,60,.05),0 1px 3px rgba(20,30,60,.05);
+    --sh-md:0 4px 16px -4px rgba(20,30,60,.14);
+    --sh-lg:0 14px 40px -8px rgba(20,30,60,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:14px}
+  h1,h2,h3,h4{margin:0;font-weight:700}
+  button{font-family:inherit;cursor:pointer;transition:background .16s,color .16s,box-shadow .16s,border-color .16s,transform .04s,filter .16s}
+  button:active{transform:translateY(.5px)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-thumb{background:#d6dae2;border:3px solid transparent;background-clip:content-box;border-radius:20px}
+  ::-webkit-scrollbar-thumb:hover{background:#c3c9d3;background-clip:content-box}
+
+  /* never wider than the window (PD, 26 Oct 2026: the editor spilled past a laptop's screen): the one column was as wide as
+     the top bar's buttons, and the canvas and the side panel went with it */
+  .ed-app{display:grid;grid-template-rows:58px 1fr;grid-template-columns:minmax(0,1fr);height:100vh}
+  .ed-top{display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(20,30,60,.5);z-index:20}
+  .ed-brand{display:flex;align-items:center;gap:11px}
+  .ed-brand .mark{width:30px;height:30px;filter:drop-shadow(0 2px 5px rgba(40,65,128,.22))}
+  .ed-brand .t .nm{font-family:var(--disp);font-weight:600;font-size:18px;color:var(--royal);letter-spacing:-.01em;line-height:1}
+  .ed-brand .t small{display:block;font-size:9.5px;font-weight:700;color:var(--grey);letter-spacing:.09em;margin-top:2px;text-transform:uppercase}
+  .ed-top .tag{margin-left:2px;font-size:11px;font-weight:700;color:var(--royal);background:var(--royaltint);border:1px solid #d8e6f5;border-radius:100px;padding:4px 11px}
+  .ed-top .sp{flex:1}
+  .ed-top .hint-k{font-size:11.5px;color:var(--grey)}
+  .ed-top .hint-k b{color:var(--ink);font-weight:700}
+  .view-seg{display:inline-flex;background:#eceff4;border:1px solid var(--line);border-radius:11px;padding:3px;margin-left:6px}
+  .view-seg button{border:none;background:none;padding:6px 15px;font:700 12.5px var(--font);color:var(--grey);border-radius:8px}
+  .view-seg button:hover{color:var(--royal)}
+  .view-seg button.on{background:var(--white);color:var(--royal);box-shadow:var(--sh-sm)}
+  .cust-ctl{display:inline-flex;align-items:center;gap:8px;margin-left:8px}
+  .cust-ctl .cust-l{font-size:10.5px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.05em}
+  .cust-ctl select{font-family:var(--font);font-size:12.5px;font-weight:700;color:var(--royal);border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--white);cursor:pointer}
+  .cust-ctl select:hover{border-color:#c9d3e6}
+  .cust-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--white);border-radius:9px;padding:6px 10px;font:700 12.5px var(--font);color:var(--royal);cursor:pointer;max-width:290px}
+  .cust-btn:hover{border-color:#c9d3e6;background:var(--warm)}
+  .cust-btn .cust-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+  .cust-btn .cust-stage{font-size:9px;font-weight:800;letter-spacing:.03em;border-radius:100px;padding:2px 8px;text-transform:uppercase}
+  .cust-btn:after{content:"▾";color:#a0a4aa;font-size:10px;margin-left:1px}
+  .cust-ctl .brief-btn{border:1px solid #d8e6f5;background:var(--royaltint);color:var(--royal);font:700 12px var(--font);border-radius:9px;padding:7px 13px}
+  .cust-ctl .brief-btn:hover{background:var(--royal);color:#fff;border-color:var(--royal)}
+  .cust-ctl .reveal-btn{border:none;background:linear-gradient(135deg,#f34133,var(--crimson));color:#fff;font:800 12px var(--font);border-radius:9px;padding:8px 15px;box-shadow:0 4px 14px rgba(231,28,36,.34)}
+  .cust-ctl .reveal-btn:hover{filter:brightness(1.05);box-shadow:0 7px 20px rgba(231,28,36,.42)}
+  #view3d{position:absolute;inset:0;display:none;z-index:6;background:linear-gradient(180deg,#eef2f7,#e3e8f0)}
+  #view3d canvas{display:block;width:100%;height:100%}
+  .v3-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,26,38,.8);color:#fff;font:600 12px var(--font);padding:8px 15px;border-radius:100px;pointer-events:none;z-index:2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+  .ed-main{display:grid;grid-template-columns:66px 246px minmax(0,1fr) 380px;min-height:0}
+  .ed-app.lib-off .ed-main{grid-template-columns:66px minmax(0,1fr) 380px}
+  /* the top bar fits a laptop: as the window narrows, the least needed goes first (the label, then the brand's name,
+     narrower buttons and customer name, then the plan's tag) */
+  @media (max-width:1700px){ .ed-top{gap:10px;padding:0 14px} .cust-ctl .cust-l{display:none} }
+  @media (max-width:1500px){ .ed-brand .t{display:none} .view-seg button{padding:6px 10px} .cust-btn .cust-nm{max-width:120px} }
+  @media (max-width:1300px){ .cust-ctl{gap:6px;margin-left:0} .cust-ctl .brief-btn{padding:7px 9px} }
+  @media (max-width:1200px){ .ed-top .tag{display:none} }
+  .ed-app.lib-off .ed-lib{display:none}
+  .ed-tools{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 0}
+  .ed-lib{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:16px 15px}
+  .ed-lib .lib-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .ed-lib .lib-h .t{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--grey)}
+  .ed-lib .lib-h .x{border:none;background:var(--warm);color:var(--grey);border-radius:7px;width:24px;height:24px;font-size:15px;line-height:1}
+  .ed-lib .lib-h .x:hover{background:var(--royaltint);color:var(--royal)}
+  .tool{width:52px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0;border:none;background:none;color:var(--grey);border-radius:12px;font-size:9.5px;font-weight:700;position:relative}
+  .tool svg{width:20px;height:20px}
+  .tool:hover{background:var(--warm);color:var(--royal)}
+  .tool.on{background:var(--royaltint);color:var(--royal)}
+  .tool.on::before{content:"";position:absolute;left:3px;top:50%;transform:translateY(-50%);width:3px;height:22px;border-radius:3px;background:var(--royal)}
+  .tool.danger:hover{background:#fdecec;color:var(--crimson)}
+  .tool-sep{width:34px;height:1px;background:var(--line);margin:5px 0}
+
+  .ed-stage-wrap{position:relative;min-width:0;background:radial-gradient(130% 120% at 50% -10%,#f8fafc 0%,#eef2f7 58%,#e8edf4 100%);overflow:hidden}
+  #cvstage{position:absolute;inset:0}
+  .ed-hint{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:rgba(20,26,38,.88);color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:100px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;box-shadow:var(--sh-md)}
+  .ed-hint.show{opacity:1}
+  .ed-zoombar{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:3px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:var(--sh-md)}
+  .zbtn{width:30px;height:30px;border:none;background:none;border-radius:8px;color:var(--grey);font-weight:800;font-size:15px}
+  .zbtn:hover{background:var(--warm);color:var(--royal)}
+  .ed-zoombar .zval{font-size:12px;font-weight:700;color:var(--ink);min-width:44px;text-align:center}
+  .ed-zoombar .zfit{font-size:11px;font-weight:800;color:var(--royal);padding:0 9px}
+  .ed-zoombar .zfit:hover{color:var(--royal-h)}
+
+  .ed-side{background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;padding:15px 15px 28px}
+  .side-sec{margin-bottom:14px;background:var(--panel);border:1px solid var(--line-soft);border-radius:15px;padding:15px 15px;box-shadow:var(--sh-sm)}
+  .side-sec:last-child{margin-bottom:0}
+  .side-h{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);margin-bottom:12px}
+  .sku-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sku-btn{border:1px solid var(--line);border-radius:12px;padding:9px;background:var(--white);text-align:left;transition:.14s}
+  .sku-btn:hover{border-color:#bcd0ee;box-shadow:0 6px 16px -6px rgba(40,65,128,.28);transform:translateY(-1px)}
+  .sku-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+  .sku-tab{border:none;background:none;padding:5px 10px;border-radius:8px;font:700 11px var(--font);color:var(--grey);cursor:pointer}
+  .sku-tab:hover{color:var(--royal)}
+  .sku-tab.on{background:var(--royaltint);color:var(--royal)}
+  .sku-loading{grid-column:1/-1;font-size:12.5px;color:var(--grey);padding:14px 2px}.sku-loading b{color:var(--royal)}
+  .sku-sw{height:62px;border-radius:9px;margin-bottom:7px;background:#f4f2ee;display:grid;place-items:center;overflow:hidden}
+  .sku-sw img{width:100%;height:100%;object-fit:contain}
+  .sku-n{font-size:12px;font-weight:700;line-height:1.15}
+  .sku-d{font-size:10.5px;color:var(--grey);font-family:var(--mono);margin-top:1px}
+
+  .prop{border:1px solid var(--line-soft);border-radius:11px;padding:13px;background:var(--warm)}
+  .prop .empty{font-size:12.5px;color:var(--grey);line-height:1.55}
+  .prop .pn{font-size:14px;font-weight:800;color:var(--royal)}
+  .pf{width:82px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink);text-align:right;background:#fff;transition:.14s}
+  .pf:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 3px rgba(40,65,128,.14)}
+  .dim-input{position:absolute;z-index:9;width:66px;border:1.5px solid var(--royal);border-radius:7px;padding:3px 6px;font-family:var(--mono);font-size:12px;font-weight:700;text-align:center;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .dim-input:focus{outline:none}
+  .seg{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg .sb{border:none;background:#fff;padding:5px 11px;font:700 11.5px var(--font);color:var(--grey);cursor:pointer}
+  .seg .sb:hover{color:var(--royal)}
+  .seg .sb.on{background:var(--royal);color:#fff}
+  .prop-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .prop-row:last-of-type{border-bottom:none}
+  .prop-row .k{color:var(--grey);font-weight:600}
+  .prop-row .v{font-weight:800;font-family:var(--mono)}
+  .btn{border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;background:var(--white);color:var(--ink);border-color:var(--line)}
+  .btn svg{width:14px;height:14px}
+  .btn:hover{background:var(--warm)}
+  .btn.primary{background:var(--royal);color:#fff;border-color:var(--royal)}
+  .btn.primary:hover{background:var(--royal-h);box-shadow:0 5px 16px -4px rgba(40,65,128,.5)}
+  .btn.ghost{background:var(--white);color:var(--royal);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--royaltint);border-color:#cfdcf1}
+  .btn.cta{background:linear-gradient(135deg,#f34133,var(--crimson));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(231,28,36,.3)}
+  .btn.cta:hover{box-shadow:0 7px 22px rgba(231,28,36,.42);filter:brightness(1.03)}
+  .btn.danger{background:#fdecec;color:var(--crimson);border-color:#f6d3d3}
+  .btn.danger:hover{background:#fbdcdc}
+  .sum-row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .sum-row:last-child{border-bottom:none}
+  .sum-row .k{color:var(--grey)}
+  .sum-row .v{font-weight:800;font-family:var(--mono)}
+  .sum-row.total{margin-top:4px;padding-top:11px;border-top:2px solid var(--royaltint);border-bottom:none}
+  .sum-row.total .k{color:var(--royal);font-weight:800}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 6px}
+  .kpis>div{background:var(--warm);border-radius:9px;padding:7px 8px}
+  .kpis b{display:block;font-size:13.5px;color:var(--royal)} .kpis span{font-size:10.5px;color:var(--grey)}
+  .fold summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--grey);padding:6px 0 2px;list-style:none}
+  .fold summary::-webkit-details-marker{display:none} .fold summary:before{content:'▸ '} .fold[open] summary:before{content:'▾ '}
+  .link-btn{border:none;background:none;padding:6px 0 0;font:700 11.5px var(--font);color:var(--royal);cursor:pointer;text-decoration:underline}
+  .cust-ctl a.brief-btn[href*="catalogue"]{display:none}
+  .ed-tools .tool[data-tool="room"]{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  .sum-row.total .v{color:var(--royal);font-size:15px}
+</style>
+</head>
+<body>
+<div class="ed-app lib-off">
+  <header class="ed-top">
+    <div class="ed-brand"><img class="mark" src="assets/hl_gem.svg" alt="HomeLane" data-brand="mark"><div class="t"><span class="nm">SpaceCraft</span><small>by <span data-brand="name">HomeLane</span></small></div></div>
+    <span class="tag">Draft floor</span>
+    <div class="view-seg"><button id="v2d" class="on" onclick="setView('2d')">2D plan</button><button id="v3d" onclick="setView('3d')">3D view</button></div>
+    <div class="cust-ctl"><span class="cust-l">Customer</span><button id="custBtn" class="cust-btn" onclick="openCustomerPicker()"><span class="cust-nm">—</span></button><select id="custSelect" onchange="selectCustomer(this.value)" style="display:none"></select><button class="brief-btn" onclick="openBrief()">Brief</button><button class="reveal-btn" onclick="designReveal()">&#10024; Design reveal</button></div>
+    <div class="sp"></div>
+  </header>
+  <div class="ed-main">
+    <aside class="ed-tools" id="tools"></aside>
+    <aside class="ed-lib" id="lib">
+      <div class="lib-h"><span class="t">Add furniture</span><button class="x" onclick="toggleLib()" title="Hide library">&times;</button></div>
+      <div class="sku-tabs" id="skuTabs"></div>
+      <div class="sku-grid" id="skuGrid"></div>
+    </aside>
+    <div class="ed-stage-wrap" id="stageWrap">
+      <div id="cvstage"></div>
+      <div class="ed-hint" id="hint"></div>
+      <div class="ed-zoombar">
+        <button class="zbtn" onclick="zoomBy(1/1.2)">&minus;</button>
+        <span class="zval" id="zval">100%</span>
+        <button class="zbtn" onclick="zoomBy(1.2)">+</button>
+        <button class="zfit" onclick="zoomFit()">Fit</button>
+      </div>
+    </div>
+    <aside class="ed-side">
+      <div class="side-sec">
+        <div class="side-h">Selected</div>
+        <div class="prop" id="prop"><div class="empty">Nothing selected. Click a room or a piece on the canvas.</div></div>
+      </div>
+      <div class="side-sec">
+        <div class="side-h">This home</div>
+        <div class="kpis"><div><b id="sumRooms">0</b><span>rooms</span></div><div><b id="sumArea">0 sq.ft</b><span>floor area</span></div><div><b id="sumModular">0</b><span>units</span></div></div>
+        <div class="sum-row total"><span class="k">Customer pays (incl GST)</span><span class="v" id="sumBoq">₹0</span></div>
+        <div id="sumRel" style="font-size:11px;color:var(--grey,#646363);text-align:right;margin:-2px 0 6px"></div>   <!-- which release its prices come from (js/kept_prices.js) -->
+        <details class="fold"><summary>Price breakdown</summary>
+          <div class="sum-row"><span class="k">List (pre-discount)</span><span class="v" id="sumList">₹0</span></div>
+          <div class="sum-row"><span class="k">Services (ceiling, paint, lighting)</span><span class="v" id="sumServices">₹0</span></div>
+          <div class="sum-row"><span class="k">Design & PM fee</span><span class="v" id="sumDesign">₹0</span></div>
+          <div class="sum-row"><span class="k">Furnishing (optional)</span><span class="v" id="sumFurn">₹0</span></div>
+          <div class="sum-row"><span class="k">Items placed</span><span class="v" id="sumItems">0</span></div>
+          <div class="sum-row"><span class="k">Doors / windows</span><span class="v" id="sumOpenings">0 / 0</span></div>
+        </details>
+      </div>
+      <div class="side-sec">
+        <div class="side-h">Budget and quote</div>
+        <div class="prop-row" style="align-items:center;border-bottom:none;padding-top:0"><span class="k">Budget (customer pays)</span><input class="pf" id="budgetInput" value="" onkeydown="if(event.key==='Enter')fitToBudget()"></div>
+        <button class="btn primary" style="margin-top:8px" onclick="fitToBudget()">Fit to budget</button>
+        <button class="link-btn" onclick="resetPremium()">Reset to premium</button>
+        <div id="fitResult" style="font-size:12px;color:var(--grey);line-height:1.55;margin-top:10px"></div>
+        <button class="btn cta" style="margin-top:12px" onclick="openQuote()">View customer quotation</button>
+        <button class="btn ghost" style="margin-top:7px" onclick="SCDrawings.open()" title="Plan and elevations of every wall, for the PM to measure and mask against">2D drawings</button>
+        <button class="link-btn" id="drSite" style="display:none;color:#E71C24;font-weight:800;margin-top:4px" onclick="SCDrawings.review()"></button>
+        <button class="btn ghost" id="sendRoster" style="margin-top:7px;display:none" onclick="sendToRoster()">Send to Homebook</button>
+        <div id="rosterResult" style="font-size:12px;color:var(--grey);line-height:1.5;margin-top:6px"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>window.addEventListener('error',function(e){window.__lastErr=(e.message||'')+' @ '+(e.filename||'').split('/').pop()+':'+(e.lineno||'?')+':'+(e.colno||'?');});</script>
+<!-- ?ledger=http://127.0.0.1:<port>: another Homebook ledger on this Mac (a throwaway copy for a dry run); else the sandbox on :5280 -->
+<script>(function(){ var l=new URLSearchParams(location.search).get('ledger'); if(l && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(l)) window.ROSTER_LEDGER=l; })();</script>
+<script src="js/lib/konva.min.js"></script>
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/RoomEnvironment.js"></script>
+<script src="js/lib/GLTFLoader.js"></script>
+<script src="js/lib/OrbitControls.js"></script>
+<script src="assets/models.js?v=2"></script>
+<script src="assets/models_3dw.js?v=4"></script>
+<!-- data access layer + pure-data (loaded before the engine; API-ready via HLData) -->
+<script src="js/brand.js?v=1"></script>   <!-- the brand SpaceCraft wears: its logo and name (?brand=designcafe) -->
+<script src="js/hldata.js?v=1"></script>
+<script src="data/catalogue.js?v=1"></script>
+<script src="data/personas.js?v=7"></script>
+<script src="js/modular.js?v=5"></script>
+<script src="js/materials.js?v=9"></script>
+<script src="data/hl_catalogue.js?v=r62"></script>
+<!-- The catalogue this page prices on, on this Mac only, never in the deployed build (PD, 8 Nov 2026: the top bar's Catalogue menu, js/catalogue_menu.js). Since 15 Nov 2026 V2 by default (PD: "bring all of V2 ... this is what will actually run ultimately in the platform"): SKU Creator V2's whole catalogue, data/v2/hl_catalogue.js (its npm run spacecraft:export), loaded over V1's release above, which stays if V2's file is missing; V1 alone when the menu or ?catalogue=v1 says so. ?catalogue=v2patch is the old way: V2's patch from its server on :4192 (or ?v2=http://127.0.0.1:<port>). -->
+<script>(function(){ var q=new URLSearchParams(location.search), v=q.get('v2'), c=q.get('catalogue'); if(window.SC_DEPLOY || c==='demo' || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; if(c!=='v1' && c!=='v2' && c!=='v2patch'){ try{ c=localStorage.getItem('spacecraft.catalogue'); }catch(e){} } if(c!=='v1' && c!=='v2patch') c='v2'; window.SC_CATALOGUE_PICK=c==='v1' ? 'v1' : 'v2'; if(c==='v1') return; if(c==='v2'){ document.write('<scr'+'ipt src="data/v2/hl_catalogue.js?t='+Math.floor(Date.now()/60000)+'" onerror="window.SC_V2_DOWN=1"><\/scr'+'ipt>'); return; } window.SC_V2=(v && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(v)) ? v : 'http://127.0.0.1:4192'; document.write('<scr'+'ipt src="'+window.SC_V2+'/spacecraft/patch.js" onerror="window.SC_V2_DOWN=1"><\/scr'+'ipt>'); /* split, so no tool reading this page's script tags takes it for one */ })();</script>
+<script src="js/hl_catalogue.js?v=48"></script>
+<script src="js/hl_complete.js?v=16"></script>
+<script src="js/brain.js?v=16"></script>
+<script src="data/roster_ids.js?v=7"></script>
+<!-- the single design engine (SpaceCraft Alterego/engine): the quote maths, before the editor that calls it -->
+<script src="js/engine_quote.js?v=4"></script>
+<script src="js/engine_brief.js?v=1"></script>
+<script src="js/editor.js?v=122"></script>
+<script src="js/view3d.js?v=48"></script>
+<script src="js/reveal.js?v=11"></script>
+<script src="js/hl_reveal.js?v=81"></script>
+<!-- HomeLane units by material grade (the quoted price is Premium), so Fit to budget can re-grade them -->
+<script src="js/hl_grades.js?v=9"></script>
+<!-- Claude: design chat + floor-plan tracing (the API key is entered in the page and kept in this browser) -->
+<script src="../spacecraft-claude-key.js"></script><!-- your Claude key, kept outside this folder (optional) -->
+<script src="js/claude_client.js?v=5"></script>
+<script src="js/chat.js?v=22"></script>
+<script src="js/plantrace.js?v=19"></script>
+<!-- template homes: real plans designed with the HomeLane catalogue -->
+<script src="data/templates.js?v=7"></script>
+<script src="data/test_plans.js?v=1"></script>   <!-- the test plans and their SpaceCraft versions, checked (engine/test-plans.mjs) -->
+<script src="js/templates.js?v=13"></script>
+<!-- space planning rules: what goes where in the living and dining, by size and walking space (docs/07_space_rules.md) -->
+<script src="js/space_rules.js?v=49"></script>
+<!-- plan first, then design: the plan check, finalize, and the design only on a final plan -->
+<script src="js/planstage.js?v=23"></script>
+<!-- doors and windows: one door between two rooms, a ghost to place, drag onto any wall, a toolbar to flip / resize / convert -->
+<script src="js/openings.js?v=11"></script>
+<!-- precise plan editing: snap to walls and the drawing, inside sizes, drag walls, draw over a room to cut it -->
+<script src="js/planedit.js?v=12"></script>
+<script src="data/temp_homes.js?v=1"></script>
+<script src="js/homes.js?v=76"></script>
+<script src="js/planlib.js?v=26"></script>
+<!-- photoreal renders for the quotation (3D views + prompts out, photoreal images back in) -->
+<script src="js/photoreal.js?v=8"></script>
+<script src="js/walk3d.js?v=13"></script>
+<!-- the 3D view as the home will be: finishes at their true size, floors, skirting, doors, windows, soft corners, the ceiling and the view outside -->
+<script src="js/real3d.js?v=23"></script>
+<!-- light and colour in 3D: true colours, Daylight / Evening / Neutral light and brightness, in the walkthrough too -->
+<script src="js/light3d.js?v=10"></script>
+<!-- change the design in 3D: click a unit or a piece to select it, a card to replace, refinish, duplicate or delete it; the view stays put -->
+<script src="js/edit3d.js?v=6"></script>
+<script src="js/roster_link.js?v=14"></script>
+<!-- lock the quotation; its BOM and cut list; send the locked version to Homebook -->
+<!-- the cut optimised for this home: 8 x 6 ft sheets, one board and shade to a sheet, grain kept, 13 nests tried (an intelligence pack for the BOM) -->
+<script src="js/cutopt.js?v=4"></script>
+<script src="js/cutlist.js?v=18"></script>
+<script src="js/lock.js?v=21"></script>
+<!-- design options for one floor plan (Option A, B, C …), compared up to three side by side -->
+<script src="js/options.js?v=6"></script>
+<!-- kitchen styles from SKU Creator: a kitchen painted by role (base, wall, loft, tall, open shelves, counter), picked by the brief -->
+<script src="js/kitchen_styles.js?v=18"></script>
+<!-- replace a unit with an alternate, copy and paste (Ctrl+C, Ctrl+V), undo and redo (Ctrl+Z, Ctrl+Shift+Z) -->
+<script src="js/unit_tools.js?v=38"></script>
+<!-- the finish library from SKU Creator: every laminate, high gloss, acrylic, PU, membrane, metallic, veneer, pre-lam and glass shade, on the whole kitchen, its places or unit by unit (PD, 21 Oct 2026) -->
+<script src="js/finish_library.js?v=1"></script>
+<!-- glass and mirror fronts: a unit's doors in mirror or clear, frosted, fluted or bronze glass, a real reflection in 3D, and Look at it -->
+<script src="js/fronts3d.js?v=1"></script>
+<script src="js/look3d.js?v=1"></script>
+<!-- the quotation at two levels: what you pay for, room by room, then every item -->
+<script src="js/quote_summary.js?v=12"></script>
+<!-- the 2D drawing set for the PM: rooms, walls, doors and windows, every unit tagged, in mm; saved for drawings.html -->
+<script src="js/drawings_export.js?v=7"></script>
+<script src="js/material_deck.js?v=13"></script>
+<!-- the live catalogue from SKU Creator, in releases: discontinued units flagged for their designer, a newer release announced -->
+<script src="js/catalogue_sync.js?v=4"></script>
+<script src="js/catalogue_menu.js?v=2"></script>   <!-- the top bar's Catalogue menu: V1 or V2, on this Mac only (PD, 8 Nov 2026) -->
+<!-- find anything to add: one search over units, furniture, props, appliances, paint and wallpaper; adds into the selected room -->
+<script src="js/finder.js?v=21"></script>
+<!-- the journey player's steps (Protos npm run journey): open, trace, reveal, options, lock, send, run in this tab from serve-spacecraft.py's queue -->
+<script src="js/journey.js?v=3"></script>
+<script src="js/brief_ai.js?v=4"></script>
+<!-- the first cut fits the budget: every fresh design (reveal, template, confirmed plan) lands within ₹50,000 / 5% of it (PD, 15 Oct 2026). Loaded last: it wraps buildDesign -->
+<script src="js/rules_complete.js?v=39"></script>
+<!-- AC, fans and wall lights hung where they are fixed, with their wiring; curtain fabrics; Paint walls (PD, 17 Oct 2026) -->
+<script src="js/room_finish.js?v=10"></script>
+<script src="js/room_styles.js?v=1"></script>   <!-- room styles: a room laid in one of its curated styles, its bed, set, shades, paint and rug (PD, 23 Nov 2026) -->
+<script src="data/room_budgets.js?v=1"></script>   <!-- Atom's room budget model, made by engine/room-budgets.mjs (this Mac only; missing elsewhere, then the old split) -->
+<script src="js/engine_room_budget.js?v=1"></script>   <!-- the room budget rules: homes like this one split the budget (PD, 6 Dec 2026) -->
+<script src="js/budget_fit.js?v=22c"></script>
+<script src="js/rules.js?v=19"></script>          <!-- the rule registry and its review (moved from v4, 21 Oct 2026) -->
+<script src="js/design_check.js?v=12"></script>   <!-- the design check: the review after every change, with its fixes -->
+<script src="js/agents.js?v=2"></script>   <!-- the agents as settings, until SpaceCraft Control holds them (PD, 12 Nov 2026) -->
+<script src="js/quality_agent.js?v=4"></script>   <!-- the quality checker: every rule and DQC check, where, why, how to correct it (PD, 12 Nov 2026) -->
+<script src="js/living_themes.js?v=4"></script>   <!-- living and dining themes: paint, wallpaper, finishes, beds, presets; used only when window.SC_LIVING_STANDARD is on (PD to pick the themes) -->
+<!-- the practice home and its guided tour: a ready plan and brief for a new designer, never a customer (PD, 21 Oct 2026) -->
+<script src="js/kept_prices.js?v=5"></script>   <!-- a saved design keeps the prices it was quoted at (PD, 22 Oct 2026) -->
+<script src="js/ahead.js?v=6"></script>   <!-- designs made ahead: a plan never opens blank (PD, 21 Oct 2026) -->
+<script src="js/test_plans.js?v=7"></script>   <!-- the test plans the admins keep: check them, mark which are correct, add or update them (PD, 21 Oct 2026) -->
+<script src="js/plan_edit.js?v=2"></script>   <!-- a test plan's plan on its own, its drawing under it: Edit the plan in the Test plans list (PD, 23 Oct 2026) -->
+<script src="js/front_door.js?v=9"></script>   <!-- the front door: a conversation that gets you started, the test plans beside it (PD, 21 Oct 2026) -->
+<script src="js/ideas.js?v=4"></script>   <!-- ideas for the home open now, in the right panel; Claude on demand (PD, 21 Oct 2026) -->
+<script src="js/room_layouts.js?v=5"></script>   <!-- each room's layouts and their colours, the designer opens them in front of the customer (PD, 24 Oct 2026) -->
+<script src="data/kitchen_kit.js?v=2"></script>   <!-- the kitchen kit: box and facades (engine/kitchen-kit.mjs; this Mac only, missing elsewhere, then Replace as before) -->
+<script src="js/kitchen_kit.js?v=18"></script>   <!-- the kitchen's units as box and facade, the facade changed in place (PD, 6 Dec 2026) -->
+<script src="js/practice.js?v=10"></script>
+<script src="js/floors.js?v=1"></script>   <!-- a home on two floors: one on the canvas at a time, the staircase and the cutout over it (PD, 2 Nov 2026) -->
+<script>
+// Send the locked quotation to the customer's Homebook home: its design, quote (marked as the one) and BOM with
+// the cut list (js/lock.js). The quotation is locked first (Lock quote).
+async function sendToRoster(){
+  const btn=document.getElementById('sendRoster');
+  if(!currentCustomer){ document.getElementById('rosterResult').textContent='Pick a customer first.'; return; }
+  btn.disabled=true; try{ await SCLock.send(); } finally { btn.disabled=false; }
+}
+</script>
+</body>
+</html>
