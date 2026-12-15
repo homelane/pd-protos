@@ -1,0 +1,40 @@
+path: /cost/wardrobe
+title: What decides the cost of a wardrobe? | HomeLane
+description: "Door type, height and the fittings inside decide what a modular wardrobe costs. See the options and what each tier includes. Quotes include {fact:gst}."
+kind: cost
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: What it costs, href: /cost/home-interiors }
+  - { label: Wardrobes, href: /cost/wardrobe }
+reviewedBy: estimation-lead
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Cost guide
+    heading: What decides the cost of a wardrobe?
+    lede: "Three things: the doors, the height and what goes inside. Sliding doors, floor-to-ceiling units and more drawers all add to the cost. Quotes include {fact:gst}."
+    image: Bedroom_ModernNavy
+    imageAlt: A modern HomeLane bedroom with a navy wardrobe and warm wood
+  - type: answer
+    question: How much does a wardrobe cost?
+    answer: "A HomeLane wardrobe typically costs {fact:price_wardrobe}. A hinged wardrobe six feet wide, in a laminate finish with basic fittings, is {fact:price_wardrobe_6ft}. Sliding doors, full height and more drawers move it up."
+  - type: answer
+    question: Hinged or sliding doors?
+    answer: Hinged doors cost less and open the whole wardrobe at once. Sliding doors save floor space in front of the wardrobe and need heavier tracks, so they cost more.
+    table:
+      caption: Wardrobe choices and their effect on cost
+      head: [Choice, Lower cost, Higher cost]
+      rows:
+        - [Doors, Hinged, Sliding or glass]
+        - [Height, Standard height with a loft, Floor to ceiling]
+        - [Inside, Shelves and a hanging rail, "Drawers, pull-outs, lights and a mirror"]
+        - [Walk-in, Not needed, A dressing area with open units]
+  - type: tiers
+    heading: What each tier means in a wardrobe
+  - type: gallery
+    heading: Wardrobes our customers chose
+    room: wardrobe
+  - type: gate
+    heading: See real numbers for your wardrobes
+    body: Pick your home size and we count one wardrobe per bedroom. Share your number to see your range and estimates for homes like yours that we have designed.
+    scope: wardrobe

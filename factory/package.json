@@ -1,0 +1,19 @@
+{
+  "name": "factory-alterego",
+  "private": true,
+  "description": "Production planning for modular work: which projects go to which factory and machine today, by priority and the boards in stock (MSL) or due (just in time); every panel of the day nested across projects, combined machine programs (Homag .mpr, Biesse .cix; KDT reads both) kept by batch, and each project's new BOM and cut list sent back to Homebook. Draws panels with SKU Creator V2's own geometry.",
+  "type": "module",
+  "scripts": {
+    "start": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/server.ts",
+    "catalogue": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/cli.ts catalogue",
+    "plan": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/cli.ts plan",
+    "optimise": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/cli.ts optimise",
+    "demo": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/demo.ts",
+    "test": "node --import \"../SKU Creator V2/node_modules/tsx/dist/loader.mjs\" --test test/*.test.ts",
+    "saw:check": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/sawcheck.ts",
+    "scenarios": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/scenarios.ts",
+    "benchmark": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/benchmark.ts",
+    "compare": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/compare.ts",
+    "sample": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/sample.ts"
+  }
+}

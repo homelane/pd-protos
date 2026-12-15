@@ -1,0 +1,32 @@
+#!/bin/sh
+# Protos pre-commit: refuse a commit that would add an API key, a key file, an install or a runtime database, or that
+# the release gate's quick tier finds a new cross-app problem in.
+# Installed with: git config core.hooksPath tools/git-hooks
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+bad=$(printf '%s\n' "$staged" | grep -E '(^|/)node_modules/|(^|/)\.env$|(^|/)\.env\.[^e]|claude-key|/\.data/pglite/|/data/(sandbox/)?pg[^/]*/|seed/quotes/|spacecraft-homes/')
+if [ -n "$bad" ]; then
+  echo "Refused: these paths must not be committed (keys, installs, runtime stores or customer data):" >&2
+  printf '%s\n' "$bad" | sed 's/^/  /' >&2
+  exit 1
+fi
+
+if git diff --cached -U0 | grep -E '^\+.*sk-ant-[A-Za-z0-9_-]{12,}' >/dev/null; then
+  echo "Refused: a staged change holds an Anthropic key (sk-ant-...). Remove it and stage again." >&2
+  exit 1
+fi
+
+# The release gate's quick tier (21 Oct 2026): the gates the staged files reach, without the throwaway apps (the doctor,
+# SpaceCraft's first designs one brief per plan, the fast suites; seconds to about half a minute). It reads the working
+# tree. A new problem refuses the commit; a known one (tools/release/known.json) is only listed. The whole gate is
+# npm run release. PROTOS_RELEASE_GATE=off git commit ... commits anyway (PD's call only).
+if [ "${PROTOS_RELEASE_GATE:-}" != "off" ] && command -v node >/dev/null 2>&1; then
+  if ! node tools/release.mjs --staged --quick; then
+    echo "Refused: the release gate's quick tier is red for what is staged (above; tools/.release/last.json)." >&2
+    echo "Fix it, or commit anyway with PROTOS_RELEASE_GATE=off (PD's call)." >&2
+    exit 1
+  fi
+fi
+exit 0

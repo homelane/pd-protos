@@ -1,0 +1,591 @@
+{
+  "_about": "Maps quote lines to the delivery tiers in the quote's own T&Cs (Delivery Guarantee clause: Type A 45 days, Type B 45+10 days, Type C Estimated Timeline Commitment). Every line is tested against every rule; the line takes the highest tier among matching rules. 'kind' drives scheduling; 'path' is the fulfilment path. Unmatched lines take their section default and are flagged for review, because the T&C says an unmarked item is Type A. 'teams', 'kindTeam' and 'customWhere' feed the work-mix model (who is on site, and where custom work is made); they set no tier.",
+  "tcSource": "Quote T&Cs, 'Delivery Guarantee' section (identical in all four sample quotes, price versions Jan-2026 and Apr-2026)",
+  "sectionDefaults": {
+    "fitted": {
+      "tier": "A",
+      "kind": "modular",
+      "path": "make",
+      "label": "Factory-made modular unit",
+      "tc": "Unmarked items are Type A",
+      "customerText": "made in our factory"
+    },
+    "loose": {
+      "tier": "B",
+      "kind": "loose_furniture",
+      "path": "source_direct",
+      "label": "Loose furniture",
+      "tc": "Type B: Loose Furniture",
+      "customerText": "furniture delivered by the maker"
+    },
+    "appliances": {
+      "tier": "A",
+      "kind": "appliance",
+      "path": "source_direct",
+      "label": "Appliance",
+      "tc": "Type A: Appliances",
+      "customerText": "appliances"
+    },
+    "services": {
+      "tier": "A",
+      "kind": "misc_service",
+      "path": "service",
+      "label": "Site service",
+      "tc": "Type A: Miscellaneous works",
+      "customerText": "work done at your home"
+    }
+  },
+  "rules": [
+    {
+      "id": "pu_shutter",
+      "section": "fitted",
+      "shutter": "\\bPU\\b|Polyurethane",
+      "tier": "B",
+      "kind": "modular",
+      "path": "make",
+      "flags": [
+        "factory_extra"
+      ],
+      "label": "PU-finish shutters",
+      "tc": "Type B: PU Shutter",
+      "customerText": "the painted, lacquer-look cabinet doors",
+      "catalogue": "PU is a multi-coat line process (isolator, 2 primer, colour, optional clear gloss) from a single vendor, Teknovace"
+    },
+    {
+      "id": "armadio",
+      "section": "fitted",
+      "any": "Armadio|\\bNova\\b|Flex[- ]?FTC|Profi Wardrobe",
+      "tier": "B",
+      "kind": "modular",
+      "path": "make",
+      "flags": [
+        "factory_extra"
+      ],
+      "label": "Armadio / Nova profile wardrobes",
+      "tc": "Type B: Armadio",
+      "customerText": "the tall glass-and-frame wardrobe doors",
+      "catalogue": "Armadio and Nova profiles and FTC glass come from Aristo, a third-party vendor"
+    },
+    {
+      "id": "altus_ftc",
+      "section": "fitted",
+      "tier": "B",
+      "kind": "modular",
+      "path": "make",
+      "flags": [
+        "factory_extra",
+        "check"
+      ],
+      "label": "Altus floor-to-ceiling wardrobes",
+      "tc": "Treated as Armadio-class (Type B) by default; T&C lists Armadio under B and aluminium hinged/sliding under A",
+      "customerText": "the floor-to-ceiling wardrobe doors",
+      "catalogue": "Altus uses in-house aluminium extrusion; profiles available in selected cities",
+      "confidence": "check",
+      "group": "Floor[- ]?to[- ]?Ceiling",
+      "class": "altus_ftc"
+    },
+    {
+      "id": "altus_name",
+      "section": "fitted",
+      "any": "\\bAltus\\b",
+      "tier": "B",
+      "kind": "modular",
+      "path": "make",
+      "flags": [
+        "factory_extra",
+        "check"
+      ],
+      "label": "Altus floor-to-ceiling wardrobes",
+      "tc": "Treated as Armadio-class (Type B) by default; T&C lists Armadio under B and aluminium hinged/sliding under A",
+      "customerText": "the floor-to-ceiling wardrobe doors",
+      "catalogue": "Altus uses in-house aluminium extrusion; profiles available in selected cities",
+      "confidence": "check",
+      "class": "altus_ftc"
+    },
+    {
+      "id": "aluminium_profile",
+      "section": "fitted",
+      "shutter": "Aluminium Profile|Sleek Aluminium|AlPro",
+      "tier": "A",
+      "kind": "modular",
+      "path": "make",
+      "flags": [
+        "glass_profile"
+      ],
+      "label": "Aluminium-profile glass shutters",
+      "tc": "Type A: Aluminium - Hinged and Sliding",
+      "customerText": "the glass cabinet doors",
+      "catalogue": "Glass and aluminium profiles are bought in; lacquered glass is Saint-Gobain"
+    },
+    {
+      "id": "acrylic_membrane",
+      "section": "fitted",
+      "shutter": "Acrylic|Membrane|Glassenza",
+      "tier": "A",
+      "kind": "modular",
+      "path": "make",
+      "label": "Acrylic / membrane shutters",
+      "tc": "Type A: Membrane / Acrylic",
+      "customerText": "the high-gloss cabinet doors"
+    },
+    {
+      "id": "handleless",
+      "section": "fitted",
+      "any": "Gola|G[- ]?Profile|HANDLELESS",
+      "tier": "A",
+      "kind": "modular",
+      "path": "make",
+      "flags": [
+        "profile_handle"
+      ],
+      "label": "Handleless (Gola / G-profile) system",
+      "tc": "Unmarked items are Type A",
+      "customerText": "the handle-free kitchen",
+      "catalogue": "G-profile handles need 4-5 hours of drying on the shutter at install (CID)"
+    },
+    {
+      "id": "wall_panelling_fitted",
+      "section": "fitted",
+      "group": "Wall Panel",
+      "tier": "B",
+      "kind": "wall_cladding",
+      "path": "make",
+      "flags": [
+        "check"
+      ],
+      "label": "Wall panelling",
+      "tc": "Treated as Type B: Wall Cladding. The T&C also lists 'Ceiling & Wall Panels' under Type C; check which applies",
+      "customerText": "the wall panelling",
+      "confidence": "check"
+    },
+    {
+      "id": "custom_fitted",
+      "section": "fitted",
+      "tag": "custom_service",
+      "tier": "C",
+      "kind": "custom_carpentry",
+      "path": "vendor_make",
+      "label": "Custom carpentry",
+      "tc": "Custom work: Estimated Timeline Commitment",
+      "customerText": "the made-to-order carpentry"
+    },
+    {
+      "id": "lighting",
+      "section": "appliances",
+      "group": "Lighting|HDS Lighting",
+      "tier": "B",
+      "kind": "lighting",
+      "path": "source_stocked",
+      "label": "Lighting fixtures",
+      "tc": "Type B: Lighting",
+      "customerText": "the lights"
+    },
+    {
+      "id": "wallpaper",
+      "section": "appliances",
+      "group": "Wallpaper",
+      "tier": "B",
+      "kind": "wallpaper",
+      "path": "source_direct",
+      "label": "Wallpaper",
+      "tc": "Type B: Wallpaper",
+      "customerText": "the wallpaper"
+    },
+    {
+      "id": "wall_cladding",
+      "section": "appliances",
+      "group": "Wall Cladding|Cladding",
+      "tier": "B",
+      "kind": "wall_cladding",
+      "path": "source_direct",
+      "label": "Wall cladding panels",
+      "tc": "Type B: Wall Cladding",
+      "customerText": "the decorative wall panels",
+      "catalogue": "E3 wall clads: available for BLR, HYD and CHN only"
+    },
+    {
+      "id": "hob_chimney",
+      "section": "appliances",
+      "any": "\\bHob\\b|Chimney",
+      "tier": "B",
+      "kind": "appliance",
+      "path": "source_direct",
+      "flags": [
+        "appliance_builtin"
+      ],
+      "label": "Hob and chimney",
+      "tc": "Type B: Hob and Chimney Supply or Installation",
+      "customerText": "the hob and chimney"
+    },
+    {
+      "id": "builtin_appliance",
+      "section": "appliances",
+      "any": "Oven|Microwave|Dishwasher|Built[- ]?in|Refrigerator|Sink",
+      "tier": "A",
+      "kind": "appliance",
+      "path": "source_direct",
+      "flags": [
+        "appliance_builtin"
+      ],
+      "label": "Built-in appliance",
+      "tc": "Type A: Appliances",
+      "customerText": "the built-in appliances"
+    },
+    {
+      "id": "fan",
+      "section": "appliances",
+      "any": "\\bFan\\b",
+      "tier": "A",
+      "kind": "fixture",
+      "path": "source_direct",
+      "label": "Fans",
+      "tc": "Type A: Appliances",
+      "customerText": "the fans"
+    },
+    {
+      "id": "decor",
+      "section": "appliances",
+      "group": "D[eé]cor|Soft Furnish|Curtain|Blind",
+      "tier": "B",
+      "kind": "decor",
+      "path": "source_direct",
+      "label": "Décor and soft furnishing",
+      "tc": "Type B: Décor / Soft Furnishing items",
+      "customerText": "the décor"
+    },
+    {
+      "id": "home_automation",
+      "section": "appliances",
+      "any": "Automation|Security|Smart Lock|CCTV",
+      "tier": "B",
+      "kind": "fixture",
+      "path": "source_direct",
+      "label": "Home automation / security",
+      "tc": "Type B: Home Security Solutions and Home Automation",
+      "customerText": "the smart-home devices"
+    },
+    {
+      "id": "electrical",
+      "section": "services",
+      "group": "Electrical",
+      "tier": "A",
+      "kind": "electrical",
+      "path": "service",
+      "label": "Electrical work",
+      "tc": "Type A: Electrical",
+      "customerText": "the electrical work"
+    },
+    {
+      "id": "false_ceiling",
+      "section": "services",
+      "group": "False Ceiling|Ceiling Panel",
+      "tier": "A",
+      "kind": "false_ceiling",
+      "path": "service",
+      "label": "False ceiling",
+      "tc": "Type A: False Ceiling",
+      "customerText": "the false ceiling"
+    },
+    {
+      "id": "countertop",
+      "section": "services",
+      "group": "Counter ?top",
+      "tier": "A",
+      "kind": "countertop",
+      "path": "service",
+      "label": "Countertop supply and fitting",
+      "tc": "Type A: CounterTop Material and Services",
+      "customerText": "the kitchen countertop"
+    },
+    {
+      "id": "painting",
+      "section": "services",
+      "group": "Painting",
+      "tier": "B",
+      "kind": "painting",
+      "path": "service",
+      "label": "Painting",
+      "tc": "Type B: Painting",
+      "customerText": "the painting"
+    },
+    {
+      "id": "plumbing",
+      "section": "services",
+      "group": "Plumbing",
+      "tier": "B",
+      "kind": "plumbing",
+      "path": "service",
+      "label": "Plumbing",
+      "tc": "Type B: Plumbing",
+      "customerText": "the plumbing fixtures"
+    },
+    {
+      "id": "flooring",
+      "section": "services",
+      "group": "Flooring",
+      "tier": "B",
+      "kind": "civil",
+      "path": "service",
+      "label": "Flooring",
+      "tc": "Type B: Flooring",
+      "customerText": "the flooring"
+    },
+    {
+      "id": "civil",
+      "section": "services",
+      "group": "Civil|Demolition",
+      "tier": "C",
+      "kind": "civil",
+      "path": "service",
+      "label": "Civil work",
+      "tc": "Type C: Civil works / Demolition",
+      "customerText": "the civil work (tiling, masonry)"
+    },
+    {
+      "id": "custom_carpentry",
+      "section": "services",
+      "group": "Custom Carpentry|Other Carpentry",
+      "tier": "C",
+      "kind": "custom_carpentry",
+      "path": "vendor_make",
+      "label": "Custom carpentry",
+      "tc": "Type C: Custom Carpentry / Other Carpentry",
+      "customerText": "the made-to-order carpentry"
+    },
+    {
+      "id": "doors_windows",
+      "section": "services",
+      "group": "Door|Window|Safety",
+      "tier": "C",
+      "kind": "doors_windows",
+      "path": "vendor_make",
+      "label": "Doors and windows",
+      "tc": "Type C: Safety Doors / Doors and Windows",
+      "customerText": "the doors and windows"
+    },
+    {
+      "id": "custom_service",
+      "section": "services",
+      "tag": "custom_service",
+      "tier": "C",
+      "kind": "custom_carpentry",
+      "path": "vendor_make",
+      "label": "Custom service",
+      "tc": "Custom work: Estimated Timeline Commitment",
+      "customerText": "the made-to-order work"
+    },
+    {
+      "id": "cleaning",
+      "section": "services",
+      "group": "Cleaning",
+      "tier": "A",
+      "kind": "cleaning",
+      "path": "service",
+      "label": "Deep cleaning",
+      "tc": "Type A: Cleaning",
+      "customerText": "the deep clean"
+    },
+    {
+      "id": "unloading",
+      "section": "services",
+      "group": "Unloading",
+      "tier": "A",
+      "kind": "unloading",
+      "path": "service",
+      "label": "Unloading",
+      "tc": "Type A: Unloading_Services",
+      "customerText": "unloading"
+    },
+    {
+      "id": "misc_works",
+      "section": "services",
+      "group": "Miscel",
+      "tier": "A",
+      "kind": "misc_service",
+      "path": "service",
+      "label": "Miscellaneous works",
+      "tc": "Type A: Miscellaneous works",
+      "customerText": "floor protection and small works"
+    },
+    {
+      "id": "loose_furniture",
+      "section": "loose",
+      "any": ".",
+      "tier": "B",
+      "kind": "loose_furniture",
+      "path": "source_direct",
+      "label": "Loose furniture",
+      "tc": "Type B: Loose Furniture",
+      "customerText": "the loose furniture"
+    }
+  ],
+  "quoteRules": [
+    {
+      "id": "woodwork_over_15l",
+      "tier": "B",
+      "label": "Woodwork over ₹15 lakh",
+      "tc": "Type B: woodwork value more than 15 lakh. Note: clause 13 of the same T&Cs says the guarantee does not apply at 15 lakh or more; this app follows Type B, as agreed. To settle with ops/legal.",
+      "customerText": "the size of the carpentry order"
+    }
+  ],
+  "toggles": [
+    {
+      "id": "customer_hob_chimney",
+      "tier": "B",
+      "kind": "customer_scope",
+      "label": "Customer supplies the hob or chimney",
+      "tc": "Type B: Hob and Chimney Supply or Installation in customer's scope",
+      "todo": "Have your hob and chimney at the site",
+      "customerText": "the hob and chimney you are buying",
+      "team": "appliance"
+    },
+    {
+      "id": "customer_granite",
+      "tier": "B",
+      "kind": "customer_scope",
+      "label": "Customer supplies the granite / countertop",
+      "tc": "Type B: Granite in customer's scope",
+      "todo": "Have your countertop installed",
+      "customerText": "the countertop you are arranging",
+      "team": "stone"
+    },
+    {
+      "id": "customer_electrical_shift",
+      "tier": "B",
+      "kind": "customer_scope",
+      "label": "Electrical point shifting in customer's scope",
+      "tc": "Type B: Electrical Point shifting in customer's scope",
+      "todo": "Finish shifting the electrical points",
+      "customerText": "the electrical points you are moving",
+      "team": "electrical"
+    },
+    {
+      "id": "working_hours_restriction",
+      "tier": "B",
+      "kind": "site_constraint",
+      "label": "Working-hours restriction at the site",
+      "tc": "Type B: Working hours restriction at the Site",
+      "todo": null,
+      "customerText": "the limited working hours at your building"
+    }
+  ],
+  "teams": {
+    "install": {
+      "label": "HomeLane install team",
+      "outside": false,
+      "coordinates": false
+    },
+    "custom": {
+      "label": "Custom carpentry vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "glazing": {
+      "label": "Doors and windows vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "civil": {
+      "label": "Civil vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "electrical": {
+      "label": "Electrician",
+      "outside": true,
+      "coordinates": true
+    },
+    "ceiling": {
+      "label": "False ceiling vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "stone": {
+      "label": "Countertop vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "plumbing": {
+      "label": "Plumber",
+      "outside": true,
+      "coordinates": true
+    },
+    "paint": {
+      "label": "Painter",
+      "outside": true,
+      "coordinates": true
+    },
+    "wallpaper": {
+      "label": "Wallpaper vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "cladding": {
+      "label": "Wall cladding vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "decor": {
+      "label": "Décor vendor",
+      "outside": true,
+      "coordinates": true
+    },
+    "appliance": {
+      "label": "Appliance installers",
+      "outside": true,
+      "coordinates": true
+    },
+    "furniture": {
+      "label": "Loose furniture maker",
+      "outside": true,
+      "coordinates": true
+    },
+    "cleaning": {
+      "label": "Cleaning crew",
+      "outside": true,
+      "coordinates": false
+    },
+    "unloading": {
+      "label": "Unloading crew",
+      "outside": true,
+      "coordinates": false
+    }
+  },
+  "kindTeam": {
+    "_about": "Who does a line's work on site. A line on the factory path ('make') is always fitted by the install team; the rest follow their kind. A team that 'coordinates' is one more crew the project manager has to book and sequence; cleaning and unloading crews come at the ends and don't.",
+    "custom_carpentry": "custom",
+    "doors_windows": "glazing",
+    "civil": "civil",
+    "electrical": "electrical",
+    "lighting": "electrical",
+    "fixture": "electrical",
+    "home_automation": "electrical",
+    "false_ceiling": "ceiling",
+    "countertop": "stone",
+    "plumbing": "plumbing",
+    "painting": "paint",
+    "wallpaper": "wallpaper",
+    "wall_cladding": "cladding",
+    "decor": "decor",
+    "appliance": "appliance",
+    "loose_furniture": "furniture",
+    "cleaning": "cleaning",
+    "unloading": "unloading"
+  },
+  "customWhere": {
+    "_about": "Where a custom line is made. factory: built in the custom catalogue's factory, then fitted. site: built on site. The first rule whose pattern matches the line's name wins; a line no rule matches is treated as built on site (the slower, serial case) and flagged for review. Can be set per line in scope review.",
+    "default": "site",
+    "rules": [
+      {
+        "match": "partition",
+        "where": "factory",
+        "why": "Custom wall partitions come from the custom catalogue and are built in a factory (PD, 14 Oct 2026)"
+      },
+      {
+        "match": "panel|beading|pelmet|gypsum|cladding",
+        "where": "site",
+        "why": "Wall panelling, beading and gypsum pelmets are built on site (PD, 14 Oct 2026)"
+      }
+    ]
+  }
+}

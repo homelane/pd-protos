@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEO Web Alterego · Product spec</title>
+<meta name="description" content="A HomeLane website prototype for PD, built for AI answer engines: answer-first pages over one facts layer, one assistant for every customer tool, exact estimates after a phone step, and leads handed to the Roster sandbox.">
+<meta name="spec-project" content="AEO Web Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-10-26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>AEO Web Alterego</h1>
+  <p class="lede">homelane.com gives AI answer engines facts that disagree, answers buried under hedging, and a price form instead of a number. This prototype rebuilds the site answer first: every page answers one question from one set of dated facts, AI engines get clean files to cite, and one assistant runs every customer tool and hands a complete brief to Roster.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>14 Oct 2026</b></span>
+    <span class="chip">Run <code>npm run dev</code> in <code>web/</code></span>
+    <span class="chip">Opens at <b>http://localhost:5201</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">20</div><div class="l">content pages, including Bengaluru and Mumbai (25 built pages with the story and 4 reviewer pages)</div></div>
+    <div class="card"><div class="n">43 of 58</div><div class="l">facts approved (6 by PD, 37 by Claude on homelane.com)</div></div>
+    <div class="card"><div class="n">85</div><div class="l">HomeLane studios in 47 cities, from homelane.com's store locator</div></div>
+    <div class="card"><div class="n">9</div><div class="l">customer tools in one assistant</div></div>
+    <div class="card"><div class="n">17</div><div class="l">API routes (gate, estimate, booking, Roster, internal)</div></div>
+    <div class="card"><div class="n">5 of 16</div><div class="l">React islands in use (1 customer, 4 internal; 11 retired)</div></div>
+    <div class="card"><div class="n">7.1 KB</div><div class="l">script on every page before a tap</div></div>
+    <div class="card"><div class="n">3</div><div class="l">traced SpaceCraft plans in 3D</div></div>
+    <div class="card"><div class="n">1</div><div class="l">customer story (a made-up family)</div></div>
+  </div>
+  <ul>
+    <li><b>Answers first.</b> Each page opens with the direct answer to its question, then tiers, what is not included, and a reviewer and date.</li>
+    <li><b>One version of every fact.</b> Copy points at facts; change a fact once and the page, structured data, AI files and assistant all change.</li>
+    <li><b>Published ranges up front, exact numbers after a phone step.</b> The visitor sees HomeLane's published range at once, and an estimate for their own rooms once they confirm a number.</li>
+    <li><b>One assistant for every tool.</b> It speaks first on each page, asks one thing at a time, never asks twice, and books a studio or video visit.</li>
+    <li><b>A lead that arrives as a brief.</b> Home size, rooms, tier, dates, readiness answers, the floor plan and the booked visit go to the Roster sandbox.</li>
+    <li><b>Clean for AI readers.</b> Plain HTML, JSON-LD from the same content, a markdown copy of every page, <code>llms.txt</code>, an answers feed and a facts file.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>More customers ask an AI engine first, and those engines quote pages that answer directly with dated facts that agree with each other. homelane.com works against that today:</p>
+  <ul>
+    <li>The same fact differs by page (studios 84, 69+ or 66+; cities 54, 39+ or 30+), so an engine trusts neither number.</li>
+    <li>The estimator hides every price until a name and phone number are given; the answer people ask for most is missing.</li>
+    <li>Pages are heavy: about 780 KB of script on the homepage, and the visible text is a small share of the HTML.</li>
+    <li>The live <code>llms.txt</code> is generated from page titles and meta descriptions, with no facts in it.</li>
+  </ul>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>Visitor (home buyer or owner)</td><td>Reads the answer, taps a size or date, gets the tier that fits, a plan, a readiness list and payment dates; shares a number to see an estimate for their rooms and book a visit.</td></tr>
+      <tr><td>AI answer engines and crawlers</td><td>Read plain HTML, JSON-LD, markdown copies, <code>llms.txt</code>, <code>/answers.json</code> and <code>/key-facts.json</code>, and cite the page.</td></tr>
+      <tr><td>PD</td><td>Approves facts and rules, records decisions, reviews pages and stories, sees test leads and the funnel on <code>/internal</code>.</td></tr>
+      <tr><td>Designer (via Roster and SpaceCraft)</td><td>Opens the customer's home with the brief, dates, readiness answers, floor plan and booked visit already there.</td></tr>
+      <tr><td>Marketing (later)</td><td>Edits pages as blocks in a CMS without a deploy. Not built: the Strapi loader is planned.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li><b>Customer pages stay clean.</b> No sources, approval states, placeholders or prototype notes on customer pages; they live on <code>/internal</code>, and the build fails if they leak (PD, 9 Oct 2026).</li>
+    <li><b>PD approves facts.</b> Nothing shows as approved until he has. Since 11 Oct 2026, Claude may approve facts it can check on homelane.com, recorded as Claude's, never as PD's.</li>
+    <li><b>Published ranges before the number, exact estimates after it.</b> No price values before a phone number (PD, 9 Oct); homelane.com's own published ranges go on the pages (PD, 11 Oct). Estimate figures stay on the server.</li>
+    <li><b>Estimates, not quotes,</b> worked out from designs SpaceCraft generated (PD, 9 Oct).</li>
+    <li><b>Customers never pick materials by name.</b> They say how they will use the home and say yes or no to photos.</li>
+    <li><b>One value per fact,</b> with a source, a checked date and an approver. Where sources disagree, the conflict waits for a decision.</li>
+    <li><b>Same HTML for everyone and for crawlers.</b> Adaptation happens in the assistant after load; no popups, timers or exit-intent tricks (PLAN-2, 9 Oct).</li>
+    <li><b>One assistant, no hoops.</b> Every tool is a conversation; no disabled buttons, no tool-to-tool page hops (PD's feedback, 9 Oct; built 10 Oct).</li>
+    <li><b>The number once, only when it buys something:</b> numbers, rupees, reminders, a booking or a callback.</li>
+    <li><b>3D only on accurately traced plans,</b> erring towards more doors and windows (PD, 9 and 11 Oct).</li>
+    <li><b>Very fast.</b> About 7 KB of script before a tap; the build fails a page over budget (PD, 11 Oct).</li>
+    <li><b>Made-up content stays local.</b> Placeholder reviewers and families are fine for the prototype, never online (PD, 11 and 13 Oct).</li>
+    <li><b>PD-only and localhost only.</b> Not deployed; production stack not signed off.</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul>
+      <li>HomeLane, Bengaluru, one studio (HSR Layout)</li>
+      <li>18 content pages, one story page, four reviewer pages</li>
+      <li>Facts layer with approvals on <code>/internal</code></li>
+      <li>Phone step, SpaceCraft-based estimates</li>
+      <li>One assistant with nine tools; persona engine</li>
+      <li>Hand-off to the Roster sandbox (:5280)</li>
+      <li>3D on three traced SpaceCraft plans</li>
+      <li>AI files, JSON-LD, robots and sitemap; build checks</li>
+    </ul></div>
+    <div class="box"><h3>Out, for now</h3><ul>
+      <li>DesignCafe theme and pages</li>
+      <li>Other cities and studios (a Mumbai pilot is proposed)</li>
+      <li>Real SMS, CRM routing, a production lead API, hosting</li>
+      <li>Strapi loader and IndexNow</li>
+      <li>Real customer stories and named reviewers</li>
+      <li>Measurement baseline and off-site work (YouTube, listings, communities)</li>
+      <li>Storage and kitchen layout tools (Phase C)</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-10-09"><td>Pages and content</td><td>Pages as ordered lists of typed blocks: one route renders every page, so a page is content, not code</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/content.config.ts</code>, <code>web/src/components/Blocks.astro</code>, <code>web/src/pages/[...slug].astro</code></td><td>27 block types today: the 3D block came on 11 Oct, the story block on 13 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Pages and content</td><td>Three homepage options: A classic at <code>/</code>, B answer first (plan from your keys date), C show me (yes or no to photos)</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/content/pages/home.yaml</code>, <code>option-b.yaml</code>, <code>option-c.yaml</code></td><td>B and C are noindex with <code>/</code> as canonical. Which to try on real visitors is parked.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Pages and content</td><td>Cost guides, the kitchen page and a comparison guide: the answer first, tiers, what is not included</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/content/pages/cost/</code>, <code>modular-kitchen.yaml</code>, <code>guides/</code></td><td>Five cost pages. Each opens with the published range since 11 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Pages and content</td><td>Planning pages: move-in plan, is my home ready, what do I pay and when, studio visit, how it works</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/content/pages/*.yaml</code></td><td>Three came with Phase B, the same day.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Pages and content</td><td>Studio page for HSR Layout, Bengaluru: address, hours, what happens in a visit</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/content/pages/studios/</code>, <code>web/src/content/data/studios.json</code></td><td>One studio only. Its details approved by Claude on 11 Oct after checking homelane.com.</td></tr>
+      <tr data-status="partial" data-since="2026-10-11"><td>Pages and content</td><td>A named reviewer and date on every page, each with a profile page</td><td><span class="status">Partial</span></td><td class="when">11 Oct</td><td><code>web/src/content/data/people.json</code>, <code>web/src/pages/reviewers/[id].astro</code></td><td>All four reviewers are made up (PD allowed it on 11 Oct). Real people needed before any real use. Since 26 Oct the line shows on every page (at the end of a page that opens with a hero or a tool), and a made-up reviewer is shown to people only: never named in structured data, the sitemap, the answers feed or the markdown copies, and their own pages are not indexed.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Pages and content</td><td>Phase C to E pages: kitchen layouts (L, U, parallel, straight, island), kitchen storage, wardrobe cluster, 1BHK, renting out, renovating, buying from another city</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>PLAN-2.md</code> §7, §10</td><td>About 18 pages in the plan; none built.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Pages and content</td><td>The studio network on the homepage: every HomeLane studio by region and city, the two city pages first, and "Which city is your home in?" opening a visit</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>web/src/components/blocks/StudioNetwork.astro</code>, <code>web/src/data/studio-network.json</code>, <code>web/scripts/homelane-studios.mjs</code></td><td>85 studios from homelane.com's own store locator list (generated; re-run after a crawl). A visitor whose city we know sees it first.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Pages and content</td><td>City pages for Bengaluru and Mumbai: studios with hours and booking, published ranges, local answers (societies, humidity, small flats, before the keys), areas served, the guarantee and warranty terms</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>web/src/content/pages/cities/</code>, <code>web/src/components/blocks/CityStudios.astro</code>, <code>Areas.astro</code>, <code>Glance.astro</code></td><td>Each studio is in the page's structured data. A city page sets the visitor's city for the assistant.</td></tr>
+      <tr data-status="partial" data-since="2026-10-13"><td>Pages and content</td><td>Mumbai-first version for a pilot: Mumbai studios, ranges, answers, traced plans and a Mumbai family</td><td><span class="status">Partial</span></td><td class="when">14 Oct</td><td><code>web/src/content/pages/cities/mumbai.yaml</code></td><td>Studios, ranges and local answers built 14 Oct. Traced Mumbai plans, a Mumbai family and Mumbai rates for the personal estimate (it still uses SpaceCraft's rates) are not.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Facts layer</td><td>One value per fact: copy uses <code>{fact:id}</code> tokens; each fact has a source, checked date and status</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/content/data/facts.json</code>, <code>web/src/lib/facts.ts</code></td><td>46 facts today (21 on 9 Oct). Unapproved facts stay out of JSON-LD and the AI files.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Facts layer</td><td>PD approves, flags or resets a fact on <code>/internal#facts</code>, and picks the value where sources disagree</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/pages/api/facts.ts</code>, <code>web/src/components/islands/FactsReview.tsx</code></td><td>Writes straight to the data file, dev server only. PD approved 8 and flagged 1 on 9 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Facts layer</td><td>Facts checked on homelane.com, approved by Claude and marked as Claude's</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/src/content/data/facts.json</code></td><td>23 facts: the four payments, what is not in an estimate, published ranges, EMI, refund window, smallest order. Delegated by PD on 11 Oct.</td></tr>
+      <tr data-status="partial" data-since="2026-10-11"><td>Facts layer</td><td>Every fact approved</td><td><span class="status">Partial</span></td><td class="when">11 Oct</td><td><code>/internal#facts</code></td><td>43 of 58 approved. 14 wait for PD (OMS durations, the GST rate, tier descriptions); 1 flagged (the free design session). On 14 Oct Claude moved the studio and city counts from PD's 84 and 54 to homelane.com's current 85 and 55, and added Mumbai's ranges and the guarantee, warranty and service terms.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Price gate and estimates</td><td>The estimates' designs come from SpaceCraft's design engine run headless: node scripts/spacecraft-estimates.mjs designs the four template homes for the four sample briefs and Kapoor at Signature on today's catalogue, then writes rates.json and designs.json (--raw keeps a browser capture)</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>scripts/spacecraft-estimates.mjs</code></td><td>Release 25, 16 Oct 2026. The plan pictures still come from scripts/spacecraft-capture.js in the browser</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Price gate and estimates</td><td>Phone step: number, consent and a one-time code, then a signed cookie that unlocks numbers for 30 days</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/server/gate.ts</code>, <code>web/src/pages/api/gate/</code></td><td>Dummy codes by PD's decision: codes show in the <code>/internal</code> outbox, no SMS.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Price gate and estimates</td><td>Estimate for their rooms after the phone step: a range per tier, room by room, payments in rupees, two SpaceCraft homes like theirs</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/server/estimate.ts</code>, <code>web/src/pages/api/estimate.ts</code></td><td>Figures live only in <code>web/src/server/gated/</code>. 16 designs on 4 template homes, captured 9 Oct and not refreshed since.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Price gate and estimates</td><td>HomeLane's published ranges before the number: on the cost pages, and quoted by the assistant for the home size</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/src/content/pages/cost/</code>, <code>web/src/components/assistant/flows.ts</code></td><td>PD's call on 11 Oct. Bengaluru ranges only.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Price gate and estimates</td><td>Capture and estimate scripts that rebuild the gated files from SpaceCraft</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/scripts/spacecraft-capture.js</code>, <code>web/scripts/spacecraft-estimates.mjs</code>, <code>web/src/pages/api/internal/spacecraft-import.ts</code></td><td>The import takes posts only from SpaceCraft's own origin, dev only. The capture saves sample homes in SpaceCraft, despite its header: clean up after.</td></tr>
+      <tr data-status="dropped" data-since="2026-10-09"><td>Price gate and estimates</td><td>Real customer quotes after the number</td><td><span class="status">Dropped</span></td><td class="when">9 Oct</td><td>n/a</td><td>Replaced by SpaceCraft-based estimates: PD chose estimates, not quotes.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-10"><td>Assistant</td><td>One assistant runs every tool as a conversation: estimate, photos, move-in plan, WhatsApp dates, readiness, payments, studio visit, 3D, designer callback; a next step after every result</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>web/src/components/assistant/flows.ts</code>, <code>web/src/components/islands/Assistant.tsx</code></td><td>Nine tools. One question at a time, never twice. The next-step order (<code>ORDER</code>) is in code, not yet approvable on <code>/internal</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Assistant</td><td>Pages keep their content and show each tool's first question; a tap opens the assistant with that answer given</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>web/src/components/blocks/AskBlock.astro</code></td><td>Links stay for crawlers. Side panel on wide screens, full screen on phones.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Assistant</td><td>Loads on first use, so pages ship about 7 KB of script and no React until a tap</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/src/directives/assistant.js</code></td><td>7.1 KB on all 23 pages in the 13 Oct check.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Assistant</td><td>Speaks first: a greeting bubble with the page's own question and one-tap answers; "Shall we carry on?" for a conversation left mid-way</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/src/lib/nudges.ts</code>, <code>web/src/components/AssistantNudge.astro</code></td><td>At most three pages a visit until a tap; silent once the visitor closes it.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Assistant</td><td>Knows the visitor's city: quotes that city's published range, lists its studios, books the one picked on the days it is open, and greets city pages with their own line</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>web/src/components/assistant/flows.ts</code>, <code>web/src/pages/assistant-data.json.ts</code>, <code>web/src/lib/nudges.ts</code></td><td>The city comes from a city page or the visitor's answer; "Another city" lists all 47.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Assistant</td><td>Typed questions get our own published answer, start the right tool, or offer a designer callback</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>flows.ts</code>, <code>web/src/pages/assistant-data.json.ts</code></td><td>Matches against 33 published answers.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Assistant</td><td>Claude answers typed questions our pages don't cover, only from approved facts and published answers, and names the page it used</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>web/src/server/ask.ts</code>, <code>web/src/pages/api/ask.ts</code></td><td>Runs only with a key in <code>web/.env</code> (set today); 30 questions a minute; never a price or promise not in the facts. Without it, the callback as before. Since 26 Oct an answer from the facts alone carries no link (it used to link to <code>/facts</code>, which leads to the internal page).</td></tr>
+      <tr data-status="partial" data-since="2026-10-09"><td>Assistant</td><td>Dates and reminders on WhatsApp</td><td><span class="status">Partial</span></td><td class="when">9 Oct</td><td><code>web/src/pages/api/plan-reminder.ts</code></td><td>Consent and the request are recorded as a test lead; nothing is sent.</td></tr>
+      <tr data-status="dropped" data-since="2026-10-10"><td>Assistant</td><td>On-page widget islands, next-step cards and the "Your home so far" bar</td><td><span class="status">Dropped</span></td><td class="when">10 Oct</td><td><code>web/src/components/islands/</code> (11 retired files)</td><td>Replaced by the assistant after PD found them hoops. Files kept for reference; no page uses them.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Assistant</td><td>Storage from how you live, and the kitchen layout helper (Phase C)</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>PLAN-2.md</code> §6, <code>web/src/lib/rules/flow.json</code></td><td>Their two ladder rungs exist but are switched off.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Personas and flow</td><td>A home profile on the visitor's device, carried across pages, with "Clear my answers"</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/lib/profile-core.ts</code>, <code>web/src/lib/profile.ts</code></td><td>Answers in <code>localStorage</code> (<code>hl-home-v1</code>); the conversation in <code>sessionStorage</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Personas and flow</td><td>Persona blend (Saver, Analyst, Visionary, Sprinter) plus the home situation, and a ladder of small asks</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/lib/engine.ts</code>, <code>web/src/lib/rules/persona.json</code>, <code>flow.json</code></td><td>18 signals; 9 of 11 rungs live.</td></tr>
+      <tr data-status="partial" data-since="2026-10-09"><td>Personas and flow</td><td>PD's approval of the persona, flow and readiness rules</td><td><span class="status">Partial</span></td><td class="when">9 Oct</td><td><code>web/src/server/internal/*-status.json</code></td><td>The approve buttons work; all three rule sets still await PD.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Personas and flow</td><td>Persona simulator, the five journeys played through the rules, and a funnel from real clicks</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>/internal#flow</code>, <code>web/src/lib/journeys.ts</code>, <code>web/src/pages/api/events.ts</code></td><td>Events in <code>web/.data/events.jsonl</code>. Assistant conversations counted since 10 Oct.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Readiness and booking</td><td>Move-in plan worked back from the move-in and keys dates, with a calendar file</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/lib/schedule.ts</code>, <code>web/src/lib/myplan.ts</code></td><td>The durations are facts that still await PD.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Readiness and booking</td><td>Is my home ready: nine plain questions, deadlines from their plan, a to-do list</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/lib/rules/readiness.json</code></td><td>Built from OMS readiness fields and site rules.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Readiness and booking</td><td>Payment dates: the four payments on their plan, shares before the number and rupees after</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>flows.ts</code> (<code>payments</code>)</td><td>With a calendar file.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Readiness and booking</td><td>Studio or video visit: what to bring, a day and time, and a confirmation of what the designer already knows</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>flows.ts</code> (<code>visit</code>), <code>web/src/pages/api/book.ts</code></td><td>Slots are mock; one studio.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Roster hand-off</td><td>A confirmed number becomes a home on the Roster sandbox, with the brief, the AI source and the page</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/server/roster.ts</code>, <code>web/src/pages/api/gate/verify.ts</code></td><td>Wired by a peer session on 9 Oct; on the sandbox (:5280) since 10 Oct. Referrals from ChatGPT, Perplexity, Gemini, Copilot and Claude are tagged.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Roster hand-off</td><td>The estimate seen and the booked visit follow as <code>lead.estimate</code> and <code>appointment.booked</code></td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/server/roster.ts</code></td><td>Covered by <code>npm run test:story</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Roster hand-off</td><td>Move-in and keys dates and readiness answers go as <code>customer.persona_updated</code></td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>web/src/pages/api/persona.ts</code></td><td>Only once the number is confirmed.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Roster hand-off</td><td>The floor plan a customer uploads goes to their Roster home as a file</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>web/src/pages/api/plan.ts</code>, <code>roster.ts</code> (<code>sendPlan</code>)</td><td>Held in the page until the number is confirmed. JPG, PNG or PDF up to 10 MB.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Roster hand-off</td><td>Every date uses the sandbox's day; if a save point removed the home, the assistant asks for the number again</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>web/src/pages/api/clock.ts</code>, <code>web/src/pages/api/gate/status.ts</code></td><td>About 10 Oct (in the baseline commit). Fails soft when the sandbox is down.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Roster hand-off</td><td>Production plumbing: real SMS, leads to the CRM, a separate lead API, hosting</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>PLAN.md</code> §4, <code>answer-first-website.html</code></td><td>Needs the team.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-13"><td>Stories</td><td>Homes we've done: a family's page with photos, dates, payments, what changed in 3D, what went wrong, and a card on the homepage</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>web/src/content/stories/</code>, <code>web/src/pages/homes/[slug].astro</code>, <code>web/src/components/blocks/Story.astro</code></td><td>One family, made up, with PD's AI images. "See their home in 3D" opens the Type B3 plan.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Stories</td><td>Made-up content stays local: not indexed, out of structured data and AI files; a deploy check refuses it</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>web/scripts/check.mjs</code></td><td>Also refuses the placeholder reviewers. A real story would also be left out of the sitemap and AI files today: that wiring is not built.</td></tr>
+      <tr data-status="planned" data-since="2026-10-13"><td>Stories</td><td>Families 2 to 4, a <code>/homes</code> index, and "homes like yours" in the assistant</td><td><span class="status">Planned</span></td><td class="when">13 Oct</td><td><code>PLAN-2.md</code> §17, <code>story-image-prompts.md</code></td><td>Waiting for PD's images.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-11"><td>3D floor plans</td><td>See your home in 3D: three traced SpaceCraft plans as a dollhouse; an upload opens only if it matches one byte for byte</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/src/lib/dollhouse.ts</code>, <code>web/src/components/assistant/Dollhouse.tsx</code>, <code>web/scripts/spacecraft-plans.mjs</code></td><td>three.js loads only when a 3D card opens. Any other plan gets "not traced yet" and a designer.</td></tr>
+      <tr data-status="partial" data-since="2026-10-13"><td>3D floor plans</td><td>What a tier looks like on a traced plan, shown under the 3D</td><td><span class="status">Partial</span></td><td class="when">13 Oct</td><td><code>web/src/data/plan-designs.json</code>, <code>web/src/assets/designs/</code></td><td>One plan (Lakeside) at one tier (Comfort), hand-kept.</td></tr>
+      <tr data-status="planned" data-since="2026-10-11"><td>3D floor plans</td><td>Designed units as boxes inside the dollhouse</td><td><span class="status">Planned</span></td><td class="when">11 Oct</td><td><code>PLAN-2.md</code> §15</td><td>Needs unit heights from SpaceCraft's catalogue.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>3D floor plans</td><td>SpaceCraft v5's "see it in your own kitchen" widget on the website, with its design handed to the lead</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>../SpaceCraft Alterego/prototype-5/README.md</code></td><td>v5 first built 14 Oct as a widget for the website; nothing wired in this site yet.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>AEO and GEO output</td><td>Plain server-rendered HTML with one H1, and JSON-LD built from the same blocks the page shows</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/lib/schema.ts</code></td><td>Organization, WebPage, BreadcrumbList, Article, FAQPage, Service, HomeAndConstructionBusiness. Speakable, lastReviewed and a studio ReserveAction added 11 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>AEO and GEO output</td><td><code>robots.txt</code> and <code>sitemap.xml</code> generated from one config</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/pages/robots.txt.ts</code>, <code>web/src/pages/sitemap.xml.ts</code></td><td>20 user agents named; training allowed (PD, 9 Oct). Sitemap: 20 URLs with review dates; images and reviewer pages since 11 Oct. Reviewer pages of real reviewers only, since 26 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>AEO and GEO output</td><td>AI files: a markdown copy of every page, <code>llms.txt</code> by topic with key facts, <code>llms-full.txt</code>, <code>/answers.json</code>, <code>/key-facts.json</code></td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/src/pages/llms.txt.ts</code>, <code>[...slug].md.ts</code>, <code>answers.json.ts</code>, <code>key-facts.json.ts</code>, <code>web/src/lib/markdown.ts</code></td><td>33 answers, 31 key facts, a stable anchor for every answer. A first <code>llms.txt</code> came on 9 Oct. The Tools section in each brand's own words since 26 Oct (DesignCafe begins a brief).</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>AEO and GEO output</td><td>Strapi loader so marketing edits pages without a deploy, and an IndexNow ping on publish</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>PLAN.md</code> §4, §9 (P1)</td><td>Only the loaders in <code>content.config.ts</code> should change.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>AEO and GEO output</td><td>DesignCafe theme and voice on the same blocks: the same pages, widgets and assistant built for DesignCafe from one codebase</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>web/src/brand.ts</code>, <code>web/src/styles/designcafe.css</code>, <code>web/src/content/designcafe/</code>, <code>web-dc/</code></td><td><code>npm run dev:dc</code> on :5202. 12 pages (home, Bengaluru and Mumbai, cost, kitchens, brief, plan, readiness, 3D, studio visit, the HSR Layout studio, how we work) and 3 reviewer pages. Its own colours, type, CTAs ("Begin a brief") and photos from designcafe.com; the check refuses its banned headline words.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>AEO and GEO output</td><td>DesignCafe's studio network: 24 studios in 15 cities on its homepage and city pages, open days and hours from its own pages, booking by day and time</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>web/scripts/designcafe-studios.mjs</code>, <code>web/src/data/designcafe/studio-network.json</code></td><td>From designcafe.com's experience centre page and city page schema (generated; re-run after a crawl). Matches its own "15 Cities 24 Experience Centers".</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>AEO and GEO output</td><td>DesignCafe's assistant ends a brief on the tier, its published range and a studio visit or a designer's call, with no personal estimate; payments as shares on dates</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>web/src/brand.ts</code> (<code>estimates</code>, <code>payments</code>), <code>web/src/components/assistant/flows.ts</code></td><td>No DesignCafe rate card here; <code>/api/estimate</code> answers 404 on its build. Its four payments (10%, 15%, 35%, 40%) come from designcafe.com/how-it-works and show as shares on dates; the amounts come with the designer's proposal.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>AEO and GEO output</td><td>Every DesignCafe fact from designcafe.com, checked against the crawl and approved; the pages say only what designcafe.com says</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>web/src/content/designcafe/data/facts.json</code>, <code>web/src/content/designcafe/pages/</code></td><td>39 of 41 approved by Claude (PD delegated designcafe.com facts on 15 Oct). The planner, steps and payments use DesignCafe's own how-it-works times and shares; tiers are its estimator's Essential, Premium and DC Signature. Civil work time and site-ready lead time are not published, stay awaiting and add no time. Page copy audited claim by claim against the crawl.</td></tr>
+      <tr data-status="planned" data-since="2026-10-15"><td>AEO and GEO output</td><td>DesignCafe parity: its own reviewers, a Roster hand-off and a rate card for personal estimates</td><td><span class="status">Planned</span></td><td class="when">15 Oct</td><td><code>web/src/content/designcafe/data/people.json</code>, <code>web/src/brand.ts</code></td><td>The three reviewers are made up (allowed by PD). The DesignCafe build runs with <code>ROSTER_LEDGER=off</code>. Payment milestones are now in.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>AEO and GEO output</td><td>Measurement baseline and a prompt panel: AI citations, AI-referred leads, lead to visit</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>PLAN.md</code> §8</td><td>Not started. Needed before the site can be judged against homelane.com.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>Downloads homelane.com and designcafe.com end to end from their robots.txt and sitemaps, plus links; primary pages only</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>content-engine/crawl.mjs</code>, <code>content-engine/sites.json</code></td><td>Landing and paid pages are left out by each site's own robots.txt, and pages marked noindex or with another page as canonical are dropped. Three requests at a time per site; resumes; a refresh asks the server whether each page changed. On demand, not scheduled.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>Each page as Markdown, plus one row a page, every question and answer, stated numbers, studios, structured data, links, images, the URL tree and menus</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>content-engine/extract.mjs</code></td><td>Reads only the saved HTML. Header, menus, footer, pop-ups, comments and related posts are removed before the Markdown.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>Report comparing the two sites: numbers each states differently, prices by home size, questions answered, answer-engine health, sitemap problems, what was left out</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>content-engine/report.mjs</code>, <code>content-engine/report.html</code></td><td>Also writes <code>data/questions.csv</code>: every question from both sites, grouped when only the place or brand differs.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>Issues on both sites written up with the numbers behind each: spam links, test-server links, wrong phone in schema, broken canonicals, contradicting facts and prices, hidden FAQ schema, re-dated blogs</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>website-issues.html</code></td><td>Hand-written from the crawl; every figure checked against the data.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>One searchable database of both sites: pages, sections tagged by room, intent, home size and city, questions, stated numbers, studios, links, sitemap; a search tool</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>content-engine/db.mjs</code>, <code>content-engine/query.mjs</code>, <code>content-engine/taxonomy.json</code></td><td>SQLite with full-text search, built into Node; about 67,000 sections and 34,000 questions.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>Context packs for writing pages: one file per topic or city with the questions people ask and each brand's answer, the numbers stated and where they disagree, how pages are organised, passages and sources</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>content-engine/packs.mjs</code>, <code>content-engine/packs.json</code>, <code>content-engine/packs/</code></td><td>29 topics, 12 cities and regions (Mumbai with Thane and Navi Mumbai), brand facts, studios, a question bank.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Content engine</td><td>How the two sites are organised: sitemap schema by page type, sitemap files, URL trees, menus, and how pages spread by type, room, intent, city, publish month, length and depth</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>content-engine/structure.mjs</code>, <code>content-engine/site-structure.html</code></td><td>Regenerated on every build.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Content engine</td><td>Feed the website: questions our pages don't answer into the <code>/internal</code> backlog, stated numbers as candidate facts, page drafts from the packs (Mumbai first), a regular re-crawl showing what changed</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>content-engine/README.md</code></td><td>Waiting for PD to pick the first use.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Internal hub</td><td><code>/internal</code> for PD: facts and sources, page review, stories, SMS outbox, test leads, latest checks, "Forget my number" and "Clear"</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/pages/internal.astro</code></td><td>Not indexed, blocked in robots. Questions backlog since 11 Oct; stories since 13 Oct. Dev only since 26 Oct (PD): a built server answers 404 for <code>/internal</code> and <code>/facts</code>, as its write endpoints already did.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Internal hub</td><td>Decisions board: each question in plain words with options and a record button, saved with PD's name and date</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/src/components/islands/DecisionsBoard.tsx</code>, <code>web/src/server/internal/decisions.json</code></td><td>4 decided by PD on 9 Oct; 4 parked until he takes them to the team.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Checks</td><td>An approved brand figure (55,000+ homes delivered) is not taken for a leaked gated number</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>scripts/check.mjs</code></td><td>Exact phrases of approved Brand facts only, as for published prices</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Checks</td><td>Build check: no gated figure in public files, no internal notes on customer pages, one H1, JSON-LD parses and matches visible FAQs, no dashes or unsourced superlatives, no flagged facts</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/scripts/check.mjs</code></td><td>Last report 13 Oct 2026: 23 pages, 0 errors, 0 warnings (<code>web/reports/aeo-check.md</code>). Since 26 Oct it also fails machine-readable output that names a made-up reviewer or the other brand, and a DesignCafe <code>llms.txt</code> link in words its headlines may not use.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Checks</td><td>Speed budget: fails a page over 16 KB of script up front, React before use, or a full-size remote photo</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>web/scripts/check.mjs</code>, <code>web/src/components/Photo.astro</code></td><td>Photos resized at build to AVIF and WebP.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Checks</td><td>Five persona journeys played through the rules; fails on asking twice, going down the ladder, or never reaching the phone step</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>web/scripts/journeys.mjs</code></td><td>Broke on 10 Oct over an import without <code>.ts</code>; fixed the same day.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Checks</td><td>Protos checks cover the website: the story test (phone confirm to Roster home, estimate and visit events) and the doctor (port, demo code, SpaceCraft plan files)</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>../tools/test-story.mjs</code>, <code>../tools/doctor.mjs</code></td><td>The story test runs on throwaway copies, never the shared sandbox.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+
+  <h3>1. From an AI answer to a booked studio visit</h3>
+  <p>A visitor asks an AI engine what interiors cost, follows the cited page, and ends with a booked visit and a home on Roster. The visitor starts it; nobody at HomeLane is involved until the designer opens the home.</p>
+  <div class="flow">
+    <div class="node"><small>AI engine</small>Cites a cost page</div><span class="arrow">→</span>
+    <div class="node"><small>Visitor</small>Reads the published range</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Asks the home size first</div><span class="arrow">→</span>
+    <div class="node"><small>Visitor</small>Shares a number once</div><span class="arrow">→</span>
+    <div class="node"><small>Roster</small>New test home</div><span class="arrow">→</span>
+    <div class="node"><small>Visitor</small>Sees the estimate, books</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Opens the home with the brief</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>AI engine or crawler</td><td>Plain HTML, <code>/llms.txt</code>, <code>/&lt;page&gt;.md</code></td><td>Reads the direct answer under the question heading and cites the page.</td><td>Nothing: crawls are not logged in the prototype</td></tr>
+      <tr><td>2</td><td>Visitor</td><td>A cost page, e.g. <code>/cost/2bhk</code></td><td>Sees HomeLane's published range first, then the tiers and what is not included.</td><td><code>page_view</code> in <code>web/.data/events.jsonl</code>; the referrer is kept for the lead</td></tr>
+      <tr><td>3</td><td>Assistant</td><td>Greeting bubble by the launcher</td><td>After about 2.5 s it asks the page's question ("How big is your home?") with one-tap answers.</td><td>Nothing until a tap</td></tr>
+      <tr><td>4</td><td>Visitor</td><td>Assistant panel</td><td>Taps a size and what the home is for; gets the tier that fits and the published range for that size.</td><td>Answers in <code>localStorage</code> (<code>hl-home-v1</code>); assistant events</td></tr>
+      <tr><td>5</td><td>Visitor</td><td>Phone step inside the conversation</td><td>"See real numbers for a home like yours": number, consent, WhatsApp opt-in, then the code. "Not now" carries on without it.</td><td><code>gate-start</code> test lead with the last 4 digits, AI source and brief in <code>web/.data/leads.json</code></td></tr>
+      <tr><td>6</td><td>Website server</td><td><code>/api/gate/verify</code></td><td>Checks the code, creates the home on Roster, sets a signed cookie holding the home ID.</td><td>Roster: a new home under the next free <code>Ben-T-30200000NN</code> ID with the brief; site: <code>gate-verified</code></td></tr>
+      <tr><td>7</td><td>Visitor</td><td>Estimate card</td><td>A range per tier, the room split, payments in rupees, and two SpaceCraft homes like theirs.</td><td>Roster: <code>lead.estimate</code>, once per change</td></tr>
+      <tr><td>8</td><td>Visitor</td><td>Assistant: studio visit (offered first after an estimate)</td><td>Picks studio or video, a day, a time and who is coming; gets a calendar file and what the designer will already know.</td><td>Site: <code>booking</code> lead; Roster: <code>appointment.booked</code></td></tr>
+      <tr><td>9</td><td>Visitor (optional)</td><td>Assistant: dates, readiness, 3D</td><td>Adds move-in and keys dates, readiness answers, or uploads a floor plan.</td><td>Roster: <code>customer.persona_updated</code>, a <code>floor_plan</code> file</td></tr>
+      <tr><td>10</td><td>Designer</td><td>Roster and SpaceCraft (:5199)</td><td>Opens the home; SpaceCraft follows the website's brief when it first opens the home (SpaceCraft side, since 13 Oct).</td><td>In Roster and SpaceCraft, outside this project</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. The phone step and the estimate</h3>
+  <p>What keeps estimate figures on the server until a number is confirmed. Starts whenever the assistant needs a number: an estimate, rupee payment dates, reminders, a booking or a callback.</p>
+  <div class="flow">
+    <div class="node"><small>Visitor</small>Asks for numbers</div><span class="arrow">→</span>
+    <div class="node"><small>Server</small>Makes a code</div><span class="arrow">→</span>
+    <div class="node"><small>Tester</small>Reads the outbox</div><span class="arrow">→</span>
+    <div class="node"><small>Server</small>Verifies, signs a cookie</div><span class="arrow">→</span>
+    <div class="node"><small>Server</small>Prices the rooms</div><span class="arrow">→</span>
+    <div class="node"><small>Build</small>Scans for leaks</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Visitor</td><td>Assistant</td><td>Taps something that needs numbers. The number is asked once per browser.</td><td>Nothing yet</td></tr>
+      <tr><td>2</td><td>Website server</td><td><code>/api/gate/start</code></td><td>Checks a 10-digit Indian mobile and consent; makes a 4-digit code valid for 10 minutes; holds the brief for Roster.</td><td><code>gate-start</code> lead (last 4 digits); the code in server memory and the outbox</td></tr>
+      <tr><td>3</td><td>PD or tester</td><td><code>/internal#tools</code> outbox</td><td>Reads the code (no SMS in the prototype). The dummy code also works for any number (PD, 9 Oct).</td><td>Nothing</td></tr>
+      <tr><td>4</td><td>Website server</td><td><code>/api/gate/verify</code></td><td>Checks the code, creates the Roster home, sets an HMAC-signed, httpOnly cookie for 30 days with the last 4 digits and the home ID.</td><td>Cookie in the browser; <code>gate-verified</code> lead; the full number goes only to Roster</td></tr>
+      <tr><td>5</td><td>Website server</td><td><code>/api/estimate</code></td><td>Only with a valid cookie: prices the rooms against the SpaceCraft designs of the same size band and tier, leanest to fullest. SpaceCraft list price less the standard discount, plus the design fee, GST included.</td><td>Roster: <code>lead.estimate</code>; the response is <code>no-store</code> and <code>noindex</code></td></tr>
+      <tr><td>6</td><td>Website server</td><td><code>/api/gate/status</code></td><td>Asks Roster whether the home still exists; if a save point removed it, drops the cookie and the assistant asks again.</td><td>Nothing</td></tr>
+      <tr><td>7</td><td>Build</td><td><code>web/scripts/check.mjs</code></td><td>Scans every public file for any gated figure; only HomeLane's exact published phrases are let through.</td><td><code>web/reports/aeo-check.md</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. PD approves facts and records decisions on /internal</h3>
+  <p>PD reviews the site's facts, rules and open questions in one place. He starts it whenever he wants the facts layer to move; the pages pick up his changes straight away.</p>
+  <div class="flow">
+    <div class="node"><small>PD</small>Opens /internal</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Records decisions</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Approves or flags facts</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Approves rules</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Reads backlog and funnel</div><span class="arrow">→</span>
+    <div class="node"><small>Build</small>Pages and AI files update</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>PD</td><td><code>localhost:5201/internal</code> on the dev server</td><td>Opens the hub: decisions, facts, personas and flow, pages, tools, checks.</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>PD</td><td><code>#decisions</code></td><td>Reads each question in plain words with options and a recommendation; records an answer or reopens one. Team steps sit as parked.</td><td><code>web/src/server/internal/decisions.json</code>, with PD's name and the date</td></tr>
+      <tr><td>3</td><td>PD</td><td><code>#facts</code></td><td>Sees each fact with its value, source link, checked date, status and approver; approves, flags or resets it, or picks between conflicting values.</td><td><code>web/src/content/data/facts.json</code> (<code>approvedBy: PD</code> and the date). Claude's approvals stay marked as Claude's</td></tr>
+      <tr><td>4</td><td>PD</td><td><code>#facts</code>, rules and gated datasets</td><td>Approves the persona, flow and readiness rules and the estimate datasets the same way.</td><td><code>web/src/server/internal/*-status.json</code>; the gated files' status</td></tr>
+      <tr><td>5</td><td>PD</td><td><code>#flow</code>, <code>#questions</code></td><td>Tries a customer in the simulator, reads the five journeys and the funnel, and sees the questions the pages don't answer yet.</td><td>Reads <code>web/.data/events.jsonl</code></td></tr>
+      <tr><td>6</td><td>PD</td><td><code>#pages</code></td><td>Reviews each customer page (reviewer, date, placeholders) and the stories, with made-up ones flagged.</td><td>Nothing</td></tr>
+      <tr><td>7</td><td>PD</td><td><code>#tools</code></td><td>Sees codes and test leads; "Forget my number" or "Clear" to start over.</td><td>"Clear" deletes <code>web/.data/</code></td></tr>
+      <tr><td>8</td><td>Build</td><td>Pages, <code>npm run verify</code></td><td>Approved facts enter JSON-LD, <code>llms.txt</code> and <code>/key-facts.json</code>; a flagged fact used in copy fails the build.</td><td><code>web/reports/aeo-check.md</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4. Refreshing estimates and 3D plans from SpaceCraft</h3>
+  <p>Run by hand in a Claude session or by PD when SpaceCraft's designs, prices or confirmed plans change. Nothing here runs at request time: the website only reads the generated files.</p>
+  <div class="flow">
+    <div class="node"><small>Session</small>Starts SpaceCraft and the site</div><span class="arrow">→</span>
+    <div class="node"><small>SpaceCraft tab</small>Capture script</div><span class="arrow">→</span>
+    <div class="node"><small>Website</small>Import, dev only</div><span class="arrow">→</span>
+    <div class="node"><small>Script</small>Gated estimates</div><span class="arrow">→</span>
+    <div class="node"><small>Script</small>Traced plans</div><span class="arrow">→</span>
+    <div class="node"><small>Session</small>Verify, clean up</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Session</td><td>Terminal, from <code>web/</code></td><td>Starts SpaceCraft (<code>python3 "../../SpaceCraft Alterego/serve-spacecraft.py"</code>, :5199) and keeps the site running (:5201).</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Session</td><td>SpaceCraft at <code>/editor.html?start=sample</code>, console</td><td>Pastes <code>web/scripts/spacecraft-capture.js</code>: designs each template home for each brief, reads SpaceCraft's quote data room by room, captures each floor plan.</td><td>Side effect: SpaceCraft saves the sample homes in its <code>spacecraft-homes/</code></td></tr>
+      <tr><td>3</td><td>Website server</td><td><code>/api/internal/spacecraft-import</code></td><td>Accepts posts only from SpaceCraft's origin, dev server only.</td><td><code>web/src/server/gated/spacecraft-projects.raw.json</code>, <code>web/public/spacecraft/*.jpg</code></td></tr>
+      <tr><td>4</td><td>Session</td><td><code>node scripts/spacecraft-estimates.mjs</code></td><td>Maps SpaceCraft grades to tiers and prices every design the same way.</td><td><code>web/src/server/gated/rates.json</code>, <code>designs.json</code> (sensitive)</td></tr>
+      <tr><td>5</td><td>Session</td><td><code>node scripts/spacecraft-plans.mjs</code></td><td>Reads the three confirmed traced plans and their images (read only); cuts one-sided openings on both sides; adds a marked window where a habitable room has none.</td><td><code>web/src/data/spacecraft-plans.json</code>, <code>web/src/assets/plans/</code></td></tr>
+      <tr><td>6</td><td>Session</td><td>SpaceCraft design reveal, by hand</td><td>Renders what a tier looks like on a traced plan, with no prices.</td><td><code>web/src/data/plan-designs.json</code>, <code>web/src/assets/designs/</code></td></tr>
+      <tr><td>7</td><td>Session</td><td><code>npm run verify</code>, then <code>npm run doctor</code> in Protos</td><td>Checks for leaks and budgets; the doctor checks the plan files the site reads are still in place.</td><td><code>web/reports/aeo-check.md</code></td></tr>
+      <tr><td>8</td><td>Session</td><td>SpaceCraft folder</td><td>Deletes the sample homes the capture saved and resets <code>learned</code> on any plan it touched; says what it removed.</td><td>Removals in SpaceCraft only</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5. Adding a customer story</h3>
+  <p>PD wants a family's quotes and photos leading to a page on how we did their home. Today the families are made up, with images PD generates; a real story needs the family's consent.</p>
+  <div class="flow">
+    <div class="node"><small>PD</small>Generates images</div><span class="arrow">→</span>
+    <div class="node"><small>Session</small>Writes the story file</div><span class="arrow">→</span>
+    <div class="node"><small>Build</small>/homes/&lt;name&gt;</div><span class="arrow">→</span>
+    <div class="node"><small>Visitor</small>Reads, opens 3D</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Sees the flag on /internal</div><span class="arrow">→</span>
+    <div class="node"><small>Deploy check</small>Refuses made-up</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>PD</td><td><code>story-image-prompts.md</code>, ChatGPT</td><td>Generates the family's photos from the prompts and drops them in <code>Photos/</code>.</td><td><code>Photos/</code></td></tr>
+      <tr><td>2</td><td>Session</td><td><code>web/src/content/stories/&lt;name&gt;.yaml</code></td><td>Writes the story so it follows our facts: the four payments, installation inside the delivery guarantee, a visit at a real studio, a traced plan. Marks it <code>placeholder: true</code>.</td><td>The story file; photos copied to <code>web/src/assets/stories/&lt;name&gt;/</code></td></tr>
+      <tr><td>3</td><td>Session</td><td>A page's blocks, e.g. <code>home.yaml</code></td><td>Adds a <code>story</code> block: a photo, the quote, the home's facts and a link.</td><td>The page file</td></tr>
+      <tr><td>4</td><td>Build</td><td><code>/homes/&lt;name&gt;</code></td><td>Builds the page with resized photos. A made-up family is noindex, carries only page and breadcrumb data, and stays out of the sitemap, <code>llms.txt</code>, answers and markdown copies.</td><td><code>web/dist/</code></td></tr>
+      <tr><td>5</td><td>Visitor</td><td>Story page</td><td>Reads who they are, what we did, how it went with dates, what went wrong and how it was fixed; "See their home in 3D" opens the plan in the assistant; "Plan my home" starts their own.</td><td>Page view and assistant events</td></tr>
+      <tr><td>6</td><td>PD</td><td><code>/internal#pages</code></td><td>Sees the story listed with its made-up flag.</td><td>Nothing</td></tr>
+      <tr><td>7</td><td>Build</td><td><code>DEPLOY=1 npm run check</code></td><td>Fails while any made-up story or placeholder reviewer remains.</td><td><code>web/reports/aeo-check.md</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Content model and blocks</td><td>Defines facts, studios, people, photos, pages and stories, and the 27 block types a page is made of.</td><td><code>web/src/content.config.ts</code>, <code>web/src/components/blocks/</code></td></tr>
+      <tr><td>Page route and layout</td><td>Renders every page from its blocks, with JSON-LD, the markdown link, the assistant and its greeting.</td><td><code>web/src/pages/[...slug].astro</code>, <code>web/src/layouts/Layout.astro</code></td></tr>
+      <tr><td>Facts layer</td><td>Resolves <code>{fact:id}</code> tokens and keeps unapproved facts out of structured data.</td><td><code>web/src/lib/facts.ts</code></td></tr>
+      <tr><td>Assistant</td><td>Runs every tool as a conversation: questions, cards, the phone step, next steps, typed questions.</td><td><code>web/src/components/assistant/</code>, <code>web/src/components/islands/Assistant.tsx</code>, <code>web/src/directives/assistant.js</code>, <code>web/src/lib/nudges.ts</code></td></tr>
+      <tr><td>Persona engine</td><td>Works out the blend, the ladder rung, the next step and the SpaceCraft brief, from rules held as data.</td><td><code>web/src/lib/engine.ts</code>, <code>web/src/lib/rules/</code></td></tr>
+      <tr><td>Phone step</td><td>Codes, the signed cookie, the outbox.</td><td><code>web/src/server/gate.ts</code>, <code>web/src/pages/api/gate/</code></td></tr>
+      <tr><td>Estimates</td><td>Prices the visitor's rooms against SpaceCraft designs, server side only.</td><td><code>web/src/server/estimate.ts</code>, <code>web/src/pages/api/estimate.ts</code></td></tr>
+      <tr><td>Roster client</td><td>Creates the home and sends events and files; reads the sandbox day.</td><td><code>web/src/server/roster.ts</code></td></tr>
+      <tr><td>Claude answers</td><td>Answers typed questions from approved facts and the closest published answers, when a key is set.</td><td><code>web/src/server/ask.ts</code>, <code>web/src/pages/api/ask.ts</code></td></tr>
+      <tr><td>3D dollhouse</td><td>Builds walls, openings and floors from a traced plan in three.js, loaded on demand.</td><td><code>web/src/lib/dollhouse.ts</code>, <code>web/src/components/assistant/Dollhouse.tsx</code>, <code>web/src/pages/plans/[id].json.ts</code></td></tr>
+      <tr><td>AI and crawl files</td><td>Markdown copies, <code>llms.txt</code>, <code>llms-full.txt</code>, answers feed, key facts, robots, sitemap.</td><td><code>web/src/pages/*.ts</code>, <code>web/src/lib/markdown.ts</code>, <code>web/src/lib/schema.ts</code></td></tr>
+      <tr><td>Internal hub</td><td>PD's decisions, facts, flow, pages, tools and checks.</td><td><code>web/src/pages/internal.astro</code>, <code>web/src/components/islands/</code> (4 internal islands)</td></tr>
+      <tr><td>Checks</td><td>Leak, structure, copy and speed checks; the five journeys.</td><td><code>web/scripts/check.mjs</code>, <code>web/scripts/journeys.mjs</code></td></tr>
+      <tr><td>SpaceCraft scripts</td><td>Capture designs, build the gated estimates, export the traced plans.</td><td><code>web/scripts/spacecraft-*.js</code>, <code>.mjs</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Pages</td><td><code>web/src/content/pages/**/*.yaml</code></td><td>source</td></tr>
+      <tr><td>Facts, studio, reviewers, photo picks</td><td><code>web/src/content/data/*.json</code></td><td>source (approvals on <code>/internal</code> rewrite them)</td></tr>
+      <tr><td>Stories and their photos</td><td><code>web/src/content/stories/</code>, <code>web/src/assets/stories/</code>, <code>Photos/</code></td><td>source</td></tr>
+      <tr><td>Persona, flow and readiness rules</td><td><code>web/src/lib/rules/*.json</code></td><td>source</td></tr>
+      <tr><td>PD's decisions and rule status</td><td><code>web/src/server/internal/*.json</code></td><td>source (not regenerable; keep)</td></tr>
+      <tr><td>What a tier looks like on a traced plan</td><td><code>web/src/data/plan-designs.json</code>, <code>web/src/assets/designs/</code></td><td>source (hand-kept, no prices)</td></tr>
+      <tr><td>Raw SpaceCraft capture and design plan images</td><td><code>web/src/server/gated/spacecraft-projects.raw.json</code>, <code>web/public/spacecraft/</code></td><td>generated (needs SpaceCraft running; sensitive)</td></tr>
+      <tr><td>Gated estimate figures</td><td><code>web/src/server/gated/rates.json</code>, <code>designs.json</code></td><td>generated (sensitive; never in public output)</td></tr>
+      <tr><td>Traced plans for 3D</td><td><code>web/src/data/spacecraft-plans.json</code>, <code>web/src/assets/plans/</code></td><td>generated (re-run the script, don't edit)</td></tr>
+      <tr><td>Built site and check report</td><td><code>web/dist/</code>, <code>web/reports/aeo-check.md</code></td><td>generated</td></tr>
+      <tr><td>Test leads and funnel events</td><td><code>web/.data/leads.json</code>, <code>web/.data/events.jsonl</code></td><td>runtime (last 4 digits only; safe to delete)</td></tr>
+      <tr><td>One-time codes, SMS outbox, pending leads</td><td>Server memory</td><td>runtime (a restart clears them)</td></tr>
+      <tr><td>Visitor's answers and conversation</td><td>Browser: <code>localStorage</code> <code>hl-home-v1</code>, <code>sessionStorage</code> <code>hl-assistant-v1</code></td><td>runtime</td></tr>
+      <tr><td>Claude key</td><td><code>web/.env</code></td><td>runtime secret (never committed, printed or copied)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Roster sandbox (:5280)</td><td>OUT</td><td>A new home on phone confirm (full number, brief, AI source, page); <code>lead.estimate</code>, <code>appointment.booked</code>, <code>customer.persona_updated</code>; the floor plan file</td><td><code>POST /api/homes</code>, <code>/api/events</code>, <code>/api/files</code> from <code>web/src/server/roster.ts</code></td></tr>
+      <tr><td>Roster sandbox (:5280)</td><td>IN</td><td>The sandbox day; whether the home still exists</td><td><code>GET /api/clock</code>, <code>GET /api/orders/:id</code></td></tr>
+      <tr><td>SpaceCraft (:5199)</td><td>IN, by hand</td><td>Designed template homes with room prices, design plan images</td><td>Capture script to <code>/api/internal/spacecraft-import</code></td></tr>
+      <tr><td>SpaceCraft files</td><td>IN, by script</td><td>Three confirmed traced plans and their images</td><td><code>web/scripts/spacecraft-plans.mjs</code> reads <code>../SpaceCraft Alterego/spacecraft-plans/</code> and <code>prototype-3/test-plans/</code></td></tr>
+      <tr><td>SpaceCraft, through Roster</td><td>OUT</td><td>The website's brief; SpaceCraft follows it when it first opens the home</td><td>The brief on the Roster home</td></tr>
+      <tr><td>Claude API</td><td>OUT</td><td>A typed question, the approved facts and the closest published answers</td><td><code>web/src/server/ask.ts</code>, only with a key</td></tr>
+      <tr><td>OMS</td><td>Text only</td><td>Readiness questions from OMS readiness fields and site rules; durations from the OMS template</td><td><code>web/src/lib/rules/readiness.json</code>, <code>facts.json</code></td></tr>
+      <tr><td>Timeline</td><td>Text only</td><td>Timing facts cite Timeline's assumptions; the check bans its name on customer pages</td><td><code>facts.json</code>, <code>check.mjs</code></td></tr>
+      <tr><td>SKU Creator</td><td>Indirect</td><td>Estimate figures inherit SKU Creator's prices through SpaceCraft</td><td>The capture</td></tr>
+      <tr><td>Protos tools</td><td>IN</td><td><code>up</code> starts the site; <code>doctor</code> and <code>test:story</code> check it; <code>journey</code> saves and resets <code>web/.data</code></td><td><code>../tools/lib.mjs</code> and the tools beside it</td></tr>
+      <tr><td>homelane.com, designcafe.com</td><td>IN, by script</td><td>Public pages, sitemaps and robots.txt; nothing is sent to them but page requests</td><td><code>content-engine/crawl.mjs</code>, run by hand; output in <code>content-engine/data/</code>, not tracked</td></tr>
+      <tr><td>SpaceCraft v5 (:5220)</td><td>Planned</td><td>The kitchen widget and its design hand-off</td><td>Not wired</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+<pre><code># everything shared, from Protos/
+npm run up              # sandbox, website, SpaceCraft, Timeline, SKU Creator
+npm run status
+
+# just the website
+cd "AEO Web Alterego/web"
+npm install             # once
+npm run dev             # http://localhost:5201, PD's hub at /internal
+npm run verify          # build, checks, five journeys
+DEPLOY=1 npm run check  # after a build: refuses made-up stories and reviewers
+
+# the content engine: crawl both sites, extract, report (about 35 minutes)
+cd "AEO Web Alterego/content-engine"
+npm install             # once
+npm run all             # then open report.html
+
+# after a change that crosses projects, from Protos/
+npm run doctor
+npm run test:story</code></pre>
+  <ul>
+    <li><b>Port 5201, localhost only.</b> Open <code>http://localhost:5201</code>, not <code>127.0.0.1</code>: the server binds IPv6.</li>
+    <li><b>Settings:</b> <code>ROSTER_LEDGER</code> (default the sandbox; <code>off</code> stops the hand-off), <code>GATE_SECRET</code>, <code>GATE_DUMMY_CODE</code>, <code>SITE_DATA_DIR</code> (the story test points it at a throwaway folder). The Claude key goes in <code>web/.env</code>; never print, copy or commit it.</li>
+    <li><b>Approvals on <code>/internal</code> rewrite source files.</b> Check <code>git diff</code> after a review session. "Clear" deletes <code>web/.data/</code>.</li>
+    <li><b>Don't test the phone step against the shared sandbox</b> (PD, 11 Oct): use <code>npm run test:story</code>, or <code>npm run journey -- save</code> first and reset after.</li>
+    <li><b>To test as a new visitor,</b> clear <code>localStorage</code> and <code>sessionStorage</code> and use "Forget my number".</li>
+    <li><b>After changing <code>content.config.ts</code>, restart the dev server,</b> or new block types 404.</li>
+    <li><b>If islands break with <code>_jsxDEV is not a function</code>:</b> stop dev, remove <code>node_modules/.vite</code>, start again with <code>--force</code>.</li>
+    <li><b><code>npm run journeys</code> needs Node 22.18 or later</b> (it runs <code>.ts</code> files directly).</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">9 Oct</td><td>PD approves every fact; nothing shows as approved until he has.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>No price values before a phone number; real values straight after it, on screen.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Astro 7 with React islands for the prototype; production needs platform sign-off; the production lead API stays on Node.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>After the number, estimates, not quotes; the numbers come from SpaceCraft's generated designs.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Dummy one-time codes for now.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Let AI companies train on the site, as long as it strengthens AEO and GEO.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Customer pages stay clean; sources, approvals and decisions go on <code>/internal</code>.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Phase 2: SpaceCraft's four types plus the home situation; remember answers with "Clear my answers"; a floor plan only on accurately traced plans, as a 3D dollhouse; rules SpaceCraft lacks drafted for PD's approval; foundation first.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Four team questions parked until PD takes them to the team: which homepage to test, whose name on advice pages, taking down live-site prices, Astro sign-off.</td><td>PD (team steps are parked)</td></tr>
+      <tr><td class="when">10 Oct</td><td>One assistant for every tool; pages stay content; no disabled buttons or tool-to-tool hops.</td><td>PD (feedback of 9 Oct)</td></tr>
+      <tr><td class="when">10 Oct</td><td>The website talks to the Roster sandbox ledger (:5280), like every Protos app.</td><td>Protos rule</td></tr>
+      <tr><td class="when">11 Oct</td><td>Claude may approve facts it checks on homelane.com, recorded as Claude's; the rest stay PD's.</td><td>PD</td></tr>
+      <tr><td class="when">11 Oct</td><td>homelane.com's published price ranges go on the pages before the number.</td><td>PD</td></tr>
+      <tr><td class="when">11 Oct</td><td>Placeholder reviewers with made-up names are fine for now.</td><td>PD</td></tr>
+      <tr><td class="when">11 Oct</td><td>"See your home in 3D" on traced test plans only, erring towards more doors and windows; keep the site very fast.</td><td>PD</td></tr>
+      <tr><td class="when">11 Oct</td><td>The assistant speaks first, without nagging.</td><td>PD</td></tr>
+      <tr><td class="when">12 Oct</td><td>Claude answers typed questions the pages don't cover, from approved facts only, when a key is set.</td><td>Built 12 Oct; PD's go-ahead is not recorded in the docs</td></tr>
+      <tr><td class="when">13 Oct</td><td>Made-up families with PD's AI images are fine for the prototype; they never go online.</td><td>PD</td></tr>
+      <tr><td class="when">13 Oct</td><td>Proposed: pilot the site in Mumbai against today's Mumbai pages, then migrate city by city.</td><td>PD's draft, not yet decided</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>Approve or correct the 14 waiting facts and the flagged free design session (PD).</li>
+    <li>Approve the persona, flow and readiness rules, and the assistant's next-step order once it is on <code>/internal</code> (PD).</li>
+    <li>Keep Claude's answers to typed questions on, and for which questions (PD).</li>
+    <li>The four parked team questions, and whether the site replaces or pilots against homelane.com (PD, with the team).</li>
+    <li>Mumbai as the pilot city, once analytics confirm its visits and conversion (PD).</li>
+    <li>Should the SpaceCraft v5 kitchen design travel with the lead to Roster (PD).</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-10-26"><span class="d">26 Oct 2026</span><span>Parity between the brands, found by showing every screen for HomeLane and DesignCafe side by side in the product requirements: DesignCafe's tier card listed nothing after "not in this range" (it now says furniture and home decor, from its own facts); its 3D view showed a HomeLane SpaceCraft design under HomeLane's tier name (tier designs now show only on a brand that prices from SpaceCraft, under the brand's own tier name); its internal page showed HomeLane's three homepage options and HomeLane's check report (each brand now sees its own pages and its own report). The requirements now describe one system for every brand, with MakeMyBath next.</span></li>
+    <li data-date="2026-10-26"><span class="d">26 Oct 2026</span><span>Gaps found while writing the website's product requirements, fixed: an answer from the facts alone no longer links to the internal page; every page says who reviewed it and when, also the ones that open with a hero or a tool; made-up reviewers are shown to people but never named to machines (structured data, sitemap, answers feed, markdown copies), and their pages are not indexed; DesignCafe's llms.txt speaks in its own words ("Begin a brief") and its reviewer pages no longer name HomeLane; the internal page and <code>/facts</code> are dev only (PD), so a built server answers 404. The build check now catches the first three for both brands.</span></li>
+    <li data-date="2026-10-21"><span class="d">21 Oct 2026</span><span>Estimates priced by the one price version (PD, 21 Oct 2026): scripts/spacecraft-estimates.mjs takes the woodwork's default discount and the design fee from SpaceCraft's quote of each design (SKU Creator's price policy, with its offer) instead of its own fixed figures; rates.json says which release's policy it used.</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>Estimates redesigned by SpaceCraft's design engine headless (no browser step): the Lakeside Pre-lam design now lands near its ₹10.5L budget. The SpaceCraft import bridge accepts 127.0.0.1:5199 as well as localhost:5199.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>DesignCafe made true to designcafe.com: its facts checked against the crawl and approved (PD's delegation), its own five steps, step times and four payments in the planner and the assistant, its estimator's tiers, "designer" and "factory" in its own words, every page claim audited against the crawl, and its own photos (2400 px room photos, Experience Centre photos) stored in the project.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>The website built for DesignCafe from the same code (<code>npm run dev:dc</code>, :5202): its brand theme and voice, 12 pages, 24 studios in 15 cities, Bengaluru and Mumbai pages, the assistant in its words with a brief instead of an estimate, and 38 facts from designcafe.com awaiting PD. Shared copy no longer has customers choose finishes.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>HomeLane's 85 studios from its store locator on the homepage; city pages for Bengaluru and Mumbai; the assistant follows the visitor's city (ranges, studios, open days); answers on what the delivery guarantee and the warranty cover; studio and city counts updated to 85 and 55.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>Issues on both sites written up with data; the crawl made usable: one searchable database (pages, 67,000 sections, 34,000 questions, stated numbers, studios), 44 context packs for writing pages, and a site-structure document with each site's sitemap schema and page distribution.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>Content engine: homelane.com and designcafe.com crawled end to end (3,894 and 3,471 pages in scope; landing and paid pages left out by each site's robots.txt), each page as Markdown with about 33,000 questions and answers, stated numbers, studios, structure and sitemap audits, and a report comparing the two sites.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>Answer-first website draft committed (written for PD's case to replace today's pages); this spec checked against the code. No code changes.</span></li>
+    <li data-date="2026-10-13"><span class="d">13 Oct 2026</span><span>Homes we've done: stories collection, story block, <code>/homes/priya-and-karthik</code> with PD's four images, a homepage card; made-up content kept local and refused by a deploy build; image prompts for families 2 to 4; what Comfort looks like on the Lakeside traced plan, under its 3D; answer-first website draft written.</span></li>
+    <li data-date="2026-10-12"><span class="d">12 Oct 2026</span><span>Claude answers typed questions from approved facts and published answers (<code>/api/ask</code>); the floor plan a customer uploads goes to their Roster home (<code>/api/plan</code>).</span></li>
+    <li data-date="2026-10-11"><span class="d">11 Oct 2026</span><span>Published ranges on cost pages; 23 facts checked on homelane.com and approved by Claude; four placeholder reviewers with profile pages; AI files (markdown copies, <code>llms.txt</code> by topic, <code>llms-full.txt</code>, answers feed, key facts, image sitemap, more AI agents); See your home in 3D on three traced plans; the assistant loads on first use with a 16 KB budget; the assistant speaks first.</span></li>
+    <li data-date="2026-10-10"><span class="d">10 Oct 2026</span><span>Every tool moved into one assistant; pages keep content and the first question; next-step cards and the bar removed; dates and readiness to Roster; designer callback; site on the Roster sandbox; Protos git baseline; journeys crash fixed.</span></li>
+    <li data-date="2026-10-09"><span class="d">9 Oct 2026</span><span>Plan (Draft 4) and PD's decisions; Astro prototype: 13 pages, facts layer, phone step, SpaceCraft estimates, <code>/internal</code>, build checks; move-in planner; Phase 2 plan; Phase A (profile, persona engine, simulator, journeys) and Phase B (readiness, payment dates, studio visit, three pages); Roster wiring; PD approved 8 facts and flagged 1.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li><b>Next:</b> PD's pass on the waiting facts and rules; Phase C (storage and kitchen layout tools, kitchen and wardrobe pages); families 2 to 4 and a <code>/homes</code> index; designed units in the dollhouse; a Mumbai-first version if the pilot goes ahead; the measurement baseline.</li>
+    <li><b>Estimates are stale:</b> captured from SpaceCraft on 9 Oct; SpaceCraft's catalogue has had several releases since. Re-capture before showing them to anyone.</li>
+    <li><b><code>/internal</code> has no dev-only guard.</b> Its write endpoints are dev only, but the page itself shows gated figures under <code>preview</code> or a node deploy.</li>
+    <li><b>Stories are not wired for real families yet:</b> the sitemap and AI files don't read the stories collection, so a real story would be left out too.</li>
+    <li><b>Docs drift:</b> <code>README.md</code> says no <code>.env</code> is needed (Claude answers need one); <code>PLAN-2.md</code> §14 says no AI model is behind the assistant (true until 12 Oct); <code>web/README.md</code> misses Roster, the settings and the right SpaceCraft path; the <code>astro.config.mjs</code> comment says three server routes (17 API routes plus <code>/internal</code> run on the server); <code>@astrojs/sitemap</code> is installed but unused.</li>
+    <li><b>Prototype stand-ins:</b> codes in memory with no SMS, WhatsApp not sent, mock visit slots, one studio, Bengaluru ranges only, four made-up reviewers, one made-up family.</li>
+    <li><b>The capture saves sample homes in SpaceCraft,</b> despite its header; clean up after every refresh.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 14 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

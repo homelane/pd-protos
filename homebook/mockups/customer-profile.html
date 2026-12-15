@@ -1,0 +1,498 @@
+<meta charset="UTF-8">
+<title>Customer Journey Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --ground: #F3F1EC; --subtle: #FAF9F5; --tint: #EAF4FB; --border: #E5E5E5; --border-2: #8CC0E5;
+    --text: #000; --text-2: #646363; --blue: #284180; --blue-2: #3777B6; --sky: #8CC0E5; --orange: #F18E48; --crimson: #E71C24;
+    --done: #3777B6; --now: #284180; --next: #8CC0E5;
+    --font: 'Lato', Arial, Helvetica, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 14px/1.5 var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); }
+  .num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-2); }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px 80px; display: grid; gap: 14px; }
+
+  /* demo strip */
+  .demo { display: grid; gap: 8px; background: #1f1f1f; color: #ddd; border-radius: 8px; padding: 10px 14px; font-size: 12px; }
+  .demo__row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .demo b.tag { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #aaa; }
+  .seg { display: flex; background: #2c2c2c; border-radius: 6px; padding: 2px; }
+  .seg button { border: 0; background: transparent; color: #bbb; padding: 4px 12px; border-radius: 4px; font: inherit; font-weight: 700; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #eee; color: #111; }
+  .demo .note { color: #999; }
+  .demo .vis { color: #bbb; }
+  .demo .vis b { color: #eee; }
+
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.04); }
+
+  /* role based field visibility. The rule is in the class, not in the data. */
+  .role-pm .sens-money, .role-designer .sens-money { display: none !important; }
+  .role-leadership .sens-contact { display: none !important; }
+  .role-pm .sens-internal, .role-designer .sens-internal, .role-leadership .sens-internal { display: none !important; }
+  .alt { display: none; }
+  .role-pm .alt-pm { display: block; } .role-designer .alt-designer { display: block; } .role-leadership .alt-leadership { display: block; }
+  .altbox { padding: 10px 12px; border-radius: 8px; background: var(--subtle); border: 1px dashed var(--border-2); font-size: 13px; }
+  .altbox b { color: var(--blue); }
+
+  /* identity */
+  .id { padding: 20px 24px 18px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .id__name { font-size: 26px; font-weight: 900; letter-spacing: -.01em; line-height: 1.1; margin: 4px 0 2px; }
+  .id__line { color: var(--text-2); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--tint); color: var(--blue); }
+  .chip--brand { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .chip--status { background: var(--blue); color: #fff; }
+  .chip--tag { background: var(--subtle); border: 1px solid var(--border); color: var(--text-2); }
+  .id__right { display: grid; align-content: start; gap: 12px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0; }
+  .facts dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .facts dd { margin: 2px 0 0; font-weight: 700; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 6px; border: 2px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; }
+  .btn--primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .btn--quiet { border-color: var(--border); color: var(--text-2); font-weight: 600; }
+
+  /* spine */
+  .spine { padding: 18px 24px 16px; }
+  .spine__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .spine__title { font-weight: 700; color: var(--blue); }
+  .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .step { position: relative; padding: 10px 12px 10px 14px; border-radius: 8px; background: var(--subtle); border: 1px solid var(--border); display: grid; gap: 2px; }
+  .step::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--next); }
+  .step--done::before { background: var(--done); } .step--now::before { background: var(--crimson); }
+  .step--now { border-color: var(--blue); background: var(--tint); }
+  .step__code { font-size: 11px; font-weight: 900; color: var(--blue); letter-spacing: .04em; }
+  .step__lbl { font-weight: 700; font-size: 13px; line-height: 1.25; }
+  .step__pct { font-size: 12px; color: var(--text-2); }
+  .step__date { font-size: 12px; color: var(--text-2); }
+  .step--done .step__date { color: var(--done); font-weight: 700; }
+  .money { display: grid; grid-template-columns: repeat(3, auto); gap: 24px; justify-content: start; margin-top: 14px; align-items: end; }
+  .money b { display: block; font-size: 20px; font-weight: 900; color: var(--blue); }
+  .money .out b { color: var(--crimson); }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: var(--border); margin: 14px 0 4px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--blue-2); }
+  .bar__marks { position: relative; height: 16px; font-size: 11px; color: var(--text-2); }
+  .bar__marks span { position: absolute; transform: translateX(-50%); }
+  .spine__note { font-size: 12px; color: var(--text-2); margin-top: 10px; }
+  .spine__note b { color: var(--text); }
+  .flag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: #FDEBDD; color: #7a3a05; vertical-align: middle; margin-left: 6px; }
+
+  /* now */
+  .now { padding: 16px 24px; border-left: 6px solid var(--blue); display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+  .now--alert { border-left-color: var(--crimson); }
+  .now__h { font-size: 20px; font-weight: 400; line-height: 1.25; }
+  .now__h b { font-weight: 900; }
+  .now__sub { color: var(--text-2); margin-top: 2px; }
+  .now__open { display: grid; gap: 6px; justify-items: end; }
+  .todo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #FCE4E5; color: var(--crimson); font-weight: 700; font-size: 13px; }
+  .todo--warn { background: #FDEBDD; color: #7a3a05; }
+
+  /* chapters */
+  .chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ch { overflow: hidden; }
+  .ch__head { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 14px; align-items: center; padding: 14px 20px; cursor: pointer; user-select: none; }
+  .ch__head:hover { background: var(--subtle); }
+  .ch__n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--next); font-size: 13px; }
+  .ch--done .ch__n { background: var(--done); } .ch--now .ch__n { background: var(--blue); } .ch--later .ch__n { background: var(--border-2); }
+  .ch__title { font-size: 16px; font-weight: 700; }
+  .ch__span { font-size: 12px; color: var(--text-2); }
+  .ch__sum { font-size: 13px; color: var(--text-2); text-align: right; max-width: 460px; }
+  .ch--now .ch__sum { color: var(--blue); font-weight: 700; }
+  .ch__state { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+  .ch--done .ch__state { background: #D6E5F4; color: var(--done); } .ch--now .ch__state { background: var(--blue); color: #fff; } .ch--next .ch__state, .ch--later .ch__state { background: var(--subtle); color: var(--text-2); border: 1px solid var(--border); }
+  .ch__body { display: none; border-top: 1px solid var(--border); }
+  .ch.is-open .ch__body { display: block; }
+  .lenses { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .lens { padding: 14px 18px; border-right: 1px solid var(--border); min-width: 0; }
+  .lens:last-child { border-right: 0; }
+  .lens h4 { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  .kv { display: grid; gap: 7px; font-size: 13px; }
+  .kv .k { color: var(--text-2); font-size: 12px; display: block; }
+  .kv .v { font-weight: 700; display: block; }
+  .kv .v.pending { color: var(--text-2); font-weight: 400; font-style: italic; }
+  .kv .v.late { color: var(--crimson); }
+  .kv .v.plain { font-weight: 400; }
+  .people { display: grid; gap: 6px; }
+  .person { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: center; font-size: 13px; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--tint); color: var(--blue); font-weight: 800; font-size: 11px; display: grid; place-items: center; }
+  .person small { display: block; color: var(--text-2); font-size: 11px; line-height: 1.2; }
+  .person.unassigned .avatar { background: var(--subtle); color: var(--text-2); border: 1px dashed var(--border-2); }
+  .doc { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .doc:last-child { border-bottom: 0; }
+  .doc .muted { font-size: 12px; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 10px; font-weight: 800; background: #FDEBDD; color: #7a3a05; vertical-align: middle; margin-left: 6px; }
+  .dates { display: grid; gap: 6px; font-size: 13px; }
+  .drow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; }
+  .drow .lbl { font-weight: 700; } .drow .lbl.sub { font-weight: 400; padding-left: 10px; }
+  .drow .p { color: var(--text-2); font-size: 12px; } .drow .a { font-weight: 700; min-width: 70px; text-align: right; }
+  .drow .a.pending { color: var(--text-2); font-weight: 400; }
+  .drow .a.late { color: var(--crimson); } .drow .a.ok { color: var(--done); }
+  .dates .grp { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-top: 6px; }
+  .open { display: grid; gap: 8px; }
+  .open .none { color: var(--text-2); font-style: italic; font-size: 13px; }
+  .stub { padding: 14px 20px; color: var(--text-2); font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; }
+  .stub b { color: var(--text); }
+  .ch__foot { padding: 10px 20px; border-top: 1px solid var(--border); background: var(--subtle); font-size: 12px; color: var(--text-2); display: flex; gap: 16px; flex-wrap: wrap; }
+
+  details.back summary { padding: 12px 20px; cursor: pointer; font-weight: 700; color: var(--text-2); list-style: none; display: flex; justify-content: space-between; }
+  details.back summary::-webkit-details-marker { display: none; }
+  details.back[open] summary { border-bottom: 1px solid var(--border); color: var(--blue); }
+  .back__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 24px; padding: 16px 20px; font-size: 13px; }
+  .back__grid .k { color: var(--text-2); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; } .back__grid .v { font-weight: 700; }
+
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-2); padding: 0 4px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+
+  @media (max-width: 860px) {
+    .id { grid-template-columns: 1fr; } .steps { grid-template-columns: repeat(3, 1fr); }
+    .lenses { grid-template-columns: 1fr 1fr; } .lens { border-right: 0; border-bottom: 1px solid var(--border); }
+    .ch__head { grid-template-columns: 40px 1fr auto; } .ch__sum { display: none; } .now { grid-template-columns: 1fr; } .now__open { justify-items: start; }
+    .back__grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<div class="wrap role-ops" id="wrap">
+  <div class="demo">
+    <div class="demo__row">
+      <b class="tag">Mockup</b>
+      <span>Preview at</span>
+      <div class="seg" role="group" aria-label="Stage">
+        <button data-stage="booked" aria-pressed="true">Order booked</button>
+        <button data-stage="design" aria-pressed="false">R2P done</button>
+        <button data-stage="install" aria-pressed="false">Installing</button>
+      </div>
+      <span>as</span>
+      <div class="seg" role="group" aria-label="Role">
+        <button data-role="ops" aria-pressed="true">Order Desk</button>
+        <button data-role="pm" aria-pressed="false">Project Manager</button>
+        <button data-role="designer" aria-pressed="false">Designer</button>
+        <button data-role="leadership" aria-pressed="false">Leadership</button>
+      </div>
+      <span class="note">Fields are OrderWise's. "Order booked" values are from the captured screens; later stages are illustrative.</span>
+    </div>
+    <div class="demo__row vis" id="visNote"><b>Order Desk</b> sees everything, including payment instruments and internal references.</div>
+  </div>
+
+  <!-- Identity -->
+  <header class="card id">
+    <div>
+      <div class="eyebrow">Ben-T-3031000001 · Order 86200000301 · Main Order</div>
+      <div class="id__name">Neha Verma</div>
+      <div class="id__line">2 BHK · Patna, Bihar 800007 · booked at HomeLane Rukanpura Road · installs from HomeLane Rukanpura Road</div>
+      <div class="chips">
+        <span class="chip chip--status" id="statusChip">Order Booked</span>
+        <span class="chip chip--brand">HomeLane</span>
+        <span class="chip">Spacecraft PRO</span>
+        <span class="chip chip--tag">Homelane Customer</span>
+        <span class="chip chip--tag">Normal Order</span>
+      </div>
+    </div>
+    <div class="id__right">
+      <dl class="facts">
+        <div><dt>Order value</dt><dd class="num">₹…</dd></div>
+        <div><dt>Timeline</dt><dd class="num">55 days<span class="flag" title="55 days from which event? Booking to handover on this order is 76 days.">from?</span> · handover <span id="hdDate">19 Nov 2026</span></dd></div>
+        <div class="sens-contact"><dt>Phone</dt><dd class="num">9xxxxxxxx0 <a href="#" class="muted" style="font-weight:400">reveal</a></dd></div>
+        <div class="sens-contact"><dt>Email</dt><dd class="num">n•••••@g•••.com</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn btn--primary sens-contact">Call customer</button>
+        <button class="btn">Google Chat</button>
+        <button class="btn btn--quiet">Launch Spacecraft</button>
+        <button class="btn btn--quiet">Launch IQ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Spine -->
+  <section class="card spine" aria-label="Journey and money">
+    <div class="spine__head">
+      <span class="spine__title">The journey, A to D</span>
+      <span class="muted num" id="todayLbl">Today 05 Sep 2026 · day 1 of 55</span>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step step--done" data-k="booked"><span class="step__code">OB</span><span class="step__lbl">Order booked</span><span class="step__pct">5%</span><span class="step__date">04 Sep 2026</span></div>
+      <div class="step step--now" data-k="A"><span class="step__code">A</span><span class="step__lbl">Design start</span><span class="step__pct">·</span><span class="step__date">next</span></div>
+      <div class="step" data-k="A1"><span class="step__code">A1</span><span class="step__lbl">Measurement start</span><span class="step__pct">10%</span><span class="step__date">planned 06 Sep</span></div>
+      <div class="step" data-k="A2"><span class="step__code">A2</span><span class="step__lbl">Design finalised</span><span class="step__pct">20%</span><span class="step__date">tentative 06 Oct</span></div>
+      <div class="step" data-k="B"><span class="step__code">B</span><span class="step__lbl">Production start · R2P</span><span class="step__pct">54% · 5 + 49</span><span class="step__date">·</span></div>
+      <div class="step" data-k="D"><span class="step__code">C · D</span><span class="step__lbl">Delivery · Handover</span><span class="step__pct">100% before dispatch</span><span class="step__date">target 19 Nov</span></div>
+    </div>
+    <div class="bar"><i id="barFill" style="width:5%"></i></div>
+    <div class="bar__marks"><span style="left:5%">5%</span><span style="left:10%">10%</span><span style="left:20%">20%</span><span style="left:54%">54%</span><span style="left:100%">100%</span></div>
+    <div class="money sens-money">
+      <div><span class="eyebrow">Approved</span><b class="num" id="mApproved">₹…</b></div>
+      <div><span class="eyebrow">Paid</span><b class="num" id="mPaid">₹…</b></div>
+      <div class="out"><span class="eyebrow">Outstanding</span><b class="num" id="mOut">₹…</b></div>
+    </div>
+    <div class="alt alt-pm altbox" style="margin-top:14px" id="altPm">Collection gates: <b>booking cleared</b> · pre‑production not yet due · pre‑dispatch not yet due. Amounts are not shown to this role.</div>
+    <div class="alt alt-designer altbox" style="margin-top:14px" id="altDesigner">Your tranches: booking <b>received</b> · pre‑production (49% for this home) <b>due at R2P</b>. Amounts are held by the Order Desk.</div>
+    <div class="spine__note">The 54% at B is <b>5% booking + 49% pre‑production</b>, where 49% is computed for this home as 50% of woodwork + 100% of services. The balance is collected before dispatch. <span class="flag" title="OrderWise's Order Summary lists the final 46% beside R2P Done / Production Start; you said before dispatch. Which gate, or does it vary by order type?">gate to confirm</span> A1 10% and A2 20% <span class="flag" title="Fixed percentages, or points inside the 49%?">fixed or inside 49%?</span></div>
+  </section>
+
+  <!-- Now -->
+  <section class="card now" id="nowCard">
+    <div>
+      <div class="now__h" id="nowH"><b>Waiting to start design.</b> Booked 04 Sep, measurement meeting planned 06 Sep.</div>
+      <div class="now__sub" id="nowSub">One thing is blocking: the customer has not joined the Google Space, and all communication has to go through it.</div>
+    </div>
+    <div class="now__open" id="nowOpen"><span class="todo">Customer not on Google Space · Remind</span></div>
+  </section>
+
+  <div class="legend"><span><i style="background:var(--done)"></i>Done</span><span><i style="background:var(--blue)"></i>Now</span><span><i style="background:var(--next)"></i>Coming</span><span>Each chapter answers the same five questions: who · what was agreed · what was paid · what happened when · what is open.</span></div>
+
+  <ol class="chapters">
+    <!-- Chapter 1 -->
+    <li class="card ch ch--done" id="ch1">
+      <div class="ch__head" onclick="toggle('ch1')">
+        <span class="ch__n">1</span>
+        <span><span class="ch__title">Before we met</span><br><span class="ch__span">Lead to order booking · 31 Aug to 04 Sep 2026</span></span>
+        <span class="ch__sum">Booked 04 Sep · Quote v2 <span class="sens-money">₹… · </span>5% received · 2 pre‑OB meetings</span>
+        <span class="ch__state">Done</span>
+      </div>
+      <div class="ch__body">
+        <div class="lenses">
+          <div class="lens"><h4>Who</h4><div class="people">
+            <div class="person"><span class="avatar">AR</span><span>A. Rao<small>Iron Man</small></span></div>
+            <div class="person unassigned"><span class="avatar">·</span><span class="muted">Unassigned<small>Captain</small></span></div>
+            <div class="person"><span class="avatar">SI</span><span>S. Iyer<small>Sales Manager</small></span></div>
+          </div></div>
+          <div class="lens"><h4>Agreed</h4>
+            <div class="doc"><span>Quote v2<span class="tag">Used in order</span></span><span class="num sens-money">₹…</span></div>
+            <div class="doc sens-money"><span class="muted">discount ₹… · emailed 04 Sep 07:04 PM</span></div>
+            <div class="doc"><span>Quote v1</span><span class="num muted sens-money">₹…</span></div>
+            <div class="doc sens-money"><span class="muted">discount ₹… · emailed 31 Aug</span></div>
+          </div>
+          <div class="lens"><h4>Paid</h4><div class="kv">
+            <div><span class="k">Booking 5%</span><span class="v"><span class="sens-money num">₹… · </span>received 04 Sep</span></div>
+            <div class="sens-internal"><span class="k">How</span><span class="v">RazorPay · UPI</span></div>
+            <div class="sens-internal"><span class="k">Approved</span><span class="v">04 Sep 2026</span></div>
+            <div class="sens-internal"><span class="k">Virtual account</span><span class="v">Active · UTIB000RAZP</span></div>
+          </div></div>
+          <div class="lens"><h4>When</h4><div class="dates">
+            <div class="drow"><span class="lbl">Pre‑OB meeting 1</span><span class="p">26 min</span><span class="a">31 Aug</span></div>
+            <div class="drow"><span class="lbl">Pre‑OB meeting 2</span><span class="p">1 min</span><span class="a">31 Aug</span></div>
+            <div class="drow"><span class="lbl">Quote v1 emailed</span><span class="p"></span><span class="a">31 Aug</span></div>
+            <div class="drow"><span class="lbl">Quote v2 emailed</span><span class="p"></span><span class="a">04 Sep</span></div>
+            <div class="drow"><span class="lbl">Order booked</span><span class="p">5% link shared</span><span class="a">04 Sep</span></div>
+          </div></div>
+          <div class="lens"><h4>Open</h4><div class="open"><span class="none">Nothing open from this chapter.</span></div></div>
+        </div>
+        <div class="ch__foot"><span>Booking city Patna</span><span>OB showroom HomeLane Rukanpura Road</span><span>Customer type Homelane Customer</span><span>Spacecraft Yes · Pro</span><span>Order type Normal</span></div>
+      </div>
+    </li>
+
+    <!-- Chapter 2 -->
+    <li class="card ch ch--now is-open" id="ch2">
+      <div class="ch__head" onclick="toggle('ch2')">
+        <span class="ch__n">2</span>
+        <span><span class="ch__title">Designing the home</span><br><span class="ch__span">First meeting to R2P · A, A1, A2, B</span></span>
+        <span class="ch__sum" id="ch2sum">Measurement 06 Sep · design completion tentative 06 Oct</span>
+        <span class="ch__state" id="ch2state">Now</span>
+      </div>
+      <div class="ch__body">
+        <div class="lenses">
+          <div class="lens"><h4>Who</h4><div class="people">
+            <div class="person"><span class="avatar">PS</span><span>P. Shah<small>Designer 1</small></span></div>
+            <div class="person"><span class="avatar">KM</span><span>K. Menon<small>Designer 2</small></span></div>
+            <div class="person"><span class="avatar">NB</span><span>N. Bose<small>Community Manager</small></span></div>
+            <div class="person unassigned"><span class="avatar">·</span><span class="muted">Unassigned<small>MMT</small></span></div>
+          </div></div>
+          <div class="lens"><h4>Agreed</h4>
+            <div class="doc"><span>Order price version</span><span class="muted">v2</span></div>
+            <div class="doc"><span>2D drawings</span><span class="muted" id="d2d">not yet</span></div>
+            <div class="doc"><span>Measurement files</span><span class="muted" id="dmeas">not yet</span></div>
+            <div class="doc"><span>Masking files</span><span class="muted" id="dmask">not yet</span></div>
+            <div class="doc"><span>Design sign‑off</span><span class="muted" id="dsign">not yet</span></div>
+          </div>
+          <div class="lens"><h4>Paid</h4><div class="kv">
+            <div><span class="k">Pre‑production · at R2P</span><span class="v" id="pB"><span class="sens-money num">₹… · </span>49% for this home · due at R2P</span></div>
+            <div><span class="k">How the 49% is computed</span><span class="v plain">50% of woodwork + 100% of services</span></div>
+            <div><span class="k">Tentative collection date</span><span class="v num" id="p49">06 Oct 2026</span></div>
+            <div><span class="k">A1 10% · A2 20%</span><span class="v pending" id="pA">on the way · fixed or inside the 49%, to confirm</span></div>
+            <div class="alt alt-designer altbox"><span class="k">Your payout · initial</span><span class="v num">₹… net · upcoming</span></div>
+          </div></div>
+          <div class="lens"><h4>When</h4><div class="dates">
+            <div class="drow"><span class="lbl">Measurement meeting · A1</span><span class="p">plan 06 Sep</span><span class="a pending" id="aMeas">·</span></div>
+            <div class="drow"><span class="lbl">Space planning</span><span class="p">plan 11 Sep</span><span class="a pending" id="aSpace">·</span></div>
+            <div class="drow"><span class="lbl">3D design</span><span class="p">plan ·</span><span class="a pending" id="a3d">·</span></div>
+            <div class="drow"><span class="lbl">Design finalised · A2</span><span class="p">tent. 06 Oct</span><span class="a pending" id="aFin">·</span></div>
+            <div class="drow"><span class="lbl">R2P · B</span><span class="p"></span><span class="a pending" id="aR2P">·</span></div>
+          </div></div>
+          <div class="lens"><h4>Open</h4><div class="open" id="ch2open">
+            <span class="todo">Customer not on Google Space</span>
+            <span class="muted" style="font-size:12px">Mandatory for this order. Remind customer, then confirm the added email.</span>
+          </div></div>
+        </div>
+        <div class="ch__foot"><span>Minutes of meeting: 2 sent (Pre Ob)</span><span>Design stage: <b id="dstage">Pre Ob</b></span><span>Track order link</span></div>
+      </div>
+    </li>
+
+    <!-- Chapter 3 -->
+    <li class="card ch ch--next" id="ch3">
+      <div class="ch__head" onclick="toggle('ch3')">
+        <span class="ch__n">3</span>
+        <span><span class="ch__title">Building and installing</span><br><span class="ch__span">R2P to handover · B, C, D</span></span>
+        <span class="ch__sum" id="ch3sum">Starts after R2P · handover target 19 Nov 2026</span>
+        <span class="ch__state" id="ch3state">Coming</span>
+      </div>
+      <div class="ch__body">
+        <div class="stub" id="ch3stub"><span>Delivery team <b>not yet assigned</b>: Project Manager, Installation Manager, Delivery Manager, CSR, Install QC.</span><span>Money left: the balance to 100%, <b>collected before dispatch</b>.</span><span>OrderWise tabs that fill this chapter: Production · Dispatch · Installation · Snags · Rework · Escalation · Plan.</span></div>
+        <div class="lenses" id="ch3lenses" hidden>
+          <div class="lens"><h4>Who</h4><div class="people">
+            <div class="person"><span class="avatar">RK</span><span>R. Khan<small>Project Manager</small></span></div>
+            <div class="person"><span class="avatar">VJ</span><span>V. Joshi<small>Installation Manager</small></span></div>
+            <div class="person"><span class="avatar">MD</span><span>M. Das<small>Delivery Manager</small></span></div>
+            <div class="person"><span class="avatar">TS</span><span>T. Sen<small>CSR</small></span></div>
+            <div class="person unassigned"><span class="avatar">·</span><span class="muted">Unassigned<small>Install QC</small></span></div>
+          </div></div>
+          <div class="lens"><h4>Agreed</h4>
+            <div class="doc"><span>Signed‑off design</span><span class="muted">v2 · 04 Oct</span></div>
+            <div class="doc"><span>Production order</span><span class="muted">08 Oct</span></div>
+            <div class="doc"><span>Dispatch lots</span><span class="muted">2 of 2 delivered</span></div>
+            <div class="doc"><span>Installation plan</span><span class="muted">05 to 21 Nov · PM confirmed</span></div>
+          </div>
+          <div class="lens"><h4>Paid</h4><div class="kv">
+            <div><span class="k">Pre‑production · 54% cumulative</span><span class="v"><span class="sens-money num">₹… · </span>received 08 Oct</span></div>
+            <div><span class="k">Balance before dispatch</span><span class="v"><span class="sens-money num">₹… · </span>received 01 Nov · gate cleared</span></div>
+            <div><span class="k">D · Handover</span><span class="v pending">nothing due, fully collected</span></div>
+          </div></div>
+          <div class="lens"><h4>When</h4><div class="dates">
+            <div class="drow"><span class="lbl">Production start · B</span><span class="p">plan 08 Oct</span><span class="a">08 Oct</span></div>
+            <div class="drow"><span class="lbl">Delivery of material · C</span><span class="p">plan 02 Nov</span><span class="a late">05 Nov · 3 late</span></div>
+            <div class="grp">Site trades, in sequence · from the console</div>
+            <div class="drow"><span class="lbl sub">False ceiling</span><span class="p">05 to 08 Nov</span><span class="a ok">done 08 Nov</span></div>
+            <div class="drow"><span class="lbl sub">Painting, first pass</span><span class="p">09 to 12 Nov</span><span class="a">62%</span></div>
+            <div class="drow"><span class="lbl sub">Modular installation</span><span class="p">13 to 18 Nov</span><span class="a pending">forecast</span></div>
+            <div class="drow"><span class="lbl sub">Painting, final coat</span><span class="p">19 to 21 Nov</span><span class="a pending">forecast</span></div>
+            <div class="drow"><span class="lbl">Handover · D</span><span class="p">target 19 Nov</span><span class="a late">forecast 22 Nov</span></div>
+            <div class="muted" style="font-size:11px;margin-top:4px">Not in this home's scope: wall panelling, custom woodwork, lighting. Full timeline and delay ledger live in the console.</div>
+          </div></div>
+          <div class="lens"><h4>Open</h4><div class="open">
+            <span class="todo">2 snags open · P1 shutter alignment</span>
+            <span class="todo todo--warn">Delivery 3 days late · transit</span>
+            <span class="muted" style="font-size:12px">Root cause: delivery slipped 3 days; every trade after it starts later. No delay added on site yet.</span>
+          </div></div>
+        </div>
+      </div>
+    </li>
+
+    <!-- Chapter 4 -->
+    <li class="card ch ch--later" id="ch4">
+      <div class="ch__head" onclick="toggle('ch4')">
+        <span class="ch__n">4</span>
+        <span><span class="ch__title">After handover</span><br><span class="ch__span">Snag closure, warranty, service</span></span>
+        <span class="ch__sum">Outside the OMS boundary for now</span>
+        <span class="ch__state">Later</span>
+      </div>
+      <div class="ch__body"><div class="stub">Placeholder. The schema stops at handover; this chapter exists so the customer's thread has an end, not so the OMS owns it.</div></div>
+    </li>
+  </ol>
+
+  <!-- Back office: Order Desk only -->
+  <details class="card back sens-internal">
+    <summary><span>System references and internal</span><span class="muted" style="font-weight:400">SAP · payouts · account · Order Desk only</span></summary>
+    <div class="back__grid">
+      <div><div class="k">SAP customer id</div><div class="v num">1008••••••</div></div>
+      <div><div class="k">SAP sales order no.</div><div class="v num">1011••••••</div></div>
+      <div><div class="k">SO delivery plant</div><div class="v">VP Bihar</div></div>
+      <div><div class="k">SO region</div><div class="v">BR</div></div>
+      <div><div class="k">Parent customer id</div><div class="v muted">none</div></div>
+      <div><div class="k">GST number</div><div class="v muted">none</div></div>
+      <div><div class="k">Customer PAN</div><div class="v">on file</div></div>
+      <div><div class="k">Bill to party</div><div class="v muted">see section</div></div>
+      <div><div class="k">DP payout · initial</div><div class="v num">₹… net · upcoming</div></div>
+      <div><div class="k">Rev share · TDS</div><div class="v num">₹… · ₹…</div></div>
+      <div><div class="k">Virtual account</div><div class="v">Active · ••••03653</div></div>
+      <div><div class="k">Unsettled smart collect</div><div class="v muted">none</div></div>
+    </div>
+  </details>
+  <div class="alt alt-pm altbox">Internal references, payment instruments and payouts are not shown to the Project Manager.</div>
+  <div class="alt alt-designer altbox">Internal references and payment instruments are not shown to the Designer. Your own payout appears in chapter 2.</div>
+  <div class="alt alt-leadership altbox">Leadership sees totals and dates, not contact details, payment instruments or internal references.</div>
+</div>
+
+<script>
+  function toggle(id) { document.getElementById(id).classList.toggle('is-open') }
+  const $ = (id) => document.getElementById(id)
+  const setStep = (k, cls, date) => { const el = document.querySelector(`.step[data-k="${k}"]`); el.className = 'step ' + cls; el.querySelector('.step__date').textContent = date }
+  function ch(n, state, collapsed) { $('ch' + n).className = `card ch ch--${state} ${collapsed ? '' : 'is-open'}` }
+  function fill(map) { for (const [id, v] of Object.entries(map)) { const el = $(id); if (!el) continue; if (Array.isArray(v)) { el.textContent = v[0]; el.className = el.className.replace(/ ?(pending|late|ok)/g, '') + (v[1] ? ' ' + v[1] : '') } else el.textContent = v } }
+  const STATES = {
+    booked: () => {
+      $('statusChip').textContent = 'Order Booked'; $('todayLbl').textContent = 'Today 05 Sep 2026 · day 1 of 55'; $('hdDate').textContent = '19 Nov 2026'
+      setStep('booked', 'step--done', '04 Sep 2026'); setStep('A', 'step--now', 'next'); setStep('A1', '', 'planned 06 Sep'); setStep('A2', '', 'tentative 06 Oct'); setStep('B', '', '·'); setStep('D', '', 'target 19 Nov')
+      $('barFill').style.width = '5%'; $('mApproved').textContent = '₹…'; $('mPaid').textContent = '₹…'; $('mOut').textContent = '₹…'
+      $('altPm').innerHTML = 'Collection gates: <b>booking cleared</b> · pre‑production not yet due · pre‑dispatch not yet due. Amounts are not shown to this role.'
+      $('altDesigner').innerHTML = 'Your tranches: booking <b>received</b> · pre‑production (49% for this home) <b>due at R2P</b>. Amounts are held by the Order Desk.'
+      $('nowCard').className = 'card now now--alert'
+      $('nowH').innerHTML = '<b>Waiting to start design.</b> Booked 04 Sep, measurement meeting planned 06 Sep.'
+      $('nowSub').textContent = 'One thing is blocking: the customer has not joined the Google Space, and all communication has to go through it.'
+      $('nowOpen').innerHTML = '<span class="todo">Customer not on Google Space · Remind</span>'
+      ch(1, 'done', true); ch(2, 'now', false); ch(3, 'next', true); $('ch3stub').hidden = false; $('ch3lenses').hidden = true
+      $('ch3stub').innerHTML = '<span>Delivery team <b>not yet assigned</b>: Project Manager, Installation Manager, Delivery Manager, CSR, Install QC.</span><span>Money left: the balance to 100%, <b>collected before dispatch</b>.</span><span>OrderWise tabs that fill this chapter: Production · Dispatch · Installation · Snags · Rework · Escalation · Plan.</span>'
+      $('ch2sum').textContent = 'Measurement 06 Sep · design completion tentative 06 Oct'; $('ch2state').textContent = 'Now'
+      $('ch3sum').textContent = 'Starts after R2P · handover target 19 Nov 2026'; $('ch3state').textContent = 'Coming'
+      fill({ aMeas: ['·', 'pending'], aSpace: ['·', 'pending'], a3d: ['·', 'pending'], aFin: ['·', 'pending'], aR2P: ['·', 'pending'], d2d: 'not yet', dmeas: 'not yet', dmask: 'not yet', dsign: 'not yet', dstage: 'Pre Ob', p49: '06 Oct 2026' })
+      $('pB').innerHTML = '<span class="sens-money num">₹… · </span>49% for this home · due at R2P'; $('pB').className = 'v'
+      $('pA').textContent = 'on the way · fixed or inside the 49%, to confirm'; $('pA').className = 'v pending'
+      $('ch2open').innerHTML = '<span class="todo">Customer not on Google Space</span><span class="muted" style="font-size:12px">Mandatory for this order. Remind customer, then confirm the added email.</span>'
+    },
+    design: () => {
+      $('statusChip').textContent = 'R2P Done'; $('todayLbl').textContent = 'Today 09 Oct 2026 · day 35 of 55'; $('hdDate').textContent = '19 Nov 2026'
+      setStep('booked', 'step--done', '04 Sep'); setStep('A', 'step--done', '07 Sep'); setStep('A1', 'step--done', '07 Sep'); setStep('A2', 'step--done', '04 Oct'); setStep('B', 'step--now', 'R2P 08 Oct'); setStep('D', '', 'target 19 Nov')
+      $('barFill').style.width = '54%'; $('mApproved').textContent = '₹…'; $('mPaid').textContent = '₹…'; $('mOut').textContent = '₹…'
+      $('altPm').innerHTML = 'Collection gates: booking cleared · <b>pre‑production cleared 08 Oct</b> · pre‑dispatch <b>not yet cleared</b>, dispatch cannot be released until it is.'
+      $('altDesigner').innerHTML = 'Your tranches: booking received · pre‑production (49%) <b>received 08 Oct</b>. Your initial payout moves to processing.'
+      $('nowCard').className = 'card now'
+      $('nowH').innerHTML = '<b>Released to production 08 Oct.</b> Design finalised 2 days early, 54% collected.'
+      $('nowSub').textContent = 'Next gate is the pre‑dispatch balance. Delivery team assignment is the next thing this customer needs.'
+      $('nowOpen').innerHTML = '<span class="todo todo--warn">Delivery team not assigned</span><span class="todo todo--warn">Pre‑dispatch balance not yet collected</span>'
+      ch(1, 'done', true); ch(2, 'done', true); ch(3, 'now', false); $('ch3stub').hidden = false; $('ch3lenses').hidden = true
+      $('ch3stub').innerHTML = '<span><b>R2P done 08 Oct.</b> Production starting.</span><span>Delivery team <b>being assigned</b>.</span><span>Balance to 100% <b>due before dispatch</b>, not yet collected.</span><span>Site sequence will be planned from the template and confirmed by the PM.</span>'
+      $('ch2sum').textContent = 'Finalised 04 Oct, 2 days early · R2P 08 Oct · 54% collected'; $('ch2state').textContent = 'Done'
+      $('ch3sum').textContent = 'Production starting · handover target 19 Nov'; $('ch3state').textContent = 'Now'
+      fill({ aMeas: ['07 Sep', ''], aSpace: ['12 Sep', ''], a3d: ['24 Sep', ''], aFin: ['04 Oct', 'ok'], aR2P: ['08 Oct', 'ok'], d2d: 'v3 · 24 Sep', dmeas: '07 Sep', dmask: '12 Sep', dsign: '04 Oct', dstage: 'Finalised', p49: '08 Oct 2026 · actual' })
+      $('pB').innerHTML = '<span class="sens-money num">₹… · </span>49% · received 08 Oct'; $('pB').className = 'v'
+      $('pA').textContent = 'A1 07 Sep · A2 04 Oct · collected'; $('pA').className = 'v'
+      $('ch2open').innerHTML = '<span class="none">Nothing open from this chapter.</span>'
+    },
+    install: () => {
+      $('statusChip').textContent = 'Installation'; $('todayLbl').textContent = 'Today 12 Nov 2026 · day 69 of 55'; $('hdDate').textContent = '19 Nov 2026 · forecast 22 Nov'
+      setStep('booked', 'step--done', '04 Sep'); setStep('A', 'step--done', '07 Sep'); setStep('A1', 'step--done', '07 Sep'); setStep('A2', 'step--done', '04 Oct'); setStep('B', 'step--done', '08 Oct'); setStep('D', 'step--now', 'forecast 22 Nov')
+      $('barFill').style.width = '100%'; $('mApproved').textContent = '₹…'; $('mPaid').textContent = '₹…'; $('mOut').textContent = '₹…'
+      $('altPm').innerHTML = 'Collection gates: booking cleared · pre‑production cleared 08 Oct · <b>pre‑dispatch cleared 01 Nov</b>. Nothing blocks handover on money.'
+      $('altDesigner').innerHTML = 'Your tranches: all received. Payout stages continue per the payout schedule.'
+      $('nowCard').className = 'card now now--alert'
+      $('nowH').innerHTML = '<b>3 days late on the 19 Nov handover.</b> Installing since 05 Nov, delivery reached site 3 days behind plan.'
+      $('nowSub').textContent = 'Two snags open, one P1. Handover forecast 22 Nov. Fully collected, so nothing blocks handover on money.'
+      $('nowOpen').innerHTML = '<span class="todo">2 snags open · 1 P1</span><span class="todo todo--warn">Delivery was 3 days late</span>'
+      ch(1, 'done', true); ch(2, 'done', true); ch(3, 'now', false); $('ch3stub').hidden = true; $('ch3lenses').hidden = false
+      $('ch2sum').textContent = 'Finalised 04 Oct · R2P 08 Oct · 54% collected'; $('ch2state').textContent = 'Done'
+      $('ch3sum').textContent = 'Installing since 05 Nov · 2 snags open · forecast 22 Nov'; $('ch3state').textContent = 'Now'
+      fill({ aMeas: ['07 Sep', ''], aSpace: ['12 Sep', ''], a3d: ['24 Sep', ''], aFin: ['04 Oct', 'ok'], aR2P: ['08 Oct', 'ok'], d2d: 'v3 · 24 Sep', dmeas: '07 Sep', dmask: '12 Sep', dsign: '04 Oct', dstage: 'Finalised', p49: '08 Oct 2026 · actual' })
+      $('pB').innerHTML = '<span class="sens-money num">₹… · </span>49% · received 08 Oct'; $('pB').className = 'v'
+      $('pA').textContent = 'A1 07 Sep · A2 04 Oct · collected'; $('pA').className = 'v'
+      $('ch2open').innerHTML = '<span class="none">Nothing open from this chapter.</span>'
+    },
+  }
+  const VIS = {
+    ops: '<b>Order Desk</b> sees everything, including payment instruments and internal references.',
+    pm: '<b>Project Manager</b> sees whether each collection gate is cleared, not the amounts. No payment instruments, no internal references, no payouts.',
+    designer: '<b>Designer</b> sees their own tranches and payout, not order totals, instruments or internal references.',
+    leadership: '<b>Leadership</b> sees totals and dates. Contact details, instruments and internal references are hidden; they act on aggregates, not on one customer.',
+  }
+  document.querySelectorAll('.seg button[data-stage]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button[data-stage]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); STATES[b.dataset.stage]()
+  }))
+  document.querySelectorAll('.seg button[data-role]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button[data-role]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true')
+    $('wrap').className = 'wrap role-' + b.dataset.role; $('visNote').innerHTML = VIS[b.dataset.role]
+  }))
+</script>

@@ -1,0 +1,51 @@
+path: /
+title: Home interiors with architect-led 3D design | DesignCafe
+description: "Kitchens, wardrobes and whole homes from one company: designed by our own designers, made in our own factory and installed by our own team. Delivery turnarounds start at {fact:delivery_days}, with a {fact:warranty_years} warranty."
+kind: home
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: hero
+    eyebrow: More room for joy
+    heading: A home designed around how you live.
+    sub: Kitchens, wardrobes and whole homes, designed by our own designers, made in our own factory and installed by our own team.
+    image: premium-l-shaped-kitchen-fluted-laminates
+    imageAlt: "An L-shaped kitchen with fluted cabinets, a crockery unit and a breakfast counter, from DesignCafe's DC Signature range"
+    cta: { label: Begin a brief, href: /estimate }
+    secondary: { label: Visit a studio, href: /studio-visit }
+  - type: answer
+    question: What makes a DesignCafe home different?
+    answer: "It begins with a brief, not a catalogue: DesignCafe does not use fixed catalogues, so each module is designed and priced around your space. The company was founded by architects in {fact:founded}, and your designer plans each room around how you live, with {fact:space_extra} space planned in. It is made in our own factory, with {fact:quality_checks} quality checks during production."
+    points:
+      - "Your quote is {fact:itemised_quote}, before anything is made."
+      - "A {fact:warranty_years} warranty, on the terms in your agreement."
+  - type: studioNetwork
+    heading: Visit a studio near you.
+    sub: "Touch and feel real kitchens, bedrooms and living rooms, and sit with a designer who creates a personalised 3D design with an instant cost estimate. We work in {fact:cities} cities."
+    featured: [bengaluru, mumbai]
+  - type: steps
+    heading: How a DesignCafe home comes together
+  - type: lookPicker
+    heading: Homes you might be drawn to
+    sub: Say yes or no to a few kitchens and wardrobes, and the shape of your brief appears.
+  - type: tiers
+    heading: Three lifestyle options
+    intro: DesignCafe's estimator shows a home in three options, Essential, Premium and DC Signature.
+  - type: estimator
+    heading: Begin a brief
+    sub: "Two questions about your home, and you see what homes like it cost with us. Your designer then turns the brief into a proposal that is {fact:itemised_quote}."
+    scope: home
+  - type: answer
+    question: How long does a DesignCafe home take?
+    answer: "Delivery turnarounds start at {fact:delivery_days}, counted from the design you sign off, and depend on the size of your home. If anything moves, your project manager tells you why, and the new date."
+    points:
+      - "Design takes {fact:design_days}: our team measures and assesses your home, then you review the design in 3D and sign it off."
+      - "Production at our factory takes {fact:dispatch_after_signoff_days}, and installation {fact:handover_days}."
+  - type: links
+    heading: Where to begin
+    items:
+      - { label: Home interiors in Bengaluru, href: /cities/bengaluru, note: Our studios, what homes cost there and the areas we work in }
+      - { label: Home interiors in Mumbai, href: /cities/mumbai, note: Space-saving designs and our three studios }
+      - { label: What a DesignCafe home costs, href: /cost/home-interiors, note: Published ranges by home size }
+      - { label: Kitchens, href: /modular-kitchen, note: Layouts, and what they cost }
+      - { label: How we work, href: /how-it-works, note: From the brief to the day you move in }

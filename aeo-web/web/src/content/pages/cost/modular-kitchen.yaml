@@ -1,0 +1,58 @@
+path: /cost/modular-kitchen
+title: What decides the cost of a modular kitchen? | HomeLane
+description: "Layout, size and tier decide what a modular kitchen costs. See what each layout suits and what the estimate covers. Quotes include {fact:gst}."
+kind: cost
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: What it costs, href: /cost/home-interiors }
+  - { label: Modular kitchen, href: /cost/modular-kitchen }
+reviewedBy: kitchen-specialist
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Cost guide
+    heading: What decides the cost of a modular kitchen?
+    lede: "Layout and size first, then the tier. A straight kitchen along one wall needs fewer units and corners than a U-shape or an island. Quotes include {fact:gst}."
+    image: Kitchen_NavyModern
+    imageAlt: A modern HomeLane kitchen with navy cabinets and a marble top
+  - type: answer
+    question: How much does a modular kitchen cost?
+    answer: "A HomeLane modular kitchen typically costs {fact:price_kitchen}. The layout moves it most: a straight kitchen along one wall is {fact:price_kitchen_straight}, and an island kitchen {fact:price_kitchen_island}."
+    table:
+      caption: Published ranges by kitchen layout
+      head: [Layout, Typical range]
+      rows:
+        - [Straight, "{fact:price_kitchen_straight}"]
+        - [L-shaped, "{fact:price_kitchen_l}"]
+        - [U-shaped, "{fact:price_kitchen_u}"]
+        - [Island, "{fact:price_kitchen_island}"]
+  - type: answer
+    question: Which kitchen layouts cost more, and why?
+    answer: More wall length, more corners and more tall units mean more cabinets and fittings. An island adds a whole extra run of units.
+    table:
+      caption: Kitchen layouts, from fewest units to most
+      head: [Layout, Suits, What adds to the cost]
+      rows:
+        - [Straight, "Compact kitchens and open plans", Tall units and a loft]
+        - [Parallel, "Narrow kitchens with two facing walls", Two runs of base units]
+        - [L-shaped, Most apartment kitchens, One corner unit and its fittings]
+        - [U-shaped, Larger kitchens that need storage, Two corners and more wall units]
+        - [Island, Open kitchens with space to walk round, A full extra run of units and a top]
+  - type: answer
+    question: What does a kitchen estimate cover?
+    answer: The units themselves. Cabinets, doors, drawers and the fittings inside them. Appliances such as the hob, chimney and built-in oven are a separate line on the quote, and so is any civil or plumbing work.
+  - type: tiers
+    heading: What each tier means in a kitchen
+  - type: answer
+    question: How long does a modular kitchen take?
+    answer: "Design and sign-off take {fact:design_days}, then it is {fact:delivery_days} to make and install. Painted (PU) doors take up to {fact:delivery_days_b}."
+  - type: gate
+    heading: See real numbers for your kitchen
+    body: Pick your home size and how you will use it. Share your number and you see your kitchen range, the payment steps and estimates for homes like yours that we have designed.
+    scope: kitchen
+  - type: links
+    heading: Keep planning
+    items:
+      - { label: Modular kitchens, href: /modular-kitchen, note: Layouts, sizes and finishes }
+      - { label: Modular or carpenter-made?, href: /guides/modular-vs-carpenter-kitchen, note: An honest side-by-side }
+      - { label: What decides the cost of a home, href: /cost/home-interiors }

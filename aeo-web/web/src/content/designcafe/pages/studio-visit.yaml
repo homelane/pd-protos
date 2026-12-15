@@ -1,0 +1,26 @@
+path: /studio-visit
+title: Visit a DesignCafe studio | DesignCafe
+description: "Touch and feel real kitchens, bedrooms and living rooms, and sit with a designer who creates a personalised 3D design. Studios in {fact:cities} cities."
+kind: studio
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Visit a studio, href: /studio-visit }
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: studioVisit
+    heading: Visit a studio
+    sub: Touch and feel real kitchens, bedrooms and living rooms, and sit with a designer who creates a personalised 3D design with an instant cost estimate.
+  - type: answer
+    question: What happens at a studio visit?
+    answer: You walk through kitchens, wardrobes and living rooms on display, touch and feel the finishes, and meet a designer who creates a personalised 3D design with an instant cost estimate. When you go ahead, your designer prepares a personalised design proposal for your home.
+    points:
+      - Bring your floor plan or measurements, and your possession or move-in date if you have one.
+      - Bring whoever else is deciding, so the choices are made together.
+  - type: answer
+    question: When are the studios open?
+    answer: Our studios are open Tuesday to Sunday, most of them from half past ten in the morning to eight in the evening. They are closed on Mondays.
+  - type: studioNetwork
+    heading: Find the studio nearest you
+    sub: "Every DesignCafe studio, by city. We work in {fact:cities} cities."
+    featured: [bengaluru, mumbai]

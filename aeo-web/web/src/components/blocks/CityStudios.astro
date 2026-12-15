@@ -1,0 +1,31 @@
+---
+// A city's studios as cards: where, when it's open, how to call, directions, and "Book a visit
+// here", which opens the assistant with that studio chosen. The page's structured data lists the
+// same studios ([...slug].astro).
+import Rich from '../Rich.astro';
+import { studiosIn, hoursText } from '../../lib/studios';
+const { b } = Astro.props;
+const list = studiosIn(b.cities as string[]);
+---
+<section class="section" id="studios">
+  <div class="wrap">
+    <h2><Rich text={b.heading} /></h2>
+    {b.sub && <p class="lede" style="max-width:var(--measure)"><Rich text={b.sub} /></p>}
+    <div class="city-studios">
+      {list.map((s) => (
+        <article class="studio-card" id={`studio-${s.id}`}>
+          <p class="eyebrow">{s.city}</p>
+          <h3>{s.name}</h3>
+          <p class="addr">{s.address}</p>
+          <p class="hours">{hoursText(s)}</p>
+          {s.phone && <p class="call"><a href={`tel:${s.phone}`}>{s.phoneDisplay}</a></p>}
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/studio-visit" data-assistant="visit" data-slot="studio" data-answer={s.id} data-label={`Book a visit at ${s.name}`}>Book a visit here</a>
+            <a class="btn btn-secondary" href={s.maps} rel="noopener">Directions</a>
+          </div>
+          {s.page && <p class="meta" style="margin:12px 0 0"><a href={s.page}>Inside this studio</a></p>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

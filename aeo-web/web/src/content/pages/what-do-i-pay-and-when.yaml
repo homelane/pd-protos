@@ -1,0 +1,35 @@
+path: /what-do-i-pay-and-when
+title: What do I pay, and when? HomeLane payment schedule | HomeLane
+description: "Four payments, each tied to a step of the work: {fact:pay_book} to book, {fact:pay_design} to lock the design, then {fact:pay_factory} at production and the rest before dispatch. Quotes include {fact:gst}."
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: What do I pay, and when?, href: /what-do-i-pay-and-when }
+reviewedBy: estimation-lead
+reviewedOn: "2026-10-09"
+blocks:
+  - type: paymentCalendar
+    heading: What do I pay, and when?
+    sub: Four payments, each tied to a step of the work. Tell us your dates and we put each one on your calendar.
+  - type: payments
+    heading: The payment schedule
+    intro: Payments follow the work. Nothing goes to the factory until you have signed off the design.
+  - type: answer
+    question: When is each payment due?
+    answer: "{fact:pay_book} when you book. The next {fact:pay_design} {fact:pay_design_after_booking_days}, once your design is ready and before site masking. Then {fact:pay_factory} at sign-off, when production starts, and {fact:pay_dispatch} before dispatch, {fact:dispatch_after_signoff_days} after sign-off."
+  - type: answer
+    question: Is GST included in each payment?
+    answer: "Yes. Quotes include {fact:gst}, so each payment is a share of a total that already includes it."
+  - type: answer
+    question: Can I pay for my interiors in EMIs?
+    answer: "Yes. HomeLane offers {fact:emi}, through HDFC and Pine Labs, with a processing fee."
+  - type: answer
+    question: Can I cancel after booking?
+    answer: "Yes, with {fact:refund_window}. After that, the booking amount is not refunded."
+  - type: answer
+    question: What is the smallest order HomeLane takes?
+    answer: "Orders start at {fact:min_order}."
+  - type: cta
+    heading: Want to see the amounts?
+    body: Share your number and every payment shows in rupees, worked out from your estimate.
+    cta: { label: Get your estimate, href: /estimate }

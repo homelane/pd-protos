@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Showcase Alterego · Product spec</title>
+<meta name="description" content="Four showcases of AI that does the work at HomeLane, for the organisation to see where we are headed.">
+<meta name="spec-project" content="AI Showcase Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-11-15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>AI Showcase Alterego</h1>
+  <p class="lede">The organisation needs to see where HomeLane is headed: AI that does the work, not AI that advises. Four working showcases put it on screen, from a family's concierge on WhatsApp to a society designed before sales walks in.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>15 Nov 2026</b></span>
+    <span class="chip">Run <code>npm start</code></span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5250</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">4</div><div class="l">showcases here</div></div>
+    <div class="card"><div class="n">1</div><div class="l">outside connection: Claude's API</div></div>
+    <div class="card"><div class="n">15</div><div class="l">society designs (5 unit types at 3 tiers) from SpaceCraft's engine</div></div>
+    <div class="card"><div class="n">2</div><div class="l">prototypes it hands its work to: SpaceCraft's design engine, Homebook</div></div>
+    <div class="card"><div class="n">7/7</div><div class="l">tests passing</div></div>
+  </div>
+  <ul>
+    <li>Looks after a family on a WhatsApp-style phone, in their language, from the home's own record.</li>
+    <li>Sits beside the sales champ and designer in the studio and writes the follow-up.</li>
+    <li>Checks the factory and the site from photos.</li>
+    <li>Designs a whole society at three budgets before sales walks in.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>People hear "AI" and picture a chatbot. The organisation needs to see AI doing real work in HomeLane's own journey: measuring, designing, answering customers, catching promises, checking work.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody><tr><td>PD</td><td>Shows the organisation where we are headed</td></tr><tr><td>The organisation</td><td>Sees AI do the work in their own part of the journey</td></tr></tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li>Prototypes for vision: optimise for delight, on synthetic families and HomeLane's real catalogue (PD, 17 Oct 2026).</li>
+    <li>Nothing leaves the machine except Claude's API (PD, 17 Oct 2026).</li>
+    <li>Customers react to looks, never pick finishes by name; no white look first.</li>
+    <li>Builders' brochure plans are never shown.</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul><li>Four showcases with their AI steps</li><li>Local data and SpaceCraft's engines in place</li></ul></div>
+    <div class="box"><h3>Out, for now</h3><ul><li>Real WhatsApp, real speech, real customers</li><li>Writing to any home but journey 10, or to any app but Homebook</li></ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="dropped" data-since="2026-10-17"><td>Kitchen</td><td>Film your kitchen: frames from a phone video or photos read by Claude into a measured room (size, doors, windows, points, confidence), then every kitchen that fits designed and priced; looks switch and re-price; or type the size</td><td><span class="status">Dropped</span></td><td class="when">17 Oct</td><td><code>src/kitchen.mjs</code>, <code>public/kitchen.js</code></td><td>v5's engine and catalogue in place</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Concierge</td><td>A WhatsApp-style phone for one family's home: answers from its record through tools, as of a chosen day; prices an addition from the catalogue; reads a photo and raises a snag with a visit and a fix-by date; replies in the customer's language</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/concierge.mjs</code>, <code>public/concierge.js</code></td><td>Journey 10, synthetic</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Copilot</td><td>A studio visit played line by line; every ten lines the copilot updates the brief, the looks to show, promises and next questions; then the follow-up WhatsApp, the designer's handover and the record entries</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/copilot.mjs</code>, <code>public/copilot.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Photos</td><td>Photo checks at dispatch and on site against the room's units: counts, damage, progress, what is left, the next step, a note for the family</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/photos.mjs</code>, <code>public/photos.js</code></td><td>Samples are HomeLane renders</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Society</td><td>A made-up society's five unit types designed at three tiers by SpaceCraft's engine, drawn with their furniture; Claude writes the pitch</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>scripts/predesign-society.mjs</code>, <code>src/society.mjs</code></td><td>SpaceCraft templates only</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Safety</td><td>Nothing leaves the machine except Claude: an outbound guard on the server, a Content-Security-Policy on every page, system fonts, localhost only; tested</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/egress.mjs</code>, <code>test/showcase.test.mjs</code></td><td>PD, 17 Oct 2026</td></tr>
+      <tr data-status="dropped" data-since="2026-10-17"><td>Connections</td><td>Film your kitchen hands the measured room to SpaceCraft v5: the kitchen widget the website embeds opens on it, in the chosen look, with its layouts, 3D and chat; v5 runs inside the showcase under its browser lock, without the web font</td><td><span class="status">Dropped</span></td><td class="when">17 Oct</td><td><code>src/v5.mjs</code>, <code>public/kitchen.js</code></td><td>No change to v5</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Connections</td><td>The concierge raises its snag in Homebook on journey 10, with the family's photo, where the project manager sees it; the chat can jump to Homebook's day</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/homebook.mjs</code>, <code>src/concierge.mjs</code></td><td>Snag stays in the chat if Homebook is off</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Connections</td><td>Photo checks send the photo to Homebook with an item request for each thing missing or damaged, in the project manager's InsitePro</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/homebook.mjs</code>, <code>public/photos.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Connections</td><td>The studio copilot turns the visit into a brief (aicore.brief.v1, with how the family decides) and SpaceCraft's design engine designs the family's Type B3 home from it, against their budget</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/copilot.mjs</code>, <code>src/sc-engine.mjs</code></td><td>About 2 seconds</td></tr>
+      <tr data-status="dropped" data-since="2026-10-17"><td>Connections</td><td>Society types A, C and E open in SpaceCraft v5's public home flow, as a buyer would see them</td><td><span class="status">Dropped</span></td><td class="when">17 Oct</td><td><code>public/society.js</code>, <code>public/v5-start.js</code></td><td>B and D are not v5 starter homes</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Connections</td><td>The home page shows live whether Homebook is on and where journey 10 stands</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>public/index.js</code>, <code>/api/links</code></td><td></td></tr>
+      <tr data-status="partial" data-since="2026-10-17"><td>Live AI</td><td>The AI steps running live on a valid key</td><td><span class="status">Partial</span></td><td class="when">17 Oct</td><td><code>~/.protos/claude.env</code></td><td>Waits for PD's key</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>npm start     # http://127.0.0.1:5250
+npm test
+npm run seed        # copy journey 10 and the renders again
+npm run predesign   # redesign the society (2 minutes)</code></pre>
+  <ul><li>The key: <code>ANTHROPIC_API_KEY=...</code> in <code>~/.protos/claude.env</code>, then restart.</li><li>Port 5250, localhost only.</li><li>Homebook: the sandbox on :5280 (<code>npm run up -- sandbox</code>); save a journey point before a demo and reset journey 10 after.</li></ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-11-15"><span class="d">15 Nov 2026</span><span>Film your kitchen removed with SpaceCraft v5's customer interface (PD), and the society page's link into v5's home page; the concierge, copilot and society read the catalogue through <code>src/catalogue.mjs</code></span></li>
+    <li data-date="2026-10-17"><span class="d">17 Oct 2026</span><span>Connected each showcase to another prototype: the measured kitchen opens in SpaceCraft v5's widget, the concierge's snags and the photo checks land on journey 10 in Homebook, the copilot's brief is designed by SpaceCraft's engine, and society units open in v5's public home flow. The README has a step-by-step demo for each. Checked against a throwaway copy of the Homebook sandbox.</span></li>
+    <li data-date="2026-10-17"><span class="d">17 Oct 2026</span><span>Built the five showcases (film your kitchen, the concierge, the studio copilot, photo checks, society pre-design), the outbound guard and browser lock, and the tests. Checked in the browser without a key; the AI steps wait for the key.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li>Run every AI step live once the key is in, and tune the prompts on real phone videos and photos.</li>
+    <li>Measuring from a video is an estimate; a real product would add the phone's depth sensor.</li>
+    <li>The 1 BHK template designs dearer than the compact 2 BHK: that is SpaceCraft's template, not the showcase.</li>
+  </ul>
+</section>
+<footer class="spec">Checked against the code on 15 Nov 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

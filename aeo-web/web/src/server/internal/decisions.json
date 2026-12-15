@@ -1,0 +1,190 @@
+[
+  {
+    "id": "homepage-test",
+    "question": "Which homepage designs should we try on real visitors first?",
+    "why": "We have three homepage designs. The usual way to choose is to show each design to a share of real visitors for a few weeks and keep the one that gets more people to share their number and book a design session. Testing two designs at a time gives an answer about twice as fast as testing three.",
+    "affects": "The homelane.com home page",
+    "options": [
+      {
+        "id": "a-b",
+        "label": "Today's layout, cleaned up (A), against \"Plan from your keys date\" (B)"
+      },
+      {
+        "id": "a-c",
+        "label": "Today's layout, cleaned up (A), against \"Say yes to photos you like\" (C)"
+      },
+      {
+        "id": "a-b-c",
+        "label": "All three at once"
+      }
+    ],
+    "recommendation": "a-b",
+    "recommendationWhy": "B tests the biggest idea, giving dates and the right tier before asking for anything, against a clean version of what we have today.",
+    "status": "parked",
+    "note": "Parked: this needs other people. It comes back when you decide to take the prototype to the team."
+  },
+  {
+    "id": "reviewer",
+    "question": "Whose name should go on our advice pages as the expert who checked them?",
+    "why": "Pages like \"What decides the cost of a modular kitchen?\" are read by customers and by Google and ChatGPT. Both trust advice more when a named expert has checked it, for example \"Checked by <name>, Head of Design, HomeLane\". Right now these pages show only the date they were updated.",
+    "affects": "Cost guides, the kitchen page and guides",
+    "options": [
+      {
+        "id": "design-head",
+        "label": "One senior designer's name on all advice pages"
+      },
+      {
+        "id": "city-leads",
+        "label": "A senior designer per city, on that city's pages"
+      },
+      {
+        "id": "none",
+        "label": "No name, just the date"
+      }
+    ],
+    "recommendation": "design-head",
+    "recommendationWhy": "One name is easy to keep accurate. City names can follow when city and studio pages roll out. Tell us whose name it should be in the note.",
+    "status": "parked",
+    "note": "Parked: this needs other people. It comes back when you decide to take the prototype to the team."
+  },
+  {
+    "id": "live-prices",
+    "question": "Our live homelane.com already shows some prices before anyone shares a number. Take them down?",
+    "why": "Two places on the live site break your rule. 1) The modular kitchen page's FAQ says a basic kitchen costs \"Rs. 2.5 lakh\". 2) Hidden information on the homepage that only Google and AI tools read lists ₹2L for a home, ₹90,000 for a kitchen and ₹75,000 for a wardrobe. Customers never see the second one, and Google's rules say hidden information has to match what the page shows.",
+    "affects": "The live homelane.com, not this prototype",
+    "options": [
+      {
+        "id": "remove",
+        "label": "Take both down"
+      },
+      {
+        "id": "schema-only",
+        "label": "Take down the hidden prices only, keep the FAQ"
+      },
+      {
+        "id": "keep",
+        "label": "Leave both as they are"
+      }
+    ],
+    "recommendation": "remove",
+    "recommendationWhy": "It matches the rule you set for these pages, and it fixes the hidden prices that break Google's rules.",
+    "status": "parked",
+    "note": "Parked: this needs other people. It comes back when you decide to take the prototype to the team."
+  },
+  {
+    "id": "astro-signoff",
+    "question": "This prototype is built with a different web tool from homelane.com. Ask the tech team to approve it?",
+    "why": "homelane.com is built with Next.js, which is on HomeLane's approved list of technologies. This prototype is built with Astro, which is not on the list yet. We chose Astro because it sends plain pages that AI tools can read easily. Before anything goes live, HomeLane's tech platform team has to approve Astro, or the pages get rebuilt in Next.js. The interactive parts (estimator, phone step, photo picker) move across as they are.",
+    "affects": "Going live",
+    "options": [
+      {
+        "id": "raise-now",
+        "label": "Ask the tech team to approve Astro now"
+      },
+      {
+        "id": "after-test",
+        "label": "Ask after the first homepage test"
+      },
+      {
+        "id": "nextjs",
+        "label": "Rebuild in Next.js before going live"
+      }
+    ],
+    "recommendation": "raise-now",
+    "recommendationWhy": "Approval takes time, and the case is already written up in the plan.",
+    "status": "parked",
+    "note": "Parked: this needs other people. It comes back when you decide to take the prototype to the team."
+  },
+  {
+    "id": "real-quotes",
+    "question": "What should people see after they share their number?",
+    "why": "Earlier the prototype showed real customer quotes with names removed.",
+    "affects": "The numbers shown after the phone step",
+    "options": [
+      {
+        "id": "estimates",
+        "label": "Estimates, not quotes: homes we have designed, with what they would cost"
+      },
+      {
+        "id": "quotes",
+        "label": "Real customer quotes with names removed"
+      }
+    ],
+    "recommendation": "estimates",
+    "recommendationWhy": "",
+    "status": "decided",
+    "decision": "estimates",
+    "decidedBy": "PD",
+    "decidedOn": "2026-10-09",
+    "note": "\"We want estimates, not quotes.\" Done: customer quotes removed; people see SpaceCraft designs with their floor plans and estimates."
+  },
+  {
+    "id": "rate-card",
+    "question": "Where should the estimate numbers come from?",
+    "why": "The numbers after the phone step need a source we can stand behind.",
+    "affects": "Every number shown after the phone step",
+    "options": [
+      {
+        "id": "spacecraft",
+        "label": "The projects SpaceCraft has already designed"
+      },
+      {
+        "id": "finance",
+        "label": "A per-room price list from the pricing team"
+      }
+    ],
+    "recommendation": "spacecraft",
+    "recommendationWhy": "",
+    "status": "decided",
+    "decision": "spacecraft",
+    "decidedBy": "PD",
+    "decidedOn": "2026-10-09",
+    "note": "\"Use the projects already generated in SpaceCraft.\" Done: 16 SpaceCraft designs (4 template homes, 3 tiers) priced room by room; see the Gated prices cards under Facts."
+  },
+  {
+    "id": "real-otp",
+    "question": "Real one-time codes before showing prices?",
+    "why": "Without a real code anyone can type any number and see the prices.",
+    "affects": "The phone step",
+    "options": [
+      {
+        "id": "dummy",
+        "label": "Dummy codes for now"
+      },
+      {
+        "id": "whatsapp-sms",
+        "label": "Real codes on WhatsApp, SMS as fallback"
+      }
+    ],
+    "recommendation": "dummy",
+    "recommendationWhy": "",
+    "status": "decided",
+    "decision": "dummy",
+    "decidedBy": "PD",
+    "decidedOn": "2026-10-09",
+    "note": "\"Use dummy codes.\" Done: 1234 works for any number, and each number's generated code shows under Test tools."
+  },
+  {
+    "id": "training-bots",
+    "question": "Let AI companies train on homelane.com?",
+    "why": "AI search and assistant bots are allowed either way; this was only about bots that collect pages to train AI models.",
+    "affects": "robots.txt",
+    "options": [
+      {
+        "id": "allow",
+        "label": "Allow"
+      },
+      {
+        "id": "block",
+        "label": "Block"
+      }
+    ],
+    "recommendation": "allow",
+    "recommendationWhy": "",
+    "status": "decided",
+    "decision": "allow",
+    "decidedBy": "PD",
+    "decidedOn": "2026-10-09",
+    "note": "\"No way to block. Let's enable, as long as it strengthens our AEO and GEO.\" robots.txt allows every AI bot."
+  }
+]

@@ -1,0 +1,249 @@
+{
+  "homelane": {
+    "name": "HomeLane",
+    "origin": "https://www.homelane.com",
+    "hosts": [
+      "www.homelane.com",
+      "homelane.com"
+    ],
+    "start": [
+      "/",
+      "/interior-design",
+      "/design-ideas/",
+      "/cities"
+    ],
+    "skip": [
+      {
+        "re": "\\.(jpe?g|png|gif|webp|avif|svg|ico|pdf|zip|mp4|mp3|webm|xml|txt|css|js|json|woff2?)$",
+        "reason": "file"
+      },
+      {
+        "re": "/(feed|amp)/?$|^/design-ideas/wp-(json|admin|login)|xmlrpc",
+        "reason": "feed or admin"
+      },
+      {
+        "re": "/page/\\d+/?$",
+        "reason": "listing page 2+"
+      },
+      {
+        "re": "^/(help|login|signup|logout|my-account|myaccount|dashboard|checkout)(/|$)",
+        "reason": "account or app"
+      }
+    ],
+    "chrome": [
+      "header",
+      "nav",
+      "footer",
+      "#modal",
+      "#truecaller-loader",
+      "#exitintent",
+      "#haptikbot",
+      "#bfcpopup",
+      "#portal-root",
+      "[class*=StickyTabBar]",
+      "[class*=CityDropDownPopup]",
+      ".popup-button",
+      ".skip-link",
+      "[class*=breadcrumb]",
+      "[class*=Breadcrumb]",
+      "#comments",
+      ".cmnt_form",
+      "[class*=related]",
+      "[class*=Related]",
+      ".mega_menu_main",
+      ".single_creative_page #accordion",
+      ".main-menu"
+    ],
+    "content": [
+      ".single_creative_page .col-md-8",
+      "main"
+    ],
+    "types": [
+      {
+        "re": "^/$",
+        "type": "home"
+      },
+      {
+        "re": "^/design-ideas/?$",
+        "type": "blog home"
+      },
+      {
+        "re": "^/design-ideas/(tag|author|category)/",
+        "type": "blog archive"
+      },
+      {
+        "re": "^/design-ideas/[^/]+/?$",
+        "type": "blog category"
+      },
+      {
+        "re": "^/design-ideas/",
+        "type": "article"
+      },
+      {
+        "re": "^/cities/?$",
+        "type": "city index"
+      },
+      {
+        "re": "^/cities/[^/]+/?$",
+        "type": "city"
+      },
+      {
+        "re": "^/cities/[^/]+/[^/]+",
+        "type": "locality"
+      },
+      {
+        "re": "cost-calculator|/quotes",
+        "type": "calculator"
+      },
+      {
+        "re": "^/interior-design/[^/]+/.+-cid-[A-Za-z0-9]+/?$",
+        "type": "design"
+      },
+      {
+        "re": "^/[^/]+-cid-[A-Za-z0-9]+/?$",
+        "type": "accessory"
+      },
+      {
+        "re": "^/interior-design/?$",
+        "type": "gallery"
+      },
+      {
+        "re": "^/interior-design/[^/]+/?$",
+        "type": "gallery category"
+      },
+      {
+        "re": "^/interior-design/[^/]+/[^/]+/?$",
+        "type": "gallery by city"
+      },
+      {
+        "re": "^/(termsofuse|privacypolicy|disclaimer|homelane-terms-conditions|homelane-luxe-terms-conditions)",
+        "type": "legal"
+      }
+    ]
+  },
+  "designcafe": {
+    "name": "DesignCafe",
+    "origin": "https://www.designcafe.com",
+    "hosts": [
+      "www.designcafe.com",
+      "designcafe.com"
+    ],
+    "start": [
+      "/",
+      "/interior-design/",
+      "/blog/",
+      "/cities/",
+      "/guides/"
+    ],
+    "skip": [
+      {
+        "re": "\\.(jpe?g|png|gif|webp|avif|svg|ico|pdf|zip|mp4|mp3|webm|xml|txt|css|js|json|woff2?)$",
+        "reason": "file"
+      },
+      {
+        "re": "/(feed|amp)/?$|^/wp-(json|admin|login|content|includes)|xmlrpc",
+        "reason": "feed or admin"
+      },
+      {
+        "re": "/page/\\d+/?$",
+        "reason": "listing page 2+"
+      },
+      {
+        "re": "^/(login|my-account|checkout|cart)(/|$)",
+        "reason": "account or app"
+      }
+    ],
+    "chrome": [
+      "header",
+      "nav",
+      "footer",
+      "#noty-holder",
+      "#dc-resume-booking-widget",
+      "#pillZone",
+      "#wrapper-footer",
+      ".modal",
+      "[class*=breadcrumb]",
+      ".skip-link",
+      ".subcription-newsletter-section",
+      "#mc_embed_signup",
+      "#right-sidebar",
+      "[class*=related-post]",
+      ".sharedaddy"
+    ],
+    "content": [
+      ".guide-right-main-cont",
+      "#primary",
+      "main"
+    ],
+    "types": [
+      {
+        "re": "^/$",
+        "type": "home"
+      },
+      {
+        "re": "^/author/",
+        "type": "author"
+      },
+      {
+        "re": "^/web-stories/",
+        "type": "web story"
+      },
+      {
+        "re": "^/blog/?$",
+        "type": "blog home"
+      },
+      {
+        "re": "^/blog/(tag|author|category)/",
+        "type": "blog archive"
+      },
+      {
+        "re": "^/blog/[^/]+/?$",
+        "type": "blog category"
+      },
+      {
+        "re": "^/blog/",
+        "type": "article"
+      },
+      {
+        "re": "^/guides/?$",
+        "type": "guide index"
+      },
+      {
+        "re": "^/guides/",
+        "type": "guide"
+      },
+      {
+        "re": "^/cities/?$",
+        "type": "city index"
+      },
+      {
+        "re": "^/cities/[^/]+/?$",
+        "type": "city"
+      },
+      {
+        "re": "^/cities/[^/]+/[^/]+",
+        "type": "locality"
+      },
+      {
+        "re": "cost-calculator|get-free-estimate",
+        "type": "calculator"
+      },
+      {
+        "re": "^/interior-design/?$",
+        "type": "gallery"
+      },
+      {
+        "re": "^/interior-design/[^/]+/?$",
+        "type": "gallery category"
+      },
+      {
+        "re": "^/interior-design/[^/]+/[^/]+",
+        "type": "design"
+      },
+      {
+        "re": "^/(privacy-policy|terms-and-conditions)",
+        "type": "legal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+---
+import { Picture } from 'astro:assets';
+import Rich from '../Rich.astro';
+import { render } from '../../lib/shared';
+import { flowFor } from '../../lib/assistant-links';
+const { b } = Astro.props;
+// A local render by name, or a brand's own photo by URL (resized at build: astro.config.mjs image domains)
+const img = b.image ? (String(b.image).startsWith('http') ? b.image : render(b.image)) : null;
+---
+<section class="hero">
+  <Picture src={img} inferSize={typeof img === 'string'} alt={b.imageAlt} widths={[640, 1024, 1600, 2200]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+  <div class="wrap">
+    {b.eyebrow && <p class="eyebrow">{b.eyebrow}</p>}
+    <h1><Rich text={b.heading} /></h1>
+    <p><Rich text={b.sub} /></p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={b.cta.href} data-assistant={flowFor(b.cta.href)}>{b.cta.label}</a>
+      {b.secondary && <a class="btn btn-secondary" href={b.secondary.href} data-assistant={flowFor(b.secondary.href)}>{b.secondary.label}</a>}
+    </div>
+  </div>
+</section>

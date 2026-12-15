@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aicore.brief.v1",
+  "title": "Brief record, v1",
+  "description": "A customer's current brief, worked out from every capture (a sample, a recorded meeting, the website, a designer's or the agent's edit), with the capture behind every field. Customers describe how they live and say yes or no to photos: styles are the photos they said yes to. Money in whole rupees. Produced from AICore by `npm run record -- brief <customer code>`.",
+  "type": "object",
+  "required": ["schema", "id", "customer", "provenance", "captures"],
+  "properties": {
+    "schema": { "const": "aicore.brief.v1" },
+    "id": { "type": "string" },
+    "customer": { "type": "object", "required": ["code"], "properties": { "code": { "type": "string" }, "kind": { "type": "string" } } },
+    "home_id": { "type": ["string", "null"] },
+    "budget": { "type": "object", "properties": { "inr": { "type": ["integer", "null"], "description": "What the customer pays" }, "said": { "type": ["string", "null"], "description": "In their words" } } },
+    "household": { "type": ["string", "null"] },
+    "dates": { "type": "object", "properties": { "move_in": { "type": ["string", "null"], "format": "date" }, "keys": { "type": ["string", "null"], "format": "date" } } },
+    "situation": { "type": ["string", "null"], "description": "first-home, rent-out, renovate…" },
+    "look": {
+      "type": "object",
+      "properties": {
+        "words": { "type": "array", "items": { "type": "string" }, "description": "How they describe the look" },
+        "styles": { "type": ["object", "null"], "description": "{kitchen: {'*'|room: style id}, wardrobe: …, tv: …}; white styles never taken (PD, 15 Oct 2026)" },
+        "finish": { "type": ["string", "null"], "description": "Never white or ivory" },
+        "counter": { "type": ["string", "null"] },
+        "liked": { "type": "array", "items": { "type": "string" } },
+        "disliked": { "type": "array", "items": { "type": "string" } },
+        "avoid": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "needs": { "type": "object", "properties": { "must_haves": { "type": "array", "items": { "type": "string" } }, "wants": { "type": "array", "items": { "type": "string" }, "description": "Loose pieces asked for, by catalogue id" }, "appliances": { "type": "array", "items": { "type": "string" }, "description": "Appliances they said yes to: an appliance role (hob5, fridge4D, ovenBuiltInPremium) or a plain word (hob, chimney, oven, microwave, otg, fridge); 17 Oct 2026" }, "internals": { "type": "array", "items": { "type": "string" }, "description": "The order the wardrobe bays fill: drawers, hanging, longHang, shelves; 17 Oct 2026" } } },
+    "grade": { "type": ["string", "null"] },
+    "decor": { "type": ["object", "null"] },
+    "persona_mix": { "type": ["object", "null"], "description": "{visionary, analyst, saver, sprinter} weights" },
+    "sections": { "type": ["object", "null"], "description": "The written brief: Lifestyle, Budget, Style, Materials, Modular, Services, Loose, Appliances, NonNegotiables" },
+    "scope": { "type": ["object", "array", "null"] },
+    "provenance": { "type": "object", "description": "For every field, the capture it came from (a list where captures added to it)" },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "by"],
+        "properties": { "id": { "type": "string" }, "by": { "enum": ["sample", "recorder", "website", "designer", "agent", "homebook"] }, "at": { "type": ["string", "null"] }, "meeting": { "type": ["string", "null"] }, "system": { "type": "string" } }
+      }
+    },
+    "updated_at": { "type": ["string", "null"] }
+  }
+}

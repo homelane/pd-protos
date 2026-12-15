@@ -1,0 +1,62 @@
+path: /
+title: Home interiors, finished as designed and on time | HomeLane
+description: Modular kitchens, wardrobes and full-home interiors. Designed with you, made in our factories, installed in {fact:delivery_days} for most items. See what decides the cost and plan from your date.
+kind: home
+option: A
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-09"
+blocks:
+  - type: hero
+    eyebrow: Interiors Made Easy
+    heading: Your home, finished as designed and on time.
+    sub: "Kitchens, wardrobes and whole homes. Designed with you, made in our factories, installed in {fact:delivery_days} for most items."
+    image: Kitchen_LightContemporary
+    imageAlt: A light, contemporary HomeLane kitchen with white and wood cabinets
+    cta: { label: Get your estimate, href: /estimate }
+    secondary: { label: What decides the cost, href: /cost/home-interiors }
+  - type: proof
+    facts: [homes_delivered, designers, studios, warranty_years]
+  - type: studioNetwork
+    heading: "{fact:studios} studios across India. One is near you."
+    sub: "At a studio you walk through full-size kitchens, wardrobes and living rooms, compare finishes side by side, and watch a designer build your home in 3D. We work in {fact:cities} cities."
+    featured: [bengaluru, mumbai]
+  - type: story
+    story: priya-and-karthik
+  - type: answer
+    question: How long do home interiors take with HomeLane?
+    answer: "Design and sign-off take {fact:design_days}, then it is {fact:delivery_days} to make and install most items, then {fact:handover_days} for checks and handover. The {fact:delivery_days} is a guarantee written into your quote terms."
+    points:
+      - Design can start before you get the keys. Only measuring and masking need the home itself.
+      - "Painted (PU) doors take up to {fact:delivery_days_b}. Loose furniture follows its own timeline, given in your quote."
+  - type: answer
+    question: What does the delivery guarantee cover?
+    answer: "Installation within {fact:delivery_days} covers {fact:delivery_terms}, once the milestone payment is made. If we miss the date we committed to, {fact:late_rent}."
+    points:
+      - It does not cover major civil work or carpentry made on site.
+      - Delays from society permissions, site readiness or access are excluded, so your designer plans for them before production starts.
+  - type: answer
+    question: What does the warranty cover?
+    answer: "Your {fact:warranty_years} warranty covers {fact:warranty_cover}. You also get {fact:service_visit}."
+    points:
+      - Branded hardware carries its maker's warranty, and we handle the claim for you.
+  - type: tiers
+    heading: Three ways to do your home
+    intro: Pick by how you will use the home. Your designer can mix tiers room by room.
+  - type: steps
+    heading: From design to move-in, and what you pay at each step
+  - type: gallery
+    heading: Kitchens our customers chose
+    room: kitchen
+  - type: gate
+    heading: See real numbers for a home like yours
+    body: Tell us the size of your home and how you will use it. Share your number and your estimate shows on this screen, next to homes like yours that we have designed.
+    scope: home
+  - type: links
+    heading: What people ask first
+    items:
+      - { label: When should I start my home interiors?, href: /plan-your-move-in, note: Plan back from your move-in date }
+      - { label: What decides the cost of home interiors?, href: /cost/home-interiors, note: Scope, tier, layout and city }
+      - { label: Modular kitchens, href: /modular-kitchen, note: Layouts, sizes and what each tier includes }
+      - { label: Modular or carpenter-made?, href: /guides/modular-vs-carpenter-kitchen, note: An honest side-by-side }
+      - { label: Home interiors in Bengaluru, href: /cities/bengaluru, note: Studios, published ranges and the areas we cover }
+      - { label: Home interiors in Mumbai, href: /cities/mumbai, note: Societies, humidity and small flats, answered }

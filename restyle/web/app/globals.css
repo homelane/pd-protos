@@ -1,0 +1,69 @@
+:root {
+  --bg: #f6f2ec;
+  --card: #ffffff;
+  --ink: #2b2622;
+  --muted: #7a7068;
+  --line: #e6ded3;
+  --accent: #b5543c;
+  --accent-ink: #ffffff;
+  --radius: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+.brand { font-weight: 700; letter-spacing: .02em; font-size: 15px; color: var(--accent); margin-bottom: 18px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+.step { margin-top: 28px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 14px 22px; font-weight: 600; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.full { width: 100%; }
+
+.photo { position: relative; border-radius: var(--radius); overflow: hidden; background: #ddd5ca; aspect-ratio: 4 / 3; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo .change { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,.92); border: 0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 16px; font-size: 15px; }
+.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.style { text-align: left; border: 2px solid transparent; background: var(--card); border-radius: var(--radius); padding: 0; overflow: hidden; }
+.style.on { border-color: var(--accent); }
+.style img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.style .t { padding: 9px 11px 11px; }
+.style .n { font-weight: 600; font-size: 15px; }
+.style .w { color: var(--muted); font-size: 13px; }
+
+.sticky { position: sticky; bottom: 0; padding: 14px 0 6px; background: linear-gradient(transparent, var(--bg) 30%); }
+
+.compare { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: #ddd5ca; touch-action: none; user-select: none; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.compare .before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare .bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.compare .knob { position: absolute; top: 50%; left: var(--x); transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); display: grid; place-items: center; font-size: 14px; }
+.compare .tag { position: absolute; top: 10px; font-size: 12px; font-weight: 600; background: rgba(0,0,0,.55); color: #fff; padding: 4px 9px; border-radius: 999px; }
+
+.wait { display: grid; place-items: center; gap: 14px; padding: 48px 0; text-align: center; }
+.spinner { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.piece { background: var(--card); border-radius: 12px; padding: 8px; text-align: center; font-size: 13px; color: var(--muted); }
+.piece img { aspect-ratio: 1; object-fit: contain; width: 100%; margin-bottom: 4px; }
+.look { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.look img { border-radius: 12px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.err { background: #fbe9e4; color: #8a2f1c; border-radius: 12px; padding: 12px 14px; margin-top: 16px; }

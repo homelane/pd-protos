@@ -1,0 +1,7 @@
+---
+import Rich from '../Rich.astro';
+const { b } = Astro.props;
+---
+<div class="wrap" style="padding-top:20px;padding-bottom:4px">
+  <p class="notice" data-nosnippet={b.nosnippet ? '' : undefined}><Rich text={b.body} /></p>
+</div>

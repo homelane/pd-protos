@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nucleus Pricing</title>
+<style>
+  :root { --bg: #f6f5f2; --panel: #fff; --fg: #1f2328; --muted: #67707a; --line: #e3e1dc; --soft: #f1efea; --acc: #1f5f8b; --acc-soft: #dbe8f2; --up: #b5361f; --down: #2f7a43; --warn: #8a5a00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --panel: #1c1f23; --fg: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c; --acc: #7fb3e0; --acc-soft: #22344a; --up: #f0785e; --down: #7fcf95; --warn: #f2c45a; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-left)) 0; }
+  .top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; } .sub { color: var(--muted); font-size: 12px; }
+  .lock { margin-left: auto; font-size: 12px; color: var(--warn); }
+  nav { display: flex; gap: 2px; margin-top: 8px; overflow-x: auto; }
+  nav button { border: 0; background: none; padding: 9px 12px; font: inherit; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+  nav button.on { color: var(--fg); border-bottom-color: var(--fg); font-weight: 600; }
+  nav .seg { align-self: center; margin-right: 10px; flex: none; } nav .seg button { border-bottom: 0; padding: 0 12px; height: 30px; } nav .seg button:disabled { opacity: .45; cursor: default; }
+  main { padding: 16px max(16px, env(safe-area-inset-left)); max-width: 1280px; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .card .n { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; } .card .l { color: var(--muted); font-size: 12px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
+  .note { color: var(--muted); font-size: 12px; max-width: 90ch; }
+  .key { background: var(--acc-soft); border-radius: 10px; padding: 12px 16px; margin: 0 0 16px; }
+  .key ul { margin: 6px 0 0; padding-left: 18px; } .key li { margin: 3px 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  select, input { height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: inherit; background: var(--panel); color: var(--fg); } input { min-width: 240px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; } .seg button { border: 0; background: var(--panel); color: var(--muted); padding: 0 12px; height: 34px; font: inherit; cursor: pointer; } .seg button.on { background: var(--fg); color: var(--bg); }
+  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--soft); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--soft); }
+  .up { color: var(--up); } .down { color: var(--down); } .mute { color: var(--muted); }
+  .hb { display: inline-block; height: 8px; background: var(--acc); border-radius: 4px; vertical-align: middle; margin-right: 6px; opacity: .75; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .more { margin-top: 8px; } button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--acc); cursor: pointer; text-decoration: underline; }
+  .src { font-size: 11px; color: var(--muted); margin-top: 14px; }
+  .tag { display: inline-block; font-size: 10px; line-height: 1; padding: 3px 5px; border-radius: 4px; background: var(--soft); color: var(--muted); border: 1px solid var(--line); vertical-align: 1px; margin-left: 4px; }
+  details.panel summary { cursor: pointer; } details.panel[open] summary { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Nucleus Pricing</h1><span class="sub" id="sub"></span><span class="lock">HomeLane and DesignCafe costs and markups · this Mac only</span></div>
+  <nav id="tabs"><span class="seg" id="brand" aria-label="Brand"><button data-b="homelane" class="on">HomeLane</button><button data-b="designcafe">DesignCafe</button></span><button data-t="overview" class="on">Overview</button><button data-t="inputs">Input prices</button><button data-t="markups">Markups</button><button data-t="versions">Price versions</button><button data-t="compare">Side by side</button></nav>
+</header>
+<main id="main">Loading…</main>
+<script src="/app.js"></script>
+</body>
+</html>

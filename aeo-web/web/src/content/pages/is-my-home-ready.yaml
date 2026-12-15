@@ -1,0 +1,39 @@
+path: /is-my-home-ready
+title: Is my home ready for interiors? A checklist | HomeLane
+description: "What has to be ready before interiors start: the keys and any wall or plumbing decisions before we measure, then access, permissions, water and power {fact:site_ready_before_dispatch_days}."
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Is my home ready?, href: /is-my-home-ready }
+reviewedBy: project-manager
+reviewedOn: "2026-10-09"
+blocks:
+  - type: readiness
+    heading: Is my home ready for interiors?
+    sub: Nine things decide when interiors can start. Answer five of them in a minute and see what to sort out, and by when. Your designer checks the rest when they measure.
+  - type: answer
+    question: What needs to be ready before interiors start?
+    answer: "Two things before we measure: the keys, and your decisions on walls, plumbing and electrical points. Then access, permissions, water and power need to be in place {fact:site_ready_before_dispatch_days}, so material can be delivered and stored."
+    points:
+      - Measuring needs the home, so it happens once you have the keys. Layouts and 3D can start earlier, from your floor plan.
+      - Wiring goes in before a false ceiling and before units are fitted, so switch and light points are settled first.
+      - Your society's permission and working hours decide when we can deliver and install.
+  - type: answer
+    question: In what order does the work happen?
+    answer: Wiring first, then the false ceiling, then delivery and installation of your units, then painting, then lights and fans. Each step protects the one before it.
+    table:
+      caption: The order of work at your home
+      head: [Step, Comes before, Why]
+      rows:
+        - [Electrical points, The false ceiling, Wiring has to sit inside the ceiling grid]
+        - [False ceiling, Delivery of your units, Boxes on site during ceiling work get damaged and dusty]
+        - [Wall and plaster work, Painting, Paint fails on unfinished plaster]
+        - [Installation of your units, Painting, Walls are finished around the fitted units]
+        - [Painting, Lights and fans, Fittings put up before paint get splattered]
+  - type: answer
+    question: Can we live in the home while the work happens?
+    answer: Many people do. Tell us when you book, and your plan accounts for working hours, noise and where the boxes are kept.
+  - type: cta
+    heading: Know your dates?
+    body: Plan back from your move-in date and every deadline on this checklist gets a date.
+    cta: { label: Plan your move-in, href: /plan-your-move-in }

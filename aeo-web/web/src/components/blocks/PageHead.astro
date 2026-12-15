@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import Rich from '../Rich.astro';
+import { render, checkedOn } from '../../lib/shared';
+const { b, page } = Astro.props;
+// A local render by name, or a brand's own photo by URL (resized at build: astro.config.mjs image domains)
+const img = b.image ? (String(b.image).startsWith('http') ? b.image : render(b.image)) : null;
+const crumbs = page.breadcrumb as { label: string; href: string }[];
+---
+<section class="page-head">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.map((c, j) => (
+          <Fragment>{j > 0 && ' / '}{j === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</Fragment>
+        ))}
+      </nav>
+    )}
+    <div class={`grid${b.image ? ' has-image' : ''}`}>
+      <div>
+        {b.eyebrow && <p class="eyebrow">{b.eyebrow}</p>}
+        <h1><Rich text={b.heading} /></h1>
+        <p class="lede measure"><Rich text={b.lede} /></p>
+        <p class="reviewed">
+          {page.reviewer.shown && <span>Reviewed by <a href={`/reviewers/${page.reviewer.id}`}><b>{page.reviewer.name}</b></a>, {page.reviewer.role}</span>}
+          <span>Updated {checkedOn(page.reviewedOn)}</span>
+        </p>
+      </div>
+      {img && <Picture src={img} inferSize={typeof img === 'string'} alt={b.imageAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" formats={['avif', 'webp']} loading="eager" />}
+    </div>
+  </div>
+</section>

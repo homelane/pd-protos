@@ -1,0 +1,39 @@
+{
+  "_about": "Context packs built by packs.mjs from data/content.db. query is a SQLite FTS5 search over section headings and text; re (a case-insensitive regular expression) keeps the numbers and outlines on topic; claims names which stated numbers to collect. Cities with at least cityMinPages pages get their own pack; regions merge cities.",
+  "cityMinPages": 6,
+  "regions": {
+    "mumbai-region": { "title": "Mumbai, Thane and Navi Mumbai", "cities": ["mumbai", "thane", "navi-mumbai"] },
+    "delhi-ncr": { "title": "Delhi NCR", "cities": ["delhi", "gurgaon", "noida", "ghaziabad", "faridabad", "greater-noida"] }
+  },
+  "topics": [
+    { "slug": "cost-home-interiors", "title": "Home interiors: what it costs", "use": "Cost pages; the assistant's price answers", "query": "(cost OR costs OR price OR prices OR budget OR lakh OR lakhs) AND (interior OR interiors OR home OR flat OR apartment)", "re": "cost|price|budget|lakh|₹|rs\\.?\\s?\\d", "claims": ["price"] },
+    { "slug": "cost-1bhk", "title": "1BHK homes", "use": "1BHK cost and planning page", "query": "1bhk OR \"1 bhk\"", "re": "\\b1\\s*-?\\s*bhk\\b", "claims": ["price"] },
+    { "slug": "cost-2bhk", "title": "2BHK homes", "use": "2BHK cost page", "query": "2bhk OR \"2 bhk\"", "re": "\\b2\\s*-?\\s*bhk\\b", "claims": ["price"] },
+    { "slug": "cost-3bhk", "title": "3BHK homes", "use": "3BHK cost page", "query": "3bhk OR \"3 bhk\"", "re": "\\b3\\s*-?\\s*bhk\\b", "claims": ["price"] },
+    { "slug": "cost-4bhk-villa", "title": "4BHK homes, villas and large homes", "use": "Large-home page", "query": "4bhk OR \"4 bhk\" OR villa OR villas OR bungalow OR duplex OR penthouse", "re": "\\b(4\\s*-?\\s*bhk|villas?|bungalows?|duplex|penthouses?)\\b", "claims": ["price"] },
+    { "slug": "modular-kitchen", "title": "Modular kitchens", "use": "Kitchen pages", "query": "kitchen OR kitchens", "re": "kitchen" },
+    { "slug": "kitchen-layouts", "title": "Kitchen layouts: L, U, parallel, straight, island", "use": "Kitchen layout pages and the layout helper", "query": "(kitchen OR kitchens) AND (\"l shaped\" OR \"u shaped\" OR \"g shaped\" OR parallel OR galley OR island OR straight)", "re": "\\b([lug][- ]shaped|parallel|galley|island|straight)\\b" },
+    { "slug": "kitchen-cost", "title": "Kitchen cost", "use": "Kitchen cost page", "query": "(kitchen OR kitchens) AND (cost OR costs OR price OR prices OR budget OR lakh OR lakhs)", "re": "kitchen", "claims": ["price"] },
+    { "slug": "wardrobe", "title": "Wardrobes", "use": "Wardrobe pages", "query": "wardrobe OR wardrobes OR closet OR closets", "re": "wardrobe|closet", "claims": ["price"] },
+    { "slug": "bedroom", "title": "Bedrooms", "use": "Bedroom pages", "query": "bedroom OR bedrooms", "re": "bed ?room" },
+    { "slug": "kids-room", "title": "Kids' rooms", "use": "Kids' room pages", "query": "(kids OR kid OR children OR child) AND (room OR rooms OR bedroom OR bedrooms)", "re": "\\b(kids?|child|children)\\b" },
+    { "slug": "living-room", "title": "Living rooms and TV units", "use": "Living room and TV unit pages", "query": "\"living room\" OR \"tv unit\" OR \"tv units\" OR \"tv wall\" OR \"entertainment unit\" OR \"drawing room\"", "re": "living|\\btv\\b|entertainment|drawing room" },
+    { "slug": "dining-crockery", "title": "Dining and crockery units", "use": "Dining pages", "query": "dining OR crockery", "re": "dining|crockery" },
+    { "slug": "bathroom", "title": "Bathrooms", "use": "Bathroom pages", "query": "bathroom OR bathrooms OR washroom OR vanity", "re": "bathroom|washroom|vanit" },
+    { "slug": "pooja-room", "title": "Pooja rooms and units", "use": "Pooja unit pages", "query": "pooja OR puja OR mandir", "re": "pooja|puja|mandir" },
+    { "slug": "home-office", "title": "Home office and study", "use": "Study and home office pages", "query": "\"home office\" OR \"study table\" OR \"study room\" OR \"study unit\" OR \"work from home\" OR workstation", "re": "study|office|work from home|workstation" },
+    { "slug": "false-ceiling-lighting", "title": "False ceilings and lighting", "use": "Ceiling and lighting pages", "query": "\"false ceiling\" OR \"false ceilings\" OR \"ceiling design\" OR lighting", "re": "ceiling|lighting" },
+    { "slug": "balcony", "title": "Balconies", "use": "Balcony pages", "query": "balcony OR balconies", "re": "balcon" },
+    { "slug": "small-homes", "title": "Small homes and space saving", "use": "Small-home and 1BHK pages", "query": "\"space saving\" OR compact OR \"small home\" OR \"small homes\" OR \"small apartment\" OR \"small flat\" OR murphy OR foldable", "re": "space[- ]saving|compact|small|murphy|foldable" },
+    { "slug": "how-it-works", "title": "How it works: first call to handover", "use": "How it works page; the assistant's process answers", "query": "\"how it works\" OR process OR consultation OR \"site visit\" OR measurement OR installation OR handover OR \"design session\"", "re": "process|consult|visit|measure|install|handover|session|step" },
+    { "slug": "timeline-delivery", "title": "Timelines and moving in", "use": "Move-in planner and timing answers", "query": "\"45 days\" OR \"45 day\" OR timeline OR \"how long\" OR delivery OR \"move in\"", "re": "\\bdays?\\b|weeks?|timeline|how long|deliver|move[- ]in", "claims": ["delivery days"] },
+    { "slug": "warranty-quality", "title": "Warranty, quality and after-sales", "use": "Warranty and quality answers", "query": "warranty OR warranties OR guarantee OR \"quality check\" OR \"quality checks\" OR \"after sales\"", "re": "warrant|guarantee|quality|after[- ]sales", "claims": ["warranty years"] },
+    { "slug": "materials", "title": "Materials and finishes (designer context)", "use": "Explaining outcomes: moisture, wear, cleaning", "note": "Customers never pick materials, finishes or hardware by name. Use this to explain what a home gets (resists moisture, wipes clean), not to ask customers to choose.", "query": "plywood OR mdf OR hdf OR laminate OR laminates OR acrylic OR veneer OR quartz OR granite OR bwp OR bwr OR hinges OR \"soft close\" OR hardware", "re": "plywood|mdf|hdf|laminate|acrylic|veneer|quartz|granite|bwp|bwr|hinge|soft[- ]close|hardware" },
+    { "slug": "payments-emi", "title": "Payments and EMI", "use": "Payments page and answers", "query": "emi OR emis OR payment OR payments OR loan OR loans OR instalment OR instalments OR installment OR installments", "re": "emi|payment|loan|instal" },
+    { "slug": "renovation", "title": "Renovation and older homes", "use": "Renovation page", "query": "renovation OR renovate OR renovating OR remodel OR remodelling OR makeover OR redevelopment", "re": "renovat|remodel|makeover|redevelop" },
+    { "slug": "vastu", "title": "Vastu", "use": "Vastu answers", "query": "vastu", "re": "vastu" },
+    { "slug": "styles", "title": "Design styles", "use": "Looks and style answers", "query": "minimalist OR contemporary OR traditional OR scandinavian OR japandi OR industrial OR bohemian OR boho OR \"art deco\" OR rustic OR \"mid century\"", "re": "minimal|contemporary|traditional|scandinavian|japandi|industrial|boho|art deco|rustic|mid[- ]century" },
+    { "slug": "care-moisture", "title": "Care, cleaning and moisture", "use": "Care answers; monsoon and humid cities", "query": "cleaning OR maintenance OR termite OR termites OR moisture OR damp OR humidity OR monsoon", "re": "clean|mainten|termite|moisture|damp|humid|monsoon" },
+    { "slug": "rental-homes", "title": "Homes to rent out", "use": "Rent-ready page", "query": "\"rent out\" OR rental OR tenant OR tenants OR \"investment property\"", "re": "rent|tenant|investment" }
+  ]
+}

@@ -1,0 +1,671 @@
+[
+  {
+    "id": "phone",
+    "group": "Brand",
+    "label": "Customer phone number",
+    "display": "080 6806 5000",
+    "value": "08068065000",
+    "source": "designcafe.com experience centre and contact pages: \"tel:080-68065000\"",
+    "sourceUrl": "https://www.designcafe.com/experience-centre/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "homes_delivered",
+    "group": "Brand",
+    "label": "Homes designed",
+    "display": "15,000+",
+    "value": "15000",
+    "source": "designcafe.com homepage: \"With 15,000+ homes transformed\"",
+    "sourceUrl": "https://www.designcafe.com/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "15,000+",
+        "source": "homepage and 239 pages"
+      },
+      {
+        "display": "10,000+",
+        "source": "/site-services (10 pages)"
+      }
+    ]
+  },
+  {
+    "id": "designers",
+    "group": "Brand",
+    "label": "Designers",
+    "display": "400+",
+    "value": "400",
+    "source": "designcafe.com homepage: \"a team of 400+ designers\"",
+    "sourceUrl": "https://www.designcafe.com/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "studios",
+    "group": "Brand",
+    "label": "Experience Centres",
+    "display": "24",
+    "value": "24",
+    "note": "Our studio list (src/data/designcafe/studio-network.json) holds the same 24.",
+    "source": "designcafe.com/cities: \"15 Cities | 24 Experience Centers\"; contact page: \"24 experience centres across 15 cities\"",
+    "sourceUrl": "https://www.designcafe.com/cities/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "24",
+        "source": "/cities"
+      },
+      {
+        "display": "23",
+        "source": "/dc-signature"
+      },
+      {
+        "display": "20",
+        "source": "/videos"
+      },
+      {
+        "display": "16",
+        "source": "a blog post"
+      }
+    ]
+  },
+  {
+    "id": "cities",
+    "group": "Brand",
+    "label": "Cities",
+    "display": "15",
+    "value": "15",
+    "source": "designcafe.com/cities: \"15 Cities | 24 Experience Centers\"; contact page: \"24 experience centres across 15 cities\"",
+    "sourceUrl": "https://www.designcafe.com/cities/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "15",
+        "source": "/cities"
+      },
+      {
+        "display": "17",
+        "source": "FAQ city list"
+      },
+      {
+        "display": "10",
+        "source": "/site-services"
+      }
+    ]
+  },
+  {
+    "id": "founded",
+    "group": "Brand",
+    "label": "Founded by architects, in",
+    "display": "2015",
+    "value": "2015",
+    "source": "designcafe.com homepage: \"we founded DesignCafe in 2015\"",
+    "sourceUrl": "https://www.designcafe.com/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "space_extra",
+    "group": "Brand",
+    "label": "Space we plan into a home",
+    "display": "up to 20% more",
+    "value": "20",
+    "unit": "%",
+    "source": "designcafe.com homepage: \"Create up to 20% more space\"",
+    "sourceUrl": "https://www.designcafe.com/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "quality_checks",
+    "group": "Brand",
+    "label": "Quality checks",
+    "display": "51",
+    "value": "51",
+    "source": "designcafe.com Mumbai page: \"51 quality checks; 30-year warranty with after-sales\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-mumbai/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "warranty_years",
+    "group": "Promise",
+    "label": "Warranty",
+    "display": "30-year",
+    "value": "30",
+    "unit": "years",
+    "note": "Subject to the applicable warranty terms in your agreement.",
+    "source": "designcafe.com Why DesignCafe FAQ: \"DesignCafe offers a 30-year warranty on its interiors, subject to the applicable warranty terms\"",
+    "sourceUrl": "https://www.designcafe.com/why-design-cafe/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "30-year",
+        "source": "homepage, Why DesignCafe and 290 pages"
+      },
+      {
+        "display": "25-year",
+        "source": "city pages, e.g. Vadodara (5 pages)"
+      },
+      {
+        "display": "up to 20-year",
+        "source": "blog posts (6)"
+      },
+      {
+        "display": "10-year",
+        "source": "blog posts (5)"
+      },
+      {
+        "display": "\"exact period in your project documentation\"",
+        "source": "FAQ page"
+      }
+    ]
+  },
+  {
+    "id": "delivery_days",
+    "group": "Promise",
+    "label": "Delivery turnarounds start at",
+    "display": "45 days",
+    "value": "45",
+    "unit": "days",
+    "note": "Your designs are ready to be shipped in 45 days, after 51 quality checks.",
+    "source": "designcafe.com FAQ: \"our delivery turnarounds start at 45 days\"; How it works: \"Your designs are ready to be shipped in 45 days, after 51 quality checks\"",
+    "sourceUrl": "https://www.designcafe.com/frequently-asked-questions/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "delivery_days_b",
+    "group": "Timeline",
+    "label": "Production, every item",
+    "display": "45 days",
+    "value": 45,
+    "unit": "days",
+    "note": "DesignCafe publishes one production time for everything it makes.",
+    "source": "designcafe.com How it works: \"04 Production begins at our factory — Time: 45 days*\"",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "itemised_quote",
+    "group": "Promise",
+    "label": "Your quote",
+    "display": "fixed and itemised, up front",
+    "value": "itemised",
+    "source": "designcafe.com Mumbai page: \"Fixed, itemised quote up front\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-mumbai/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "emi",
+    "group": "Payment terms",
+    "label": "EMI",
+    "display": "EMI and other financing, depending on eligibility",
+    "value": "emi",
+    "source": "designcafe.com FAQ: \"payment options that can help eligible customers finance their home interiors through EMI or other available financing facilities\"",
+    "sourceUrl": "https://www.designcafe.com/frequently-asked-questions/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "not_included",
+    "group": "Pricing rules",
+    "label": "What a proposal lists separately",
+    "display": "Furniture and home decor",
+    "value": "furniture-decor",
+    "note": "Handpicked by our designers in line with the look you want.",
+    "detail": [],
+    "source": "designcafe.com FAQ: \"Interior design packages at DesignCafe are exclusive of furniture and home decor. They are handpicked by our home interior designers in line with your envisioned aesthetic.\"",
+    "sourceUrl": "https://www.designcafe.com/frequently-asked-questions/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "exclusive of furniture and decor",
+        "source": "FAQ"
+      }
+    ]
+  },
+  {
+    "id": "tier_essential",
+    "group": "Tiers",
+    "label": "Essential",
+    "display": "Value-driven design within budget",
+    "value": "essential",
+    "detail": [],
+    "source": "designcafe.com estimator: \"Essential: Value-driven design within budget.\"",
+    "sourceUrl": "https://www.designcafe.com/get-free-estimate/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "tier_comfort",
+    "group": "Tiers",
+    "label": "Premium",
+    "display": "Perfect balance of style and functionality",
+    "value": "comfort",
+    "detail": [],
+    "source": "designcafe.com estimator: \"Premium: Perfect balance of style and functionality.\" (marked popular)",
+    "sourceUrl": "https://www.designcafe.com/get-free-estimate/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "tier_luxury",
+    "group": "Tiers",
+    "label": "DC Signature",
+    "display": "A lifetime investment in unparalleled living",
+    "value": "luxury",
+    "detail": [
+      "Premium finishes to upgrade your home instantly",
+      "An exclusive range of textured finishes",
+      "24+ high-end finishes for your dream home"
+    ],
+    "source": "designcafe.com estimator: \"Signature: A lifetime investment in unparalleled living.\"; designcafe.com/dc-signature: \"Premium finishes to upgrade your home instantly\", \"An exclusive range of textured finishes\", \"24+ high-end finishes for your dream home\"",
+    "sourceUrl": "https://www.designcafe.com/dc-signature/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "price_start",
+    "group": "Published prices",
+    "label": "Interiors start from",
+    "display": "₹3.3L",
+    "value": "330000",
+    "source": "designcafe.com Bengaluru and Mumbai pages: \"typically start from around ₹3.3 Lakhs\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-bangalore/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "price_home_1bhk_blr",
+    "group": "Published prices",
+    "label": "1BHK in Bengaluru",
+    "display": "₹3L to ₹5L",
+    "value": "300000-500000",
+    "source": "designcafe.com 1BHK gallery FAQ: \"in Bangalore ... Rs 3 lakh-Rs 5 lakh\"",
+    "sourceUrl": "https://www.designcafe.com/interior-design/1bhk-interior-design/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "price_home_2bhk_blr",
+    "group": "Published prices",
+    "label": "2BHK in Bengaluru",
+    "display": "₹5L to ₹7L",
+    "value": "500000-700000",
+    "source": "designcafe.com Bengaluru page FAQ: \"typically ranges from Rs 5-7 lakh for basic modern designs\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-bangalore/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "₹4L to ₹6L",
+        "source": "2BHK gallery page (India-wide)"
+      }
+    ]
+  },
+  {
+    "id": "price_home_3bhk_blr",
+    "group": "Published prices",
+    "label": "3BHK in Bengaluru",
+    "display": "₹7L to ₹12L",
+    "value": "700000-1200000",
+    "source": "designcafe.com Bengaluru page FAQ: \"typically ranges from Rs 7-12 lakhs\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-bangalore/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "price_home_2bhk_mum",
+    "group": "Published prices",
+    "label": "2BHK in Mumbai, basic",
+    "display": "₹3.5L to ₹7L",
+    "value": "350000-700000",
+    "source": "designcafe.com Mumbai page FAQ: \"Basic Interior Design: Rs 3.5 lakh to Rs 7 lakh\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-mumbai/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "₹5.5L to ₹6L basic",
+        "source": "blog: interior design cost in Mumbai"
+      }
+    ]
+  },
+  {
+    "id": "price_home_2bhk_mum_premium",
+    "group": "Published prices",
+    "label": "2BHK in Mumbai, premium",
+    "display": "₹7L to ₹10L",
+    "value": "700000-1000000",
+    "source": "designcafe.com Mumbai page FAQ: \"Premium Interior Design: Rs 7 lakh to Rs 10 lakh\"",
+    "sourceUrl": "https://www.designcafe.com/cities/interior-designers-mumbai/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "price_home_1bhk_ind",
+    "group": "Published prices",
+    "label": "1BHK, basic",
+    "display": "₹3L to ₹5L",
+    "value": "300000-500000",
+    "source": "designcafe.com design gallery FAQ: \"basic interior design for a 1 BHK starts from ₹3-5 lakhs\"",
+    "sourceUrl": "https://www.designcafe.com/interior-design/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "price_home_2bhk_ind",
+    "group": "Published prices",
+    "label": "2BHK",
+    "display": "₹5L to ₹8L",
+    "value": "500000-800000",
+    "source": "designcafe.com design gallery FAQ: \"a 2 BHK can range between ₹5-8 lakhs\"",
+    "sourceUrl": "https://www.designcafe.com/interior-design/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "₹4L to ₹6L",
+        "source": "2BHK gallery page"
+      }
+    ]
+  },
+  {
+    "id": "price_home_3bhk_ind",
+    "group": "Published prices",
+    "label": "3BHK or larger",
+    "display": "₹8L to ₹20L",
+    "value": "800000-2000000",
+    "source": "designcafe.com design gallery FAQ: \"A fully customised 3 BHK or larger home can cost anywhere from ₹8-20 lakhs\"",
+    "sourceUrl": "https://www.designcafe.com/interior-design/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "candidates": [
+      {
+        "display": "from ₹7L",
+        "source": "3BHK gallery page"
+      }
+    ]
+  },
+  {
+    "id": "price_kitchen",
+    "group": "Published prices",
+    "label": "A modular kitchen",
+    "display": "₹1.5L to ₹6L",
+    "value": "150000-600000",
+    "note": "Smaller straight or parallel kitchens from about ₹1.5L; L- and U-shaped kitchens ₹3.5L to ₹5L; premium kitchens ₹6L or more.",
+    "source": "designcafe.com kitchen gallery FAQ: \"ranges from ₹1.5 lakh to ₹6 lakh or more\"",
+    "sourceUrl": "https://www.designcafe.com/interior-design/modular-kitchen-design/",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15"
+  },
+  {
+    "id": "visit_lead_days",
+    "group": "Timeline",
+    "label": "Meet a designer",
+    "display": "7 days",
+    "value": 7,
+    "unit": "days",
+    "note": "Talk to a designer about your needs, dreams and budget, then book.",
+    "source": "designcafe.com How it works: \"01 Meet a designer — Time: 7 days*\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "design_days",
+    "group": "Timeline",
+    "label": "Booking to design sign-off",
+    "display": "4 to 6 weeks",
+    "value": 42,
+    "unit": "days",
+    "note": "21 to 28 days designing, then 7 to 14 days in 3D. The planner uses the longer end of each.",
+    "source": "designcafe.com How it works: \"02 Let's start designing — Time: 21-28 days*\", \"03 View Designs in 3D — Time: 7-14 days*\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "after_keys_days",
+    "group": "Timeline",
+    "label": "Design steps that need the home",
+    "display": "the whole design stage",
+    "value": 42,
+    "unit": "days",
+    "note": "Our team measures and assesses your home at the start of the design stage, so the keys are needed when you book.",
+    "source": "designcafe.com How it works: \"02 Let's start designing: Our team measures and assesses your home\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "handover_days",
+    "group": "Timeline",
+    "label": "Installation",
+    "display": "15 days",
+    "value": 15,
+    "unit": "days",
+    "note": "Our team brings your home to life in 15 days.",
+    "source": "designcafe.com How it works: \"05 Move-In — Time: 15 days*\", \"Our team will bring your home to life in 15 days\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "move_in_buffer_days",
+    "group": "Timeline",
+    "label": "After installation",
+    "display": "straight away",
+    "value": 0,
+    "unit": "days",
+    "note": "Move in and start living in it.",
+    "source": "designcafe.com How it works: \"05 Move-In ... Move in and start living your dream\"; \"60 days to move in*\" from sign-off (45 + 15)",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "civil_extra_days",
+    "group": "Timeline",
+    "label": "Wall or plumbing changes",
+    "display": "set by your designer",
+    "value": 0,
+    "unit": "days",
+    "note": "DesignCafe publishes no time for civil work; your designer adds it to your dates.",
+    "source": "Not published on designcafe.com (checked 15 Oct 2026). No time is added in the planner.",
+    "checked": "2026-10-15",
+    "status": "awaiting",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "measure_after_booking_days",
+    "group": "Timeline",
+    "label": "When your home is measured",
+    "display": "at the start of the design stage",
+    "value": 0,
+    "unit": "days",
+    "note": "The first thing in the design stage.",
+    "source": "designcafe.com How it works: \"02 Let's start designing: Our team measures and assesses your home\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "pay_design_after_booking_days",
+    "group": "Timeline",
+    "label": "When the 15% falls due",
+    "display": "at the end of the design stage, 21 to 28 days after booking",
+    "value": 28,
+    "unit": "days",
+    "note": "The planner uses the longer end.",
+    "source": "designcafe.com How it works: \"02 Let's start designing — Time: 21-28 days* ... Pay: 15%\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "dispatch_after_signoff_days",
+    "group": "Timeline",
+    "label": "Sign-off to shipping",
+    "display": "45 days",
+    "value": 45,
+    "unit": "days",
+    "note": "Made at our factory, after 51 quality checks.",
+    "source": "designcafe.com How it works: \"Your designs are ready to be shipped in 45 days, after 51 quality checks\"",
+    "checked": "2026-10-15",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "site_ready_before_dispatch_days",
+    "group": "Timeline",
+    "label": "Home ready for delivery",
+    "display": "by the time it ships",
+    "value": 0,
+    "unit": "days",
+    "note": "DesignCafe publishes no lead time; the planner uses the shipping date.",
+    "source": "Not published on designcafe.com (checked 15 Oct 2026). No lead time is added in the planner.",
+    "checked": "2026-10-15",
+    "status": "awaiting",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "pay_book",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "checked": "2026-10-15",
+    "group": "Payments",
+    "label": "Book with DesignCafe",
+    "display": "10%",
+    "value": 10,
+    "unit": "%",
+    "note": "Paid when you book, after meeting a designer.",
+    "source": "designcafe.com How it works: \"Book with DesignCafe by paying 10%\"",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "pay_design",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "checked": "2026-10-15",
+    "group": "Payments",
+    "label": "While we design",
+    "display": "15%",
+    "value": 15,
+    "unit": "%",
+    "note": "Paid during the design stage, while our team measures your home and you design it with your designer.",
+    "source": "designcafe.com How it works: \"02 Let's start designing ... Pay: 15%\"",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "pay_factory",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "checked": "2026-10-15",
+    "group": "Payments",
+    "label": "Sign off on the designs",
+    "display": "35%",
+    "value": 35,
+    "unit": "%",
+    "note": "Paid when you sign off the designs in 3D. Production begins at our factory.",
+    "source": "designcafe.com How it works: \"Sign off on the designs when satisfied, and pay 35%\"",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  },
+  {
+    "id": "pay_dispatch",
+    "status": "approved",
+    "approvedBy": "Claude, checked on designcafe.com (approval delegated by PD, 15 Oct 2026)",
+    "approvedOn": "2026-10-15",
+    "checked": "2026-10-15",
+    "group": "Payments",
+    "label": "Before shipping",
+    "display": "the balance 40%",
+    "value": 40,
+    "unit": "%",
+    "note": "Paid before your interiors are shipped.",
+    "source": "designcafe.com How it works: \"Pay balance 40% prior to shipping\"",
+    "sourceUrl": "https://www.designcafe.com/how-it-works/"
+  }
+]

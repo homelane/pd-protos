@@ -1,0 +1,41 @@
+---
+// Homes we've done: one family's home on a page that is mostly about something else,
+// with their words, the facts of their home, and a way into the whole story.
+import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Rich from '../Rich.astro';
+import { storyImage, TIER_NAME } from '../../lib/stories';
+const { b } = Astro.props;
+const s = (await getEntry('stories', b.story))!;
+const d = s.data;
+const href = `/homes/${s.id}`;
+const [hero, ...rest] = d.photos;
+---
+<section class="section story-band">
+  <div class="wrap">
+    <p class="eyebrow">Homes we've done</p>
+    <h2>{b.heading ? <Rich text={b.heading} /> : <Rich text={d.title} />}</h2>
+    <div class="story-feature">
+      <a class="story-hero" href={href} aria-label={`Read ${d.names}'s story`}>
+        <Picture src={storyImage(s.id, hero.file)} alt={hero.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 55vw, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
+      </a>
+      <div class="story-say">
+        <blockquote class="story-quote">
+          <p>“{d.quote.text}”</p>
+          <footer>{d.quote.by}, {d.home.area}, {d.home.city}</footer>
+        </blockquote>
+        <ul class="story-facts">
+          <li><b>{d.home.bhk}BHK</b><span>{d.home.area}</span></li>
+          <li><b>{TIER_NAME[d.tier]}</b><span>tier</span></li>
+          <li><b>{d.weeks} weeks</b><span>booking to moving in</span></li>
+        </ul>
+        <div class="story-thumbs">
+          {rest.slice(0, 3).map((p) => (
+            <a href={href} tabindex="-1"><Picture src={storyImage(s.id, p.file)} alt={p.alt} widths={[240, 480]} sizes="(min-width: 900px) 12vw, 30vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" /></a>
+          ))}
+        </div>
+        <a class="btn btn-primary" href={href}>How we did their home</a>
+      </div>
+    </div>
+  </div>
+</section>

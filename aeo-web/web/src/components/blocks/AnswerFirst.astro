@@ -1,0 +1,27 @@
+---
+// Option B hero: answers "when" before anyone asks for a phone number.
+import Rich from '../Rich.astro';
+import Fact from '../Fact.astro';
+import Estimator from '../islands/Estimator';
+import { shared } from '../../lib/shared';
+import { fact } from '../../lib/facts';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const s = await shared();
+const [design, build, warranty] = await Promise.all([fact('design_days'), fact('delivery_days'), fact('warranty_years')]);
+---
+<section class="section subtle" id="estimate" style="padding-top:40px">
+  <div class="wrap grid-2" style="align-items:start;gap:32px">
+    <div>
+      <p class="eyebrow">Plan from your date</p>
+      <Heading><Rich text={b.heading} /></Heading>
+      <p class="lede"><Rich text={b.sub} /></p>
+      <ul class="af-points">
+        <li>Design and sign-off: <Fact f={design} /></li>
+        <li>Making and installing: <Fact f={build} /> for most items, guaranteed in the quote terms</li>
+        <li>A <Fact f={warranty} /> warranty on what we make</li>
+      </ul>
+    </div>
+    <Estimator client:load variant="full" scope="home" tl={s.tl} tiers={s.tiers} notIncluded={s.notIncluded.detail ?? []} studio={s.studioRef} />
+  </div>
+</section>

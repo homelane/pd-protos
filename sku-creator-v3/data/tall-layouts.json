@@ -1,0 +1,400 @@
+{
+ "changed": [
+  "T1S: Plain Shutter read on the box (H - 2 from 1 up), not over a skirting (H-(100+8+2+2) from 100+8+2 up)",
+  "T2S: Plain Shutter Left read on the box (H - 2 from 1 up), not over a skirting (H-(100+8+2+2) from 100+8+2 up)",
+  "T2S: Plain Shutter Right read on the box (H - 2 from 1 up), not over a skirting (H-(100+8+2+2) from 100+8+2 up)",
+  "T1AGS: Aluminium Shutter read on the box (H - 2 from 1 up), not over a skirting (H-(100+8+2+2) from 100+8+2 up)",
+  "T2AGS: Aluminium Shutter Left read on the box (H - 2 from 1 up), not over a skirting (H-(100+8+2+2) from 100+8+2 up)",
+  "T2AGS: Aluminium Shutter Right read on the box (H - 2 from 1 up), not over a skirting (H-(100+8+2+2) from 100+8+2 up)",
+  "T1BS1TSO: the filler 40 high as it shows (Nucleus 40 + 60, the 60 behind the top shutter)",
+  "GP-T1BS1TSO: the filler 40 high as it shows (Nucleus 40 + 60, the 60 behind the top shutter)",
+  "T1DR1SBOBM: the filler 40 high as it shows (Nucleus 40 + 60, the 60 behind the top shutter)",
+  "GP-T1DR1SBOBM: the filler 40 high as it shows (Nucleus 40 + 60, the 60 behind the top shutter)",
+  "GP-T1DR1SBOBM: the filler at the microwave's top, as the Handle unit's (Nucleus 60 lower)"
+ ],
+ "made": "2026-12-10",
+ "source": "Nucleus's front formulas (the Nucleus dump of 6 Nov 2026, SKU Creator V2's reader); widths and heights as sold (Atom)",
+ "loops": {
+  "K12": [
+   {
+    "key": "S",
+    "label": "1 shutter (pantry)",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      600
+     ],
+     "heights": [
+      1920,
+      1940,
+      2040
+     ],
+     "hRange": [
+      1820,
+      2040
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "T1S",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-T1S-Left",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-36-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(S|S)",
+    "label": "2 shutters (pantry)",
+    "widths": {
+     "min": 700,
+     "max": 900,
+     "usual": [
+      800,
+      900
+     ],
+     "heights": [
+      1935,
+      1940,
+      2040
+     ],
+     "hRange": [
+      1820,
+      2040
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "T2S",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-T2S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-36-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "G Profile Plain Shutter Right",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-36-2",
+        "h": "H-2",
+        "x": "(W/2)+1+36",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "A",
+    "label": "1 glass shutter, aluminium frame",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      600
+     ],
+     "heights": [
+      1920,
+      1940,
+      2040
+     ],
+     "hRange": [
+      1820,
+      2040
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "T1AGS",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter",
+        "type": "AS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(A|A)",
+    "label": "2 glass shutters, aluminium frame",
+    "widths": {
+     "min": 700,
+     "max": 900,
+     "usual": [
+      750,
+      800,
+      900
+     ],
+     "heights": [
+      1940,
+      1950,
+      2040
+     ],
+     "hRange": [
+      1820,
+      2040
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "T2AGS",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter Left",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       },
+       {
+        "name": "Aluminium Shutter Right",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "OV",
+    "label": "Oven housing: shutter, oven, shutter",
+    "widths": {
+     "min": 600,
+     "max": 600,
+     "usual": [
+      600
+     ],
+     "heights": [
+      1920,
+      1940,
+      2040
+     ],
+     "hRange": [
+      1820,
+      2040
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "T1BS1TSO",
+      "fronts": [
+       {
+        "name": "Filler",
+        "type": "FL",
+        "kind": "filler",
+        "w": "W-2",
+        "h": "40",
+        "x": "1",
+        "z": "1300"
+       },
+       {
+        "name": "Plain Shutter Bottom",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "698",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Plain Shutter Top",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-1340-2",
+        "x": "1",
+        "z": "1340+1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-T1BS1TSO",
+      "fronts": [
+       {
+        "name": "Filler",
+        "type": "FL",
+        "kind": "filler",
+        "w": "W-2",
+        "h": "40",
+        "x": "1",
+        "z": "1300"
+       },
+       {
+        "name": "G Profile Plain Shutter Bottom",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "698-36",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "G Profile Plain Shutter Top",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-1340-36-2",
+        "x": "1",
+        "z": "1340+1+36"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "OVM",
+    "label": "Oven and microwave housing: drawer, oven, microwave, shutter",
+    "widths": {
+     "min": 600,
+     "max": 600,
+     "usual": [
+      600
+     ],
+     "heights": [
+      1920,
+      1940,
+      2040
+     ],
+     "hRange": [
+      1820,
+      2040
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "T1DR1SBOBM",
+      "fronts": [
+       {
+        "name": "Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "348",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Filler",
+        "type": "FL",
+        "kind": "filler",
+        "w": "W-2",
+        "h": "40",
+        "x": "1",
+        "z": "350+600+T+470"
+       },
+       {
+        "name": "Plain Shutter Top",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-350-600-T-470-40-2",
+        "x": "1",
+        "z": "350+600+T+470+40+1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-T1DR1SBOBM",
+      "fronts": [
+       {
+        "name": "Filler",
+        "type": "FL",
+        "kind": "filler",
+        "w": "W-2",
+        "h": "40",
+        "x": "1",
+        "z": "350+600+T+470"
+       },
+       {
+        "name": "G Profile Drawer Fascia",
+        "type": "GPRDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "348-36",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "G Profile Plain Shutter Top",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-350-600-18-470-40-2-36",
+        "x": "1",
+        "z": "350+600+18+470+40+1+36"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

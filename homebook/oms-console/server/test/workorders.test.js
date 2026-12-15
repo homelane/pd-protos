@@ -1,0 +1,137 @@
+// Vendor work orders on a throwaway store (16 Oct 2026): a site service HDS gives a vendor becomes the vendor's work
+// order; the vendor moves it on the vendor app in order (a step out of order is refused, and a PM cannot take the
+// vendor's steps); the PM's check pays the vendor once; production starting raises the installation crew's work
+// order; a redo goes back to the crew, and the crew is paid only on the pass.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+
+const dir = mkdtempSync(path.join(tmpdir(), 'roster-wo-'))
+process.env.ROSTER_DATA = dir
+process.env.ROSTER_FILES = path.join(path.dirname(dir), `${path.basename(dir)}-files`)
+const { openDb } = await import('../src/db.js')
+const { loadLive, DB } = await import('../src/book.js')
+const { buildApp } = await import('../src/app.js')
+const { workOrdersFor } = await import('../../src/model/workorders.js')
+const db = await openDb()
+await loadLive(db)
+const app = await buildApp(db)
+const post = (url, payload) => app.inject({ method: 'POST', url, payload }).then((r) => ({ status: r.statusCode, ...r.json() }))
+const ID = 'Ben-T-3029990002'
+const sys = (type, at, data, source) => post('/api/events', { orderId: ID, source, event: { type, at, actor: `sys:${source}`, data } })
+const VENDOR = (name) => ({ persona: 'vendor', role: 'vendor', name })
+const PM = { persona: 'project_manager', role: 'project_manager', name: 'T. PM' }
+const GEO = { lat: 12.9, lng: 77.6, ok: true, distM: 30, simulated: true }
+const act = (actionId, params, actor, source = 'vendor-portal') => post('/api/events', { orderId: ID, actionId, params, actor, source })
+const wo = (id) => workOrdersFor(DB.book.byId[ID]).find((w) => w.id === id)
+const events = (type) => DB.ledger.forOrder(ID).filter((e) => e.type === type)
+
+test('a booked home in production with an electrical service: HDS gives it to a vendor, a work order follows', async () => {
+  await sys('order.created', '2026-08-01T10:00:00', { customerId: ID, orderId: '86299990002', brand: 'homelane', customer: { name: 'Test Home' }, site: { project: 'Test Towers', city: 'Bengaluru', config: '2 BHK', sqft: 1000 }, lead: { source: 'Website' } }, 'salesforce')
+  await sys('order.booked', '2026-08-02T10:00:00', { value: 700000 }, 'salesforce')
+  await sys('plan.set', '2026-08-02T11:00:00', { by: 'timeline', tasks: [['ready_to_produce', '2026-09-10'], ['production_start', '2026-09-17'], ['produced', '2026-10-01'], ['dispatch', '2026-10-03'], ['deliver_at_site', '2026-10-05'], ['carcass_assembly', '2026-10-06'], ['installation', '2026-10-12'], ['installation_quality_check', '2026-10-13'], ['handover', '2026-10-15']].map(([id, planned]) => ({ id, planned })) }, 'timeline')
+  await post('/api/events', { orderId: ID, source: 'orderwise', event: { type: 'service.ordered', at: '2026-09-10T12:00:00', actor: 'role:planner', data: { id: 'SVE', kind: 'electrical', label: 'Electrical rough‑in', when: 'before_install' } } })
+  const p = DB.book.byId[ID].proposals.find((x) => x.kind === 'vendor' && x.serviceId === 'SVE')
+  assert.ok(p, 'the rules propose a vendor')
+  assert.equal((await act('confirm_proposal', { id: p.id }, { persona: 'hds', role: 'hds', name: 'HDS' }, 'planning')).ok, true)
+  const w = wo('SVE')
+  assert.ok(w, 'the service is a work order')
+  assert.equal(w.vendor, p.label)
+  assert.equal(w.stage, 'raised')
+  assert.equal(w.next.who, 'vendor')
+  assert.ok(w.amount > 0 && w.basis.includes('points'), 'priced at the rate card, with its basis')
+})
+
+test('the vendor moves its work order in order; out of order is refused, and the PM cannot take the vendor’s steps', async () => {
+  const firm = VENDOR(wo('SVE').vendor)
+  assert.equal((await act('wo_done', { id: 'SVE', photos: 2, geo: GEO }, firm)).status, 422, 'done before any day at the site')
+  assert.equal((await act('wo_accept', { id: 'SVE' }, PM, 'insitepro')).status, 422, 'a PM cannot accept for the vendor')
+  assert.equal((await act('wo_accept', { id: 'SVE' }, firm)).ok, true)
+  assert.equal((await act('wo_crew', { id: 'SVE', lead: 'A. Lead', crew: 'B. Two' }, firm)).ok, true)
+  assert.deepEqual(wo('SVE').crew, ['A. Lead', 'B. Two'])
+  assert.equal((await act('wo_schedule', { id: 'SVE', from: '2026-09-20' }, firm)).ok, true)
+  assert.equal(DB.book.byId[ID].services.find((x) => x.id === 'SVE').scheduledFor.getDate(), 20, 'the service window moves with it')
+  assert.equal((await act('wo_day', { id: 'SVE', done: 'Conduits', photos: 4, geo: GEO }, firm)).ok, true)
+  assert.equal(wo('SVE').stage, 'on_site')
+  assert.ok(DB.book.byId[ID].services.find((x) => x.id === 'SVE').startedAt, 'the first day starts the service')
+  assert.equal((await act('wo_done', { id: 'SVE', photos: 3, geo: GEO }, firm)).ok, true)
+  assert.equal(wo('SVE').stage, 'completed')
+  assert.equal(wo('SVE').next.who, 'pm')
+  assert.equal(events('work_order.paid').length, 0, 'nothing paid before the PM’s check')
+})
+
+test('the PM’s check passes the work and the vendor is paid once, what the work order says', async () => {
+  const r = await act('log_visit', { purpose: 'service_check', serviceId: 'SVE', passed: 'yes', photos: 2, geo: GEO }, PM, 'insitepro')
+  assert.equal(r.ok, true)
+  const paid = events('work_order.paid')
+  assert.equal(paid.length, 1)
+  assert.equal(paid[0].data.id, 'SVE')
+  assert.equal(paid[0].data.amount, wo('SVE').amount)
+  assert.equal(wo('SVE').stage, 'paid')
+  await act('log_visit', { purpose: 'service_check', serviceId: 'SVE', passed: 'yes', photos: 1, geo: GEO }, PM, 'insitepro')
+  assert.equal(events('work_order.paid').length, 1, 'a second check pays nothing more')
+})
+
+test('production starts: the installation crew’s work order is raised to a crew firm in the city', async () => {
+  const r = await post('/core/push', { orderId: ID, table: 'plan', row: { task: 'production_start', actual: '2026-09-17', at: '2026-09-17T10:00:00' }, by: 'factory' })
+  assert.equal(r.ok, true)
+  const w = wo('INS')
+  assert.ok(w, 'installation work order raised')
+  assert.equal(w.kind, 'installation')
+  assert.ok(['Test Works', 'Trueline Fitters'].includes(w.vendor), 'a Bengaluru crew firm')
+  assert.ok(w.amount > 0)
+  assert.equal(w.stage, 'raised')
+  await post('/core/push', { orderId: ID, table: 'plan', row: { task: 'production_start', actual: '2026-09-17', at: '2026-09-17T10:05:00' }, by: 'factory' })
+  assert.equal(events('work_order.raised').length, 1, 'raised once')
+})
+
+test('a part raised from site waits for the crew; a redo goes back to the crew; the crew is paid on the pass', async () => {
+  const crew = VENDOR(wo('INS').vendor)
+  await act('wo_accept', { id: 'INS' }, crew)
+  await act('wo_day', { id: 'INS', done: 'Carcasses', photos: 5, geo: GEO }, crew)
+  await post('/api/events', { orderId: ID, source: 'insitepro', event: { type: 'items.requested', at: '2026-09-11T12:00:00', actor: 'role:project_manager', data: { id: 'IR-1', type: 'defective', moduleId: 'M01', part: 'Shutter', qty: 2 } } })
+  const blocked = await act('wo_done', { id: 'INS', photos: 3, geo: GEO }, crew)
+  assert.equal(blocked.status, 422, 'not done while a part waits to be fitted')
+  assert.match(blocked.reason, /shutter/i)
+  assert.equal((await act('wo_item_fitted', { id: 'IR-1', photos: 1 }, crew)).status, 422, 'the part is not at the site yet')
+  const moved = await act('item_status', { id: 'IR-1', status: 'at_site' }, PM, 'insitepro')
+  assert.equal(moved.ok, true, moved.reason)
+  const fitted = await act('wo_item_fitted', { id: 'IR-1', photos: 1 }, crew)
+  assert.equal(fitted.ok, true, fitted.reason)
+  const done = await act('wo_done', { id: 'INS', photos: 3, geo: GEO }, crew)
+  assert.equal(done.ok, true, done.reason)
+  assert.equal((await act('wo_check', { id: 'INS', passed: 'no', photos: 1, geo: GEO }, PM, 'insitepro')).status, 422, 'a redo says what to redo')
+  assert.equal((await act('wo_check', { id: 'INS', passed: 'no', note: 'Kitchen shutters out of line', photos: 1, geo: GEO }, PM, 'insitepro')).ok, true)
+  assert.equal(wo('INS').stage, 'redo')
+  assert.equal(wo('INS').next.who, 'vendor')
+  assert.equal(events('work_order.paid').filter((e) => e.data.id === 'INS').length, 0, 'no pay on a redo')
+  await act('wo_day', { id: 'INS', done: 'Shutters aligned', photos: 2, geo: GEO }, crew)
+  await act('wo_done', { id: 'INS', photos: 2, geo: GEO }, crew)
+  assert.equal((await act('wo_check', { id: 'INS', passed: 'yes', photos: 2, geo: GEO }, PM, 'insitepro')).ok, true)
+  const paid = events('work_order.paid').filter((e) => e.data.id === 'INS')
+  assert.equal(paid.length, 1)
+  assert.equal(wo('INS').stage, 'paid')
+})
+
+test('a site service sent back on the PM’s visit: the vendor redoes it, and is paid only when it passes', async () => {
+  await post('/api/events', { orderId: ID, source: 'orderwise', event: { type: 'service.ordered', at: '2026-09-11T12:30:00', actor: 'role:planner', data: { id: 'SVC', kind: 'false_ceiling', label: 'False ceiling', when: 'before_install' } } })
+  const p = DB.book.byId[ID].proposals.find((x) => x.kind === 'vendor' && x.serviceId === 'SVC')
+  await act('confirm_proposal', { id: p.id }, { persona: 'hds', role: 'hds', name: 'HDS' }, 'planning')
+  const firm = VENDOR(wo('SVC').vendor)
+  await act('wo_accept', { id: 'SVC' }, firm)
+  await act('wo_day', { id: 'SVC', done: 'Grid and boards', photos: 3, geo: GEO }, firm)
+  assert.equal((await act('wo_done', { id: 'SVC', photos: 2, geo: GEO }, firm)).ok, true)
+  assert.equal((await act('log_visit', { purpose: 'service_check', serviceId: 'SVC', passed: 'no', note: 'Joint cracking by the cove', photos: 2, geo: GEO }, PM, 'insitepro')).ok, true)
+  assert.equal(wo('SVC').stage, 'redo')
+  assert.equal(events('work_order.paid').filter((e) => e.data.id === 'SVC').length, 0)
+  assert.equal((await act('wo_day', { id: 'SVC', done: 'Joint re-taped', photos: 2, geo: GEO }, firm)).ok, true)
+  assert.equal(wo('SVC').stage, 'on_site', 'back at work on the redo')
+  assert.equal((await act('wo_done', { id: 'SVC', photos: 2, geo: GEO }, firm)).ok, true)
+  assert.equal(wo('SVC').stage, 'completed')
+  assert.equal((await act('log_visit', { purpose: 'service_check', serviceId: 'SVC', passed: 'yes', photos: 2, geo: GEO }, PM, 'insitepro')).ok, true)
+  assert.equal(wo('SVC').stage, 'paid')
+  assert.equal(events('work_order.paid').filter((e) => e.data.id === 'SVC').length, 1)
+  assert.ok(DB.book.byId[ID].services.find((x) => x.id === 'SVC').inspected, 'the service is inspected, for the site rules')
+})

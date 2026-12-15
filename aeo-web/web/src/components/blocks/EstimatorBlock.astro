@@ -1,0 +1,15 @@
+---
+import Rich from '../Rich.astro';
+import Estimator from '../islands/Estimator';
+import { shared } from '../../lib/shared';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const s = await shared();
+---
+<section class="section" id="estimate">
+  <div class="wrap" style="max-width:860px">
+    <Heading><Rich text={b.heading} /></Heading>
+    <p class="lede"><Rich text={b.sub} /></p>
+    <Estimator client:load variant="full" scope={b.scope} tl={s.tl} tiers={s.tiers} notIncluded={s.notIncluded.detail ?? []} studio={s.studioRef} />
+  </div>
+</section>

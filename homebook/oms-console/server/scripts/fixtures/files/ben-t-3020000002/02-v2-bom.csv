@@ -1,0 +1,41 @@
+﻿"BOM: Open-kitchen 3 BHK, Ben-T-3020000002, quotation v3, locked 2026-10-11 11:33"
+Section,Item,Thickness mm,Qty,Unit,Detail
+Board,BWR plywood,18,46,sheet 8x4,"1284.5 sq ft of panels, 87% yield, 421 pieces"
+Board,"HDHMR (backs, drawer bottoms)",8,12,sheet 8x4,"276.1 sq ft of panels, 72% yield, 36 pieces"
+Board,"HDHMR (backs, drawer bottoms)",6,2,sheet 8x4,"43.5 sq ft of panels, 68% yield, 16 pieces"
+Laminate,"Decorative laminate, Chalk Board",,13,sheet 8x4,327.9 sq ft
+Laminate,"Balancing laminate, 0.8 mm (inside of fronts)",,13,sheet 8x4,327.9 sq ft
+Laminate,"Liner laminate, 0.8 mm, both faces (carcass)",,69,sheet 8x4,1913.4 sq ft
+Edge band,"PVC 2 mm, fronts",2,204,m,
+Edge band,"PVC 0.8 mm, carcass",0.8,259,m,
+Hardware,Bar handle 320 mm,,13,no,K1-02 K1-04 K1-08 K1-09 K1-10
+Hardware,Bar handle up to 160 mm,,12,no,B3-03 B3-04 DRE-03 DRE-04 MB-02 MB-03 B3-09 B3-10
+Hardware,Gas strut lift-up,,2,no,FOY-01 FOY-02
+Hardware,Minifix cam + bolt 15 mm,,54,no,B3-01 B3-02 B3-03 B3-04 DRE-01 DRE-02 DRE-03 DRE-04 MB-01 LCD-01 LCD-02 LCD-03 LCD-04 LCD-05 T1-01 T1-02 T3-01 T3-02 PR-01 PR-02 T2-01 T2-02 TOI-01 TOI-02 B3-05 DRE-05 DRE-06 B3-06 B3-07 MB-02 MB-03 B3-09 B3-10 FOY-01 K1-01 K1-02 K1-03 K1-04 K1-05 K1-06 K1-08 K1-09 K1-10 K1-11 K1-12 K1-13 K1-14 K1-15 K1-16 K1-17 K1-18 K1-19 K1-20 FOY-02
+Hardware,PVC adjustable leg 100-150 mm,,4,no,K1-02
+Hardware,"PVC leg, 100 mm",,46,no,K1-01 K1-03 K1-04 K1-05 K1-06 K1-08 K1-09 K1-10 K1-11 K1-12
+Hardware,Shelf support pin 5 mm,,100,no,B3-01 B3-02 DRE-01 DRE-02 LCD-01 LCD-02 T1-01 T3-01 PR-01 T2-01 TOI-01 K1-01 K1-03 K1-05 K1-06 K1-11 K1-12 K1-13 K1-14 K1-15 K1-16 K1-17
+Hardware,Soft-close concealed hinge with plate,,135,no,B3-01 B3-02 B3-03 B3-04 DRE-01 DRE-02 DRE-03 DRE-04 MB-01 LCD-01 LCD-02 LCD-05 T1-01 T1-02 T3-01 T3-02 PR-01 PR-02 T2-01 T2-02 TOI-01 TOI-02 K1-01 K1-03 K1-05 K1-06 K1-11 K1-12 K1-13 K1-14 K1-15 K1-16 K1-17 K1-18 K1-19 K1-20
+Hardware,Soft-close telescopic channel 450-500 mm,,22,no,MB-01 B3-05 MB-02 MB-03 B3-09 B3-10 FOY-01 K1-04 K1-08 K1-09 K1-10 FOY-02
+Hardware,Wall hanging bracket set (Atlas),,19,set,LCD-03 LCD-04 T1-02 T3-02 PR-02 T2-02 TOI-02 K1-13 K1-14 K1-15 K1-16 K1-17 K1-18 K1-19 K1-20
+Hardware,Wooden dowel 8 x 30 mm,,856,no,B3-01 B3-02 B3-03 B3-04 DRE-01 DRE-02 DRE-03 DRE-04 MB-01 LCD-01 LCD-02 LCD-03 LCD-04 LCD-05 T1-01 T1-02 T3-01 T3-02 PR-01 PR-02 T2-01 T2-02 TOI-01 TOI-02 B3-05 DRE-05 DRE-06 B3-06 B3-07 MB-02 MB-03 B3-09 B3-10 FOY-01 K1-01 K1-02 K1-03 K1-04 K1-05 K1-06 K1-08 K1-09 K1-10 K1-11 K1-12 K1-13 K1-14 K1-15 K1-16 K1-17 K1-20 FOY-02
+Bought out,"Vanity top, 20 mm granite, cut out for a counter-mount basin",,5.3,sq ft,"Toilet-1, 800 x 618 mm, 20 mm"
+Bought out,"Vanity top, 20 mm granite, cut out for a counter-mount basin",,5.3,sq ft,"Toilet-3, 800 x 618 mm, 20 mm"
+Bought out,"Vanity top, 20 mm granite, cut out for a counter-mount basin",,5.3,sq ft,"Pow Rm., 800 x 618 mm, 20 mm"
+Bought out,"Vanity top, 20 mm granite, cut out for a counter-mount basin",,5.3,sq ft,"Toilet-2, 800 x 618 mm, 20 mm"
+Bought out,"Vanity top, 20 mm granite, cut out for a counter-mount basin",,5.3,sq ft,"Toilet, 800 x 618 mm, 20 mm"
+Bought out,Kitchen counter top,,6.8,sq ft,"Kitchen-1, 1050 x 600 mm, 20 mm"
+Bought out,Kitchen counter top,,17.5,sq ft,"Kitchen-1, 2711 x 600 mm, 20 mm"
+Bought out,Kitchen counter top,,20.4,sq ft,"Kitchen-1, 3166 x 600 mm, 20 mm"
+Bought out,Kitchen counter top,,5.2,sq ft,"Kitchen-1, 803 x 600 mm, 20 mm"
+Bought out,Sink,,1,no,"Kitchen-1, sink"
+Bought out,Cooktop / hob,,1,no,"Kitchen-1, hob"
+Bought out,Chimney,,1,no,"Kitchen-1, chimney"
+Bought out,Glass shutter (aluminium frame),,2,no,"Living Cum Dining, 2098 x 448 mm, LCD-05 C-T2GS2S-S-900"
+Bought out,Glass shutter (aluminium frame),,1,no,"Toilet-1, 598 x 598 mm, T1-02 VW1AGS-600"
+Bought out,Glass shutter (aluminium frame),,1,no,"Toilet-3, 598 x 598 mm, T3-02 VW1AGS-600"
+Bought out,Glass shutter (aluminium frame),,1,no,"Pow Rm., 598 x 598 mm, PR-02 VW1AGS-600"
+Bought out,Glass shutter (aluminium frame),,1,no,"Toilet-2, 598 x 598 mm, T2-02 VW1AGS-600"
+Bought out,Glass shutter (aluminium frame),,1,no,"Toilet, 598 x 598 mm, TOI-02 VW1AGS-600"
+Bought out,Glass shutter (aluminium frame),,2,no,"Kitchen-1, 598 x 448 mm, K1-20 W2AGS-900"
+Bought out,"Skirting (PVC), 100 mm, over the legs",,8.4,m,"Kitchen-1, 11 base and tall units"

@@ -1,0 +1,40 @@
+---
+import Rich from '../Rich.astro';
+import Fact from '../Fact.astro';
+import { fact } from '../../lib/facts';
+import { BRAND } from '../../brand';
+const { b } = Astro.props;
+// A brand that doesn't publish payment milestones (src/brand.ts) shows its process without them.
+const DC = BRAND.id === 'designcafe';
+const [book, design, factory, dispatch, session] = BRAND.payments ? await Promise.all(['pay_book', 'pay_design', 'pay_factory', 'pay_dispatch', DC ? 'visit_lead_days' : 'design_session'].map(fact)) : [];
+const DC_STEPS = [
+  // designcafe.com/how-it-works: five steps, each with its time and payment
+  { t: 'Meet a designer', d: 'Talk to a designer about your needs, dreams and budget, at an Experience Centre or on a video call. About 7 days.', pay: book, payLabel: 'Book by paying' },
+  { t: "Let's start designing", d: 'Our team measures and assesses your home, and you work on the design with your designer. 21 to 28 days.', pay: design, payLabel: 'Pay' },
+  { t: 'View designs in 3D', d: 'Watch your new home come alive in 3D, and sign off on the designs when you are happy. 7 to 14 days.', pay: factory, payLabel: 'Pay' },
+  { t: 'Production begins at our factory', d: 'Your designs are ready to ship in 45 days, after 51 quality checks.', pay: dispatch, payLabel: 'Before shipping, pay' },
+  { t: 'Move in', d: 'Our team brings your home to life in 15 days, with a 30-year warranty.', pay: null, payLabel: '' },
+];
+const steps = DC ? DC_STEPS : [
+  { t: 'Meet your designer', d: 'Share how you live and your floor plan, at a studio or on a video call. You get 3D designs and a quote.', pay: session, payLabel: 'The first session is' },
+  { t: 'Book your order', d: 'Confirm the design direction you want to take forward.', pay: book, payLabel: 'Pay' },
+  { t: 'Finalise your design', d: 'Measure, mask the site and lock the design.', pay: design, payLabel: 'Pay the next' },
+  { t: 'Send designs to factory', d: 'Production starts in our factory.', pay: factory, payLabel: 'Pay' },
+  { t: 'Kick off dispatch', d: 'Everything ships to your home and installation begins.', pay: dispatch, payLabel: 'Pay' },
+  { t: 'Installation and handover', d: 'Our team installs, runs final checks and hands over your home.', pay: null, payLabel: '' },
+];
+---
+<section class="section subtle">
+  <div class="wrap">
+    <h2><Rich text={b.heading} /></h2>
+    <ol class="steps" style="margin-top:20px">
+      {steps.map((s) => (
+        <li>
+          <b>{s.t}</b>
+          {s.d}
+          {s.pay && s.pay.status !== 'needs-fix' && <span class="pay">{s.payLabel} <Fact f={s.pay} /></span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

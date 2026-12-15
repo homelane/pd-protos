@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The family’s concierge</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><div class="top__in"><a class="home" href="/">← AI that does the work</a><h1>The family’s concierge</h1><span class="tag">During the build</span></div></header>
+<main class="page">
+  <div class="banner" hidden></div>
+  <p class="lede">One family’s home, from booking to the keys. The assistant answers on WhatsApp from the home’s own record, in their language, and only knows what has happened up to “today”. Send it a photo of a problem and it raises the snag with a date.</p>
+  <div class="grid g2">
+    <div>
+      <div class="phone">
+        <div class="wa-h"><span class="av">HL</span><div><b>HomeLane</b><small id="sub">your home, 3 BHK, Sarjapur Road</small></div></div>
+        <div class="wa-body" id="chat"></div>
+        <div class="wa-in"><label title="Send a photo">📷<input id="photo" type="file" accept="image/*" capture="environment"></label><input id="text" type="text" placeholder="Message"><button id="send" title="Send">➤</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Today is <span id="today-label"></span></h2>
+        <input id="today" type="range" min="0" max="0" value="0" style="width:100%">
+        <p class="small muted">Move the day: the assistant knows only what had happened by then.</p>
+        <h3>Try asking</h3>
+        <div class="row" id="try"></div>
+        <h3>Or send a photo of a problem</h3>
+        <div class="row"><button class="chip" data-sample="kitchen-navy.jpg">Kitchen photo</button><button class="chip" data-sample="bedroom-navy.jpg">Wardrobe photo</button></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>What has happened so far</h2><ul class="clean small" id="events"></ul></div>
+      <div class="card" style="margin-top:16px"><h2>Snags raised in this chat</h2><div id="snags" class="small muted">None yet.</div><div id="hb"></div></div>
+    </div>
+  </div>
+  <p class="foot">A synthetic family and team (journey 10); the design is HomeLane catalogue units. Nothing is sent to WhatsApp: this phone is a page on this computer.</p>
+</main>
+<script src="/common.js"></script>
+<script src="/concierge.js"></script>
+</body>
+</html>

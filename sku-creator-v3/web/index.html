@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKU Creator V3</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>SKU Creator V3</b><span id="sub">The catalogue built from the ground up, one unit at a time</span></div>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-tab="unit" aria-pressed="true">The unit in 3D</button>
+    <button type="button" data-tab="board" aria-pressed="false">Canvas: every unit</button>
+    <button type="button" data-tab="loop" aria-pressed="false">The loop's tests</button>
+    <button type="button" data-tab="cover" aria-pressed="false">Modules it covers</button>
+    <a class="navlink" href="http://localhost:5199/playground.html" title="SpaceCraft's module playground: one V3 unit, every way it can be made, its drilling">Module playground</a>
+    <a class="navlink" href="/modules.html">HomeLane and DesignCafe modules</a>
+    <a class="navlink" href="/props.html">Props</a>
+    <a class="navlink" href="/switches.html">Availability</a>
+    <a class="navlink" href="/hardware.html">Hardware</a>
+    <a class="navlink" href="/studio.html">CAD studio</a>
+    <button type="button" id="claudeBtn" class="claudebtn">Ask V3 · agents</button>
+  </nav>
+</header>
+<main id="unit" class="tab">
+  <aside class="ctl" id="ctl" aria-label="Configuration"></aside>
+  <section class="stage">
+    <div class="viewbar" id="viewbar"></div>
+    <div class="canvas" id="canvas"><div class="labels" id="labels"></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <aside class="info" id="info" aria-label="Checks and side panels"></aside>
+</main>
+<main id="board" class="tab board" hidden>
+  <aside class="ctl" id="bctl" aria-label="Canvas settings"></aside>
+  <section class="stage">
+    <div class="viewbar" id="bviewbar"></div>
+    <div class="canvas" id="bcanvas"><div class="labels" id="blabels"></div></div>
+    <div class="legend small" id="bnote"></div>
+  </section>
+</main>
+<main id="loop" class="tab sys" hidden></main>
+<main id="cover" class="tab sys" hidden></main>
+<aside id="claude" class="claude" hidden aria-label="Ask V3 and agents"></aside>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/claude.js"></script>
+</body>
+</html>

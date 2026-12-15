@@ -1,0 +1,17 @@
+---
+import Rich from '../Rich.astro';
+const { b } = Astro.props;
+---
+<section class="section">
+  <div class="wrap answer">
+    <h2><Rich text={b.heading} /></h2>
+    {b.intro && <p class="short"><Rich text={b.intro} /></p>}
+    <div class="table-wrap">
+      <table>
+        <thead><tr>{b.head.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{b.rows.map((r: string[]) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row" style="background:transparent;color:var(--heading)"><Rich text={c} /></th> : <td><Rich text={c} /></td>))}</tr>)}</tbody>
+      </table>
+    </div>
+    {b.verdict && <p class="short"><Rich text={b.verdict} /></p>}
+  </div>
+</section>

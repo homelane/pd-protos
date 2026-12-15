@@ -1,0 +1,577 @@
+Designer (L. Kulkarni): Hello, come, come. You found parking?
+
+Customer: In the basement, yes. Second level. The guard made me do a full circle first.
+
+Designer (L. Kulkarni): He does that to everyone. Sit, sit. Tea or coffee?
+
+Customer: Coffee, no sugar. Thank you. I have to be back online by half past twelve, my manager thinks I'm at the doctor. No, I'm joking, I told them. I said I'm signing for my house, they said take the whole afternoon. I won't, but okay.
+
+Designer (L. Kulkarni): We'll be done well before that, maybe a little after twelve. How is the little one?
+
+Customer: Two days of fever, now fine, back to breaking things. That's why I came alone today. Bringing the little one here with all these samples, no chance.
+
+Designer (L. Kulkarni): Probably wise. Okay. Let me tell you what we do today, then we start. First the final 3D, unit by unit, every room, so you see it exactly as it will be made. Then the material and process deck, what each thing is made of and how it gets made and fitted. Then the works contract. Then the payments that are still due and what each one releases. Then the dates. And at the end you sign on the tablet with a one-time password on your phone.
+
+Customer: The deck I already accepted. This morning, in the app. I read it with my breakfast.
+
+Designer (L. Kulkarni): I saw that, at nine. Thank you. I'll still go through it, quickly, because there are two or three points people usually read past.
+
+Customer: Fine. And I'll tell you now, the one thing I want out of today is the date. I'll come to it at the end.
+
+Designer (L. Kulkarni): Noted. We'll do the dates properly, I promise. Let me start with the drawings. After the masking on Saturday, I put the changes in and uploaded the final drawing set on Monday. R. Prabhu from design QC checked it yesterday and approved it. So what you see today is that approved set, and the 3D is made from the same file.
+
+Customer: With the hob moved.
+
+Designer (L. Kulkarni): With the hob moved, yes. I'll start the 3D with the kitchen.
+
+Customer: Wait, can I see the drawings first? The flat ones. The 3D is pretty, but the numbers are in the drawings.
+
+Designer (L. Kulkarni): Sure. This is the set. Page one is the floor plan with every unit placed. Page two, the kitchen sink wall elevation. Page three, the kitchen window wall. See here, the drawer bank, the filler written as a hundred, the end panel, and this dimension, fifteen-oh-three from the corner. And this one, the stone sill, starting at fifteen seventy-five. That's the change from Saturday.
+
+Customer: And the window opening at sixteen-fifty.
+
+Designer (L. Kulkarni): Sixteen-fifty, yes. Now the stone is drawn, which it wasn't before. That's exactly what we learnt from the masking. Page four, the bedroom wardrobe elevation, the inside of the wardrobe and the loft. Page five, the study. And page six is the electrical layout. Every point with its height and distance from the corner. Microwave, purifier, chimney moved, the study board, the network point, and the conduit route drawn as a dotted line.
+
+Customer: This page I want a copy of. For my contractor, so he doesn't put a tile where a socket is.
+
+Designer (L. Kulkarni): The whole set comes to you in the Space after sign-off. I'll send that page separately also, today, so you can forward it to him.
+
+Customer: Okay. Thank you. Now the 3D.
+
+Designer (L. Kulkarni): Now the 3D. First thing I'll show you, the kitchen. [turns the screen] This is the kitchen from the door, the same view you had on Saturday standing at the door.
+
+Customer: Oh, nice. It looks bigger than in real life.
+
+Designer (L. Kulkarni): The 3D camera is a little wide. In real life it will feel the size it felt with the tape. Don't let the screen fool you either way. Okay, unit by unit. Let me go round the L the way you walked it. Nearest the door, the fridge space, seven hundred wide. I've put a grey box there, that's your fridge, six-twenty. See the gap both sides.
+
+Customer: Yes. And the plug on the side.
+
+Designer (L. Kulkarni): The point at one thousand two hundred on the side wall, there, the small grey square. Then the sink unit. One thousand wide, eight-fifty high with the legs, six hundred deep. Two shutters, with a bottom panel. In the sky blue, no shine. Let me open the shutters. Inside, you see the pipes coming in at the back, the bin on the left, and the right side is open space.
+
+Customer: And the bowl is in the middle?
+
+Designer (L. Kulkarni): Centred on the drain and the tap point, which puts it slightly to the left of the middle of the unit, towards the fridge. A single bowl, steel. The drainboard side is on the right, towards the corner, so the wet plates move towards the corner counter, not towards the fridge.
+
+Customer: That's correct. I wash and put them to the right. Always to the right, don't ask me why.
+
+Designer (L. Kulkarni): Everybody has a direction. Okay, look up. The wall units. From the corner, the nine hundred, two shutters, sky blue. Then the six hundred, single shutter, with the glass front. Bottom at one thousand five hundred, top at two thousand one hundred. Let me open the nine hundred. Two shelves inside, so three levels. And the glass one, the same, two glass shelves inside.
+
+Customer: The glass shelves inside also? I thought the shelves would be the blue.
+
+Designer (L. Kulkarni): In the glass unit the shelves are glass, so the light goes through and you see the cups from below as well. The inside of the box is the light carcass colour, same as all the units inside. Only the shutter frame is the sky blue.
+
+Customer: Okay. Good, I like that it's light inside. Can you zoom on the glass one?
+
+Designer (L. Kulkarni): The frame is a slim profile in the sky blue, and the glass is toughened, plain, not frosted. You'll see what's inside.
+
+Customer: So I have to keep it tidy.
+
+Designer (L. Kulkarni): That's the deal with glass. [laughs] Nice cups only.
+
+Customer: And the open shelves in that Sky Blue picture, they were next to the glass one. We don't have them, right?
+
+Designer (L. Kulkarni): No open shelves in your kitchen. Everything is closed except the glass front. The picture had them, but here there's no wall for them, the sink wall is fully used, and on the window wall the beam is there.
+
+Customer: Good. Honestly, with the tadka every day, open shelves would be a disaster. Everything gets a layer of oil.
+
+Designer (L. Kulkarni): That's what most people find after six months. Okay, above the wall units, the lofts. The builder's slab is at two thousand one hundred, fifteen hundred long. We put the frame on the front of the slab and two loft shutters on each, seven-fifty and seven-fifty, going up to the ceiling, scribed. From below, see, it's one continuous line of blue from the wall units to the ceiling.
+
+Customer: No gap at the top.
+
+Designer (L. Kulkarni): No gap. I know.
+
+Customer: You'll put that on my gravestone.
+
+Designer (L. Kulkarni): Okay, the corner. The corner under the counter is closed, no door, dead space. On top, the counter piece is where the microwave goes. See the grey box there. The sixteen-amp point is behind it on the window wall side, and the two points for the mixer and the kettle are on the sink wall, at one thousand fifty.
+
+Customer: And the purifier, above the microwave?
+
+Designer (L. Kulkarni): Not exactly above. Here. On the window wall, between the side of the nine hundred wall unit and the chimney, four hundred and thirty of wall. The purifier hangs there, point at eighteen-fifty. It's above and slightly to the right of the microwave. The water line comes from the sink side, round the corner, short run.
+
+Customer: Okay. So this is where the wall unit was. Under the beam.
+
+Designer (L. Kulkarni): Where it was in the earlier version, yes. We dropped it from under the beam after the measurement, and in v3 both wall units are on the sink wall. That's why this bit of wall is free.
+
+Customer: Okay. Now show me my drawer bank.
+
+Designer (L. Kulkarni): Window wall. From the corner: the corner piece, then the filler, now a hundred, then the eight hundred, two shutters, sky blue. That's the drawer bank. Let me open it. Two inner drawers. The top one is shallower, because the hob body is above it. The second one is deeper, for the spice packets and the boxes. Below, the base, for the pressure cooker and the kadais.
+
+Customer: Open the left shutter fully. I want to see it doesn't hit.
+
+Designer (L. Kulkarni): Fully open. See the shutter edge, and the sink unit's front here. It clears. And with the shutter open, the drawer comes out fully. Like this.
+
+Customer: Okay. That's what I wanted to see. Now on Saturday you said the hundred is normal.
+
+Designer (L. Kulkarni): It's normal, and now it's drawn with the hinge opening on the final drawing. QC looked at exactly this point yesterday. R. Prabhu's comment says corner clearance checked.
+
+Customer: Good. And now the end, near the window.
+
+Designer (L. Kulkarni): The drawer bank ends at fifteen-oh-three from the corner, with the end panel. The window stone starts at fifteen seventy-five. So there's a clear gap, the counter stops before the window, and the window's bottom track is free. You can open and close the window without moving your vessels.
+
+Customer: And the chimney.
+
+Designer (L. Kulkarni): The chimney is centred on the hob, moved one-fifty left with it. It's below the beam. The duct goes out through the wall under the beam. The chimney point is behind the duct cover, so you won't see the plug. In the 3D the chimney is a generic box because it's your appliance, but the position is what matters.
+
+Customer: The chimney I'm buying next month. The shop said they'll come and fix it after your installation.
+
+Designer (L. Kulkarni): That's how it usually goes. Just tell them the duct hole is already planned and where. The drawing has the hole marked, I'll send you a picture of that page for them.
+
+Customer: Please. And the hob also, I'm buying. The cut-out size they'll ask.
+
+Designer (L. Kulkarni): The cut-out is made when the counter is cut, which is after the base units go in. So before that, give us the hob's cut-out size from its box or its manual. Better, buy it before the counter is measured. E. Mehta will tell you when.
+
+Customer: Okay, I'll buy the hob first then. Now the counter. Show me the black.
+
+Designer (L. Kulkarni): Black granite, all along the L. The front edge is rounded slightly, so the little one's head doesn't meet a sharp corner, at least not a very sharp one. And here's the actual piece. Feel it.
+
+Customer: It's shiny. I said no shine anywhere.
+
+Designer (L. Kulkarni): You did. Granite is polished, that's the stone itself. But it's not like a gloss shutter. It doesn't show finger marks, and turmeric just wipes off. The no-shine is on all your shutters.
+
+Customer: Hmm. Okay, it's a counter. It's supposed to be wiped. Fine.
+
+Designer (L. Kulkarni): And between the counter and the wall units, your contractor's white tile. On the sink wall the band goes from the counter to the bottom of the wall units, eight-seventy to fifteen hundred. On the window wall, behind the hob and chimney, up to the beam. In the 3D I've shown it in plain light grey, the actual tile is whatever your contractor brings.
+
+Customer: He's bringing samples this week. Plain white, no shine, I told him.
+
+Designer (L. Kulkarni): Then it'll look like this, a shade lighter. Now let me show you the blue in real life. [brings the sample board] This is the sky blue on the board, the actual shutter finish. Take it to the window.
+
+Customer: Oh. It's lighter here than on the screen.
+
+Designer (L. Kulkarni): Screens push the colour. In daylight it looks like this. In your kitchen, with the window on the side and the white tile, it will look like what's in your hand, maybe a touch darker in the evening with the warm light.
+
+Customer: I like it more in the hand, actually. It's softer. On the screen it looked a bit like a hospital.
+
+Designer (L. Kulkarni): That's why I bring the board. Rub it with your thumb.
+
+Customer: No shine. Nice. It doesn't feel plasticky.
+
+Designer (L. Kulkarni): And the glass shutter sample is this one, the frame in the same blue.
+
+Customer: The frame is very thin.
+
+Designer (L. Kulkarni): Slim profile, yes. That's the look in the picture you chose. Before we leave the kitchen, walk me through one normal day in it. On the 3D. Then we know everything has a place.
+
+Customer: Okay. Morning, seven. Tea. Milk from the fridge, here, near the door. The tea things, I'd keep in the nine hundred, bottom shelf, the right side, near the corner. Kettle is on the corner counter, plug on the sink wall. So fridge to corner, three steps.
+
+Designer (L. Kulkarni): Good. Then?
+
+Customer: Then the little one's breakfast. Usually something on the hob, a small vessel. The small vessels in the drawer bank, the bottom part. Ladles in the top drawer. Then I'm on calls from nine-thirty. At one, lunch. I cook lunch fresh most days, dal, one sabzi, rice. Pressure cooker on the right burner, near the window, which is why I was so worried on Saturday.
+
+Designer (L. Kulkarni): And now the right burner is well away from the glass. The cooker's whistle goes straight up into the chimney.
+
+Customer: Yes. Chopping on the corner side, on the left of the hob. That bit of counter between the corner and the hob, with the filler, it's my chopping place. The masala dabba in the second drawer. The rice and dal containers, where?
+
+Designer (L. Kulkarni): The big containers I'd put in the base of the drawer bank, below the drawers, at the back. Or in the nine hundred wall unit, top shelf, if you don't mind reaching. The heavy ones, low. The light ones, up.
+
+Customer: Low. Atta and rice are heavy. Okay. Then washing, the sink, plates to the right on the drainboard, then into the wall unit. The steel plates for daily, nine hundred, middle shelf. The good cups in the glass one, which nobody will use.
+
+Designer (L. Kulkarni): And the loft?
+
+Customer: The loft, the Diwali kadai, the extra cooker, the big steel plates for when my family comes. And the lunch boxes I never use. Okay. Everything has a place. Actually, more than I have in the rented flat, where half is on the counter.
+
+Designer (L. Kulkarni): That's the test. If everything has a place, the counter stays clear. Anything more in the kitchen? This is the last time you see it before it's made.
+
+Customer: Let me look once more from the door. Fridge, sink with the glass one on top, the lofts, corner, microwave, purifier, drawer bank, hob, chimney, window. No. Kitchen is done. Actually wait, one question. The handles. On the kitchen shutters.
+
+Designer (L. Kulkarni): The slim handles, in the brushed finish, the ones in the 3D. Same on every kitchen shutter, the loft shutters too. Here.
+
+Customer: Okay, those. Yes. Fine.
+
+Designer (L. Kulkarni): Bedroom. This is from the bedroom door. The wardrobe on the left wall, between the corner and the bathroom door.
+
+Customer: Ah, the greige. That looks good.
+
+Designer (L. Kulkarni): One thousand wide, two thousand two hundred and fifty high, six hundred deep, two shutters in the soft greige, no shine. Forty filler on the bathroom side, twenty scribe on the corner side, both greige. Above, the loft, seven-fifty, two shutters, six-sixty high, with the fixed greige panels each side, one twenty-five each. And the strip at the top to the ceiling.
+
+Customer: Floor to ceiling. Looks like one piece.
+
+Designer (L. Kulkarni): That was the idea. Let me open it. Left shutter: the hanging rod near the top, long hanging. Below, the two drawers in the smoked walnut, cut-out grips on the top edge. Under the drawers, a base shelf. Right shutter: five shelves.
+
+Customer: The drawers look darker on screen than I remember.
+
+Designer (L. Kulkarni): Here's the walnut sample. This is the real one.
+
+Customer: Hmm. Yes, it's darker than the grey, but it's warm. It's not black. And it's inside, so.
+
+Designer (L. Kulkarni): Inside, behind the shutters. When the shutters are closed, the whole wall is light. You said on day one, nothing dark that I have to look at all day.
+
+Customer: I did. This is fine. With the grey-beige it actually looks expensive.
+
+Designer (L. Kulkarni): It's the combination. Now, drawer heights. The bottom drawer starts at about three hundred, the second one above it. Soft-close channels, full pull-out. The cut-out grip, feel it on the sample, it's cut into the edge, so nothing sticks out.
+
+Customer: Nice. Nothing for the little one to hang on.
+
+Designer (L. Kulkarni): Exactly. The loft, let me open it. Inside depth about three-fifty, I showed you on Saturday. Suitcases on their side.
+
+Customer: And the wall you said was hollow. My contractor will do it with the kitchen tile, same visit.
+
+Designer (L. Kulkarni): Good. That has to be done and dry before our material comes. E. Mehta will put it on your list, with the tile. Then the wardrobe side is fixed into solid plaster.
+
+Customer: And the bed I've moved in my head already, a hundred towards the window.
+
+Designer (L. Kulkarni): Then you have eight-fifty in front of the wardrobe. I've drawn your bed there in the 3D, see. Both shutters open and you're standing comfortably.
+
+Customer: That's better. One question. No mirror anywhere? In the 3D there's no mirror.
+
+Designer (L. Kulkarni): No mirror in this wardrobe, no. The shutters are plain greige. If you want a full-length mirror, the bathroom side wall next to the door is good, there's six hundred of wall there. You can hang your own.
+
+Customer: Okay, I'll buy one. And the laundry basket, where does that go? Not inside the wardrobe, I don't want the smell in the clothes.
+
+Designer (L. Kulkarni): Not inside. Inside the bathroom, or in the gap between the wardrobe and the window wall. Not in front of the shutters, because you need that eight-fifty clear.
+
+Customer: Bathroom then. Okay. And for the little one, the bottom two shelves on the right. Later, when the little one is bigger, one of the drawers can be for those clothes.
+
+Designer (L. Kulkarni): The shelves are adjustable, the pins go in holes every few centimetres. So as the clothes get bigger, you move the shelf up. No tools.
+
+Customer: Nice. Okay. Bedroom is done.
+
+Designer (L. Kulkarni): Study. The living room, from the main door. The study corner is there, between the balcony door and the bedroom wall.
+
+Customer: My office.
+
+Designer (L. Kulkarni): Your office. The table, twelve hundred wide, seven-fifty high, five eighty deep, seventy-five off the balcony door frame and seventy-five off the bedroom wall. It's in the same greige as the wardrobe, so the two rooms talk to each other, and the pencil drawer front is in the walnut.
+
+Customer: That I like. A little wood on the desk.
+
+Designer (L. Kulkarni): The pencil drawer is in the middle, four-fifty wide, a hundred deep, on soft-close channels. Pulls out like this. Pens, charger, the small notebooks.
+
+Customer: And the sockets above, where are they?
+
+Designer (L. Kulkarni): The board of four and the network point, at nine hundred, on the right side, a hundred and fifty above the top. And this dotted line, which you won't see in real life, is the conduit. From the data point next to the main door, at skirting level, along the wall, behind where the sofa will be, round the corner, up behind the table to the network point. One network cable and a spare pull wire inside. Power for the board from the switchboard beside the balcony door.
+
+Customer: All concealed.
+
+Designer (L. Kulkarni): All concealed. The electrician cuts the chase before our installation, fills it, and the painters finish the walls after installation. The electrical work is booked by our planner after today, once you sign.
+
+Customer: This is the one thing I need to work on day one. When we move, I can't be off the internet for a week. My work doesn't care that I moved.
+
+Designer (L. Kulkarni): The point will be ready long before you move. What you need on your side is the internet company to activate the connection at the data point. That's yours to call them, they won't do it without you.
+
+Customer: I'll call them the week before. Okay. And the light over the desk.
+
+Designer (L. Kulkarni): The fixture from your lighting package on the existing ceiling point, which is roughly above your chair. Plus your table lamp in one of the four sockets.
+
+Customer: Fine. Living room?
+
+Designer (L. Kulkarni): Living room has no units from us. The TV wall we looked at in June, with the fluted walnut panel, we kept out of the order. The walnut you liked from that picture ended up on your wardrobe drawers and the pencil drawer instead.
+
+Customer: Yes, that's true. I wanted that fluted thing and then I saw the price. The TV goes on our old console. Maybe later.
+
+Designer (L. Kulkarni): Later is always possible, the wall will be there. In this order, the living room gets the painting and the light fixtures, like the rest of the flat.
+
+Customer: The painting is the whole flat?
+
+Designer (L. Kulkarni): The whole flat. It happens after our installation, so no paint gets scratched by the units going in. And the light fixtures go up after the painting, so they don't get paint on them.
+
+Customer: The order is installation, painting, lights.
+
+Designer (L. Kulkarni): Electrical points first, then installation, then painting, then lights. I'll show you the dates for each at the end.
+
+Customer: Okay. Sorry, one minute, this is work. [takes the call] Haan. Yes. No, after twelve-thirty. Send me the deck, I'll look. Okay. Bye. Sorry. They can't do one meeting without me.
+
+Designer (L. Kulkarni): No problem. Want more coffee?
+
+Customer: Yes, please. Half cup. You know, when you work from home, people think you're always free. My neighbour in the rented place rings the bell at three in the afternoon to ask if I can receive her parcel.
+
+Designer (L. Kulkarni): And in the new flat?
+
+Customer: In the new flat I have a door between me and the world. The study corner is in the living room, but still, it's my corner. And the little one goes to day care from next year, so the afternoons will be quiet.
+
+Designer (L. Kulkarni): That's a good plan. Okay, that was the whole 3D. Kitchen, bedroom with the wardrobe and loft, the study. Anything you want to see again before we move on?
+
+Customer: The kitchen from the door, once more. Yes. Okay. I'm happy with it. Honestly, it's what I imagined in June, with the window fixed now.
+
+Designer (L. Kulkarni): Good. Then the material and process deck. You've read it, so I'll go quickly and stop at the points that matter. Page one is what each unit is made of. The kitchen base units and the sink unit are in BWP ply, the boiling-water-proof grade. That's the one that takes water. The sink unit gets wet every day, so it has to be that.
+
+Customer: That's the main thing for me. In our rented flat the sink cabinet bottom has swollen like a pappad.
+
+Designer (L. Kulkarni): That's usually a board that isn't meant for water. Here the whole sink unit, including the bottom panel, is the water-proof ply. The wall units, the lofts, the wardrobe and the study table are MR ply, the moisture-resistant grade. They don't sit in water, so that's the right grade for them.
+
+Customer: I don't know these names. What I care about is it doesn't swell and the doors don't sag.
+
+Designer (L. Kulkarni): That's exactly what these are chosen for. Page two, the finishes. Your kitchen shutters are the sky blue matt laminate, the wardrobe and study are the greige matt, the drawer fronts are the smoked walnut, the glass shutter is toughened glass in the slim sky blue frame. All edges are machine-banded at the factory in the same colour, so no dark line at the edges.
+
+Customer: No gloss anywhere.
+
+Designer (L. Kulkarni): No gloss anywhere. That's written on page two, top. The only shine in your house is the granite.
+
+Customer: [laughs] And the glass.
+
+Designer (L. Kulkarni): And the glass. Page three, hardware. Soft-close hinges on every shutter. Soft-close, full-extension channels on all the drawers, the two inner drawers in the drawer bank, the wardrobe drawers, the pencil drawer. The wall units hang on adjustable hangers, so the installer can level them even if the wall isn't perfect.
+
+Customer: The wall is never perfect, I've learned that.
+
+Designer (L. Kulkarni): Never. Page four, the counter. Black granite, polished. It is measured after the base units are fixed, cut with the hob and sink cut-outs, and fixed on site. That's the one thing that is not made in our factory, it's made for your actual walls.
+
+Customer: So the counter comes later than the units.
+
+Designer (L. Kulkarni): A few days after the base units are in. That's normal. Page five is the process. At the factory: the boards are cut by machine to the drawing, edges banded, holes drilled for hinges and channels, each panel checked, labelled with your home's number and the unit, and packed. Then dispatch, which happens only after the balance payment, I'll come to that. Then delivery at your site, and the team sorts the boxes by room before they start. Then the carcasses go up first, the boxes, then the shutters, then the counter, then the fitting of handles and adjustments. Then our installation QC checks it before handover.
+
+Customer: Who checks it?
+
+Designer (L. Kulkarni): R. Prabhu, the same person who checked your drawings. And E. Mehta, your project manager, is with you from the kick-off to the handover.
+
+Customer: Okay. And the site. My building has rules, working hours, the lift.
+
+Designer (L. Kulkarni): Page six, what the site needs. Power, water, the lift for material, working hours agreed with your association, and how the keys work. E. Mehta goes over all of that with you at the kick-off, before the work starts. If your building says no drilling after a certain time, that's where you tell us.
+
+Customer: They will say something, I'm sure. These associations love rules.
+
+Designer (L. Kulkarni): Then we follow their rules. Page seven, care. Wipe the shutters with a damp cloth, no scrubber, no strong cleaner. The glass with a soft cloth. Don't leave water standing on the counter edge near the sink unit joint. And the last page is the warranty, which is also in the contract annexure.
+
+Customer: That I read this morning. Fine. The deck is accepted, I already did it.
+
+Designer (L. Kulkarni): Yes. That's on the record from nine o'clock. Let's take two minutes before the contract. Your coffee is cold.
+
+Customer: It's fine, I drink it cold anyway. Habit from calls. You know what I keep thinking about? The view from that kitchen window. Forty-ninth floor. On Saturday when the clouds came, you couldn't see the road at all.
+
+Designer (L. Kulkarni): It's a different city from up there. I did one other flat in that tower, lower down, around the twentieth floor. Even there, in the monsoon, you're inside the clouds some mornings.
+
+Customer: My mother is scared of the height. She says, what if the lift stops. I told her there are two lifts and a generator. She still says, take the stairs once to see. Forty-nine floors. I said no.
+
+Designer (L. Kulkarni): For our team, the lift matters a lot. The wardrobe side panels are more than seven feet long, they don't go up forty-nine floors of stairs. That's why it's in the deck, lift access for material. E. Mehta will check the lift size and the booking rules with your association before the delivery.
+
+Customer: They have a goods lift, I think. I'll ask the security. And the rented flat, our lease is month to month, so we can leave the moment this is ready. That's the one good thing about it.
+
+Designer (L. Kulkarni): That makes the twentieth easier for you.
+
+Customer: Easier, yes. But I want to stop paying two things. Okay. The contract.
+
+Designer (L. Kulkarni): [opens the contract on the tablet] The works contract. I'll go page by page, you stop me anywhere. Page one is the home: Ben-T-3020000004, the Test site, Bengaluru, one BHK, six hundred and forty square feet. You as the owner, HomeLane as the contractor. And the design it refers to is v3, the one we just walked through, with the final drawing set approved yesterday.
+
+Customer: V3 with the hob moved.
+
+Designer (L. Kulkarni): V3 with the masking changes, yes. The drawing set number is written here. Page two is the scope, line by line, with the value of each. Let me read it out. Modular kitchen, [amount]. Wardrobe in the bedroom, with the loft, fifty-three thousand nine hundred and eighty-seven. Study table, twenty-nine thousand four hundred and forty-seven. Lighting fixtures, fourteen thousand seven hundred and twenty-four. Painting, twenty-nine thousand four hundred and forty-seven.
+
+Customer: Wait. The study table and the painting are the same? Twenty-nine four four seven, both?
+
+Designer (L. Kulkarni): Both twenty-nine thousand four hundred and forty-seven, yes. Pure coincidence. I noticed it in June also.
+
+Customer: I thought you copy-pasted. Okay, go on.
+
+Designer (L. Kulkarni): Total, [amount], before GST. With GST, the quote shows [amount].
+
+Customer: Same as the June number. The second quote.
+
+Designer (L. Kulkarni): Same as the second quote, which is what you booked on. The first quote in June was [amount]. The second one added the loft in the bedroom, and that's when it became two forty-five three ninety-four. And v3, after the measurement, came out at the same value. The masking changes on Saturday didn't change it either.
+
+Customer: And the discount we talked about in June, it's inside these numbers?
+
+Designer (L. Kulkarni): It's inside. These are the numbers after the discount. There's nothing more to add or take away.
+
+Customer: Okay. Good. What's not included? That's what I want to know, because that's where people get surprised.
+
+Designer (L. Kulkarni): Correct question. Page three, exclusions. Your appliances: the hob, the chimney, the microwave, the purifier, the fridge. You buy them, their people install them, we leave the cut-outs and points ready. The white tile and any civil work, that's your contractor. The internet connection, that's your internet company. And the plumbing inside the walls is the building's. We connect the sink to your existing drain and tap points, nothing inside the wall.
+
+Customer: The electrical for the new sockets is yours.
+
+Designer (L. Kulkarni): Ours. That's on page three also, under services: the electrical points and the conduit before installation, the painting after installation, the light fixtures after painting. All three are in this order.
+
+Customer: Okay. And my side?
+
+Designer (L. Kulkarni): Page four. What you have to do. The civil and plaster work by your contractor, the kitchen tile and the wardrobe wall patch, finished before dispatch. Power and water at site. Lift access for material. And keys or access for the team on working days. E. Mehta will put the civil work on your list with a date, and agree the working hours and keys with you at the kick-off.
+
+Customer: If my contractor is late, what happens?
+
+Designer (L. Kulkarni): Dispatch waits. We can't bring the material into a flat where the tiling is still going on, the boxes get damaged and the tiler can't work. So it's in your interest to push him. That's why I'm saying it so clearly.
+
+Customer: He'll finish. I'll stand on his head. What else?
+
+Designer (L. Kulkarni): Page five, changes. After today, any change to the design is a change request. It means a new drawing, QC again, and it can change the amount and the date. Small site things, like a filler being cut to the wall, the installation team handles without any of that. But if you say, now I want the glass unit on the other side, that's a change request.
+
+Customer: No more changes. I'm done. I've already changed my mind enough times.
+
+Designer (L. Kulkarni): You were actually one of the easier ones. Page six, delays. If something on our side is late, the project manager tells you, with the reason and the new date. If something on your side holds things up, the dates move with it. Page seven, the warranty, which is the annexure you read.
+
+Customer: If something goes wrong after handover, a hinge, a channel, who do I call? Not you, I'm guessing.
+
+Designer (L. Kulkarni): Not me, though you can always message me. You raise it in the Space or the app, with a photo. A service visit gets booked, a technician comes, adjusts or replaces it. Hinges and channels usually just need an adjustment in the first few months, as the units settle. It's in the annexure, what's covered and for how long.
+
+Customer: Adjustment, okay. My rented flat's kitchen doors are hanging at an angle for two years, nobody has ever come.
+
+Designer (L. Kulkarni): That won't happen here. Soft-close hinges have a screw for exactly that, two minutes' work. Page eight, the handover date.
+
+Customer: Read that one slowly.
+
+Designer (L. Kulkarni): Handover: twentieth of October, twenty twenty-six.
+
+Customer: Okay. Hold that. I'll come back to it. Payments now.
+
+Designer (L. Kulkarni): Payments. The schedule has five steps, on the order value. Five percent at booking, five at measurement, which takes you to ten. Ten at design finalisation, which takes you to twenty. Forty before production starts, which takes you to sixty. And the last forty before dispatch, to a hundred.
+
+Customer: Tell me what I've paid. I want to match it with my bank statement.
+
+Designer (L. Kulkarni): Twelve thousand two hundred and seventy on the fourteenth of July, at booking, by UPI. Twelve thousand two hundred and seventy on the twenty-first of July, after the measurement, by bank transfer. Twenty-four thousand five hundred and thirty-nine on the fifth of August, the design finalisation, also bank transfer. Total forty-nine thousand and seventy-nine. That's your twenty percent.
+
+Customer: Fourteenth, twenty-first, fifth. Yes. All three are there. Forty-nine thousand and seventy-nine. And I have a receipt for each? I want them for the loan people.
+
+Designer (L. Kulkarni): A receipt comes in the Space after each payment. If any one is missing, tell P. Naidu, it gets resent. For the bank, P. Naidu can also give you one statement with all the payments together.
+
+Customer: One statement, yes, that's better. The bank people love one document. And just so I understand, what did the ones I've paid actually do? Each one released something, na?
+
+Designer (L. Kulkarni): Not each one, actually. The booking amount and the measurement one are just milestones, they come due when the booking and the measurement happen, they don't hold anything back. The design payment, on the fifth, is the first one that releases something: it closed the design finalisation, so the final drawings could go ahead to QC. That's how we could do the masking on Saturday and the final set on Monday. From here, both remaining payments release something.
+
+Customer: So from now on every payment opens the next door.
+
+Designer (L. Kulkarni): That's the simplest way to say it. And the next two doors are the factory and the truck.
+
+Customer: Okay. That I can explain at home. Because the first question at home will be, why are we paying so much before anything is fitted.
+
+Designer (L. Kulkarni): Good. Now what's still due, and what each one releases. The next one is the pre-production payment, forty percent, ninety-eight thousand one hundred and fifty-eight. The link comes once your file is marked ready to produce, which happens after today's sign-off, so it should be tomorrow. That payment releases production. The factory doesn't start cutting your boards until it has landed.
+
+Customer: So if I pay late, production starts late.
+
+Designer (L. Kulkarni): Exactly. Day for day. And then the last one, the balance before dispatch, also forty percent, ninety-eight thousand one hundred and fifty-eight. That link comes when the factory marks your units as produced. That payment releases dispatch. The truck isn't loaded until it lands.
+
+Customer: Hmm. So I pay everything before anything is installed.
+
+Designer (L. Kulkarni): Before dispatch, yes, that's the schedule. I know it feels like a lot to pay before you see a single unit on the wall. But by then everything is made, with your home's number on every panel, it can't go to anyone else. And the handover only happens after the installation QC. If anything is wrong at installation, it gets fixed or replaced before handover.
+
+Customer: It's in the contract, at least. That's the only reason I'm comfortable. Okay. The pre-production link. Please make sure it comes before the weekend. I want to pay it on Friday. Saturday is the fifteenth, a holiday, I don't like sending money on holidays. And next week is a heavy week at work.
+
+Designer (L. Kulkarni): I'll tell P. Naidu today itself. The link comes in the Space, same as the last ones. If you don't see it by tomorrow evening, message P. Naidu in the Space.
+
+Customer: I will. And after the balance, nothing? No surprise at the end?
+
+Designer (L. Kulkarni): After the balance, nothing from this order. The painting and the fixtures are inside the same total. The only extra would be a change request, which you've just told me you won't do.
+
+Customer: Never. Okay.
+
+Designer (L. Kulkarni): Now the dates. You said you'd come back to it.
+
+Customer: Yes. Let me say what's in my head, and you tell me where I'm wrong. In June, when we sat with the second quote, I said the discount is fine, the date is what we want in writing. And you wrote fifty-five days from booking, in the Space. Then on booking day, P. Naidu called me and said handover on the twentieth of October. Now fifty-five days from the fourteenth of July is not the twentieth of October. I counted on the calendar. It's somewhere in September.
+
+Designer (L. Kulkarni): The seventh of September. You're right. Both are correct, they're two different things, and I should have explained it better in June. Fifty-five days from booking is the material reaching your home. Everything made in the factory, delivered at your door. Booking was the fourteenth of July, so that's Monday, the seventh of September. The twentieth of October is handover. That's the flat finished: units installed, counter fixed, painting done, lights up, checked, cleaned, and the keys back to you.
+
+Customer: So fifty-five days is not the end. It's the delivery.
+
+Designer (L. Kulkarni): It's the delivery. The end is the twentieth of October.
+
+Customer: Okay. That's what I suspected. Then why six weeks between delivery and handover? It's a one BHK. Three units and some paint.
+
+Designer (L. Kulkarni): Fair question. Let me break it down. When the boxes arrive, the team sorts them by room first, then the carcasses go up, the boxes, then the shutters. Then the counter is measured on the real base units, cut, and fixed, and that takes a few days by itself. Then your hob and chimney people come and fit their things into the cut-outs. Then the painting of the whole flat, which needs the walls to dry between coats. Then the light fixtures, after the paint. Then our QC walks the whole flat, anything that needs adjusting gets fixed. Then the cleaning.
+
+Customer: And your team doesn't work Sundays, I'm guessing.
+
+Designer (L. Kulkarni): That's agreed at the kick-off with E. Mehta, with your association's rules. So yes, six weeks has some breathing room in it. I'd rather give you a date we can keep than a date that looks nice today.
+
+Customer: Okay. Now listen, why this matters. I work from home. Right now we're paying rent and the EMI both. The day this flat is ready, we move. And we want to do the Diwali puja in the new kitchen. The twentieth of October is fine, that's before Diwali. But it's the latest. Not one day after.
+
+Designer (L. Kulkarni): Understood. The twentieth of October is the commitment, and that's what's in the contract.
+
+Customer: And if you finish earlier?
+
+Designer (L. Kulkarni): If everything runs without a hold-up, E. Mehta will tell you if it can come earlier. But I won't promise you earlier today. Plan your move for the twentieth.
+
+Customer: Plan for the twentieth. Okay. Now give me the steps in between, so I know what to watch.
+
+Designer (L. Kulkarni): From today. Once you sign, the file is marked ready to produce, tomorrow, Thursday the thirteenth. The pre-production link comes to you in the Space. Once that payment lands, production starts, that should be early next week if you pay on Friday. The factory takes about two to three weeks for your units.
+
+Customer: Okay.
+
+Designer (L. Kulkarni): In parallel, three things happen on site. One, our planner books the electrical work, the new points and the conduit. That's done and checked before the material comes. Two, your contractor does the tile and the plaster patch, before dispatch. E. Mehta will put the date on your list. Three, E. Mehta does the kick-off with you at the site before the work starts, the working hours, the keys, who comes when.
+
+Customer: And I'll get the date for the kick-off from E. Mehta.
+
+Designer (L. Kulkarni): From E. Mehta, a call. Then when the factory marks your units as produced, the balance link comes. Once it lands, dispatch. Material at your home by the seventh of September, the fifty-five days. Installation from the second week of September. Then the counter, then your appliances, then painting, then lights, then QC, then cleaning. And handover on Tuesday, the twentieth of October.
+
+Customer: Tuesday. Okay. And what can move it? Tell me honestly.
+
+Designer (L. Kulkarni): Honestly, on your side: the civil work being late, because dispatch waits for it. A payment being late, because production and dispatch wait for those. A change request, because that's a new drawing. On our side: if anything goes wrong in the factory or in the delivery, E. Mehta tells you as soon as we know, with what we're doing about it. You won't hear it from me on the day.
+
+Customer: Good. That's all I want. Tell me early.
+
+Designer (L. Kulkarni): And for the work-from-home part, the study point and the conduit are in the electrical work, which is the first thing on site. So on the day you move, the network point is ready. You just need your internet company to activate it.
+
+Customer: I'll book them for the week before. One more thing on the dates. Do I need to be at the site? Because I can't take a day off every week. I can come in the evening, or on a Saturday, but on weekdays I'm on calls.
+
+Designer (L. Kulkarni): You don't need to be there every day. The days that matter: the kick-off with E. Mehta, at the site. The day the material is delivered, someone should see the boxes come in, or E. Mehta's team receives them and sends you photos. When the counter is measured, if you want to see the stone before it's cut, that's optional. And the handover walk, that one you must be there for, because you check everything and sign it off.
+
+Customer: So kick-off, handover, and the rest is optional.
+
+Designer (L. Kulkarni): Mostly. And E. Mehta will call you with progress. If you want a fixed day for the call, tell E. Mehta at the kick-off, every week the same day, so you can plan it around your calls.
+
+Customer: Yes, I'll ask for that. A fixed day. Otherwise I'll be checking my phone every hour. And the keys, I don't want to go there every morning to open the door.
+
+Designer (L. Kulkarni): That's also a kick-off question. Many customers leave a set with the building security for our team, signed in and out. E. Mehta will set it up the way your building allows.
+
+Customer: Security is fine, they're very strict there, they make me sign even when I go. Okay. I'm ready. Where do I sign?
+
+Designer (L. Kulkarni): Before that, let me check we did everything. The final 3D, unit by unit, kitchen, bedroom, study, done. The material and process deck, you accepted it this morning and we went over it. The works contract, done. Payments still due and what they release, done. Dates, done. Anything you want to see again?
+
+Customer: No. Show me the kitchen from the door one last time. Just for me.
+
+Designer (L. Kulkarni): There.
+
+Customer: Okay. That's my kitchen. Go.
+
+Designer (L. Kulkarni): [hands over the tablet] So on the tablet there are three things to approve. The scope of work, which is the list of what we do and what you do. The design sign-off, which is the v3 drawings and the 3D. And the works contract. Read the summary on each, tick, and at the end it sends a one-time password to your registered phone.
+
+Customer: Scope of work. Kitchen, wardrobe with loft, study table, lights, painting. Electrical points. My side, civil and plaster. Yes. Design sign-off, v3, drawing set, approved by design QC. Works contract, [amount]. Handover the twentieth of October. Okay. Send.
+
+Designer (L. Kulkarni): Tap confirm.
+
+Customer: The message came. Six digits. Don't look. [types] Done. It says signed.
+
+Designer (L. Kulkarni): Signed. All three, the scope of work, the design and the works contract. Congratulations. That's your home going to the factory.
+
+Customer: Finally. I feel like I've been designing this flat for two months.
+
+Designer (L. Kulkarni): You have. Since the twenty-third of June.
+
+Customer: Now one request, and I'm serious about this one. Please repeat the handover date in writing. In the Space. In one line. Not fifty-five days, not from booking, not from sign-off. The date.
+
+Designer (L. Kulkarni): It's on page eight of what you just signed, and a copy of the signed contract comes to you in the Space. But I'll also write it as one line, separately, today, so it's in front of you and not inside a document.
+
+Customer: Write it with the day also. Tuesday, the twentieth of October. So nobody later says the twentieth was a typo.
+
+Designer (L. Kulkarni): "Handover: Tuesday, 20 October 2026." That's what I'll write. And I'll ask P. Naidu to pin it.
+
+Customer: Perfect. That's all I wanted from today.
+
+Designer (L. Kulkarni): Let me just note it for the record, the same way I did on Saturday. Customer signed after the final walkthrough of the 3D; asked for the handover date to be repeated in writing.
+
+Customer: Police report again.
+
+Designer (L. Kulkarni): It's on your home's record, so the project manager sees it the moment the file goes over. Nobody can say they didn't know you asked.
+
+Customer: Good. Okay, now tell me who I talk to from tomorrow. Because till now it's been you for everything.
+
+Designer (L. Kulkarni): From tomorrow, E. Mehta, your project manager, is your main person for the work. Site, dates, the team, the kick-off. P. Naidu, the community manager, is in the Space for messages, the payment links, any updates. And I'm still there for anything about the design. If on site somebody says, the drawing says this but it looks different, they call me.
+
+Customer: You're not disappearing.
+
+Designer (L. Kulkarni): I'm not disappearing. I'll come for the handover also, I like seeing the finished thing.
+
+Customer: Okay. The hob. Remind me what I have to do with the hob.
+
+Designer (L. Kulkarni): Buy the hob before the counter is measured. Keep the box or the manual, it has the cut-out size. Give that to E. Mehta's team. And the chimney people, tell them the duct hole is already planned. I'll send you the page of the drawing with the hole marked, today, in the Space.
+
+Customer: The microwave and the purifier, nothing?
+
+Designer (L. Kulkarni): Nothing for us. The microwave sits on the counter in the corner with its sixteen-amp point. The purifier people fix it on the wall where the point is, after the tile is done. Tell them to drill only in the space between the wall unit and the chimney. It's marked.
+
+Customer: Okay. The tape at the site, can my contractor remove it once he's tiled?
+
+Designer (L. Kulkarni): The kitchen tile line, he can remove after tiling. The rest, leave it till E. Mehta's team says. They'll want to check the units against it before installation.
+
+Customer: Fine. I'll tell him only the tile tape. And my own mark for the bed in the bedroom, that I'm keeping.
+
+Designer (L. Kulkarni): That's yours.
+
+Customer: Okay. One last thing. The pre-production link tomorrow. If it comes, I pay Friday.
+
+Designer (L. Kulkarni): I'll tell P. Naidu before you reach your car.
+
+Customer: Thank you. Really. You were patient with me. Especially the window thing on Saturday. If we'd found that after the counter was cut, I would have cried.
+
+Designer (L. Kulkarni): You found it. That's why you walk the masking. Go, your call is at twelve-thirty.
+
+Customer: Twelve-thirty. I'll make it if the basement guard lets me out. Bye. See you at the handover.
+
+Designer (L. Kulkarni): See you at the handover. The twentieth.
+
+Customer: Tuesday, the twentieth. In writing.
+
+Designer (L. Kulkarni): In writing. Today.

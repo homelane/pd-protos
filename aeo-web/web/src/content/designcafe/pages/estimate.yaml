@@ -1,0 +1,25 @@
+path: /estimate
+title: Begin a brief | DesignCafe
+description: "Tell us about your home and see what homes like it cost with DesignCafe. Your designer turns the brief into a proposal that is {fact:itemised_quote}."
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Begin a brief, href: /estimate }
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: estimator
+    heading: Begin a brief
+    sub: Tell us the size of your home and how you will use it. You see what homes like yours cost with us, and your designer turns the brief into an itemised proposal.
+    scope: home
+  - type: answer
+    question: What happens after I begin a brief?
+    answer: "You see DesignCafe's published range for a home of your size, then choose how to carry on: visit a studio, or meet a designer online. Your designer prepares a personalised proposal from your floor plan that is {fact:itemised_quote}."
+    points:
+      - Bring your floor plan or measurements, and your possession or move-in date if you have one.
+      - Your answers stay on this device until you choose to share them.
+  - type: notIncluded
+    heading: What is not included
+  - type: answer
+    question: Can I spread the payments?
+    answer: "Yes. DesignCafe offers {fact:emi}. Payments fall in four parts: {fact:pay_book} when you book, {fact:pay_design} during design, {fact:pay_factory} when you sign off the 3D design, and {fact:pay_dispatch} before your interiors are shipped."

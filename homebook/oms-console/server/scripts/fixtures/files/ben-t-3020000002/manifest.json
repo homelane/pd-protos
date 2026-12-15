@@ -1,0 +1,58 @@
+{
+ "orderId": "Ben-T-3020000002",
+ "about": "Ben-T-3020000002's files, made by the apps that own them: SpaceCraft's presentations, plans and quotations for Options A and B (B as locked in v3), its BOM and cut list, and Timeline's customer timeline. Its conversations are whole transcripts in transcripts/, filed with the ledger's meetings. scripts/attach-files.js puts them all on the ledger. Public copy: the quotation, presentation and timeline PDFs are left out.",
+ "files": [
+  {
+   "file": "02-v1-plan.png",
+   "name": "Ben-T-3020000002 · Design v1, Option A (plan).png",
+   "kind": "drawing",
+   "mime": "image/png",
+   "source": "spacecraft",
+   "at": "2026-08-28T10:31:00Z",
+   "about": {
+    "type": "design",
+    "version": 1
+   },
+   "note": "The plan with Option A’s units and furniture"
+  },
+  {
+   "file": "02-v2-plan.png",
+   "name": "Ben-T-3020000002 · Design v2, Option B (plan).png",
+   "kind": "drawing",
+   "mime": "image/png",
+   "source": "spacecraft",
+   "at": "2026-08-31T02:31:00Z",
+   "about": {
+    "type": "design",
+    "version": 2
+   },
+   "note": "The plan with Option B’s units and furniture"
+  },
+  {
+   "file": "02-v2-bom.csv",
+   "name": "Ben-T-3020000002 · BOM, Option B.csv",
+   "kind": "bom",
+   "mime": "text/csv",
+   "source": "spacecraft",
+   "at": "2026-09-11T12:30:00Z",
+   "about": {
+    "type": "design",
+    "version": 2
+   },
+   "note": "From Option B as locked in SpaceCraft: 57 units"
+  },
+  {
+   "file": "02-v2-cut-list.csv",
+   "name": "Ben-T-3020000002 · Cut list, Option B.csv",
+   "kind": "cut_list",
+   "mime": "text/csv",
+   "source": "spacecraft",
+   "at": "2026-09-11T12:30:00Z",
+   "about": {
+    "type": "design",
+    "version": 2
+   },
+   "note": "From Option B as locked in SpaceCraft: 482 panels, 60 sheets"
+  }
+ ]
+}

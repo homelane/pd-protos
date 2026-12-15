@@ -1,0 +1,24 @@
+---
+// Move-in planner: when to visit a studio, when to book, when the keys are needed.
+import Rich from '../Rich.astro';
+import MoveInPlanner from '../islands/MoveInPlanner';
+import { getEntry } from 'astro:content';
+import { fact, plannerDurations } from '../../lib/facts';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const d = await plannerDurations();
+const phone = await fact('phone');
+const studio = (await getEntry('studios', 'bengaluru-hsr-layout'))!.data;
+const t12 = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; const hh = h % 12 || 12; return m ? `${hh}:${String(m).padStart(2, '0')}${ap}` : `${hh}${ap}`; };
+const hours = `${studio.hours.days.toLowerCase()}, ${t12(studio.hours.opens)} to ${t12(studio.hours.closes)}`;
+---
+<section class="section" id="plan">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Plan your move-in</p>
+    <Heading><Rich text={b.heading} /></Heading>
+    <p class="lede"><Rich text={b.sub} /></p>
+    {first
+      ? <MoveInPlanner client:load d={d} studio={{ name: `${studio.name}, ${studio.city}`, href: '/studios/bengaluru-hsr-layout', hours }} phone={phone.display} />
+      : <MoveInPlanner client:visible d={d} studio={{ name: `${studio.name}, ${studio.city}`, href: '/studios/bengaluru-hsr-layout', hours }} phone={phone.display} />}
+  </div>
+</section>

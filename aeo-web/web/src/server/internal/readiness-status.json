@@ -1,0 +1,18 @@
+{
+  "_about": "Approval status and sources for src/lib/rules/readiness.json (the home readiness check).",
+  "status": "awaiting",
+  "checked": "2026-10-09",
+  "source": "OMS console: READINESS_FIELDS (key handover, lift, lift dimensions, staircase, access road, vehicle size, working hours, worker access, passes, water, power), site constraints (society permission, work hours, materials storage, occupied) and SITE_RULES (electrical before ceiling, ceiling before delivery, civil before painting, painting after installation, fixtures after painting)",
+  "sources": {
+    "keys": "READINESS_FIELDS.keyHandover",
+    "walls": "SITE_RULES.civil_before_painting; quote T&Cs Type C (civil)",
+    "points": "SITE_RULES.electrical_before_ceiling",
+    "society": "site constraints: societyPermission, workDays, workHours; READINESS_FIELDS.passes, workerAccess",
+    "lift": "READINESS_FIELDS.lift, liftDims, staircase",
+    "truck": "READINESS_FIELDS.roadFt, vehicleSize, distanceFt; site constraints: parking",
+    "utilities": "READINESS_FIELDS.water, power",
+    "ceiling": "SITE_RULES.ceiling_before_delivery",
+    "storage": "site constraints: materialsStorage",
+    "after": "SITE_RULES.painting_after_installation, fixtures_after_painting"
+  }
+}

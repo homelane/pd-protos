@@ -1,0 +1,14 @@
+{
+  "name": "atom-simple-alterego",
+  "private": true,
+  "type": "module",
+  "description": "Atom v1.1 (Atom Simple): Project Atom's utilisation, its catalogue and its modules in 3D (structure with facade, internals apart) with each module's list price and material cost by size, HomeLane and DesignCafe apart. Reads Catalogue Consolidation's data read-only. 127.0.0.1, and a view-only copy on Vercel.",
+  "scripts": {
+    "build": "node --no-warnings src/build.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "vercel:build": "node scripts/vercel-build.mjs",
+    "vercel:deploy": "npx vercel@65 deploy --prebuilt --prod --cwd .vercel-deploy",
+    "prices": "node --no-warnings src/prices.mjs"
+  }
+}

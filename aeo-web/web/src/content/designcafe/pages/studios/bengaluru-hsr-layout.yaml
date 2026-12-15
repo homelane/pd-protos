@@ -1,0 +1,27 @@
+path: /studios/bengaluru-hsr-layout
+title: DesignCafe HSR Layout, Bengaluru | Studio
+description: "Visit DesignCafe in HSR Layout, Bengaluru: seven kitchen concepts, twelve wardrobe styles and a one-bedroom show flat. Call {fact:phone}."
+kind: studio
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Studios, href: /studio-visit }
+  - { label: HSR Layout, href: /studios/bengaluru-hsr-layout }
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: pageHead
+    eyebrow: Studio · Bengaluru
+    heading: DesignCafe HSR Layout
+    lede: Seven kitchen concepts, twelve wardrobe styles, four TV units and a one-bedroom show flat. Bring your floor plan, and whoever else is deciding.
+    image: experience-centre-hsr-layout
+    imageAlt: "Inside the DesignCafe Experience Centre in HSR Layout, Bengaluru"
+  - type: studio
+    studio: bengaluru-hsr-layout
+    heading: Find us
+  - type: studioVisit
+    studio: bengaluru-hsr-layout
+    heading: Visit HSR Layout
+    sub: Pick a day and a time. Here is what to bring, so the visit counts.
+  - type: answer
+    question: What can I see at HSR Layout?
+    answer: Seven kitchen concepts and twelve wardrobe styles set up at full scale, four TV units and a one-bedroom show flat. Our designers create a personalised 3D design for your home with an instant cost estimate.

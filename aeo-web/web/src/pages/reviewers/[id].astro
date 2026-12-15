@@ -1,0 +1,54 @@
+---
+import { BRAND } from '../../brand';
+// Who reviews our answers: one page per reviewer, with the pages they keep current.
+// Answer engines weigh who stands behind an answer; this is where that is written down.
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { plain } from '../../lib/facts';
+import { checkedOn, reviewerShown, reviewerReal } from '../../lib/shared';
+import * as ld from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const people = await getCollection('people');
+  return people.filter((p) => reviewerShown(p.data)).map((p) => ({ params: { id: p.id }, props: { person: p } }));
+}
+
+const { person } = Astro.props;
+const p = person.data;
+// A placeholder's page stays for the pages that link to it, but answer engines are never told it is a real person:
+// not indexed, and no Person or ProfilePage in its structured data (lib/shared.ts)
+const real = reviewerReal(p);
+const pages = (await getCollection('pages'))
+  .filter((x) => x.data.indexable && x.data.reviewedBy.id === person.id)
+  .sort((a, b) => a.data.path.localeCompare(b.data.path));
+const reviewed = await Promise.all(pages.map(async (x) => ({ path: x.data.path, title: (await plain(x.data.title)).split(' | ')[0], on: x.data.reviewedOn })));
+const path = `/reviewers/${person.id}`;
+const url = ld.abs(path);
+const title = `${p.name}, ${p.role} | ${BRAND.name}`;
+const description = `${p.bio} ${p.years ? `${p.years} years in home interiors.` : ''}`.trim();
+const jsonld = real
+  ? ld.graph([
+      { '@type': 'ProfilePage', '@id': `${url}#page`, url, name: title, inLanguage: 'en-IN', dateModified: reviewed.map((r) => r.on).sort().pop(), mainEntity: { '@id': `${url}#person` } },
+      { '@type': 'Person', '@id': `${url}#person`, url, name: p.name, jobTitle: p.role, description: p.bio, knowsAbout: p.focus, worksFor: { '@type': 'Organization', '@id': `${ld.SITE}/#organization`, name: BRAND.name } },
+      ld.breadcrumb([{ label: 'Home', href: '/' }, { label: p.name, href: path }]),
+    ])
+  : undefined;
+---
+<Layout title={title} description={description} path={path} indexable={real} jsonld={jsonld} page={{ path, kind: 'reviewer', widgets: [], flow: null }}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{p.name}</span></nav>
+      <p class="eyebrow">Reviewer</p>
+      <h1>{p.name}</h1>
+      <p class="lede measure">{p.role}{p.years ? ` · ${p.years} years in home interiors` : ''}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap answer">
+      <p class="short">{p.bio}</p>
+      {p.focus.length > 0 && <><h2>Reviews answers on</h2><ul>{p.focus.map((f) => <li>{f}</li>)}</ul></>}
+      <h2>Pages {p.name.split(' ')[0]} keeps current</h2>
+      <ul>{reviewed.map((r) => <li><a href={r.path}>{r.title}</a> <span class="meta">· reviewed {checkedOn(r.on)}</span></li>)}</ul>
+    </div>
+  </section>
+</Layout>

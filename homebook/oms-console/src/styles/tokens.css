@@ -1,0 +1,76 @@
+/* Design tokens. Brand is applied by data-brand on <html>. Components consume
+   functional aliases only, never raw brand hexes. Light mode only, per brand. */
+
+:root {
+  /* HomeLane: Lato. Royal Blue leads in ops tooling, Crimson is for breach only. */
+  --font-ui: 'Lato', Arial, Helvetica, sans-serif;
+  --font-display: 'Lato', Arial, Helvetica, sans-serif;
+
+  --bg: #ffffff;
+  --bg-subtle: #faf9f5;
+  --bg-tint: #eaf4fb;
+  --border: #e5e5e5;
+  --border-strong: #8cc0e5;
+
+  --text: #000000;
+  --text-2: #646363;
+  --text-brand: #284180;
+
+  --primary: #284180;
+  --primary-hover: #1f3466;
+  --primary-soft: #8cc0e5;
+
+  --ok: #284180;
+  --ok-soft: #eaf4fb;
+  --risk: #f18e48;
+  --risk-soft: #fdebdd;
+  --breach: #e71c24;
+  --breach-soft: #fce4e5;
+  --done: #3777b6;
+  --done-soft: #d6e5f4;
+  --factory: #8cc0e5;
+  --track: #e3edf7;
+  --risk-text: #b8601a;
+
+  --today: #e71c24;
+  --marker: #284180;
+
+  --radius: 6px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-brand='designcafe'] {
+  /* DesignCafe: Open Sans as the data face. Teal leads, Warm Gold marks risk.
+     The DC palette has no red; Earthy Brown carries breach. See README. */
+  --font-ui: 'Open Sans', Helvetica, Arial, sans-serif;
+  --font-display: 'Cormorant Garamond', Garamond, Georgia, serif;
+
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f7;
+  --bg-tint: #edeae8;
+  --border: #e8e3df;
+  --border-strong: #ceb9ab;
+
+  --text: #000000;
+  --text-2: #84674d;
+  --text-brand: #159ea7;
+
+  --primary: #159ea7;
+  --primary-hover: #23b5b5;
+  --primary-soft: #78efe7;
+
+  --ok: #159ea7;
+  --ok-soft: #ddf6f5;
+  --risk: #c5975c;
+  --risk-soft: #f3e9da;
+  --breach: #72593f;
+  --breach-soft: #e8ded5;
+  --done: #23b5b5;
+  --done-soft: #d2f1f0;
+  --factory: #ceb9ab;
+  --track: #edeae8;
+  --risk-text: #8a6530;
+
+  --today: #c5975c;
+  --marker: #159ea7;
+}

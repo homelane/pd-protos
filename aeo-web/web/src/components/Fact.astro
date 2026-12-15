@@ -1,0 +1,8 @@
+---
+// A fact inside customer copy renders as plain text. Its source, status and
+// approval live on the internal page (/internal), never on customer pages.
+import type { Fact } from '../lib/facts';
+interface Props { f: Fact }
+const { f } = Astro.props;
+---
+{f.display}

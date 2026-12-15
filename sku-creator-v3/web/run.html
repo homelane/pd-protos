@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKU Creator V3 · the kitchen run</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .runpage { padding: 14px 16px; display: grid; gap: 14px; grid-template-columns: minmax(240px, 300px) 1fr; }
+  @media (max-width: 760px) { .runpage { grid-template-columns: 1fr; } }
+  .runpage aside, .runpage section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .runpage svg { width: 100%; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; } .row button { padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+  .row button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  .ok { color: var(--ok); } .bad { color: var(--accent); font-weight: 600; } .warn { color: var(--warn); }
+  input[type=range] { width: 100%; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>SKU Creator V3</b><span>Loop K13: the kitchen run's parts · not live yet · <a href="/#K12">back to the units</a></span></div>
+</header>
+<div class="runpage">
+  <aside id="ctl" aria-label="The run"></aside>
+  <section><div id="draw"></div><div id="checks"></div></section>
+</div>
+<script type="module" src="/runview.js"></script>
+</body>
+</html>

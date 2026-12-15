@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer 360 Alterego · Product spec</title>
+<meta name="description" content="A customer 360 platform: every conversation logged, remembered as episodes and built into a persona, seen by the people who manage the customer, asked by leaders.">
+<meta name="spec-project" content="Customer 360 Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-11-17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Customer 360 Alterego</h1>
+  <p class="lede">A few thousand customer profiles arrive each month and the people who talk to them keep re-learning the same things. This logs every conversation for every customer, remembers each as an episode, builds a persona for the customers who show intent, and shows each person only the customers they manage.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>17 Nov 2026</b></span>
+    <span class="chip">Run <code>npm start</code></span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5230</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">2,461</div><div class="l">synthetic customers in the book</div></div>
+    <div class="card"><div class="n">1,064</div><div class="l">with a persona (about 1,000 a month in the plan)</div></div>
+    <div class="card"><div class="n">8,875</div><div class="l">conversations logged, each remembered as an episode</div></div>
+    <div class="card"><div class="n">3</div><div class="l">views: frontline own customers, central insight, admin everything</div></div>
+    <div class="card"><div class="n">22</div><div class="l">tests: who can see what, the persona rule, the HomeLane design</div></div>
+  </div>
+  <ul>
+    <li>A sales champ, designer or project manager sees only the customers assigned to them: persona card, episodic memory, every conversation.</li>
+    <li>A central function asks across everyone and sees the persona and the episodes, but no raw conversations or contact details.</li>
+    <li>The admin sees everything.</li>
+    <li>Ask answers from the records the asker may see, with a source number on each claim and exact counts for "how many".</li>
+    <li>Built from Homebook's conversation, memory and customer profile sections. One customer, journey 10, is copied from Homebook once.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>A customer talks to a sales champ, then a designer, then a project manager, over calls, visits and chats. What one person learns, such as the lease ending in October or a mother who walks with a stick, is lost at each hand-off. Leaders have no way to ask what customers worry about without reading calls.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>Sales champ</td><td>Reads the persona and memory before a call; asks about their own customers.</td></tr>
+      <tr><td>Designer</td><td>Opens a customer for the first time already knowing what sales learned.</td></tr>
+      <tr><td>Project manager</td><td>Checks promises made, kept and still owed before each check-in.</td></tr>
+      <tr><td>Central function (leaders)</td><td>Asks across all customers: what worries Bengaluru customers most, who is anxious about hidden costs.</td></tr>
+      <tr><td>Admin</td><td>Sees everything. The person picker shows the platform as anyone else sees it.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li>Scope is decided on the server before anything is read or searched. A screen never hides what the server did not already hold back.</li>
+    <li>A persona is worth building only for customers who show intent; an episode is cheap enough for everyone.</li>
+    <li>Every claim in an answer links to the record it came from. Empty results are reported honestly.</li>
+    <li>Reaches nothing outside this machine except Claude's API; the page loads only HomeLane's typeface. Synthetic customers only, Ben-T numbers, no names (the Protos test-data rule).</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul><li>Profile, log, episodic memory, persona, Ask and an overview</li><li>Three views by role, and view-as from the person picker</li><li>One flow document for an engineer</li></ul></div>
+    <div class="box"><h3>Out, for now</h3><ul><li>Real customers, real sign-in, real assignments</li><li>Writing episodes from real conversations</li><li>Consent, retention and erase</li><li>Writing back to Homebook or any CRM</li><li>An audit log or persona evidence trail (taken out on 17 Nov)</li></ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or superseded.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-11-17"><td>Customers</td><td>Role-scoped list: search, filter by stage and persona, "needs a look"; frontline get only their assigned customers</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/server.mjs, src/access.mjs</code></td><td>Scope applied before anything is read</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Customers</td><td>Open by ID: a customer outside the asker's view is refused, the same way whether it exists or not</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/server.mjs</code></td><td>Tested</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Persona</td><td>Persona card: headline, before you talk to them, household, budget and style, must have, avoid, how to talk to them, watch for</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>web/app.js, src/generate.mjs</code></td><td>Synthetic here; Homebook's persona shape</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Persona</td><td>Basic profile with the rule to earn a persona (studio visit, or 3 conversations) and progress toward it</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>web/app.js</code></td><td>Rule is an assumption</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Memory</td><td>Episodic memory: one episode per conversation with summary, quotes, decisions, promises kept, open or overdue, mood</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/memory.mjs</code></td><td>Ported from Homebook's memory model</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Conversations</td><td>Conversation log with the words of every call, visit and chat; hidden from central functions</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/access.mjs</code></td><td>Homebook's conversationLog shape</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Ask</td><td>Ask across the asker's customers, or about one customer, answered from retrieved records with source numbers</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/rag.mjs, src/claude.mjs</code></td><td>Claude Sonnet 5.5 when a key is present; the matching records as a list when not</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Ask</td><td>Filters read from the question (city, stage, mood, time) and exact counts for "how many" and "most common"</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/rag.mjs</code></td><td>Counts come from the whole scope</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Ask</td><td>A question naming a customer outside the asker's view is refused with no content; leaders never retrieve raw conversations</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/rag.mjs</code></td><td>Tested</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Overview</td><td>Four numbers, the profile-to-persona funnel, what customers worry about and like, and who needs a look, for exactly the customers in view</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/overview.mjs</code></td><td>Cut down on 17 Nov: no weekly, city or mood charts</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Design</td><td>HomeLane's design system: Lato, Royal Blue, Crimson Day for actions and alerts, palette colours only, light mode only</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>web/app.css</code></td><td>A test checks the palette and the typeface</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Data</td><td>Fewer fields: a customer is id, city, config, budget, stage, team and phone; a persona is one flat record with tags</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/generate.mjs</code></td><td>Cut down on 17 Nov, a test holds it</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Data</td><td>Synthetic book: 2,461 customers, 8,875 conversations, personas for 1,064; journey 10 copied from Homebook once, with 46 episodes</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/generate.mjs, scripts/snapshot-homebook.mjs</code></td><td>Seeded: same book each time</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Docs</td><td>One page for an engineer: the picture, the data, the two access rules, three jobs, the API</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>docs/FLOW.html</code></td><td>Served at /flow</td></tr>
+      <tr data-status="built" data-since="2026-11-17"><td>Safety</td><td>Nothing leaves the machine except Claude's API and, for the page, HomeLane's typeface (Lato from Google Fonts); content security policy</td><td><span class="status">Built</span></td><td class="when">17 Nov 2026</td><td><code>src/egress.mjs</code></td><td>Tested</td></tr>
+      <tr data-status="planned" data-since="2026-11-17"><td>Sign-in</td><td>Company login, and assignments from the CRM and Homebook instead of a picker</td><td><span class="status">Planned</span></td><td class="when">17 Nov 2026</td><td></td><td>Sign-in is a picker in the prototype</td></tr>
+      <tr data-status="planned" data-since="2026-11-17"><td>Understand</td><td>Claude writes each episode and persona from the real conversation (extraction prompts and a review step), and refreshes the persona after each new conversation</td><td><span class="status">Planned</span></td><td class="when">17 Nov 2026</td><td></td><td>Written from a text bank here; the book does not change while running</td></tr>
+      <tr data-status="planned" data-since="2026-11-17"><td>Ask</td><td>Embeddings beside keyword ranking; follow-up questions that remember the last answer's customers</td><td><span class="status">Planned</span></td><td class="when">17 Nov 2026</td><td><code>src/rag.mjs</code></td><td>Keyword ranking (BM25) now</td></tr>
+      <tr data-status="planned" data-since="2026-11-17"><td>Privacy</td><td>Consent, retention, erase on request, handling of sensitive notes such as health, and an access log</td><td><span class="status">Planned</span></td><td class="when">17 Nov 2026</td><td></td><td>Needs legal review before any real data</td></tr>
+      <tr data-status="planned" data-since="2026-11-17"><td>Frontline</td><td>Review step: a person checks a persona before the frontline sees it</td><td><span class="status">Planned</span></td><td class="when">17 Nov 2026</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+  <h3>A designer picks up a customer</h3>
+  <p>Sales has booked a studio visit. The designer opens the customer before the first session.</p>
+  <div class="flow">
+    <div class="node"><small>Designer</small>Signs in</div><span class="arrow">→</span>
+    <div class="node"><small>Customers</small>Opens an assigned customer</div><span class="arrow">→</span>
+    <div class="node"><small>Persona</small>Reads "before you talk to them"</div><span class="arrow">→</span>
+    <div class="node"><small>Ask</small>Asks what is still open</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Designer</td><td>Customers</td><td>Sees only the customers assigned to them.</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Designer</td><td>Customer profile</td><td>Opens a customer: persona card, episodes, conversations.</td><td>Nothing</td></tr>
+      <tr><td>3</td><td>Designer</td><td>Ask tab</td><td>Asks "what is still open or overdue?" about this customer; the answer cites episodes.</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+  <h3>A leader asks across everyone</h3>
+  <p>A head of customer experience wants to know what worries customers in one city.</p>
+  <div class="flow">
+    <div class="node"><small>Leader</small>Asks a question</div><span class="arrow">→</span>
+    <div class="node"><small>Server</small>Scope, plan, retrieve, count</div><span class="arrow">→</span>
+    <div class="node"><small>Claude</small>Writes from the records</div><span class="arrow">→</span>
+    <div class="node"><small>Leader</small>Opens a source</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Leader</td><td>Ask</td><td>"What do customers in Bengaluru worry about most?" The city becomes a filter.</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Server</td><td>rag.mjs</td><td>Counts personas in scope by trait, retrieves the best records (persona and episodes only), sends them to Claude.</td><td>Nothing</td></tr>
+      <tr><td>3</td><td>Leader</td><td>Ask</td><td>Reads the answer with source numbers, opens a customer as insight (no conversations, no contact).</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Someone tries a customer that is not theirs</h3>
+  <p>Typing an ID outside the view, or naming it in a question.</p>
+  <div class="flow">
+    <div class="node"><small>Frontline</small>Opens or asks</div><span class="arrow">→</span>
+    <div class="node"><small>Server</small>Refuses, says nothing about it</div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Access</td><td>The two rules: which customers, and how much. The one place that decides who sees what</td><td><code>src/access.mjs</code></td></tr>
+      <tr><td>Store</td><td>The book in memory, each customer's memory worked out once, list rows</td><td><code>src/store.mjs</code>, <code>src/memory.mjs</code></td></tr>
+      <tr><td>Generator</td><td>The synthetic book from a trait bank, and journey 10 from Homebook</td><td><code>src/generate.mjs</code>, <code>src/bank.mjs</code></td></tr>
+      <tr><td>Ask</td><td>Plan, retrieve inside scope, count, answer, cite</td><td><code>src/rag.mjs</code>, <code>src/claude.mjs</code></td></tr>
+      <tr><td>Server</td><td>Routes, sign-in, static files and the docs page</td><td><code>src/server.mjs</code>, <code>src/overview.mjs</code></td></tr>
+      <tr><td>Screens</td><td>Overview, Customers, Ask</td><td><code>web/</code></td></tr>
+      <tr><td>Egress guard</td><td>Refuses any outbound request except Claude's API</td><td><code>src/egress.mjs</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Journey 10 copied from Homebook</td><td><code>seed/homebook-j10.json</code></td><td>source</td></tr>
+      <tr><td>The book</td><td><code>.data/store.json</code> (ignored by git)</td><td>generated</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Homebook sandbox ledger</td><td>IN, once</td><td>Journey 10: persona, episodes, transcripts, messages, contacts</td><td><code>npm run snapshot</code>, a read-only GET; no runtime link</td></tr>
+      <tr><td>Claude API</td><td>OUT</td><td>The question and the retrieved records the asker may see; no contact details</td><td><code>https://api.anthropic.com/v1/messages</code>, key in <code>~/.protos/claude.env</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>cd "Customer 360 Alterego"
+npm start          # http://127.0.0.1:5230
+npm test           # 22 tests
+npm run generate   # the book again, same seed
+npm run docs       # rebuild docs/FLOW.html</code></pre>
+  <ul><li>Port 5230, listens on 127.0.0.1 only. <code>C360_AI=off</code> turns Claude off; questions then return the matching records. <code>C360_MODEL</code> changes the model.</li><li><code>npm run doctor</code> in Protos checks the port.</li></ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">17 Nov</td><td>Build a separate interface for conversations, communication and the customer profile, with a role-scoped persona and a RAG chat for leaders, plus a flow diagram</td><td>PD</td></tr>
+      <tr><td class="when">17 Nov</td><td>Move the design to HomeLane's design system; show fewer data details but keep the transcripts and the insight; drop the traces; simplify so an engineer can see what to build</td><td>PD</td></tr>
+      <tr><td class="when">17 Nov</td><td>Frontline roles see only customers they manage; the admin sees everyone; leaders and central functions query via the chat</td><td>PD</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>"Traces" was read as the audit log, the persona evidence trail (trait confidence and source episodes), the Ask footers (model, counts, filters), the cost log and the rate limit. All taken out. Confirm that is what was meant. A real build with customer data will likely need an access log back.</li>
+    <li>Assumed here, not decided: a persona after a studio visit or 3 conversations; leaders see insight but not raw conversations or contact. PD to confirm or change.</li>
+    <li>Consent, retention, erase and sensitive notes, before any real customer data. Needs legal review.</li>
+    <li>Which system supplies "who manages this customer", and how a hand-off from sales to design to project management changes access.</li>
+    <li>Whether a person reviews a persona before the frontline sees it.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-11-17"><span class="d">17 Nov 2026</span><span>Moved to HomeLane's design system (Lato, Royal Blue, Crimson Day, light mode). Cut the data shown: fewer fields on a customer, a flat persona with tags, a smaller overview. Took out the audit log, the Access screen, the persona evidence trail, the Ask footers, the cost log and the rate limit. Rewrote the flow document for an engineer. 22 tests.</span></li>
+    <li data-date="2026-11-17"><span class="d">17 Nov 2026</span><span>Built the first version in one session: the synthetic book (2,461 customers) and journey 10 from Homebook, memory, persona, role-scoped screens, Ask with Claude and a search-only fallback, audit, flow diagrams, 21 tests.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li>Episode and persona writing by Claude from real conversations, with a review step.</li>
+    <li>Embeddings beside keyword ranking.</li>
+    <li>Real sign-in and assignments.</li>
+    <li>The book is generated once; it does not take new conversations while running.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 17 Nov 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code>.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

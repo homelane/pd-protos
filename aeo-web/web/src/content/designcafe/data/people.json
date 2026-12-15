@@ -1,0 +1,47 @@
+[
+  {
+    "id": "principal-architect",
+    "name": "Ananya Rao",
+    "role": "Principal Architect, DesignCafe",
+    "years": 14,
+    "focus": [
+      "Briefs and space planning",
+      "Whole-home design",
+      "Studio visits"
+    ],
+    "bio": "Leads the architects at the HSR Layout studio. Reads every answer on briefs, space planning and studio visits against how the studio actually works.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer for the DesignCafe prototype (15 Oct 2026). Replace with a real, named reviewer before any real use."
+  },
+  {
+    "id": "kitchen-architect",
+    "name": "Kabir Menon",
+    "role": "Kitchen Design Lead, DesignCafe",
+    "years": 9,
+    "focus": [
+      "Kitchens",
+      "Storage",
+      "Workshop detailing"
+    ],
+    "bio": "Designs kitchens and storage, and works with the workshop on detailing. Checks every answer on kitchens and what they cost.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer for the DesignCafe prototype (15 Oct 2026). Replace with a real, named reviewer before any real use."
+  },
+  {
+    "id": "project-lead",
+    "name": "Sana Qureshi",
+    "role": "Project Lead, DesignCafe Mumbai",
+    "years": 10,
+    "focus": [
+      "Timelines",
+      "Installation",
+      "Societies and site rules"
+    ],
+    "bio": "Runs installations across Mumbai, Thane and Navi Mumbai. Checks every answer on timelines, site readiness and working within society rules.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer for the DesignCafe prototype (15 Oct 2026). Replace with a real, named reviewer before any real use."
+  }
+]

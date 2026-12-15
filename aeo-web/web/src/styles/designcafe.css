@@ -1,0 +1,112 @@
+/* DesignCafe theme, on top of hl.css (same components, its own tokens and type). Applies only when
+   the page is built for DesignCafe (<html data-brand="designcafe">, src/brand.ts).
+   From the DesignCafe Creative Standards v1.0: Barley White canvas, Teal as identity accent (never a
+   flooded background), Warm Gold for considered moments, Open Sans Bold headings, Cormorant Garamond
+   body at 1.7+ leading, restraint over decoration. */
+html[data-brand="designcafe"] {
+  --color-teal: #159EA7;
+  --color-teal-hover: #23B5B5;
+  --color-gold: #C5975C;
+  --color-barley: #DAD0C9;
+  --color-barley-1: #F7F7F7;
+  --color-barley-2: #EDEAE8;
+  --color-barley-3: #E2DCD7;
+  --color-brown: #72593F;
+
+  --text: #000;
+  --text-2: #5d5550;
+  --heading: #000;
+  --display: #000;
+  --link: #0f7f87;
+  --bg: #fff;
+  --bg-subtle: var(--color-barley-1);
+  --bg-tint: #eaf6f6;
+  --border: var(--color-barley-3);
+  --border-emph: var(--color-gold);
+  --cta: var(--color-teal);
+  --cta-hover: var(--color-teal-hover);
+  --pending: var(--color-gold);
+
+  --font: 'Open Sans', Helvetica, Arial, sans-serif;
+  --font-body: 'Cormorant Garamond', Garamond, 'EB Garamond', Georgia, serif;
+  --radius: 4px;
+  --radius-card: 6px;
+  --shadow: none;
+
+  /* HomeLane token names some components still use */
+  --color-royal-blue: #000;
+  --color-royal-blue-hover: #222;
+  --color-crimson: var(--color-teal);
+  --color-summer-blue: var(--color-barley);
+  --color-meadow-yellow: var(--color-gold);
+  --color-light-royal-tint: var(--bg-tint);
+}
+
+/* Editorial body; Open Sans for headings and anything you tap or scan */
+html[data-brand="designcafe"] body { font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.75; background: #fff; }
+html[data-brand="designcafe"] :is(h1, h2, h3, h4, .eyebrow, .btn, .chip, button, input, select, textarea, label, .nav, .menu, .header-phone, table, .meta, .proof, .net-stats, .net-city, .net-region summary, .studio-card .hours, .studio-card .call, .area-list, .steps b, .a-panel, .a-nudge, .a-launch, .site-footer h3, .fine, .q, .lbl, .num, .pill) { font-family: var(--font); }
+html[data-brand="designcafe"] h1 { font-weight: 700; letter-spacing: .005em; color: #000; }
+html[data-brand="designcafe"] h2 { font-weight: 700; letter-spacing: .01em; color: #000; }
+html[data-brand="designcafe"] h3 { font-weight: 700; color: var(--color-teal); }
+html[data-brand="designcafe"] .eyebrow { color: var(--color-gold); letter-spacing: .16em; font-weight: 600; }
+html[data-brand="designcafe"] .lede { font-size: 1.25rem; line-height: 1.7; }
+html[data-brand="designcafe"] .meta { font-size: .8125rem; }
+html[data-brand="designcafe"] a { color: var(--link); }
+
+/* Header: quiet, black links, Teal on hover */
+html[data-brand="designcafe"] .site-header { background: #fff; border-bottom-color: var(--color-barley-2); }
+html[data-brand="designcafe"] .logo img { height: 28px; }
+html[data-brand="designcafe"] .nav a { color: #000; }
+html[data-brand="designcafe"] .nav a:hover, html[data-brand="designcafe"] .nav a[aria-current="page"] { color: var(--color-teal); border-bottom-color: var(--color-teal); }
+html[data-brand="designcafe"] .header-phone { color: #000; }
+
+/* Buttons: outlined by default; the filled Teal button is the one invitation on a screen */
+html[data-brand="designcafe"] .btn { border-radius: var(--radius); font-weight: 600; letter-spacing: .02em; }
+html[data-brand="designcafe"] .btn-primary { background: var(--color-teal); color: #fff; }
+html[data-brand="designcafe"] .btn-primary:hover { background: var(--color-teal-hover); }
+html[data-brand="designcafe"] .btn-secondary { color: #000; border-color: #000; border-width: 1px; }
+html[data-brand="designcafe"] .btn-secondary:hover { background: #000; color: #fff; }
+html[data-brand="designcafe"] .chip { border-radius: var(--radius); border-color: var(--color-barley-3); font-weight: 600; }
+html[data-brand="designcafe"] .chip:hover { border-color: var(--color-teal); color: var(--color-teal); }
+html[data-brand="designcafe"] .ask-card a.chip { color: #000; border-color: var(--color-barley-3); }
+html[data-brand="designcafe"] .ask-card a.chip:hover { color: var(--color-teal); border-color: var(--color-teal); background: #fff; }
+html[data-brand="designcafe"] li::marker { color: var(--color-gold); }
+
+/* Hero: the home is the hero; a softer overlay, type set like an editorial cover */
+html[data-brand="designcafe"] .hero::after { background: linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,.08) 80%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+html[data-brand="designcafe"] .hero h1 { font-weight: 700; max-width: 18ch; color: #fff; }
+html[data-brand="designcafe"] .hero .eyebrow { color: #fff; opacity: .92; }
+html[data-brand="designcafe"] .hero p { font-family: var(--font-body); font-size: 1.375rem; }
+html[data-brand="designcafe"] .hero .btn-secondary { color: #fff; border-color: #fff; }
+html[data-brand="designcafe"] .hero .btn-secondary:hover { background: #fff; color: #000; }
+html[data-brand="designcafe"] .hero .btn-primary { background: #fff; color: #000; }
+html[data-brand="designcafe"] .hero .btn-primary:hover { background: var(--color-teal); color: #fff; }
+
+/* Cards and sections: Barley White canvas, thin Gold rule for editorial register, no shadows */
+html[data-brand="designcafe"] .page-head { background: var(--color-barley-1); }
+html[data-brand="designcafe"] .section.subtle { background: var(--color-barley-1); }
+html[data-brand="designcafe"] .card, html[data-brand="designcafe"] .ask-card, html[data-brand="designcafe"] .studio-card { box-shadow: none; border-color: var(--color-barley-3); border-top: 2px solid var(--color-gold); }
+html[data-brand="designcafe"] .proof .num, html[data-brand="designcafe"] .net-stats b { color: #000; font-weight: 600; }
+html[data-brand="designcafe"] .net-stats div { background: #fff; border: 1px solid var(--color-barley-3); }
+html[data-brand="designcafe"] .net-city { background: #fff; color: #000; border: 1px solid var(--color-barley-3); border-top: 2px solid var(--color-gold); box-shadow: none; }
+html[data-brand="designcafe"] .net-city:hover { background: var(--color-barley-1); }
+html[data-brand="designcafe"] .net-city-n { color: var(--color-gold); }
+html[data-brand="designcafe"] .net-city-name { font-weight: 700; }
+html[data-brand="designcafe"] .net-city-go { color: var(--color-teal); }
+html[data-brand="designcafe"] .net-row h3 span { background: var(--color-teal); }
+html[data-brand="designcafe"] .steps li::before { background: #fff; border: 1px solid var(--color-gold); color: var(--color-brown); }
+html[data-brand="designcafe"] .steps b { color: #000; }
+html[data-brand="designcafe"] .steps .pay { display: block; font-family: var(--font); font-weight: 600; color: var(--color-teal); }
+html[data-brand="designcafe"] th { background: var(--color-barley-2); color: #000; }
+html[data-brand="designcafe"] .table-wrap { border-color: var(--color-barley-3); border-radius: var(--radius-card); }
+html[data-brand="designcafe"] .studio-card .eyebrow { color: var(--color-gold); }
+html[data-brand="designcafe"] blockquote { font-family: var(--font-body); font-style: italic; border-left: 2px solid var(--color-gold); padding-left: 1rem; }
+
+/* Footer: Barley White, the wordmark's home element as the colophon */
+html[data-brand="designcafe"] .site-footer { background: var(--color-barley-1); border-top-color: var(--color-barley-2); }
+html[data-brand="designcafe"] .site-footer a { color: #000; }
+html[data-brand="designcafe"] .site-footer a:hover { color: var(--color-teal); }
+html[data-brand="designcafe"] .site-footer .gem { width: 30px; height: 35px; }
+
+/* The assistant: same widget, DesignCafe's colours */
+html[data-brand="designcafe"] .a-launch { background: var(--color-teal); }

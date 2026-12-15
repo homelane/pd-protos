@@ -1,0 +1,19 @@
+---
+import Rich from '../Rich.astro';
+import PaymentCalendar from '../islands/PaymentCalendar';
+import { fact, plannerDurations } from '../../lib/facts';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const d = await plannerDurations();
+// What each payment starts, in the calendar's words (the booking fact's note describes the base, not the step).
+const STARTS: Record<string, string> = { pay_book: 'Your designer starts on the full design.' };
+const shares = (await Promise.all(['pay_book', 'pay_design', 'pay_factory', 'pay_dispatch'].map(fact))).map((f) => ({ label: f.label, share: f.display, starts: STARTS[f.id] ?? f.note ?? '' }));
+---
+<section class="section" id="payments">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Payment calendar</p>
+    <Heading><Rich text={b.heading} /></Heading>
+    <p class="lede"><Rich text={b.sub} /></p>
+    {first ? <PaymentCalendar client:load d={d} shares={shares} /> : <PaymentCalendar client:visible d={d} shares={shares} />}
+  </div>
+</section>

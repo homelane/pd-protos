@@ -1,0 +1,443 @@
+<title>Brand Websites Requirements</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  /* Layout: product requirements kept in the page's shared store. A cut-plan grid header, a sticky contents rail beside one reading column; editors change any section in place. */
+  :root {
+    --paper: #F5F7F6; --surface: #FFFFFF; --ink: #17212A; --muted: #57636D; --line: #D8DEDB; --grid: #E4E9E6;
+    --accent: #1E5C86; --accent-soft: #E2EDF5; --must: #A8362B; --must-soft: #F6E2DE; --good: #845C00; --good-soft: #F5EBD0;
+    --sets: #4B5A64; --sets-soft: #E9EEEC; --warn-soft: #FBF1DC; --warn: #7A5200;
+    --display: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --label: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #11171B; --surface: #172027; --ink: #E4EAEE; --muted: #98A6B0; --line: #29343C; --grid: #1C252C;
+      --accent: #7DB4DB; --accent-soft: #1B3243; --must: #EE8B7F; --must-soft: #3A1E1A; --good: #E0B35A; --good-soft: #31270F;
+      --sets: #A9B6BE; --sets-soft: #212B32; --warn-soft: #33290F; --warn: #E8C27A; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #11171B; --surface: #172027; --ink: #E4EAEE; --muted: #98A6B0; --line: #29343C; --grid: #1C252C;
+    --accent: #7DB4DB; --accent-soft: #1B3243; --must: #EE8B7F; --must-soft: #3A1E1A; --good: #E0B35A; --good-soft: #31270F;
+    --sets: #A9B6BE; --sets-soft: #212B32; --warn-soft: #33290F; --warn: #E8C27A; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.62 var(--body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header.top { border-bottom: 1px solid var(--line); background-color: var(--surface);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px; background-position: -1px -1px; }
+  header.top .wrap { padding-block: 48px 36px; }
+  .kicker { font: 600 13px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 600 clamp(30px, 4.4vw, 46px)/1.1 var(--display); letter-spacing: -.015em; margin: 14px 0 0; max-width: 20ch; text-wrap: balance; }
+  .sub { margin: 14px 0 0; max-width: 62ch; font-size: 18px; color: var(--muted); text-wrap: pretty; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { font: 500 13px/1 var(--label); letter-spacing: .03em; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); }
+  .chip b { color: var(--ink); font-weight: 600; }
+  .layout { display: grid; grid-template-columns: 1fr; gap: 32px; padding-block: 32px 120px; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 230px minmax(0, 1fr); gap: 56px; } }
+  nav.toc { font: 500 14px/1.4 var(--label); }
+  nav.toc details { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 12px 14px; }
+  nav.toc summary { cursor: pointer; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 12.5px; color: var(--muted); }
+  nav.toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+  nav.toc li { counter-increment: toc; }
+  nav.toc a { display: grid; grid-template-columns: 26px 1fr; padding: 5px 6px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+  nav.toc a::before { content: counter(toc, decimal-leading-zero); font: 400 12px/1.6 var(--mono); color: var(--muted); }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (min-width: 1000px) { nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; max-height: calc(100vh - 40px); overflow: auto; }
+    nav.toc details { border: 0; background: none; padding: 0; } }
+  main { min-width: 0; }
+  section.sec { padding-top: 12px; scroll-margin-top: 16px; }
+  section.sec + section.sec { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 36px; }
+  .sh { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h2.stitle { font: 600 28px/1.2 var(--display); letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; min-width: 0; flex: 1 1 280px; }
+  .stools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tb { font: 600 12.5px/1 var(--label); letter-spacing: .04em; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); cursor: pointer; }
+  .tb:hover { color: var(--accent); border-color: var(--accent); }
+  .tb.danger:hover, .tb.danger.armed { color: var(--must); border-color: var(--must); background: var(--must-soft); }
+  .etools { display: none; }
+  body.editing .etools { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; padding: 8px; border: 1px dashed var(--line); border-radius: 6px; }
+  body.editing [contenteditable="true"] { outline: 1px dashed var(--line); outline-offset: 6px; border-radius: 2px; }
+  body.editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
+  .stale { display: none; margin: 0 0 12px; padding: 10px 14px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); font-size: 14px; max-width: 68ch; }
+  .stale.on { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .edited { margin-top: 10px; font: 400 13px/1.4 var(--label); color: var(--muted); }
+  .sbody h3 { font: 600 19px/1.3 var(--display); margin: 30px 0 10px; text-wrap: balance; }
+  .sbody p, .sbody ul, .sbody ol { max-width: 68ch; }
+  .sbody p { margin: 0 0 14px; }
+  .sbody ul, .sbody ol { margin: 0 0 16px; padding-left: 1.3em; }
+  .sbody li { margin: 4px 0; }
+  .sbody li > ul, .sbody li > ol { margin: 4px 0 6px; }
+  strong, b { font-weight: 600; }
+  code { font: 400 .9em/1 var(--mono); background: var(--sets-soft); padding: 2px 5px; border-radius: 3px; }
+  .lede { font-size: 18px; max-width: 64ch; }
+  .sbody p:has(> em:only-child) { color: var(--muted); margin-top: -8px; }
+  .note { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 14px 18px; max-width: 68ch; margin: 18px 0; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .principles { list-style: none; padding: 0 !important; margin: 18px 0 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; max-width: none !important; counter-reset: p; }
+  @media (min-width: 720px) { .principles { grid-template-columns: 1fr 1fr; } }
+  .principles li { margin: 0 !important; background: var(--surface); padding: 16px 18px 16px 58px; position: relative; counter-increment: p; }
+  .principles li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 18px; top: 17px; font: 500 14px/1.4 var(--mono); color: var(--accent); }
+  .principles b { display: block; margin-bottom: 2px; }
+  .principles span { color: var(--muted); font-size: 15px; }
+  .tbl { overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font: 600 12.5px/1.3 var(--label); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--sets-soft); white-space: nowrap; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tier { display: inline-block; font: 600 11.5px/1 var(--label); letter-spacing: .08em; text-transform: uppercase; padding: 5px 7px; border-radius: 3px; white-space: nowrap; }
+  .t-must { color: var(--must); background: var(--must-soft); }
+  .t-good { color: var(--good); background: var(--good-soft); }
+  .t-sets { color: var(--sets); background: var(--sets-soft); }
+  .flow { list-style: none; padding: 0 !important; margin: 16px 0 22px; display: grid; gap: 10px; max-width: none !important; counter-reset: f; }
+  .flow li { margin: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: start; counter-increment: f; }
+  .flow li::before { content: counter(f); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font: 500 13px/1 var(--mono); margin-top: 1px; }
+  .formula { font: 500 16px/1.5 var(--mono); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 14px 18px; margin: 14px 0 18px; overflow-x: auto; white-space: nowrap; max-width: 68ch; }
+  .rank { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 18px; font: 500 14px/1 var(--label); }
+  .rank span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+  .rank i { font-style: normal; color: var(--muted); font-family: var(--mono); }
+  .state { padding: 48px 0; color: var(--muted); max-width: 60ch; }
+  .state h2 { font: 600 22px/1.3 var(--display); color: var(--ink); margin: 0 0 8px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { padding-block: 24px 40px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .bar[hidden] { display: none !important; }
+  .bar .status { font: 500 13.5px/1.3 var(--label); color: var(--muted); }
+  .btn { font: 600 14px/1 var(--label); letter-spacing: .03em; padding: 10px 16px; border-radius: 5px; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .barbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* screens of the build, with numbered call-outs and their key */
+  .sbody figure.shot { margin: 20px 0 10px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .sbody figure.shot.narrow { max-width: 440px; }
+  .sbody figure.shot.mid { max-width: 640px; }
+  .sbody figure.shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .sbody figure.shot figcaption { padding: 10px 14px; border-top: 1px solid var(--line); font: 400 14px/1.45 var(--label); color: var(--muted); }
+  /* one screen per brand, side by side, sharing one key */
+  .sbody .pair { display: grid; gap: 12px; margin: 20px 0 0; align-items: start; }
+  @media (min-width: 720px) { .sbody .pair { grid-template-columns: 1fr 1fr; } }
+  .sbody .pair figure.shot { margin: 0; max-width: none; }
+  .sbody .pair figcaption strong { color: var(--ink); }
+  .sbody ol.key { list-style: none; padding: 0; margin: 10px 0 26px; counter-reset: k; }
+  .sbody ol.key li { position: relative; padding-left: 36px; margin: 7px 0; counter-increment: k; }
+  .sbody ol.key li::before { content: counter(k); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: #6D28D9; color: #fff; font: 600 12.5px/24px var(--label); text-align: center; }
+  .zoom { position: fixed; inset: 0; z-index: 60; background: rgba(10, 12, 18, .86); overflow: auto; cursor: zoom-out; padding: 16px; }
+  .zoom img { display: block; width: auto; max-width: min(1600px, 100%); height: auto; margin: 0 auto; border-radius: 6px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker" id="m-kicker">Product requirements</div>
+    <h1 id="m-title">Brand websites: product requirements</h1>
+    <p class="sub" id="m-sub"></p>
+    <div class="meta" id="m-chips"></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <details open>
+      <summary>Contents</summary>
+      <ol id="toc"></ol>
+    </details>
+  </nav>
+  <main id="doc">
+    <div class="state" id="state"><h2>Loading the document</h2><p>The sections come from this page's shared store and appear in a moment.</p></div>
+  </main>
+</div>
+
+<footer><div class="wrap" id="m-footer"></div></footer>
+
+<div class="bar" id="bar" hidden>
+  <span class="status" id="status">You can edit this page.</span>
+  <div class="barbtns">
+    <button class="btn ghost" type="button" id="addsec" hidden>Add a section at the end</button>
+    <button class="btn" type="button" id="editbtn">Edit</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ---------- sanitising: shared text is other people's input ---------- */
+  const ALLOWED = new Set(['H3','H4','P','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','STRONG','B','EM','I','CODE','BR','DIV','SPAN','A','FIGURE','FIGCAPTION','IMG']);
+  const DROP = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','TEMPLATE','SVG','MATH','LINK','META','FORM','INPUT','BUTTON','TEXTAREA','SELECT','VIDEO','AUDIO']);
+  const CLASSES = new Set(['tbl','formula','rank','note','tier','t-must','t-good','t-sets','num','principles','flow','lede','shot','narrow','mid','key','pair']);
+  // pictures only from this page's own store (uploaded screens), never from elsewhere
+  const blobSrc = s => /^\/_blob\/[A-Za-z0-9_.-]{1,80}$/.test(s);
+  function clean(html) {
+    const parsed = new DOMParser().parseFromString('<div>' + String(html == null ? '' : html) + '</div>', 'text/html');
+    const out = document.createElement('div');
+    (function walk(src, dst) {
+      for (const n of Array.from(src.childNodes)) {
+        if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); continue; }
+        if (n.nodeType !== 1) continue;
+        const tag = n.tagName.toUpperCase();
+        if (DROP.has(tag)) continue;
+        if (!ALLOWED.has(tag)) { walk(n, dst); continue; }
+        if (tag === 'IMG' && !blobSrc(n.getAttribute('src') || '')) continue;
+        const el = document.createElement(tag.toLowerCase());
+        if (tag === 'IMG') { el.setAttribute('src', n.getAttribute('src')); el.setAttribute('alt', textOf(n.getAttribute('alt')).slice(0, 300)); el.setAttribute('loading', 'lazy'); }
+        const cls = (n.getAttribute('class') || '').split(/\s+/).filter(c => CLASSES.has(c));
+        if (cls.length) el.className = cls.join(' ');
+        if (tag === 'A') { const h = n.getAttribute('href') || ''; if (/^https:\/\//i.test(h)) { el.setAttribute('href', h); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer'); } }
+        if (tag === 'TD' || tag === 'TH') ['colspan', 'rowspan'].forEach(a => { const v = n.getAttribute(a); if (v && /^\d{1,2}$/.test(v)) el.setAttribute(a, v); });
+        walk(n, el); dst.appendChild(el);
+      }
+    })(parsed.body.firstChild, out);
+    return out.innerHTML;
+  }
+  const textOf = s => String(s == null ? '' : s);
+  const $ = id => document.getElementById(id);
+  const fmtDate = iso => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+  const newId = () => 'sec-' + Math.random().toString(36).slice(2, 9);
+
+  /* ---------- state ---------- */
+  let db = null, user = null, comments = null, myId = null, canWrite = false, editing = false;
+  const secs = new Map();          // id -> body from the store
+  const dirty = new Set();         // sections with typing not yet saved
+  const timers = {}, chains = {};
+  let order = [], loaded = false, scrolled = false;
+
+  /* ---------- rendering ---------- */
+  function renderMeta(m) {
+    if (!m) return;
+    $('m-kicker').textContent = textOf(m.kicker);
+    if (!(editing && document.activeElement === $('m-title'))) $('m-title').textContent = textOf(m.title);
+    if (!(editing && document.activeElement === $('m-sub'))) $('m-sub').textContent = textOf(m.sub);
+    $('m-chips').innerHTML = (Array.isArray(m.chips) ? m.chips : []).map(c => '<span class="chip">' + clean(c) + '</span>').join('');
+    $('m-footer').innerHTML = clean(m.footer || '');
+  }
+  function sectionEl(id) { return document.querySelector('section.sec[data-sid="' + CSS.escape(id) + '"]'); }
+  function buildSection(id) {
+    const s = document.createElement('section');
+    s.className = 'sec'; s.dataset.sid = id; if (/^[A-Za-z0-9._~-]+$/.test(id)) s.id = id;
+    s.innerHTML =
+      '<div class="sh"><h2 class="stitle"></h2><div class="stools">' +
+        '<button type="button" class="tb" data-act="comment" hidden>Comment</button></div></div>' +
+      '<div class="etools">' +
+        '<button type="button" class="tb" data-act="bold">Bold</button>' +
+        '<button type="button" class="tb" data-act="h3">Heading</button>' +
+        '<button type="button" class="tb" data-act="p">Paragraph</button>' +
+        '<button type="button" class="tb" data-act="ul">Bullets</button>' +
+        '<button type="button" class="tb" data-act="ol">Numbered</button>' +
+        '<button type="button" class="tb" data-act="row">Add table row</button>' +
+        '<button type="button" class="tb" data-act="up">Move up</button>' +
+        '<button type="button" class="tb" data-act="down">Move down</button>' +
+        '<button type="button" class="tb" data-act="add">Add section below</button>' +
+        '<button type="button" class="tb danger" data-act="del">Delete section</button>' +
+      '</div>' +
+      '<div class="stale"><span>Someone else changed this section while you were editing it.</span><button type="button" class="tb" data-act="reload">Show their version</button></div>' +
+      '<div class="sbody"></div><div class="edited"></div>';
+    return s;
+  }
+  function fillSection(el, d) {
+    el.querySelector('.stitle').textContent = textOf(d.title);
+    el.querySelector('.sbody').innerHTML = clean(d.html);
+    el.querySelector('.stale').classList.remove('on');
+    setEditable(el);
+  }
+  function setEditable(el) {
+    const on = editing && canWrite;
+    el.querySelector('.stitle').contentEditable = on ? 'true' : 'false';
+    el.querySelector('.sbody').contentEditable = on ? 'true' : 'false';
+    el.querySelector('[data-act="comment"]').hidden = !comments;
+  }
+  async function renderEdited() {
+    const ids = [...new Set([...secs.values()].map(d => d.editedBy).filter(Boolean))];
+    const ps = (user && ids.length) ? await user.profiles(ids) : {};
+    for (const [id, d] of secs) {
+      const el = sectionEl(id); if (!el) continue;
+      const line = el.querySelector('.edited');
+      if (!d.editedAt) { line.textContent = ''; continue; }
+      const who = d.editedBy && ps[d.editedBy] ? (ps[d.editedBy].name || 'Someone') : 'Someone';
+      line.textContent = 'Last edited by ' + who + ', ' + fmtDate(d.editedAt);
+    }
+  }
+  function renderToc() {
+    $('toc').innerHTML = '';
+    for (const id of order) {
+      const d = secs.get(id); if (!d) continue;
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + id; a.textContent = textOf(d.title) || 'Untitled section';
+      li.appendChild(a); $('toc').appendChild(li);
+    }
+  }
+  function renderAll(changedIds) {
+    const main = $('doc');
+    if (!secs.size) {
+      main.innerHTML = '<div class="state"><h2>No sections yet</h2><p>' + (canWrite ? 'Use Add a section at the end, below, to start the document.' : 'Nothing has been written here yet.') + '</p></div>';
+      $('toc').innerHTML = ''; return;
+    }
+    const st = $('state'); if (st) st.remove();
+    main.querySelectorAll(':scope > .state').forEach(n => n.remove());
+    // drop sections that left the store
+    main.querySelectorAll('section.sec').forEach(el => { if (!secs.has(el.dataset.sid)) el.remove(); });
+    order.forEach((id, i) => {
+      let el = sectionEl(id);
+      const d = secs.get(id);
+      if (!el) { el = buildSection(id); fillSection(el, d); }
+      else if (!changedIds || changedIds.has(id)) {
+        const busy = dirty.has(id) || (editing && el.contains(document.activeElement));
+        if (busy) el.querySelector('.stale').classList.add('on'); else fillSection(el, d);
+      }
+      const at = main.children[i];
+      if (at !== el && !(editing && el.contains(document.activeElement))) main.insertBefore(el, at || null);
+      else if (!el.parentNode) main.appendChild(el);
+    });
+    renderToc(); renderEdited();
+    if (!scrolled && location.hash.length > 1) { scrolled = true; const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+
+  /* ---------- writing ---------- */
+  function setStatus(t) { $('status').textContent = t; }
+  function chain(id, fn) { chains[id] = (chains[id] || Promise.resolve()).then(fn, fn); return chains[id]; }
+  async function write(path, fn, okText) {
+    try { await fn(db.doc(path)); if (okText) setStatus(okText); return true; }
+    catch (e) {
+      if (e && e.code === 'invalid_argument') { canWrite = false; applyMode(); setStatus('This page is read-only for you. Your change was not saved.'); }
+      else if (e && e.code === 'quota_exceeded') setStatus('The page has run out of room for new sections. Delete one first.');
+      else setStatus('Could not save just now. Your text is still on the page; make another change to try again.');
+      return false;
+    }
+  }
+  function queueSave(id) {
+    dirty.add(id); setStatus('Unsaved changes');
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(() => chain(id, () => saveSection(id)), 1200);
+  }
+  async function saveSection(id) {
+    const el = sectionEl(id); if (!el) return;
+    const title = el.querySelector('.stitle').textContent.replace(/\s+/g, ' ').trim() || 'Untitled section';
+    const html = clean(el.querySelector('.sbody').innerHTML);
+    setStatus('Saving…');
+    const ok = await write('sections/' + id, ref => ref.update({ title, html, editedBy: myId, editedAt: new Date().toISOString() }), 'All changes saved');
+    if (ok) dirty.delete(id);
+  }
+  function queueMeta() {
+    setStatus('Unsaved changes'); clearTimeout(timers.__meta);
+    timers.__meta = setTimeout(() => chain('__meta', () => write('page/meta', ref => ref.update({
+      title: $('m-title').textContent.replace(/\s+/g, ' ').trim(), sub: $('m-sub').textContent.replace(/\s+/g, ' ').trim()
+    }), 'All changes saved')), 1200);
+  }
+  async function addSection(afterId) {
+    const i = afterId ? order.indexOf(afterId) : order.length - 1;
+    const a = i >= 0 ? (secs.get(order[i]).order || 0) : 0;
+    const b = order[i + 1] ? (secs.get(order[i + 1]).order || a + 20) : a + 20;
+    const id = newId();
+    await write('sections/' + id, ref => ref.set({ order: (a + b) / 2, title: 'New section', html: '<p>Write here.</p>', editedBy: myId, editedAt: new Date().toISOString() }), 'Section added');
+    setTimeout(() => { const el = sectionEl(id); if (el) { el.scrollIntoView(); el.querySelector('.stitle').focus(); } }, 400);
+  }
+  async function move(id, dir) {
+    const i = order.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= order.length) return;
+    const other = order[j], oa = secs.get(id).order, ob = secs.get(other).order;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    await chain(id, () => write('sections/' + id, ref => ref.update({ order: ob })));
+    await chain(other, () => write('sections/' + other, ref => ref.update({ order: oa }), 'Moved'));
+  }
+  function addRow(el) {
+    const sel = getSelection(); if (!sel.rangeCount) return;
+    let n = sel.getRangeAt(0).startContainer; if (n.nodeType === 3) n = n.parentNode;
+    const tr = n.closest && n.closest('tr');
+    if (!tr || !el.contains(tr)) { setStatus('Put the cursor in a table row first.'); return; }
+    const row = document.createElement('tr');
+    tr.querySelectorAll('td, th').forEach(() => row.appendChild(document.createElement('td')));
+    tr.parentNode.tagName === 'THEAD' ? (tr.closest('table').tBodies[0] || tr.closest('table')).prepend(row) : tr.after(row);
+    queueSave(el.dataset.sid);
+  }
+
+  /* ---------- modes and events ---------- */
+  function applyMode() {
+    document.body.classList.toggle('editing', editing && canWrite);
+    $('bar').hidden = !canWrite;
+    $('editbtn').textContent = editing ? 'Done editing' : 'Edit';
+    $('addsec').hidden = !(editing && canWrite);
+    $('m-title').contentEditable = $('m-sub').contentEditable = (editing && canWrite) ? 'true' : 'false';
+    document.querySelectorAll('section.sec').forEach(setEditable);
+    if (!editing && canWrite) setStatus('You can edit this page. Changes save as you type and everyone sees them.');
+  }
+  $('editbtn').addEventListener('click', () => {
+    if (editing) Object.keys(timers).forEach(k => { if (k !== '__meta' && dirty.has(k)) { clearTimeout(timers[k]); chain(k, () => saveSection(k)); } });
+    editing = !editing; applyMode();
+    if (editing) setStatus('Editing. Click any heading or text to change it; it saves as you type.');
+  });
+  $('addsec').addEventListener('click', () => addSection(null));
+  $('m-title').addEventListener('input', () => editing && queueMeta());
+  $('m-sub').addEventListener('input', () => editing && queueMeta());
+  $('doc').addEventListener('input', e => {
+    const el = e.target.closest && e.target.closest('section.sec'); if (el && editing) queueSave(el.dataset.sid);
+  });
+  $('doc').addEventListener('mousedown', e => { if (e.target.closest('.etools .tb')) e.preventDefault(); });
+  $('doc').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const el = b.closest('section.sec'), id = el && el.dataset.sid, act = b.dataset.act;
+    if (act === 'comment') {
+      try { const r = await comments.openComposer({ element: el }); if (!r.opened) setStatus('Finish the comment you have open first.'); }
+      catch (err) { if (err && (err.code === 'unavailable' || err.code === 'not_granted')) { comments = null; document.querySelectorAll('[data-act="comment"]').forEach(x => x.hidden = true); } }
+      return;
+    }
+    if (!editing || !canWrite) return;
+    const body = el.querySelector('.sbody');
+    const cmd = { bold: ['bold'], h3: ['formatBlock', '<h3>'], p: ['formatBlock', '<p>'], ul: ['insertUnorderedList'], ol: ['insertOrderedList'] }[act];
+    if (cmd) { if (!body.contains(getSelection().anchorNode)) body.focus(); document.execCommand(cmd[0], false, cmd[1] || null); queueSave(id); return; }
+    if (act === 'row') return addRow(el);
+    if (act === 'up') return move(id, -1);
+    if (act === 'down') return move(id, 1);
+    if (act === 'add') return addSection(id);
+    if (act === 'reload') { dirty.delete(id); clearTimeout(timers[id]); fillSection(el, secs.get(id)); return; }
+    if (act === 'del') {
+      if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Click again to delete'; setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Delete section'; }, 4000); return; }
+      dirty.delete(id); clearTimeout(timers[id]);
+      await chain(id, () => write('sections/' + id, ref => ref.delete(), 'Section deleted'));
+    }
+  });
+
+  /* ---------- a screen opened large: click it, click again or Esc to close ---------- */
+  document.addEventListener('click', e => {
+    const img = e.target.closest && e.target.closest('figure.shot img');
+    if (!img || editing) return;
+    const z = document.createElement('div'); z.className = 'zoom';
+    const big = document.createElement('img'); big.src = img.getAttribute('src'); big.alt = img.alt || '';
+    z.appendChild(big); document.body.appendChild(z);
+    const close = () => { z.remove(); document.removeEventListener('keydown', esc); };
+    const esc = k => { if (k.key === 'Escape') close(); };
+    z.addEventListener('click', close); document.addEventListener('keydown', esc);
+  });
+
+  /* ---------- start ---------- */
+  async function start() {
+    const C = window.claude;
+    if (!C || typeof C.use !== 'function') return noStore();
+    [db, user, comments] = await Promise.all([C.use('db'), C.use('user'), C.use('comments')]);
+    if (!db) return noStore();
+    if (user) {
+      myId = await user.id();
+      const w = await user.can('data.write');
+      canWrite = w === true || (w === null && await user.canEdit());
+    }
+    applyMode();
+    db.doc('page/meta').onSnapshot(s => { if (s.exists) renderMeta(s.data()); }, () => {});
+    db.collection('sections').orderBy('order').onSnapshot(snap => {
+      const changed = new Set();
+      snap.docChanges().forEach(c => changed.add(c.doc.id));
+      secs.clear(); snap.docs.forEach(d => secs.set(d.id, d.data()));
+      order = snap.docs.map(d => d.id);
+      if (!snap.metadata.fromCache || snap.size) { loaded = true; renderAll(loaded && changed.size ? changed : null); }
+    }, () => { $('doc').innerHTML = '<div class="state"><h2>The document could not be loaded</h2><p>Reload the page to try again.</p></div>'; });
+  }
+  function noStore() {
+    $('doc').innerHTML = '<div class="state"><h2>Open this page in claude.ai to read it</h2><p>The document is kept in this page\'s shared store, which loads only when the page is opened signed in to the organisation.</p></div>';
+  }
+  start();
+})();
+</script>

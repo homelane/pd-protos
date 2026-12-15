@@ -1,0 +1,17 @@
+---
+import Rich from '../Rich.astro';
+import ReadinessCheck from '../islands/ReadinessCheck';
+import { fact, plannerDurations } from '../../lib/facts';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const d = await plannerDurations();
+const phone = await fact('phone');
+---
+<section class="section" id="ready">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Home readiness check</p>
+    <Heading><Rich text={b.heading} /></Heading>
+    <p class="lede"><Rich text={b.sub} /></p>
+    {first ? <ReadinessCheck client:load d={d} phone={phone.display} /> : <ReadinessCheck client:visible d={d} phone={phone.display} />}
+  </div>
+</section>

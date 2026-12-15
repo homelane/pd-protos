@@ -1,0 +1,15 @@
+---
+// The areas a city's studios serve, from homelane.com's locality pages. Plain text, so search and AI
+// readers see every area name.
+import Rich from '../Rich.astro';
+import { areasIn } from '../../lib/studios';
+const { b } = Astro.props;
+const areas = areasIn(b.cities as string[]);
+---
+<section class="section subtle" id="areas">
+  <div class="wrap">
+    <h2><Rich text={b.heading} /></h2>
+    {b.intro && <p style="max-width:var(--measure)"><Rich text={b.intro} /></p>}
+    <ul class="area-list">{areas.map((a) => <li>{a}</li>)}</ul>
+  </div>
+</section>

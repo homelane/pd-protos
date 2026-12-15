@@ -1,0 +1,21 @@
+{
+  "name": "sku-creator",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/core", "server", "web"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,red \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "db:reset": "npm run db:reset -w server",
+    "test": "npm test -w server",
+    "storefront": "node storefront/build.mjs && node storefront/shoot.mjs",
+    "storefront:serve": "node storefront/serve.mjs",
+    "typecheck": "tsc -p packages/core --noEmit && tsc -p server --noEmit && tsc -p web --noEmit"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": { "node": ">=20" }
+}

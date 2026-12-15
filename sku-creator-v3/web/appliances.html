@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKU Creator V3: kitchen appliances (A1)</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  main.appl { display: grid; grid-template-columns: 280px minmax(0, 1fr) 360px; height: calc(100vh - 58px); }
+  .ctl, .info { overflow: auto; padding: 12px; }
+  .ctl label { display: block; margin: 10px 0 2px; font-size: 12px; color: var(--muted); }
+  .ctl select, .ctl input[type=range] { width: 100%; }
+  .ctl .v { float: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .stage { position: relative; min-width: 0; }
+  .canvas { width: 100%; height: 100%; display: block; background: #fff; }
+  .rule { display: grid; grid-template-columns: 18px 1fr; gap: 4px; font-size: 12px; padding: 3px 0; border-bottom: 1px solid var(--soft); }
+  .rule .no { color: var(--accent); } .rule .ok { color: var(--ok); } .rule .warn { color: var(--muted); }
+  dl.num { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12px; margin: 6px 0; }
+  dl.num dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  table.cov { width: 100%; border-collapse: collapse; font-size: 11px; }
+  table.cov td { border-bottom: 1px solid var(--soft); padding: 2px 3px; vertical-align: top; }
+  .small { font-size: 12px; } .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Kitchen appliances</b><span>Loop A1: each appliance a form built from rules, in the V3 unit, bay or gap that takes it. Not a maker's model: the store's products are mapped to the forms.</span></div>
+  <nav class="tabs" aria-label="Views">
+    <a class="navlink" href="/">The unit in 3D</a>
+    <a class="navlink" href="/switches.html">Availability</a>
+    <a class="navlink" href="/props.html">Props</a>
+    <a class="navlink" href="/modules.html">HomeLane and DesignCafe modules</a>
+  </nav>
+</header>
+<main class="appl">
+  <section class="ctl" aria-label="The appliance">
+    <label for="kind">Kind</label><select id="kind"></select>
+    <label for="form">Form</label><select id="form"></select>
+    <label for="W">Width <span class="v" id="Wv"></span></label><input id="W" type="range" step="1">
+    <label for="D">Depth <span class="v" id="Dv"></span></label><input id="D" type="range" step="1">
+    <label for="H">Height <span class="v" id="Hv"></span></label><input id="H" type="range" step="1">
+    <div id="extra"></div>
+    <p class="small muted" id="place"></p>
+  </section>
+  <section class="stage"><canvas class="canvas" id="cv"></canvas></section>
+  <section class="info" aria-label="Checks and coverage">
+    <h3>What it needs</h3><dl class="num" id="needs"></dl>
+    <h3>Checks</h3><div id="checks"></div>
+    <h3>The store's products this form stands for</h3><p class="small muted" id="covsum"></p>
+    <table class="cov"><tbody id="cov"></tbody></table>
+  </section>
+</main>
+<script type="module" src="/appliances.js"></script>
+</body>
+</html>

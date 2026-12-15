@@ -1,0 +1,25 @@
+{
+  "name": "aeo-content-engine",
+  "private": true,
+  "type": "module",
+  "description": "Crawls homelane.com and designcafe.com (primary sites only) into content, a searchable database, context packs and structure docs. See README.md.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "crawl": "node crawl.mjs",
+    "extract": "node extract.mjs",
+    "report": "node report.mjs",
+    "db": "node --no-warnings db.mjs",
+    "packs": "node --no-warnings packs.mjs",
+    "structure": "node --no-warnings structure.mjs",
+    "query": "node --no-warnings query.mjs",
+    "build": "node extract.mjs && node report.mjs && node --no-warnings db.mjs && node --no-warnings packs.mjs && node --no-warnings structure.mjs",
+    "all": "node crawl.mjs && npm run build"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}

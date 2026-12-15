@@ -1,0 +1,36 @@
+path: /how-it-works
+title: How DesignCafe works, from brief to move-in | DesignCafe
+description: "Five steps, from meeting a designer to moving in, with a project manager overseeing the work. Delivery turnarounds start at {fact:delivery_days}."
+kind: process
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: How we work, href: /how-it-works }
+reviewedBy: project-lead
+reviewedOn: "2026-10-15"
+blocks:
+  - type: pageHead
+    eyebrow: How we work
+    heading: From a brief to the day you move in.
+    lede: "Five steps: meet a designer, design together, view the design in 3D, production at our factory, and move-in. Your designer, a customer happiness manager and a project manager stay with you through every step. Delivery turnarounds start at {fact:delivery_days}."
+    image: wardrobe-study-and-reading-nook
+    imageAlt: "A two-door wardrobe in premium finishes beside a study desk and a reading nook, designed by DesignCafe"
+  - type: steps
+    heading: The five steps
+  - type: answer
+    question: Who designs, makes and installs a DesignCafe home?
+    answer: "Your designer designs it with you, our own factory makes it and our trained installers fit it, with a dedicated project manager overseeing the work. Because design and manufacturing happen in-house, DesignCafe is accountable for all of it, under a {fact:warranty_years} warranty."
+  - type: answer
+    question: What if the timeline moves?
+    answer: "Delivery turnarounds start at {fact:delivery_days}, counted from the design you sign off. If anything moves, your project manager tells you the reason and gives you the new date."
+  - type: faq
+    heading: Questions about the process
+    items:
+      - q: Do you measure my home?
+        a: Yes. Your first estimate is worked out from the floor plan you share, so its sizes are tentative. Once you book, our team measures and assesses your home, and the sizes are confirmed from those measurements.
+      - q: How is the quality checked?
+        a: "Through {fact:quality_checks} quality checks during production at our factory, and a final quality check after installation, before the home is handed over to you."
+      - q: What if my home needs civil work?
+        a: DesignCafe can take on civil work, electrical work and false ceilings too, at its standard fixed rates. Their final cost is worked out from site visits and measurements after you book.
+  - type: planner
+    heading: Plan your dates
+    sub: Tell us when you want to move in and when you get the keys. We work out when to visit a studio and when to begin.

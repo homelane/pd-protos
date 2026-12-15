@@ -1,0 +1,6 @@
+{
+  "_about": "Approval status for src/lib/rules/persona.json (how each signal moves the Saver, Analyst, Visionary, Sprinter blend). Drafted for the prototype.",
+  "status": "awaiting",
+  "checked": "2026-10-09",
+  "source": "Drafted from SpaceCraft's four types (js/brain.js); weights are a first guess"
+}

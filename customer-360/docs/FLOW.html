@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer 360 flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root { --crimson:#E71C24; --royal:#284180; --curious:#3777B6; --summer:#8CC0E5; --grey:#646363; --black:#000; --warm:#FAF9F5; --tint:#EAF4FB; --line:#E5E5E5; --font:'Lato', Arial, Helvetica, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--warm); color: var(--black); font: 400 16px/1.5 var(--font); }
+main { max-width: 1120px; margin: 0 auto; padding: 48px 32px 96px; }
+.kicker { color: var(--grey); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-size: 40px; line-height: 1.1; font-weight: 900; color: var(--crimson); margin: 12px 0 16px; max-width: 20ch; text-wrap: balance; }
+h2 { font-size: 24px; font-weight: 700; color: var(--royal); margin: 64px 0 8px; }
+h3 { font-size: 16px; font-weight: 700; color: var(--royal); margin: 0 0 8px; }
+.lede { max-width: 64ch; font-size: 18px; }
+.sub { color: var(--grey); max-width: 72ch; margin: 0 0 24px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 32px; }
+.stat { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--royal); border-radius: 12px; padding: 16px 20px; }
+.stat b { display: block; font-size: 32px; line-height: 1.2; color: var(--royal); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--grey); font-size: 14px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; overflow-x: auto; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.04); }
+.dia { width: 100%; min-width: 960px; height: auto; display: block; color: var(--grey); font-family: var(--font); }
+.dia .bx rect { fill: var(--tint); stroke: var(--k); stroke-width: 1.4; }
+.dia .bx.strong rect { stroke-width: 2.6; fill: #fff; }
+.dia .bx.dashed rect { stroke-dasharray: 6 5; fill: #fff; }
+.dia .bt { font: 700 15px var(--font); fill: var(--black); }
+.dia .bs { font: 400 13px var(--font); fill: var(--grey); white-space: pre; }
+.dia .tg { font: 700 11px var(--font); fill: var(--k); letter-spacing: .07em; }
+.dia .ch { font: 700 12px var(--font); fill: var(--grey); letter-spacing: .09em; }
+.dia .lg { font: 400 13px var(--font); fill: var(--grey); }
+.dia .ar, .dia .ln { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.k-src { --k: var(--curious); } .k-log { --k: var(--royal); } .k-ai { --k: var(--royal); } .k-acc { --k: var(--crimson); } .k-ui { --k: var(--curious); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: var(--royal); color: #fff; text-align: left; font-weight: 700; padding: 12px 16px; font-size: 14px; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.yes { color: var(--royal); font-weight: 700; } td.no { color: var(--grey); }
+.tbl { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow-x: auto; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.job { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.job ol { margin: 8px 0 0; padding-left: 20px; } .job li { margin-bottom: 8px; }
+.job .rule { margin-top: 12px; font-size: 14px; color: var(--grey); }
+ul.plain { margin: 8px 0 0; padding-left: 20px; } ul.plain li { margin-bottom: 8px; }
+code { font: 14px ui-monospace, "SF Mono", Menlo, monospace; background: var(--tint); padding: 1px 6px; border-radius: 4px; }
+footer { margin-top: 64px; color: var(--grey); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">Customer 360 · PD's side project, not a HomeLane system</div>
+<h1>Everything we know about a customer, for the person who needs it</h1>
+<p class="lede">Log every conversation with every customer. Remember each one as an episode. Build a persona for the customers who show intent. Show each person only the customers they manage, and let leaders ask across everyone.</p>
+<div class="stats">
+  <div class="stat"><b>~3,000</b><span>new customer profiles a month, each with a log and episodes</span></div>
+  <div class="stat"><b>~1,000</b><span>of them get a persona each month</span></div>
+  <div class="stat"><b>2,461</b><span>customers in the prototype, 1,064 with a persona, 8,875 conversations</span></div>
+</div>
+
+<h2>The picture</h2>
+<p class="sub">Conversations go into one log. Claude turns the log into episodes for everyone and a persona for some. Two access rules sit in front of every screen.</p>
+<div class="panel"><svg viewBox="0 0 1200 400" role="img" aria-label="Conversations flow into a log, Claude writes episodes and personas, an access rule decides who sees what, three screens" class="dia">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="ch" x="16" y="28">CONVERSATIONS</text><text class="ch" x="256" y="28">LOG</text><text class="ch" x="492" y="28">CLAUDE WRITES</text><text class="ch" x="752" y="28">ACCESS RULE</text><text class="ch" x="996" y="28">SCREENS</text>
+<g class="bx k-src">
+  <rect x="16" y="50" width="192" height="76" rx="10"/>
+  <text class="bt" x="32" y="78">Calls and visits</text>
+  <text class="bs" x="32" y="102">Recorded, transcribed</text>
+  
+</g>
+<g class="bx k-src">
+  <rect x="16" y="142" width="192" height="76" rx="10"/>
+  <text class="bt" x="32" y="170">WhatsApp and app chat</text>
+  <text class="bs" x="32" y="194">Customer, team, assistant</text>
+  
+</g>
+<g class="bx k-src">
+  <rect x="16" y="234" width="192" height="76" rx="10"/>
+  <text class="bt" x="32" y="262">Design and site notes</text>
+  <text class="bs" x="32" y="286">Sessions, check-ins</text>
+  
+</g>
+<path class="ln" d="M228 88 L228 272"/><path class="ln" d="M208 88 L228 88"/><path class="ln" d="M208 180 L228 180"/><path class="ln" d="M208 272 L228 272"/><path class="ar" d="M228 180 L256 180" marker-end="url(#ah)"/>
+<g class="bx k-log">
+  <rect x="256" y="114" width="200" height="132" rx="10"/>
+  <text class="bt" x="272" y="142">Conversation log</text>
+  <text class="bs" x="272" y="166">Every conversation,</text>
+  <text class="bs" x="272" y="186">matched to one customer,</text>
+  <text class="bs" x="272" y="206">kept as said</text>
+  
+</g>
+<path class="ln" d="M456 180 L474 180"/><path class="ln" d="M474 100 L474 270"/><path class="ar" d="M474 100 L492 100" marker-end="url(#ah)"/><path class="ar" d="M474 270 L492 270" marker-end="url(#ah)"/>
+<g class="bx k-ai">
+  <rect x="492" y="50" width="232" height="128" rx="10"/>
+  <text class="bt" x="508" y="78">Episode</text>
+  <text class="bs" x="508" y="102">One per conversation:</text>
+  <text class="bs" x="508" y="122">summary, wants, worries,</text>
+  <text class="bs" x="508" y="142">decisions, promises, mood</text>
+  <text class="tg" x="508" y="164">EVERY CUSTOMER</text>
+</g>
+<g class="bx k-ai dashed">
+  <rect x="492" y="218" width="232" height="128" rx="10"/>
+  <text class="bt" x="508" y="246">Persona</text>
+  <text class="bs" x="508" y="270">Built from the episodes:</text>
+  <text class="bs" x="508" y="290">headline, how to talk to them,</text>
+  <text class="bs" x="508" y="310">what to watch for</text>
+  <text class="tg" x="508" y="332">ONCE INTENT IS SHOWN</text>
+</g>
+<path class="ar" d="M608 178 L608 218" marker-end="url(#ah)"/>
+<path class="ln" d="M724 114 L736 114"/><path class="ln" d="M724 282 L736 282"/><path class="ln" d="M736 114 L736 198"/><path class="ln" d="M736 282 L736 198"/><path class="ar" d="M736 198 L752 198" marker-end="url(#ah)"/>
+<g class="bx k-acc strong">
+  <rect x="752" y="98" width="212" height="200" rx="10"/>
+  <text class="bt" x="768" y="126">Two rules</text>
+  <text class="bs" x="768" y="150">1. Which customers:</text>
+  <text class="bs" x="768" y="170">   yours, or everyone</text>
+  <text class="bs" x="768" y="190">2. How much:</text>
+  <text class="bs" x="768" y="210">   everything, or insight</text>
+  <text class="bs" x="768" y="230">   without conversations</text>
+  <text class="bs" x="768" y="250">   and contact</text>
+  
+</g>
+<path class="ln" d="M964 198 L980 198"/><path class="ln" d="M980 88 L980 308"/><path class="ar" d="M980 88 L996 88" marker-end="url(#ah)"/><path class="ar" d="M980 198 L996 198" marker-end="url(#ah)"/><path class="ar" d="M980 308 L996 308" marker-end="url(#ah)"/>
+<g class="bx k-ui">
+  <rect x="996" y="50" width="188" height="76" rx="10"/>
+  <text class="bt" x="1012" y="78">Customer profile</text>
+  <text class="bs" x="1012" y="102">Persona, memory, talks</text>
+  
+</g>
+<g class="bx k-ui">
+  <rect x="996" y="160" width="188" height="76" rx="10"/>
+  <text class="bt" x="1012" y="188">Ask</text>
+  <text class="bs" x="1012" y="212">Questions, with sources</text>
+  
+</g>
+<g class="bx k-ui">
+  <rect x="996" y="270" width="188" height="76" rx="10"/>
+  <text class="bt" x="1012" y="298">Overview</text>
+  <text class="bs" x="1012" y="322">The book at a glance</text>
+  
+</g>
+<text class="lg" x="16" y="382">Solid box: built for every customer. Dashed box: built only when a customer has shown intent. Heavy outline: where the access rules live.</text>
+</svg></div>
+
+<h2>The data</h2>
+<p class="sub">Five things to store. Everything on screen is one of these.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Thing</th><th>What it holds</th><th>In Homebook</th></tr></thead>
+  <tbody><tr><td>Customer</td><td>id (Ben-T-…), city, config, budgetLakh, stage, createdAt, team {sales, designer, pm}, contact.phone, level (basic or deep)</td><td>The order's customer, site and stakeholders</td></tr><tr><td>Conversation</td><td>eid, at, title, channel, minutes, with[], mood, lines[{side, who, text}]</td><td>transcripts, messages and contacts, grouped by day for chat</td></tr><tr><td>Episode</td><td>eid, when, channel, title, with[], summary, customerSaid[], wants[], worries[], facts[], decided[], promises[{what, name, by, kept}], aboutPeople[], mood. One per conversation</td><td>The episodes in Homebook's memory model</td></tr><tr><td>Persona</td><td>headline, household, budget, style, mustHave[], avoid[], howToTalk[], watchFor[], reach, updatedAt, tags[{label, group}]. Only for customers who showed intent</td><td>The order's persona</td></tr><tr><td>Staff</td><td>id, name, role (sales_champ, designer, project_manager, leader, admin), city</td><td>Homebook's stakeholders</td></tr></tbody>
+</table></div>
+
+<h2>Who sees what</h2>
+<p class="sub">Two rules, decided on the server before anything is read or searched. A screen never hides what the server did not already hold back.</p>
+<div class="tbl"><table>
+  <thead><tr><th></th><th>Which customers</th><th>How much</th></tr></thead>
+  <tbody>
+    <tr><td>Sales champ, designer, project manager</td><td>Only the ones assigned to them</td><td>Everything: persona, episodes, conversations, contact</td></tr>
+    <tr><td>Central function (leaders)</td><td>Everyone</td><td>Insight: persona and episodes. No conversations, no contact</td></tr>
+    <tr><td>Admin</td><td>Everyone</td><td>Everything</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Three jobs</h2>
+<div class="jobs">
+  <div class="job"><h3>Log</h3>
+    <ol><li>A conversation ends: a call, a visit, a chat day.</li><li>Match it to one customer ID.</li><li>Store the lines as said, in order.</li></ol></div>
+  <div class="job"><h3>Remember</h3>
+    <ol><li>Claude writes one episode per conversation from its lines.</li><li>When the customer has visited a studio or had 3 conversations, Claude builds the persona from all their episodes.</li><li>After each new conversation, the episode is added and the persona refreshed.</li></ol>
+    <p class="rule">Persona tags come from a fixed list, so leaders can count them.</p></div>
+  <div class="job"><h3>Ask</h3>
+    <ol><li>Work out the asker's customers and what they may read.</li><li>Read filters from the question: a customer ID, a city, a stage, a time window.</li><li>Find the best records inside that scope.</li><li>Count the customers affected, for "how many" and "most common".</li><li>Claude answers from those records only, with a source number on each claim.</li></ol>
+    <p class="rule">A customer ID outside the asker's view is refused, with nothing said about it.</p></div>
+</div>
+
+<h2>The API</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>POST /api/session</code></td><td>Sign in as a person; returns a token. A real build uses the company login</td></tr><tr><td><code>GET /api/customers</code></td><td>The list, with search and filters: stage, persona built, needs a look. Cut to the person's customers</td></tr><tr><td><code>GET /api/customers/:id</code></td><td>One customer: persona, episodes, conversations. 403 if not in the person's view, the same answer whether it exists or not</td></tr><tr><td><code>GET /api/overview</code></td><td>The numbers for exactly the customers the person may see</td></tr><tr><td><code>POST /api/ask</code></td><td>A question, optionally about one customer. Returns the answer and its sources</td></tr></tbody>
+</table></div>
+
+<h2>Assumed, and to decide</h2>
+<ul class="plain">
+  <li>The rule for a persona: a studio visit, or 3 conversations. Assumed here.</li>
+  <li>Leaders see insight but not conversations or contact. Assumed here.</li>
+  <li>Consent, how long conversations are kept, and erase on request, before any real customer data. India's data protection law applies and needs legal review. Access logging usually comes with that.</li>
+  <li>Which system says who manages which customer, and how access moves when a customer goes from sales to design to project management.</li>
+  <li>Whether a person reviews a persona before the frontline sees it.</li>
+</ul>
+<p class="sub" style="margin-top:16px">In the prototype the customers are synthetic, sign-in is a picker, episodes and personas are written from a text bank, and search is keyword ranking. A live build has Claude read real conversations and adds embeddings.</p>
+<footer>Customer 360 · prototype, 2026-11-17 · synthetic customers, Ben-T numbers, no names. Run it with <code>npm start</code> in Customer 360 Alterego.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+path: /modular-kitchen
+title: Modular kitchens, designed for how you cook | HomeLane
+description: "Modular kitchens in straight, parallel, L, U and island layouts. Designed with you, made in our factories, installed in {fact:delivery_days}. Real prices after you share your number."
+kind: service
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Modular kitchens, href: /modular-kitchen }
+reviewedBy: kitchen-specialist
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Modular kitchens
+    heading: A kitchen planned around how you cook.
+    lede: "Made in our factories to your measurements and installed in {fact:delivery_days} for most kitchens. Covered by a {fact:warranty_years} warranty."
+    image: Kitchen_NavyModern
+    imageAlt: A modern HomeLane kitchen with navy cabinets and a marble top
+  - type: answer
+    question: What is a modular kitchen?
+    answer: A kitchen built from factory-made units, such as base cabinets, wall cabinets and tall units, sized to your walls and fitted on site. Because the units are made in a factory, the finish is consistent and the timeline is predictable.
+  - type: answer
+    question: Which layout suits my kitchen?
+    answer: Start from the shape of the room. Most apartment kitchens suit an L-shape; narrow kitchens with two facing walls suit a parallel layout; open plans suit a straight run or an island.
+    table:
+      caption: Kitchen layouts and where they work
+      head: [Layout, Works well when, Watch out for]
+      rows:
+        - [Straight, "The kitchen is open or compact", Less counter space]
+        - [Parallel, "Two facing walls, a narrow room", Enough width to open doors on both sides]
+        - [L-shaped, Two walls meet at a corner, Using the corner well]
+        - [U-shaped, Three walls and room to turn, Space in the middle]
+        - [Island, An open kitchen with room to walk round, Power and plumbing to the island]
+  - type: tiers
+    heading: What each tier means in a kitchen
+  - type: gallery
+    heading: Kitchens our customers chose
+    room: kitchen
+  - type: timeline
+    heading: How long a kitchen takes
+  - type: gate
+    heading: See real numbers for your kitchen
+    body: Share your number and see your kitchen range, the payment steps and estimates for homes like yours that we have designed.
+    scope: kitchen
+  - type: faq
+    heading: Kitchen questions
+    items:
+      - q: Can I see the finishes before I decide?
+        a: "Yes. Every tier is on display at our studios, side by side, so you can open the drawers and compare the finishes. Call {fact:phone} to book a time."
+      - q: Do you fit appliances?
+        a: Yes. We design around your hob, chimney and oven and fit them. Appliances are a separate line on the quote, so you can buy them from us or bring your own.
+      - q: Is the kitchen covered by a warranty?
+        a: "Yes. What we make is covered by a {fact:warranty_years} warranty."

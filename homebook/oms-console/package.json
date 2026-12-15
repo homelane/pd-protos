@@ -1,0 +1,29 @@
+{
+  "name": "homevista-oms-console",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Homevista OMS \u2014 Central Ops / Order Desk console. Booking to Handover. UX prototype on mock data.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/test.mjs",
+    "bundles": "bash scripts/make-all.sh",
+    "format": "prettier --write src",
+    "check": "npm test && npm run check:bundle && npm run check:views && npm run bundles",
+    "check:views": "esbuild scripts/render-check.jsx --bundle --format=esm --platform=node --jsx=automatic --outfile=.ssr/render-check.mjs --log-level=error --external:react --external:react-dom && node .ssr/render-check.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "ledger": "npm --prefix server start",
+    "ledger:test": "npm --prefix server test"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "prettier": "^3.9.8",
+    "vite": "^5.4.11"
+  }
+}

@@ -1,0 +1,573 @@
+[
+  {
+    "at": "2026-07-27T12:24:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "As promised on the call: your site measurement is on Fri 31 Jul at 10:30, at your home in Wing 4. Coming: A. Fernandes (designer), S. Hegde (measurement executive) and one helper with a ladder. It takes about an hour. Please add all three to the society's visitor list. If any electrician has marked points on the walls, leave the marks as they are.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "site_measurement"
+      }
+    ],
+    "handoff": null,
+    "about": "site measurement"
+  },
+  {
+    "at": "2026-07-27T20:41:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Added all three in the society app, gate pass attached. I've told the facility office about the ladder and the service lift. Amma is coming too, with her stool.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Wing 4 visitor pass"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "site measurement"
+  },
+  {
+    "at": "2026-07-27T20:52:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Thank you, forwarded to S. Hegde. See you both on Friday.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "site measurement"
+  },
+  {
+    "at": "2026-07-30T18:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Reminder: your site measurement is tomorrow, Fri 31 Jul, at 10:30. A. Fernandes and S. Hegde will be at Wing 4. Please keep the keys handy; the visit takes about an hour.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "site_measurement"
+      }
+    ],
+    "handoff": null,
+    "about": "site measurement"
+  },
+  {
+    "at": "2026-08-01T09:40:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Here is what we found yesterday, in writing as promised.\n1. Dining wall: a 230 mm column the builder's plan doesn't show. The 900 crockery unit doesn't fit there. I'll bring what fits to our session.\n2. Kitchen window sill at 1,050 mm (the plan says 1,200): the hob moves 200 mm away from the window. Same units, swapped, no change in price. Rounded front edge on the counter; pull-outs stay at waist height.\n3. Utility floor slopes the wrong way along the outer wall: the builder's to fix; nothing of ours stands there. Washing machine on the drain side.\n4. Beam over the master window: the loft on the window side sits under it, 460 mm high, closed flush, no ledge.\n5. Puja corner: lowest shelf up to 650 mm; unit 75 mm off the side wall so the doors open right back; its own light point and switch on the electrical drawing.\n6. Amma's room: a side table with a drawer at bed height, 500 wide.\nStill to confirm before production: the wardrobe handles (photos coming) and your study table's drawer side.\nSession: Sat 8 Aug, 4 pm, on video.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "measurement findings"
+  },
+  {
+    "at": "2026-08-01T21:05:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Thank you for writing it all down. One thing kept me up: does the column mean we lose the crockery unit? Amma asked me three times this evening where the plates will go.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "the column in the dining"
+  },
+  {
+    "at": "2026-08-01T21:06:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "That's a design question, so I've passed it to your designer, A. Fernandes, who will reply here. Your next design session is on Sat 8 Aug at 4 pm.",
+    "attachments": [],
+    "cards": [],
+    "handoff": {
+      "role": "designer_1",
+      "name": "A. Fernandes"
+    },
+    "about": "the column in the dining"
+  },
+  {
+    "at": "2026-08-01T21:32:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Not losing it, slimming it: 450 instead of 900, I'll show you on Saturday. It sits right next to the column and still leaves Amma a clear path into the kitchen. Please tell her the dinner set has a home.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "the column in the dining"
+  },
+  {
+    "at": "2026-08-01T21:40:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Achha. Phew. Telling her now, she'll sleep better.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "the column in the dining"
+  },
+  {
+    "at": "2026-08-02T10:15:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "A smaller unit should bring the cost down, and the side table adds. Please show both as separate lines on Saturday, before and after.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "the column in the dining"
+  },
+  {
+    "at": "2026-08-02T11:02:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Will do. Every change as its own line, and the total before you decide anything.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "the column in the dining"
+  },
+  {
+    "at": "2026-08-04T11:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Space planning is done for your home: your designer has put every site measurement into your design. Next: the design session on Sat 8 Aug at 4 pm, on video. The link will be here on the day.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "space_planning_done"
+      }
+    ],
+    "handoff": null,
+    "about": "space planning done"
+  },
+  {
+    "at": "2026-08-05T13:20:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Could I see the drawings before Saturday? I want to show my husband properly, not only on the call.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "drawings before the session"
+  },
+  {
+    "at": "2026-08-05T13:48:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Yes. I'll send the dining wall and the puja unit by Thursday evening.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "drawings before the session"
+  },
+  {
+    "at": "2026-08-06T19:10:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "As promised: the dining wall with the column and the 450 crockery unit, and the puja unit with the lowest shelf at 650 mm and the doors opening right back. The full 3D on Saturday.",
+    "attachments": [
+      {
+        "kind": "drawing",
+        "caption": "Dining wall, revised for the column"
+      },
+      {
+        "kind": "drawing",
+        "caption": "Puja unit elevation, lowest shelf at 650 mm"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "drawings before the session"
+  },
+  {
+    "at": "2026-08-06T21:15:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Got them. Amma studied the puja drawing for ten minutes with her glasses on. She says 'sari'.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "drawings before the session"
+  },
+  {
+    "at": "2026-08-07T18:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Reminder: your design session with A. Fernandes is tomorrow, Sat 8 Aug, at 4 pm, on video. Use the join link here a few minutes before.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "design session after measurement"
+  },
+  {
+    "at": "2026-08-08T17:05:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Thank you both. Version 4, as we saw it today: ₹… including GST (order value ₹… the quote before GST). What changed: crockery unit 450 wide (1 glass + 1 shutter) beside the column; a side table with a drawer for Amma's room; puja unit's lowest shelf at 650 mm; hob 200 mm away from the window; the loft under the master beam. Three things to close before production: the wardrobe handles, the size of the tangerine accent, and your study table's drawer side. Final 3D and drawings by Sat 15 Aug; masking next, likely Wed 19 Aug.",
+    "attachments": [
+      {
+        "kind": "document",
+        "caption": "Quote, version 4"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "design session after measurement"
+  },
+  {
+    "at": "2026-08-08T17:20:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Received, thank you. Under fourteen including GST. I'm keeping this message.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "design session after measurement"
+  },
+  {
+    "at": "2026-08-15T10:30:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your design is final: version 4, ₹… including GST. A. Fernandes has shared the final 3D and drawings here. Next: masking at your home.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "design_3d_quote_finalisation"
+      }
+    ],
+    "handoff": null,
+    "about": "final design"
+  },
+  {
+    "at": "2026-08-15T10:42:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Happy Independence Day! As promised, your final design: the 3D of every room and the full drawing set. Masking is confirmed for Wed 19 Aug at 11:00 at your home, with D. Pillai, the project manager who will run your site. The team tapes the walls in the morning, so it's ready when you come.",
+    "attachments": [
+      {
+        "kind": "drawing",
+        "caption": "Final 3D, kitchen"
+      },
+      {
+        "kind": "drawing",
+        "caption": "Final 3D, dining and puja corner"
+      },
+      {
+        "kind": "drawing",
+        "caption": "Final 3D, master bedroom"
+      },
+      {
+        "kind": "drawing",
+        "caption": "Final 3D, living and TV wall"
+      },
+      {
+        "kind": "document",
+        "caption": "Drawings, all rooms"
+      },
+      {
+        "kind": "document",
+        "caption": "Quote, version 4"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "final design"
+  },
+  {
+    "at": "2026-08-15T12:10:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "The kitchen in 3D! Amma wants to know if she can bring her stool again on Wednesday. And my husband will come for 20 minutes before his flight, only for his TV wall.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "final design"
+  },
+  {
+    "at": "2026-08-15T12:25:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Please bring the stool, we'll check the puja shelf with her sitting on it. And tell him we'll start with his wall.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "final design"
+  },
+  {
+    "at": "2026-08-18T18:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Reminder: masking is tomorrow, Wed 19 Aug, at 11:00 at your home. Every unit is taped on your walls at full size, so you can check everything before it's made. Your masking payment (to 20% of the order value) falls due during the visit.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "masking"
+      }
+    ],
+    "handoff": null,
+    "about": "masking"
+  },
+  {
+    "at": "2026-08-19T11:31:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your masking payment is ready: ₹…. It brings you to 20% of your order value (₹… the quote before GST), after the ₹… you paid at booking.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "a2"
+      }
+    ],
+    "handoff": null,
+    "about": "masking payment"
+  },
+  {
+    "at": "2026-08-19T11:40:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Payment received: ₹… by IMPS. Thank you. Masking is done: every unit is taped on your walls. That's 20% of your home paid.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "a2"
+      },
+      {
+        "kind": "step",
+        "id": "masking"
+      }
+    ],
+    "handoff": null,
+    "about": "masking payment"
+  },
+  {
+    "at": "2026-08-19T13:05:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Got the receipt. That was the most useful hour so far. Sent my husband the photo of his wall, he's already asking about the orange.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "TV wall, taped"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "masking"
+  },
+  {
+    "at": "2026-08-21T18:15:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Before our call at 6:30, the photos for the three last checks: two kinds of wardrobe handle, two sizes of the tangerine accent, and the study table with the drawer on each side.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Wardrobe handle, photo 1"
+      },
+      {
+        "kind": "photo",
+        "caption": "Wardrobe handle, photo 2"
+      },
+      {
+        "kind": "photo",
+        "caption": "TV wall, tangerine accent as taped, photo 3"
+      },
+      {
+        "kind": "photo",
+        "caption": "TV wall, narrower tangerine accent, photo 4"
+      },
+      {
+        "kind": "drawing",
+        "caption": "Study table, drawer left or right, photo 5"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "last checks before production"
+  },
+  {
+    "at": "2026-08-21T19:02:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "As confirmed on our call:\n1. Wardrobe handles: photo 1, on all three wardrobes.\n2. TV wall: the narrower tangerine accent (photo 4), above hand height.\n3. Study table: drawer on the right.\nThe design goes to R2P tonight. After this, a change costs time at the factory. S. Ghosh, my design manager, will call you on Monday about the production payment.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "design_sign_off"
+      }
+    ],
+    "handoff": null,
+    "about": "last checks before production"
+  },
+  {
+    "at": "2026-08-21T19:10:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Confirmed, all three. Thank you.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "last checks before production"
+  },
+  {
+    "at": "2026-08-24T12:11:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your design is ready to produce. Production payment: ₹… bringing you to 60% of your order value (₹…). As agreed with S. Ghosh, you can pay it on Tue 25 Aug.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "pre_production"
+      },
+      {
+        "kind": "step",
+        "id": "ready_to_produce"
+      }
+    ],
+    "handoff": null,
+    "about": "production payment"
+  },
+  {
+    "at": "2026-08-24T12:14:00+05:30",
+    "channel": "app",
+    "from": "design_manager",
+    "name": "S. Ghosh",
+    "text": "Thank you for your time today. The link is above, and tomorrow is perfectly fine. Once it's in, your order goes to the factory (about 16 days to make), then dispatch, and I'll introduce D. Pillai here.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "production payment"
+  },
+  {
+    "at": "2026-08-25T09:05:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Payment received: ₹… by IMPS. Thank you. Your order goes to the factory. That's 60% of your home paid.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "pre_production"
+      },
+      {
+        "kind": "step",
+        "id": "ready_to_produce"
+      }
+    ],
+    "handoff": null,
+    "about": "production payment"
+  },
+  {
+    "at": "2026-08-25T09:11:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Done, salary day. Now it feels real.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "production payment"
+  },
+  {
+    "at": "2026-08-25T09:30:00+05:30",
+    "channel": "app",
+    "from": "design_manager",
+    "name": "S. Ghosh",
+    "text": "Good morning! Introducing D. Pillai, your project manager. D. Pillai will run your site from here; you met him at masking. He'll take you through the site plan and the dates.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "team"
+      }
+    ],
+    "handoff": {
+      "role": "project_manager",
+      "name": "D. Pillai"
+    },
+    "about": "your project manager"
+  },
+  {
+    "at": "2026-08-25T09:38:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Hello again, ma'am, and namaskara to Amma. Good to be on your team. I'll call you tomorrow, Wed 26 Aug, at 5:30 pm, to take you through what happens on site and when.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "your project manager"
+  },
+  {
+    "at": "2026-08-25T09:52:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Hello! Tomorrow 5:30 works. Amma remembers you: 'the Kannada one'.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "your project manager"
+  },
+  {
+    "at": "2026-08-26T18:05:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "As discussed on our call, in writing:\n1. Site work from Wed 2 Sep: false ceiling and electrical first, about four days, including the puja unit's own light and switch. No loose wires near the puja corner.\n2. Then the painter; I'll share his days once the electrical is done and checked.\n3. Furniture made by mid-September; installation after delivery.\n4. Handover before Navratri; the exact date once installation is under way.\n5. A call every second Monday at 6 pm, the first on Mon 7 Sep. The app for anything in between.\n6. Ramps at every threshold for Amma's stick while we work.\n7. My team is registered with the facility office for the Wing 4 gate.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "site plan"
+  },
+  {
+    "at": "2026-08-26T18:20:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Perfect, thank you. Saved, and read out to Amma.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "site plan"
+  }
+]

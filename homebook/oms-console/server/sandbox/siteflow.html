@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Flow · Sandbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* The site flow (16 Oct 2026): one home's site work, step by step, with the PM's phone (InsitePro) and the partner
+     firm's phone (HomeLane Partner) side by side, each looking back at the moment of the step. Read only: it never
+     writes. For PD, presenting; internal, like the launcher. */
+  :root {
+    --ink: #141618; --ink-2: #5b6168; --line: #e3e5e8; --ground: #f6f7f8; --card: #ffffff;
+    --brand: #284180; --brand-soft: #eaf0fb; --ok: #1d6b4f; --ok-soft: #e4f3ec; --wait: #8a5a12; --wait-soft: #fbf1df;
+    --sandbox: #12312b; --bad: #a1161b; --bad-soft: #fde8e8;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.45 Lato, Arial, Helvetica, sans-serif; color: var(--ink); background: var(--ground); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; }
+  button, select { font: inherit; }
+  button { cursor: pointer; border: 1px solid var(--brand); color: var(--brand); background: var(--card); border-radius: 7px; padding: 6px 11px; font-weight: 700; }
+  button.primary { background: var(--brand); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible, select:focus-visible, a:focus-visible, li:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  a { color: var(--brand); }
+  .top { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 10px 18px; background: var(--sandbox); color: #e8f1ee; }
+  .top b.name { font-size: 17px; font-weight: 900; }
+  .top .sub { color: #a9c3bb; margin-left: 10px; font-size: 13px; }
+  .top select { background: #1d4a40; color: #e8f1ee; border: 1px solid #5f8a7e; border-radius: 7px; padding: 5px 8px; }
+  .top button { border-color: #5f8a7e; color: #e8f1ee; background: transparent; }
+  .top button.primary { background: #e8f1ee; color: var(--sandbox); border-color: #e8f1ee; }
+  .ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .now { padding: 10px 18px; background: var(--card); border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .now .when { font-weight: 900; color: var(--brand); white-space: nowrap; }
+  .now .what { font-size: 15px; font-weight: 700; }
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 360px minmax(0, 1fr); }
+  .steps { overflow: auto; border-right: 1px solid var(--line); background: var(--card); }
+  .steps h3 { margin: 0; padding: 8px 14px 4px; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); background: var(--ground); position: sticky; top: 0; border-bottom: 1px solid var(--line); }
+  .steps ol { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 7px 14px; border-bottom: 1px solid #f0f1f3; cursor: pointer; }
+  .steps li:hover { background: #f7f9fd; }
+  .steps li.on { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
+  .steps li .t { color: var(--ink-2); font-size: 12px; padding-top: 1px; }
+  .steps li .x { font-size: 13px; }
+  .chip { display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1px; }
+  .chip.pm { background: #fdeee4; color: #9a3b0a; }
+  .chip.vendor { background: #fbf1df; color: #7a4a00; }
+  .chip.homebook { background: #eef0f3; color: #334155; }
+  .chip.factory { background: #e7f0fb; color: #1d4ed8; }
+  .chip.customer { background: #e2f3f6; color: #0e6170; }
+  .chip.money { background: var(--ok-soft); color: var(--ok); }
+  .bad .x { color: var(--bad); }
+  .phones { overflow: auto; padding: 14px 18px 24px; display: flex; gap: 22px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .phone { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .phone .lbl { font-size: 12px; color: var(--ink-2); }
+  .phone .lbl b { color: var(--ink); }
+  .frame { width: 400px; height: 820px; border-radius: 30px; border: 10px solid #1d1d1f; background: #1d1d1f; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .frame iframe { width: 100%; height: 100%; border: 0; background: #f6f5f2; border-radius: 20px; }
+  .muted { color: var(--ink-2); }
+  .empty { padding: 30px; color: var(--ink-2); }
+  @media (max-width: 1150px) { .grid { grid-template-columns: 300px minmax(0, 1fr); } .frame { width: 360px; height: 760px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .steps { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); } .frame { width: min(360px, calc(100vw - 36px)); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div><b class="name">Site flow</b><span class="sub" id="sub">the PM and every partner firm, step by step</span></div>
+  <div class="ctl">
+    <label class="sr" for="home" style="font-size:12px;color:#a9c3bb">Home</label>
+    <select id="home" aria-label="Home"></select>
+    <button id="prev" aria-label="Previous step">‹ Back</button>
+    <button id="next" class="primary" aria-label="Next step">Next ›</button>
+    <button id="play">Play</button>
+    <button id="today" title="Both phones back to today">Today</button>
+    <a href="/" style="color:#e8f1ee;font-size:13px">Launcher</a>
+  </div>
+</header>
+<div class="now" id="now"><span class="muted">Loading the home’s site work…</span></div>
+<div class="grid">
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <div class="phones">
+    <div class="phone"><div class="lbl">Project manager · <b>InsitePro</b> · <span id="pmName">·</span></div><div class="frame"><iframe id="ip" title="InsitePro, the project manager's phone"></iframe></div></div>
+    <div class="phone"><div class="lbl">Partner firm · <b>HomeLane Partner</b> · <span id="vnName">·</span></div><div class="frame"><iframe id="vn" title="HomeLane Partner, the vendor's phone"></iframe></div></div>
+  </div>
+</div>
+<script>
+const L = location.origin
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const q = new URLSearchParams(location.search)
+let HOME = q.get('home') || 'Ben-T-3020000010'
+const rs = (n) => (n == null ? '' : `₹${Math.round(n).toLocaleString('en-IN')}`)
+const dayOf = (at) => new Date(at).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })
+const timeOf = (at) => new Date(at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' })
+// a call's first sentence: a full stop after an initial ("D. Pillai") does not end it
+const first = (s, n = 110) => { const t = String(s || '').split(/(?<=[a-z0-9)’'"])[.!?]\s/)[0]; return t.length > n ? t.slice(0, n - 1) + '…' : t }
+const VISIT = { masking: 'masking at the site', service_check: 'checks the work', receive_delivery: 'receives the furniture', segregation: 'sorts it by room', install_visit: 'visits the installation', iqc: 'the quality check with the customer', final_check: 'final check of the finished work', readiness: 'site readiness check' }
+const STAGE = { start: 'day 1', mid: 'mid-way', end: 'finishing' }
+const ITEM = { remaking: 'being remade', dispatched: 'on its way', at_site: 'at the site', fitted: 'fitted' }
+const MILESTONE = { delivery_date: 'the delivery date', install_start: 'installation starts tomorrow', handover_date: 'the handover date' }
+const WHEN_TASK = { site_masking: 'Masking', ready_to_produce: 'Design ready to produce (R2P)', production_start: 'Production starts at the factory', produced: 'Production done', dispatch: 'Dispatched from the factory', deliver_at_site: 'Furniture at the site', installation: 'Installation done', ready_for_handover: 'Ready for handover', handover: 'Handed over' }
+
+// one step per event of the site work, in the words of whoever did it; null for what the site work does not need
+function stepOf(e, ctx) {
+  const d = e.data || {}
+  const a = e.actor || {}
+  const name = a.name || (a.ref === 'project_manager' ? PM || '' : '')
+  const wo = (id) => ctx.wo[id] || {}
+  const lbl = (id) => wo(id).label || id
+  const firm = (id) => wo(id).vendor || name
+  const V = (id, text, extra = {}) => ({ who: 'vendor', text, vendor: firm(id), wo: id, ...extra })
+  switch (e.type) {
+    case 'stakeholder.assigned':
+      return d.role === 'project_manager' ? { who: 'homebook', text: `${d.name} becomes the project manager` } : d.role === 'installation_manager' ? { who: 'homebook', text: `${d.name} is the installation manager` } : null
+    case 'task.done':
+      return WHEN_TASK[d.taskId] ? { who: 'homebook', text: WHEN_TASK[d.taskId] } : null
+    case 'service.ordered':
+      return { who: 'homebook', text: `Homebook orders ${String(d.label).toLowerCase()} (${d.when === 'before_install' ? 'before the furniture' : d.when === 'with_install' ? 'during the installation' : 'after the installation'})` }
+    case 'proposal.raised':
+      return d.kind === 'vendor' ? { who: 'homebook', text: `The rules propose ${d.label} for ${lbl(d.serviceId).toLowerCase()}` } : null
+    case 'proposal.confirmed':
+      return a.ref === 'hds' ? { who: 'homebook', text: `HDS confirms the vendor` } : null
+    case 'service.assigned':
+      return V(d.id, `${d.vendor} gets the ${lbl(d.id).toLowerCase()} work order, ${wo(d.id).po || ''}`, { vendor: d.vendor, who: 'homebook' })
+    case 'work_order.raised':
+      return V(d.id, `The rules raise the installation work order to ${d.vendor}: ${rs(d.amount)}, ${d.days} site days`, { vendor: d.vendor, who: 'homebook' })
+    case 'work_order.accepted':
+      return V(d.id, `${firm(d.id)} accepts the ${lbl(d.id).toLowerCase()} work order`)
+    case 'work_order.crew_assigned':
+      return V(d.id, `${firm(d.id)} names the crew: ${(d.crew || []).join(', ')}`)
+    case 'work_order.scheduled':
+      return V(d.id, `${firm(d.id)} confirms the start: ${dayOf(d.from + 'T09:00:00+05:30')}`)
+    case 'work_order.day_logged': {
+      ctx.days[d.id] = (ctx.days[d.id] || 0) + 1
+      return V(d.id, `${firm(d.id)}, day ${ctx.days[d.id]} at the site: ${d.done || d.note || 'work'} · ${d.photos || 0} photos`)
+    }
+    case 'work_order.completed':
+      return V(d.id, `${firm(d.id)}: ${lbl(d.id).toLowerCase()} done${d.note ? `. ${d.note}` : ''}. Waiting for the PM`)
+    case 'work_order.checked':
+      return { who: 'pm', text: `${name || 'The PM'} ${d.passed === false ? `sends the ${lbl(d.id).toLowerCase()} back: ${d.note}` : `signs off the ${lbl(d.id).toLowerCase()}`}`, vendor: firm(d.id), wo: d.id, bad: d.passed === false }
+    case 'work_order.paid':
+      return { who: 'money', text: `${firm(d.id)} paid ${rs(d.amount)} for the ${lbl(d.id).toLowerCase()}`, vendor: firm(d.id), wo: d.id }
+    case 'service.started':
+      return ctx.hasLog[d.id] ? null : V(d.id, `${firm(d.id)} starts the ${lbl(d.id).toLowerCase()}`)
+    case 'service.scheduled':
+      return ctx.hasSched[d.id] ? null : V(d.id, `${firm(d.id)} books ${lbl(d.id).toLowerCase()} for ${dayOf(d.at)}`)
+    case 'service.done':
+      return { who: a.ref === 'project_manager' ? 'pm' : 'homebook', text: `${a.ref === 'site_inspector' ? 'The site inspector' : name || 'The PM'} ${d.inspected === false ? 'fails' : 'passes'} the ${lbl(d.id).toLowerCase()}`, vendor: firm(d.id), wo: d.id, bad: d.inspected === false }
+    case 'site.visit': {
+      const what = d.purpose === 'install_visit' ? `visits the installation, ${STAGE[d.stage] || d.stage}` : d.purpose === 'service_check' ? `checks the ${lbl(d.serviceId).toLowerCase()} at the site: ${d.passed === false ? 'sent back' : 'passed'}` : VISIT[d.purpose] || d.purpose
+      const tail = d.purpose === 'receive_delivery' && d.allReceived === false ? ': items short' : ''
+      return { who: 'pm', text: `${name || 'The PM'} ${what}${tail} · ${d.photos || 0} photos`, ...(d.serviceId ? { vendor: firm(d.serviceId), wo: d.serviceId } : {}) }
+    }
+    case 'readiness.updated':
+      return { who: 'pm', text: `${name || 'The PM'}: the site is ready for the furniture (work list signed, keys, power, water, lift)` }
+    case 'customer.contacted':
+      return a.ref === 'project_manager' ? { who: 'pm', text: `${name || 'The PM'} calls the customer: ${first(d.summary)}` } : null
+    case 'customer.notified':
+      return { who: 'pm', text: `${name || 'The PM'} tells the customer ${MILESTONE[d.milestone] || d.milestone}${d.note ? `: ${d.note}` : ''}` }
+    case 'coordination.confirmed':
+      return { who: 'pm', text: `${name || 'The PM'} confirms the delivery date and crew` }
+    case 'vendor.po_raised':
+      return { who: 'factory', text: `Purchase order to ${d.vendor} for the ${String(d.itemId).replace(/_/g, ' and ')}, due ${dayOf(d.eta + 'T09:00:00+05:30')}`, vendor: d.vendor, wo: `SUP-${d.itemId}` }
+    case 'vendor.dispatched':
+      return { who: 'vendor', text: `${wo(`SUP-${d.itemId}`).vendor || 'The supplier'} dispatches the ${String(d.itemId).replace(/_/g, ' and ')}`, vendor: wo(`SUP-${d.itemId}`).vendor, wo: `SUP-${d.itemId}` }
+    case 'vendor.delivered':
+      return { who: 'pm', text: `The ${String(d.itemId).replace(/_/g, ' and ')} reaches the site`, vendor: wo(`SUP-${d.itemId}`).vendor, wo: `SUP-${d.itemId}` }
+    case 'delivery.shortfall':
+      return { who: 'pm', text: `Unloading: ${(d.items || []).join(', ')}. ${d.note || ''}`, bad: true, vendor: ctx.crew, wo: 'INS' }
+    case 'delivery.shortfall_resolved':
+      return { who: 'pm', text: `Shortfall closed: ${d.how || ''}` }
+    case 'items.requested':
+      return { who: 'pm', text: `${name || 'The PM'} raises from site: ${d.qty} × ${String(d.part).toLowerCase()} (${d.type === 'defective' ? 'damaged' : d.type}), ${d.note || ''}`, bad: true, vendor: ctx.crew, wo: 'INS' }
+    case 'items.status':
+      return { who: a.ref === 'vendor' ? 'vendor' : a.ref === 'project_manager' ? 'pm' : 'factory', text: `${ctx.items[d.id] || d.id}: ${ITEM[d.status] || d.status}${d.note ? ` · ${d.note}` : ''}`, vendor: ctx.crew, wo: 'INS' }
+    case 'snag.raised':
+      return { who: 'pm', text: `${name || 'The PM'} logs snag ${d.snagId}: ${d.note || d.product}`, bad: true, vendor: ctx.crew, wo: 'INS' }
+    case 'snag.status':
+      return d.status === 'fixed' ? { who: 'vendor', text: `${ctx.crew || 'The crew'} fixes snag ${d.snagId}${d.note ? `: ${d.note}` : ''}`, vendor: ctx.crew, wo: 'INS' } : d.status === 'closed' ? { who: 'pm', text: `Snag ${d.snagId} closed, approved by the customer`, vendor: ctx.crew, wo: 'INS' } : d.approval === 'sent' ? { who: 'pm', text: `Snags sent to the customer to approve` } : null
+    case 'handover.completed':
+      return { who: 'pm', text: `Handover: the customer’s OTP${d.gift ? ', the welcome kit' : ''} · ${d.photos || 0} photos` }
+    case 'vendor.rated':
+      return { who: 'pm', text: `${name || 'The PM'} rates ${d.partyLabel}: ${'★'.repeat(d.stars)}`, vendor: d.serviceId ? firm(d.serviceId) : ctx.crew, wo: d.serviceId || 'INS' }
+    case 'nps.received':
+      return { who: 'customer', text: `The customer gives ${d.score} out of 10` }
+    default:
+      return null
+  }
+}
+
+let STEPS = [], PM = null, I = -1, timer = null, CREW = null
+const ready = { ip: false, vn: false }
+function send(frame, msg) { const w = $(frame).contentWindow; if (w) w.postMessage({ kind: 'homebook.replay', ...msg }, '*') }
+function show(i) {
+  if (!STEPS.length) return
+  I = Math.max(0, Math.min(STEPS.length - 1, i))
+  const s = STEPS[I]
+  const at = new Date(new Date(s.at).getTime() + 1000).toISOString()
+  // the firm in the phone: the step's, else the last one before it
+  let v = null
+  for (let k = I; k >= 0 && !v; k--) if (STEPS[k].vendor) v = STEPS[k]
+  send('ip', { at, as: PM ? `project_manager:${PM}` : null, open: `#/orders/${encodeURIComponent(HOME)}` })
+  if (v) send('vn', { at, as: `vendor:${v.vendor}`, open: v.wo ? `#/job/${encodeURIComponent(HOME)}/${encodeURIComponent(v.wo)}` : '#/' })
+  else send('vn', { at })
+  $('vnName').textContent = v ? v.vendor : '·'
+  $('now').innerHTML = `<span class="when">${esc(dayOf(s.at))}, ${esc(timeOf(s.at))}</span><span class="chip ${s.who}">${esc(LABEL[s.who])}</span><span class="what">${esc(s.text)}</span><span class="muted small">step ${I + 1} of ${STEPS.length}</span>`
+  document.querySelectorAll('.steps li').forEach((li) => li.classList.toggle('on', Number(li.dataset.i) === I))
+  const li = document.querySelector(`.steps li[data-i="${I}"]`)
+  if (li) li.scrollIntoView({ block: 'nearest' })
+  $('prev').disabled = I === 0
+  $('next').disabled = I === STEPS.length - 1
+  const u = new URL(location.href)
+  u.searchParams.set('home', HOME)
+  u.searchParams.set('step', String(I + 1))
+  history.replaceState(null, '', u.toString())
+}
+const LABEL = { pm: 'PM', vendor: 'Partner', homebook: 'Homebook', factory: 'Factory', customer: 'Customer', money: 'Paid' }
+async function load() {
+  const r = await fetch(`${L}/api/events/live?orderId=${encodeURIComponent(HOME)}`).then((x) => x.json())
+  const rows = (r.events || []).slice().sort((a, b) => String(a.at).localeCompare(String(b.at)))
+  const ctx = { wo: {}, days: {}, hasLog: {}, hasSched: {}, crew: null, items: {} }
+  for (const e of rows) {
+    const d = e.data || {}
+    if (e.type === 'service.ordered') ctx.wo[d.id] = { ...(ctx.wo[d.id] || {}), label: d.label, po: `PO-${HOME.replace(/\D/g, '').slice(-10)}-${d.id}` }
+    if (e.type === 'service.assigned') ctx.wo[d.id] = { ...(ctx.wo[d.id] || {}), vendor: d.vendor }
+    if (e.type === 'work_order.raised') { ctx.wo[d.id] = { ...(ctx.wo[d.id] || {}), vendor: d.vendor, label: d.title || 'installation', po: d.po }; if (d.kind === 'installation') ctx.crew = d.vendor }
+    if (e.type === 'vendor.po_raised') ctx.wo[`SUP-${d.itemId}`] = { vendor: d.vendor, label: String(d.itemId).replace(/_/g, ' and ') }
+    if (e.type === 'work_order.day_logged') ctx.hasLog[d.id] = true
+    if (e.type === 'items.requested') ctx.items[d.id] = `The ${d.qty} ${String(d.part).toLowerCase()}${d.qty === 1 ? '' : 's'} (${d.id})`
+    if (e.type === 'work_order.scheduled') ctx.hasSched[d.id] = true
+    if (e.type === 'stakeholder.assigned' && d.role === 'project_manager') PM = d.name
+  }
+  CREW = ctx.crew
+  // the site work starts when the PM comes in
+  const pmAt = (rows.find((e) => e.type === 'stakeholder.assigned' && (e.data || {}).role === 'project_manager') || {}).at
+  STEPS = rows.filter((e) => !pmAt || e.at >= pmAt).map((e) => { const s = stepOf(e, ctx); return s ? { ...s, at: e.at, id: e.id } : null }).filter(Boolean)
+  $('pmName').textContent = PM || '·'
+  $('sub').textContent = `${HOME} · ${STEPS.length} steps from the PM’s first day to the handover · looking back, read only`
+  let html = '', day = null
+  STEPS.forEach((s, i) => {
+    const dd = dayOf(s.at)
+    if (dd !== day) { if (day) html += '</ol>'; html += `<h3>${esc(dd)}</h3><ol>`; day = dd }
+    html += `<li data-i="${i}" tabindex="0" class="${s.bad ? 'bad' : ''}"><span class="t">${esc(timeOf(s.at))}</span><span class="x"><span class="chip ${s.who}">${esc(LABEL[s.who])}</span>${esc(s.text)}</span></li>`
+  })
+  if (day) html += '</ol>'
+  $('steps').innerHTML = html || '<div class="empty">No site work on this home yet.</div>'
+  document.querySelectorAll('.steps li').forEach((li) => {
+    li.onclick = () => show(Number(li.dataset.i))
+    li.onkeydown = (ev) => { if (ev.key === 'Enter') show(Number(li.dataset.i)) }
+  })
+  const start = Number(q.get('step')) - 1
+  const at0 = STEPS.length ? new Date(new Date(STEPS[Math.max(0, start)] ? STEPS[Math.max(0, start)].at : STEPS[0].at).getTime() + 1000).toISOString() : ''
+  $('ip').src = `${L}/insitepro?as=${encodeURIComponent(`project_manager:${PM || ''}`)}&at=${encodeURIComponent(at0)}#/orders/${encodeURIComponent(HOME)}`
+  $('vn').src = `${L}/vendor?at=${encodeURIComponent(at0)}#/`
+  I = start >= 0 && start < STEPS.length ? start : 0
+}
+async function homes() {
+  const j = await fetch(`${L}/api/sandbox/journeys`).then((x) => x.json()).catch(() => ({ journeys: [] }))
+  const list = (j.journeys || []).filter((x) => x.exists && x.bookedAt)
+  $('home').innerHTML = list.map((x) => `<option value="${esc(x.id)}" ${x.id === HOME ? 'selected' : ''}>${esc(`${String(x.n).padStart(2, '0')} · ${x.id} · ${x.status}`)}</option>`).join('')
+  $('home').onchange = () => { location.href = `${L}/siteflow?home=${encodeURIComponent($('home').value)}` }
+}
+window.addEventListener('message', (m) => {
+  if (!m.data || m.data.kind !== 'homebook.ready') return
+  if (m.source === $('ip').contentWindow) ready.ip = true
+  if (m.source === $('vn').contentWindow) ready.vn = true
+  if (I >= 0) show(I)
+})
+$('prev').onclick = () => show(I - 1)
+$('next').onclick = () => show(I + 1)
+$('play').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $('play').textContent = 'Play'; return }
+  $('play').textContent = 'Pause'
+  timer = setInterval(() => { if (I >= STEPS.length - 1) { clearInterval(timer); timer = null; $('play').textContent = 'Play'; return } show(I + 1) }, 3500)
+}
+$('today').onclick = () => { send('ip', { at: null }); send('vn', { at: null }); $('now').innerHTML = '<span class="when">Today</span><span class="what">Both phones are back on today’s sandbox.</span>' }
+document.addEventListener('keydown', (ev) => { if (ev.target.tagName === 'SELECT') return; if (ev.key === 'ArrowRight') show(I + 1); if (ev.key === 'ArrowLeft') show(I - 1) })
+homes()
+load().then(() => show(I)).catch((e) => { $('now').innerHTML = `<span class="muted">Could not read the home: ${esc(e.message)}</span>` })
+</script>
+</body>
+</html>

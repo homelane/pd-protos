@@ -1,0 +1,58 @@
+---
+// One route for every content page. The page, its JSON-LD and its sitemap
+// entry all come from the same entry in the content layer.
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Blocks from '../components/Blocks.astro';
+import { fact, plain, allApproved } from '../lib/facts';
+import * as ld from '../lib/schema';
+import { widgetsOf } from '../lib/engine';
+import { pageFlow } from '../lib/assistant-links';
+import { mdPath } from '../lib/markdown';
+import { studiosIn } from '../lib/studios';
+import { reviewerShown, reviewerReal } from '../lib/shared';
+import { BRAND } from '../brand';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((p) => ({ params: { slug: p.data.path === '/' ? undefined : p.data.path.slice(1) }, props: { entry: p } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const title = await plain(d.title);
+const description = await plain(d.description);
+const reviewer = (await getEntry(d.reviewedBy))!;
+// Shown on the page when approved, or when PD has put in a placeholder reviewer (flagged on /internal only); named in
+// structured data only when real and approved (lib/shared.ts).
+const rv = { id: reviewer.id, name: reviewer.data.name, role: reviewer.data.role, status: reviewer.data.status, shown: reviewerShown(reviewer.data) };
+
+// Questions and answers that only use approved facts go into structured data.
+const qa: { q: string; a: string }[] = [];
+for (const b of d.blocks) {
+  const pairs = b.type === 'answer' ? [{ q: b.question, a: b.answer }] : b.type === 'faq' ? b.items : [];
+  for (const p of pairs) if ((await allApproved(p.q)) && (await allApproved(p.a))) qa.push({ q: await plain(p.q), a: await plain(p.a) });
+}
+
+const [phone, warranty] = await Promise.all([fact('phone'), fact('warranty_years')]);
+const studioBlock = d.blocks.find((b) => b.type === 'studio') as any;
+const studio = studioBlock ? await getEntry('studios', studioBlock.studio) : null;
+// A city page lists its studios; the structured data names the same ones.
+const cityStudios = d.blocks.filter((b) => b.type === 'cityStudios').flatMap((b: any) => studiosIn(b.cities));
+const reviewerLd = { name: rv.name, role: rv.role, approved: reviewerReal(reviewer.data), url: ld.abs(`/reviewers/${rv.id}`) };
+
+const jsonld = ld.graph([
+  ld.organization({ phone, warranty }),
+  { '@type': 'WebSite', '@id': `${ld.SITE}/#website`, url: ld.SITE, name: BRAND.name, publisher: { '@id': `${ld.SITE}/#organization` } },
+  ld.webPage({ path: d.path, title, description, reviewedOn: d.reviewedOn, reviewer: reviewerLd }),
+  ld.breadcrumb(d.breadcrumb),
+  d.kind === 'guide' || d.kind === 'cost' ? ld.article({ path: d.path, title, description, reviewedOn: d.reviewedOn, author: reviewerLd }) : null,
+  d.kind === 'service' ? ld.service(d.path, 'Modular kitchen design and installation', description) : null,
+  studio ? ld.studio({ id: studio.id, ...studio.data }, phone) : null,
+  ...cityStudios.filter((s) => !(studio && s.page === `/studios/${studio.id}`)).map((s) => ld.networkStudio(s, d.path)),
+  ld.faqPage(d.path, qa),
+]);
+---
+<Layout title={title} description={description} path={d.path} canonical={d.canonical} indexable={d.indexable} jsonld={jsonld} option={d.option} markdown={d.indexable ? mdPath(d.path) : undefined} page={{ path: d.path, kind: d.kind, city: d.city, widgets: widgetsOf(d.blocks), flow: pageFlow(d.blocks) }}>
+  <Blocks blocks={d.blocks} page={{ path: d.path, kind: d.kind, breadcrumb: d.breadcrumb, reviewedOn: d.reviewedOn, reviewer: rv }} />
+</Layout>

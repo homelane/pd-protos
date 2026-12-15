@@ -1,0 +1,659 @@
+[
+  {
+    "at": "2026-06-24T20:12:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Your studio visit is booked: Sat 27 Jun, 11:30, HomeLane HSR Layout. A designer will walk you through kitchens and wardrobes. Bring your floor plan if you have it.",
+    "cards": [
+      {
+        "kind": "step",
+        "id": "ec_visit"
+      }
+    ],
+    "about": "studio visit booked"
+  },
+  {
+    "at": "2026-06-24T20:12:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your studio visit is booked: Sat 27 Jun, 11:30, HomeLane HSR Layout. A designer will walk you through kitchens and wardrobes. Bring your floor plan if you have it.",
+    "cards": [
+      {
+        "kind": "step",
+        "id": "ec_visit"
+      }
+    ],
+    "about": "studio visit booked"
+  },
+  {
+    "at": "2026-06-24T20:31:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Thanks, will the whole family fit? We are four including my mother-in-law.",
+    "about": "family at the visit"
+  },
+  {
+    "at": "2026-06-24T20:31:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Yes, all four of you are welcome. There is seating all through the studio, and a lift from the basement to the studio floor, so your mother-in-law won't need the stairs. Parking is in the basement.",
+    "about": "family at the visit"
+  },
+  {
+    "at": "2026-06-24T20:33:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Perfect, thank you 🙏",
+    "about": "family at the visit"
+  },
+  {
+    "at": "2026-06-26T18:22:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Hi Bhat, as discussed. The builder's floor plan for our flat, Type B3, Wing 4.",
+    "attachments": [
+      {
+        "kind": "document",
+        "caption": "Builder's floor plan, Type B3, Wing 4"
+      }
+    ],
+    "about": "floor plan shared"
+  },
+  {
+    "at": "2026-06-26T18:24:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "And the kitchen. Took these last Sunday.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Empty kitchen, window wall"
+      },
+      {
+        "kind": "photo",
+        "caption": "Kitchen, the long wall from the door"
+      },
+      {
+        "kind": "photo",
+        "caption": "Corner by the utility door, where the pipes come out"
+      },
+      {
+        "kind": "photo",
+        "caption": "Kitchen seen from the dining"
+      }
+    ],
+    "about": "kitchen photos shared"
+  },
+  {
+    "at": "2026-06-26T18:26:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "The window is quite high, you can't see out unless you stand straight. The pipes are in the corner near the utility door.",
+    "about": "kitchen photos shared"
+  },
+  {
+    "at": "2026-06-26T18:31:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Thank you! Got all of it. I've passed the plan and the photos to your designer, A. Fernandes, who will look at them before Saturday.",
+    "about": "floor plan to the designer"
+  },
+  {
+    "at": "2026-06-26T18:33:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "For tomorrow: about an hour, 11:30 to around 12:45. I'll take you around, and A. Fernandes joins us for the kitchens. Basement parking, and the chair with arms will be ready for Amma.",
+    "about": "visit details in writing"
+  },
+  {
+    "at": "2026-06-26T18:36:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Thank you, this is exactly what I wanted. Amma says thank you for the chair 😊",
+    "about": "visit details in writing"
+  },
+  {
+    "at": "2026-06-26T18:40:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "🙏 See you all tomorrow. I'll call in the morning before you leave.",
+    "about": "visit details in writing"
+  },
+  {
+    "at": "2026-07-05T08:50:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Good morning! I've made this group for your home: the two of you, Bhat and me. Photos, ideas, questions, all here, so nothing gets lost. Yesterday's design and quote are in your app.",
+    "about": "design group started"
+  },
+  {
+    "at": "2026-07-05T08:52:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Good morning all 🙏",
+    "about": "design group started"
+  },
+  {
+    "at": "2026-07-05T09:10:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Good morning! As promised. This is my friend's puja unit in Jayanagar. Amma saw it at her housewarming and hasn't stopped talking about it.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "A friend's puja unit: carved jaali doors, a brass bell hanging inside"
+      }
+    ],
+    "about": "puja unit idea"
+  },
+  {
+    "at": "2026-07-05T09:14:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Things Amma told me this morning, writing them down before I forget:\n1. Puja every morning around 6:30, after her bath. Lamp in the evening too.\n2. She sits on a low steel stool, not the floor, because of her knees. So the jaali doors have to open wide and not come in front of her knees.\n3. The bell has to hang where she can ring it sitting down.\n4. In her words: a proper one with a jaali, not a shelf.",
+    "about": "his mother's puja habits"
+  },
+  {
+    "at": "2026-07-05T09:18:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "This is her stool, next to the shelf she uses now.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Amma's low steel stool beside her wooden puja shelf in the rented flat"
+      }
+    ],
+    "about": "his mother's puja habits"
+  },
+  {
+    "at": "2026-07-05T09:25:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Also, she keeps the agarbatti, matchbox and camphor in a small steel box next to her. Needs a place within reach when she's sitting.",
+    "about": "his mother's puja habits"
+  },
+  {
+    "at": "2026-07-05T11:40:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Something like this for the dining. Glass on top for my mother's dinner set (still in its carton since our wedding 🙈), closed below for the everyday plates.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "A crockery unit with glass doors above and closed doors below"
+      }
+    ],
+    "about": "crockery unit idea"
+  },
+  {
+    "at": "2026-07-05T11:42:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "The famous carton.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "The wedding dinner set, still in its carton"
+      }
+    ],
+    "about": "crockery unit idea"
+  },
+  {
+    "at": "2026-07-05T16:05:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "For our daughter. She saw this at a friend's house and talks about it every day. Cushions, low books, a lamp.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "A reading nook with floor cushions and a low bookshelf"
+      }
+    ],
+    "about": "daughter's reading corner"
+  },
+  {
+    "at": "2026-07-05T16:08:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "And her art things. Crayons, paints, sketch pens, a drawing pad bigger than A3, clay, glitter (sigh). Right now it's three shoe boxes under the dining table. She wants to reach it herself.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Her art supplies in three shoe boxes under the dining table"
+      }
+    ],
+    "about": "daughter's art supplies"
+  },
+  {
+    "at": "2026-07-05T16:10:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Her one rule: mauve, not pink 😄",
+    "about": "daughter's art supplies"
+  },
+  {
+    "at": "2026-07-05T21:30:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Last one, and you said you wouldn't laugh. This is my office.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Her work desk today: laptop on the dining table, next to the vegetable basket"
+      }
+    ],
+    "about": "her work desk"
+  },
+  {
+    "at": "2026-07-05T21:33:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "I work from home 3 days a week, usually Mon, Wed, Fri, with calls to Singapore in the mornings. I need a proper desk with a drawer for pens, chargers, notebooks. Somewhere I can close the door. I know it wasn't in the brief, but if there's a way...",
+    "about": "her work desk"
+  },
+  {
+    "at": "2026-07-05T21:40:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer_husband",
+    "name": null,
+    "text": "😂 That vegetable basket has been in more of her meetings than I have",
+    "about": "her work desk"
+  },
+  {
+    "at": "2026-07-06T10:15:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Thank you, this is gold. I'm going through each one today and I'll reply properly by tomorrow evening.",
+    "about": "designer acknowledges"
+  },
+  {
+    "at": "2026-07-06T10:20:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "One more from Amma 😄 The Sunday rasam vessel, the heavy brass one. She wants to be sure it goes in the middle drawer you showed her.",
+    "about": "rasam drawer"
+  },
+  {
+    "at": "2026-07-06T10:31:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Middle drawer under the hob, at her waist. Reserved for the rasam vessel. Tell her it's in writing now 🙂",
+    "about": "rasam drawer"
+  },
+  {
+    "at": "2026-07-07T18:40:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Here's what each of your photos means for the design.",
+    "about": "designer's ideas"
+  },
+  {
+    "at": "2026-07-07T18:41:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Puja: a tall puja unit called the Pantheon Shrine, with two doors carrying a sun jalli. It goes in the corner Amma picked, between the living and the dining. The doors fold right back, so she sits on her stool with nothing in front of her knees. Idols at her eye level when seated, a shelf at her hand for the lamp, the matchbox and the camphor box, and the bell where she can ring it sitting down.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Pantheon Shrine puja unit with sun jalli doors, catalogue photo"
+      }
+    ],
+    "about": "designer's ideas: puja unit"
+  },
+  {
+    "at": "2026-07-07T18:43:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Crockery: a crockery tall unit on the dining wall. Glass doors on top for the dinner set, closed doors below for the everyday plates. I'll keep it out of Amma's path from her room to the puja corner.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Crockery tall unit, glass doors above and closed doors below, catalogue photo"
+      }
+    ],
+    "about": "designer's ideas: crockery unit"
+  },
+  {
+    "at": "2026-07-07T18:46:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Your desk: a study table with a pencil drawer, in your bedroom by the window. I looked at your daughter's room first, but it's too small for a desk, her wardrobe and a reading corner. In your room you get daylight from the side, a door to close, and the drawer for the pens and chargers.",
+    "about": "designer's ideas: study table"
+  },
+  {
+    "at": "2026-07-07T18:48:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Reading corner: no carpentry needed. I'll keep the wall by her window free for floor cushions and a low bookshelf you can buy together. Her art things go in the low part of her wardrobe, at her height.",
+    "about": "designer's ideas: reading corner"
+  },
+  {
+    "at": "2026-07-07T18:50:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "An honest note on cost: the puja and crockery units together add about ₹… to the first design. The desk adds a little more on top. I'll show you all of it with exact numbers in our next session, and you decide.",
+    "about": "designer's note on cost"
+  },
+  {
+    "at": "2026-07-07T19:05:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "This is wonderful. Showing Amma now. She's asking: sitting on the stool, can she still ring the bell?",
+    "about": "designer's ideas: puja unit"
+  },
+  {
+    "at": "2026-07-07T19:12:00+05:30",
+    "channel": "whatsapp",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Yes, the bell hangs at her seated reach. When she comes to the studio she can try a sample of the jaali doors herself.",
+    "about": "designer's ideas: puja unit"
+  },
+  {
+    "at": "2026-07-07T19:20:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "She's smiling. She says Suryanarayana on the door 🙏",
+    "about": "designer's ideas: puja unit"
+  },
+  {
+    "at": "2026-07-07T21:15:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Thanks for the detail, all of it makes sense. Let's see it before deciding.",
+    "about": "designer's note on cost"
+  },
+  {
+    "at": "2026-07-07T21:18:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Agreed. All together, with the numbers.",
+    "about": "designer's note on cost"
+  },
+  {
+    "at": "2026-07-08T09:30:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Thank you, A. Fernandes. I'll message tomorrow with times for the next session. Online works if you're travelling.",
+    "about": "next session"
+  },
+  {
+    "at": "2026-07-08T09:41:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Pune from Sunday to Wednesday next week. Online please.",
+    "about": "next session"
+  },
+  {
+    "at": "2026-07-09T10:05:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Good morning! A. Fernandes has the puja and crockery ready to show you. Two options for the next meeting: Sun 12 Jul, 5 pm, online. Or Sat 18 Jul, 11 am, in person at the studio. Which works?",
+    "about": "next session"
+  },
+  {
+    "at": "2026-07-09T10:38:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Can we do both? Online on Sunday so my husband can join from Pune, and in person on the 18th to finalise. Amma wants to touch the jaali.",
+    "about": "next session"
+  },
+  {
+    "at": "2026-07-09T10:45:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Both done 👍 Sunday 5 pm online with A. Fernandes. Saturday the 18th, 11 am at HSR Layout, and I'll be there too.",
+    "about": "next session"
+  },
+  {
+    "at": "2026-07-09T10:46:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "You'll get both invites in the app and here.",
+    "about": "next session"
+  },
+  {
+    "at": "2026-07-09T11:02:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Your online design session is booked: Sun 12 Jul, 17:00, with your designer A. Fernandes. The video link is in your app.",
+    "cards": [
+      {
+        "kind": "step",
+        "id": "design_session"
+      }
+    ],
+    "about": "design sessions booked"
+  },
+  {
+    "at": "2026-07-09T11:02:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Your studio design session is booked: Sat 18 Jul, 11:00, HomeLane HSR Layout, with A. Fernandes and R. Bhat. Basement parking, and a lift to the studio floor.",
+    "cards": [
+      {
+        "kind": "step",
+        "id": "design_session"
+      }
+    ],
+    "about": "design sessions booked"
+  },
+  {
+    "at": "2026-07-09T11:02:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Two design sessions are booked: online on Sun 12 Jul at 17:00, and at HomeLane HSR Layout on Sat 18 Jul at 11:00.",
+    "cards": [
+      {
+        "kind": "step",
+        "id": "design_session"
+      }
+    ],
+    "about": "design sessions booked"
+  },
+  {
+    "at": "2026-07-09T12:30:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Got both, thanks! Calendar blocked 🗓️",
+    "about": "design sessions booked"
+  },
+  {
+    "at": "2026-07-22T19:42:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your booking payment is ready: ₹… which is 10% of your order value. Paying it books your home, holds your design's price, and books your site measurement. The terms are on the payment page, before you pay.",
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "booking"
+      }
+    ],
+    "about": "booking payment link"
+  },
+  {
+    "at": "2026-07-22T19:42:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Your booking payment link is ready: ₹… (10% of your order value). Tap Pay in the HomeLane app. The terms are on the payment page, before you pay.",
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "booking"
+      }
+    ],
+    "about": "booking payment link"
+  },
+  {
+    "at": "2026-07-22T19:50:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Received, thanks. We'll pay on Sunday when my husband is back.",
+    "about": "booking payment link"
+  },
+  {
+    "at": "2026-07-22T19:50:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Noted. The link stays open until then, and your design's price holds.",
+    "about": "booking payment link"
+  },
+  {
+    "at": "2026-07-24T11:15:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Hi! No pressure, just checking the link works for you 🙂",
+    "about": "booking reminder"
+  },
+  {
+    "at": "2026-07-24T12:02:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Haan, it opens fine. I read the terms too. Sunday morning, after Amma's puja.",
+    "about": "booking reminder"
+  },
+  {
+    "at": "2026-07-24T12:05:00+05:30",
+    "channel": "whatsapp",
+    "from": "sales_champ",
+    "name": "R. Bhat",
+    "text": "Perfect. Good luck with the coconut 🥥",
+    "about": "booking reminder"
+  },
+  {
+    "at": "2026-07-26T10:18:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Payment received: ₹… by UPI. Your home is booked. Welcome to HomeLane.",
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "booking"
+      },
+      {
+        "kind": "step",
+        "id": "order_booked"
+      }
+    ],
+    "about": "home booked"
+  },
+  {
+    "at": "2026-07-26T10:18:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Payment received: ₹… by UPI. Your home is booked. Welcome to HomeLane.",
+    "cards": [
+      {
+        "kind": "pay",
+        "milestoneId": "booking"
+      }
+    ],
+    "about": "home booked"
+  },
+  {
+    "at": "2026-07-26T10:18:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "This is your team from here: your designer A. Fernandes, and your community manager P. Naidu. You can message them right here.",
+    "cards": [
+      {
+        "kind": "team"
+      }
+    ],
+    "about": "team introduced"
+  },
+  {
+    "at": "2026-07-26T10:21:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Finally! When is the measurement?",
+    "about": "measurement date"
+  },
+  {
+    "at": "2026-07-26T10:21:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your designer fixes the measurement date with you. I've passed this to A. Fernandes, who will reply here.",
+    "handoff": {
+      "role": "designer_1",
+      "name": "A. Fernandes"
+    },
+    "about": "measurement date"
+  },
+  {
+    "at": "2026-07-26T10:52:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Congratulations, all four of you! And to Amma's coconut 🙏 I'll call you tomorrow around noon to fix the measurement with our measurement team. It'll be this week.",
+    "about": "measurement date"
+  },
+  {
+    "at": "2026-07-26T10:58:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "She broke it in one go 😄 Tomorrow noon works. Thank you!",
+    "about": "measurement date"
+  }
+]

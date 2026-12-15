@@ -1,0 +1,405 @@
+<meta charset="UTF-8">
+<title>Homevista Journey and Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EEF1F5; --panel: #FFFFFF; --panel-2: #F6F8FB; --ink: #16213A; --ink-2: #5B6478; --ink-3: #8A94A8; --line: #D5DAE3; --line-2: #E8ECF2;
+  --accent: #284180; --accent-soft: #E3EAF6;
+  --lane-customer: #A85A2A; --lane-people: #4A5A74; --lane-salesforce: #2B6CB0; --lane-spacecraft: #6B46A8; --lane-oms: #284180; --lane-sap: #1E7F66; --lane-gateway: #7A6A3E;
+  --gate: #B8601A; --gate-soft: #FBEEDD;
+  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1520; --panel: #171F2D; --panel-2: #1D2636; --ink: #E6EAF2; --ink-2: #A3ADC0; --ink-3: #6F7A90; --line: #2A3546; --line-2: #222C3C;
+  --accent: #8FB0E8; --accent-soft: #1E2B44;
+  --lane-customer: #E0925E; --lane-people: #A3B2CC; --lane-salesforce: #6FA6E6; --lane-spacecraft: #B294E4; --lane-oms: #8FB0E8; --lane-sap: #5CC3A6; --lane-gateway: #C9B47C;
+  --gate: #E8A25C; --gate-soft: #3A2A16;
+} }
+:root[data-theme="dark"] {
+  --bg: #0F1520; --panel: #171F2D; --panel-2: #1D2636; --ink: #E6EAF2; --ink-2: #A3ADC0; --ink-3: #6F7A90; --line: #2A3546; --line-2: #222C3C;
+  --accent: #8FB0E8; --accent-soft: #1E2B44;
+  --lane-customer: #E0925E; --lane-people: #A3B2CC; --lane-salesforce: #6FA6E6; --lane-spacecraft: #B294E4; --lane-oms: #8FB0E8; --lane-sap: #5CC3A6; --lane-gateway: #C9B47C;
+  --gate: #E8A25C; --gate-soft: #3A2A16;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 1300px; margin: 0 auto; padding: 40px 28px 80px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; }
+h1 { font-size: 34px; line-height: 1.15; }
+h2 { font-size: 24px; margin: 56px 0 6px; }
+h3 { font-size: 17px; margin: 0 0 8px; }
+p { max-width: 68ch; margin: 8px 0; color: var(--ink-2); }
+p.lede { font-size: 16px; color: var(--ink); }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.mono { font-family: var(--mono); font-size: 12px; }
+code, .ev { font-family: var(--mono); font-size: 11.5px; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+.head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.head .meta { font-size: 12.5px; color: var(--ink-2); display: grid; gap: 4px; justify-items: end; text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 20px 0 8px; font-size: 12.5px; color: var(--ink-2); }
+.legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.legend .g::before { border-radius: 0; transform: rotate(45deg) scale(.8); background: var(--gate); }
+
+.chapter { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin-top: 18px; overflow: hidden; }
+.chapter__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 18px 10px; border-bottom: 1px solid var(--line-2); }
+.chapter__head h3 { margin: 0; }
+.chapter__head .sub { color: var(--ink-2); font-size: 13px; }
+.chapter__scroll { overflow-x: auto; }
+svg.lanes { display: block; font-family: var(--sans); }
+svg.lanes text { fill: var(--ink); }
+svg.lanes .lane-label { font-size: 11px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+svg.lanes .lane-line { stroke: var(--line-2); }
+svg.lanes .col-line { stroke: var(--line-2); stroke-dasharray: 2 4; }
+svg.lanes .col-title { font-size: 12.5px; font-weight: 600; }
+svg.lanes .col-n { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+svg.lanes .node rect { fill: var(--panel); stroke-width: 1.2; }
+svg.lanes .node text { font-size: 11.5px; }
+svg.lanes .node .ev { font-family: var(--mono); font-size: 9.5px; fill: var(--ink-2); }
+svg.lanes .edge { fill: none; stroke: var(--ink-3); stroke-width: 1.1; }
+svg.lanes .spine { fill: none; stroke: var(--lane-oms); stroke-width: 1.6; }
+svg.lanes .gate polygon { fill: var(--gate-soft); stroke: var(--gate); stroke-width: 1.2; }
+svg.lanes .gate text { font-family: var(--mono); font-size: 9.5px; fill: var(--gate); font-weight: 500; }
+
+.arch { display: grid; grid-template-columns: 170px 1fr; gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 18px; background: var(--panel); }
+.arch__row { display: contents; }
+.arch__row > .k { padding: 16px 18px; border-bottom: 1px solid var(--line-2); border-right: 1px solid var(--line-2); background: var(--panel-2); }
+.arch__row > .v { padding: 14px 18px; border-bottom: 1px solid var(--line-2); display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.arch__row:last-child > * { border-bottom: 0; }
+.k .t { font-weight: 600; font-size: 13px; } .k .s { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.box { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; font-size: 12.5px; background: var(--panel); border-top: 3px solid var(--c, var(--line)); min-width: 0; }
+.box b { display: block; font-weight: 600; margin-bottom: 2px; }
+.box .mono { color: var(--ink-2); display: block; margin-top: 4px; white-space: normal; }
+.box--wide { flex-basis: 100%; }
+.rule { padding: 6px 18px 10px; grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px solid var(--line-2); background: var(--accent-soft); }
+.rule b { color: var(--ink); }
+
+.sc { display: grid; grid-template-columns: 1fr auto 1fr auto 1.3fr auto 1.2fr; gap: 10px; align-items: start; margin-top: 18px; }
+.sc__col { display: grid; gap: 10px; min-width: 0; } .sc__col .box { flex: none; }
+.sc__h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--c); padding-bottom: 4px; border-bottom: 2px solid var(--c); }
+.sc__arrow { align-self: center; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); text-align: center; padding: 0 2px; white-space: nowrap; } .sc__arrow::after { content: ''; display: block; width: 100%; height: 1px; background: var(--ink-3); margin-top: 4px; }
+.lay { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-size: 12px; } .lay b { font-weight: 600; } .lay span { color: var(--ink-2); }
+.lay--rule { background: var(--accent-soft); border-color: transparent; }
+@media (max-width: 1000px) { .sc { grid-template-columns: 1fr; } .sc__arrow { display: none; } }
+.travel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 18px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.travel > div { padding: 14px 16px; border-right: 1px solid var(--line-2); font-size: 12.5px; min-width: 0; }
+.travel > div:last-child { border-right: 0; }
+.travel .step { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: .06em; }
+.travel b { display: block; margin: 4px 0 4px; font-weight: 600; }
+.travel .mono { display: block; color: var(--ink-2); margin-top: 6px; white-space: normal; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+.panel h3 { margin-bottom: 6px; }
+.ent { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.ent th, .ent td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.ent th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.ent td:first-child { font-weight: 600; white-space: nowrap; }
+.own { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 0 5px; border-radius: 3px; color: #fff; background: var(--c); }
+.pii { color: var(--gate); font-family: var(--mono); font-size: 10.5px; }
+pre.mermaid { margin: 8px 0 0; overflow-x: auto; font-size: 12px; }
+
+.tablewrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+table.stages { border-collapse: collapse; width: 100%; min-width: 1100px; font-size: 12.5px; }
+.stages th { position: sticky; top: 0; background: var(--panel-2); text-align: left; padding: 9px 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--line); }
+.stages td { padding: 8px 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.stages td.n { font-family: var(--mono); color: var(--ink-3); white-space: nowrap; }
+.stages td.t { font-weight: 600; white-space: nowrap; }
+.stages tr.ch td { background: var(--panel-2); font-family: var(--serif); font-size: 14px; padding: 10px; }
+.stages .ev { display: inline-block; margin: 1px 3px 1px 0; }
+.stages .gt { color: var(--gate); font-family: var(--mono); font-size: 11px; }
+.sys { display: inline-block; font-family: var(--mono); font-size: 10.5px; color: var(--c); margin-right: 6px; }
+.foot { margin-top: 36px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 900px) { .head, .two, .arch { grid-template-columns: 1fr; } .travel { grid-template-columns: 1fr 1fr; } .arch__row > .k { border-right: 0; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="eyebrow">Homevista OMS · working drawing · 12 Sep 2026</div>
+      <h1 style="margin-top:8px">The journey, the architecture, and how the database connects</h1>
+      <p class="lede">Read top to bottom. The swimlanes show who does what at each stage and which system records it. Each stage appends events to one ledger; everything below the ledger is derived from it. The same stage data draws the lanes and fills the table at the end, so the picture and the specification cannot drift apart.</p>
+    </div>
+    <div class="meta">
+      <span>Journey as told on 12 Sep 2026, corrected sequence</span>
+      <span>Vocabulary: <code>oms-console/src/model/vocab.js</code></span>
+      <span>Rules and gates: <code>rules.js</code> · derivation: <code>derive.js</code></span>
+      <span>Ratification: Semantic‑Model‑v1.md, open items 1 to 17</span>
+    </div>
+  </header>
+
+  <h2>1. The journey in swimlanes</h2>
+  <p>Seven lanes: the customer, our people, and the five systems. The voice lane is present wherever the customer is in the room or on the line, from the first visit to handover: every such session is transcribed, and what changes in it is extracted as events. A box is a record; the vertical line inside a column is the causal order within that stage; the horizontal spine is the OMS ledger receiving events. A diamond marks a gate, a task the OMS will not let complete until its conditions hold.</p>
+  <div class="legend" id="legend"></div>
+  <div id="chapters"></div>
+
+  <h2>1b. Inside SpaceCraft Pro: the space, the catalogue, and what falls out of the design</h2>
+  <p>SpaceCraft Pro is the design tool, the equivalent of SketchUp for our homes. The designer works in the measured space and places modules from the catalogue. A module is not a picture: it is a composition of layers, each with a price basis and a set of input materials. That is the only reason a design can generate a quote on the same day and a BOM and cutlist at release. The customer's persona sits on the catalogue as a filter: what they said they like or must avoid shapes which layers the designer reaches for, and the model warns when a design contradicts it.</p>
+  <div class="sc">
+    <div class="sc__col">
+      <div class="sc__h" style="--c:var(--lane-customer)">The space</div>
+      <div class="box" style="--c:var(--lane-customer)"><b>Measured rooms</b>Kitchen, bedrooms, living, utility. From the site measurement; before that, from the floor plan.<span class="mono">site.measured → design.version.rooms</span></div>
+      <div class="box" style="--c:var(--lane-customer)"><b>Persona as a filter</b>Budget band and what is protected inside it; finishes to avoid; must‑haves; household.<span class="mono">customer.persona_updated · decision.recorded</span></div>
+    </div>
+    <div class="sc__arrow">places</div>
+    <div class="sc__col">
+      <div class="sc__h" style="--c:var(--lane-spacecraft)">Modules, from the catalogue</div>
+      <div class="box" style="--c:var(--lane-spacecraft)"><b>Module</b>Kitchen base unit, tall unit, sliding wardrobe, loft, TV unit, crockery unit, study, pooja, utility. Priced per running foot, square foot or unit.<span class="mono">MODULES · basis · path</span></div>
+      <div class="box" style="--c:var(--lane-spacecraft)"><b>Composed of layers</b>Each module names its layers and lets the designer override them in the space.</div>
+    </div>
+    <div class="sc__arrow">composed of</div>
+    <div class="sc__col sc__layers">
+      <div class="sc__h" style="--c:var(--lane-spacecraft)">Catalogue layers</div>
+      <div class="lay"><b>Core material</b><span>BWP ply, HDHMR, MDF · per sq ft · ply and board lines</span></div>
+      <div class="lay"><b>Finish</b><span>matte laminate, gloss laminate, acrylic, PU, veneer, fluted panel · per sq ft · laminate and paint lines</span></div>
+      <div class="lay"><b>Hardware</b><span>soft‑close hinges, tandem channels, sliders, lift‑ups · per set · hardware SKUs</span></div>
+      <div class="lay"><b>Accessories</b><span>cutlery tray, bottle pull‑out, pantry, organisers · per piece</span></div>
+      <div class="lay"><b>Appliances</b><span>hob, chimney, oven · per piece · sourced, sometimes customer scope</span></div>
+      <div class="lay"><b>Site services</b><span>false ceiling, painting, electrical · per sq ft or point · a vendor</span></div>
+      <div class="lay lay--rule"><b>Each layer item carries</b><span>a price basis and unit · the input materials it becomes · a catalogue version</span></div>
+    </div>
+    <div class="sc__arrow">generates</div>
+    <div class="sc__col">
+      <div class="sc__h" style="--c:var(--lane-sap)">What falls out of the design</div>
+      <div class="box" style="--c:var(--lane-spacecraft)"><b>On every design version</b>Quote version (the sales BOM, priced from the layers) · 2D set · 3D render<span class="mono">quote.version · drawing.version</span></div>
+      <div class="box" style="--c:var(--lane-sap)"><b>At Ready to Produce</b>BOM version (input materials exploded from the placed modules) · synced to SAP as the BOM of record · sales order, POs<span class="mono">bom.version · bom.synced · po.status</span></div>
+      <div class="box" style="--c:var(--lane-sap)"><b>For the factory</b>Cutlist, packaging list, MPR, CIX, edge band, beam saw<span class="mono">factory_file.synced</span></div>
+      <div class="box" style="--c:var(--gate)"><b>What the OMS derives</b>Design version behind each quote and BOM, so a quote without a new design is a price change only; composition of finishes; a warning when the design uses a layer the customer said to avoid.<span class="mono">design.chain · design.composition · designFit</span></div>
+    </div>
+  </div>
+
+  <h2>2. The architecture the journey implies</h2>
+  <p>Five systems of record write. One ledger receives. One derivation turns the ledger into state. One access layer applies scope, permissions and redaction. Three surfaces read. The model that answers questions sits behind the access layer and never touches identity.</p>
+  <div class="arch">
+    <div class="arch__row">
+      <div class="k"><div class="t">Systems of record</div><div class="s">Own their objects. The OMS never edits them.</div></div>
+      <div class="v">
+        <div class="box" style="--c:var(--lane-salesforce)"><b>Salesforce</b>Customer, lead, opportunity, booking, showrooms, sales roles<span class="mono">order.created · order.booked · stakeholder.assigned</span></div>
+        <div class="box" style="--c:var(--lane-spacecraft)"><b>SpaceCraft Pro</b>The design tool. The measured space, the catalogue layers, the design versions that place modules in rooms; and everything generated from them: quotes, 2D and 3D, BOM versions, factory files<span class="mono">design.version · quote.version · drawing.version · bom.version · factory_file.synced</span></div>
+        <div class="box" style="--c:var(--lane-sap)"><b>SAP</b>Sales order, BOM of record, materials, POs, stock, finance<span class="mono">bom.synced · po.status · material.availability · procurement.ordered</span></div>
+        <div class="box" style="--c:var(--lane-gateway)"><b>Payment gateway</b>Links and receipts<span class="mono">payment.link_sent · payment.received</span></div>
+        <div class="box" style="--c:var(--lane-gateway)"><b>Voice capture (ASR)</b>Every session where the customer and our people speak, in person or on a call, from the first visit to handover. Redacted at capture. Extracts persona, decisions, expectation changes, commitments heard, mood<span class="mono">meeting.transcribed · customer.persona_updated · decision.recorded · expectation.changed · commitment.heard</span></div>
+      </div>
+    </div>
+    <div class="arch__row">
+      <div class="k"><div class="t">Ingestion</div><div class="s">Adapters normalise to the event vocabulary.</div></div>
+      <div class="v">
+        <div class="box box--wide" style="--c:var(--lane-oms)"><b>Adapters, one per system, plus the app's own edit layer</b>Each incoming change becomes one event with an actor (<code>sys:salesforce</code>, <code>role:project_manager</code>, <code>customer</code>), a time, an order, a type from <code>EVENT_TYPES</code>, data and an optional reason. People's edits in the console go through the same door: every edit is an event, checked against persona × field group × phase before it is appended.</div>
+      </div>
+    </div>
+    <div class="arch__row">
+      <div class="k"><div class="t">Ledger</div><div class="s">Append only. The only thing stored.</div></div>
+      <div class="v">
+        <div class="box box--wide" style="--c:var(--lane-oms)"><b><code>events</code></b>Partitioned by order. Immutable. Corrections are new events with a reason, never updates. <code>ledger.js</code> today; a Postgres table with a JSONB payload and an outbox in production.</div>
+      </div>
+    </div>
+    <div class="arch__row">
+      <div class="k"><div class="t">Derivation</div><div class="s">The semantic model as code.</div></div>
+      <div class="v">
+        <div class="box" style="--c:var(--lane-oms)"><b>Order state</b>Tasks with planned, expected, actual; phases; status; milestones and money; readiness; artefacts<span class="mono">deriveOrder()</span></div>
+        <div class="box" style="--c:var(--gate)"><b>Gates and health</b>What must be true before a gated task completes; breach, risk, ok<span class="mono">GATES · healthFor()</span></div>
+        <div class="box" style="--c:var(--lane-oms)"><b>Delay ledger</b>Days each task added, net of what it inherited; who owns them; customer changes attributed<span class="mono">delayLedger</span></div>
+        <div class="box" style="--c:var(--lane-people)"><b>Obligations to actions</b>For this role, at this stage, this must be true by then<span class="mono">OBLIGATIONS · actions[]</span></div>
+        <div class="box" style="--c:var(--lane-customer)"><b>The customer's side</b>Promise and drift, date driver, touch and next touch, pulse, decisions, what they must do, what they see, room states<span class="mono">promise · touch · pulse · customerActions · customerLine · scopeStatus</span></div>
+      </div>
+    </div>
+    <div class="rule"><b>Rule.</b> Nothing below the ledger is written by a person. Change an event and every number, action and sentence changes with it. That is what lets one dataset serve the console, the model and a customer page without three copies of the truth.</div>
+    <div class="arch__row">
+      <div class="k"><div class="t">Access</div><div class="s">Scope, permission, redaction, in that order.</div></div>
+      <div class="v">
+        <div class="box" style="--c:var(--lane-people)"><b>Scope</b>City for city heads, own homes for designers and PMs, everything for the desk and leadership<span class="mono">applyScope()</span></div>
+        <div class="box" style="--c:var(--lane-people)"><b>Permissions</b>Persona × field group → view, edit, masked, hidden; edits limited by phase<span class="mono">PERMISSIONS · canEdit()</span></div>
+        <div class="box" style="--c:var(--gate)"><b>Redaction</b>Identity removed by tag, free text scrubbed by pattern. The model only ever receives this output<span class="mono">redactState() · redactText()</span></div>
+        <div class="box" style="--c:var(--lane-oms)"><b>Metrics registry</b>One definition per term; the model may only report a metric that exists here, with its definition<span class="mono">METRICS · evaluateMetrics()</span></div>
+      </div>
+    </div>
+    <div class="arch__row">
+      <div class="k"><div class="t">Surfaces</div><div class="s">Read the same state. Act through events.</div></div>
+      <div class="v">
+        <div class="box" style="--c:var(--lane-oms)"><b>Ops console</b>Overview, Homes, Attention, My work, the home profile. Role‑scoped. Every action executes here.</div>
+        <div class="box" style="--c:var(--lane-spacecraft)"><b>Intelligence surface</b>A button on the console. Questions map to semantic queries over redacted state; answers cite event ids; queries are logged per person. Points back to the console to act.</div>
+        <div class="box" style="--c:var(--lane-customer)"><b>Customer status (headless)</b>The customer line, their to‑do, their rooms, the date they were told. Same derivation, customer permission set. Not built yet; the fields exist.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. One event travelling through</h2>
+  <p>The Pune home today. The customer pays the balance. Nothing is edited; one event lands and six things change.</p>
+  <div class="travel">
+    <div><span class="step">1 · System of record</span><b>Gateway records the receipt</b>₹… against the balance milestone for order 86200000120.<span class="mono">payment.received {milestoneId: balance}</span></div>
+    <div><span class="step">2 · Ledger</span><b>One row appended</b>Actor <code>sys:gateway</code>, 12 Sep, order Pun‑D. Immutable.<span class="mono">events ← Ben-T-3031000003-0131</span></div>
+    <div><span class="step">3 · Derive</span><b>Money and gates recompute</b>Collected 60% → 100%. Dispatch Payment Milestone gate clears. Dispatch gate now waits only on readiness.<span class="mono">milestones · gates.dispatch.blockers</span></div>
+    <div><span class="step">4 · Derive</span><b>Attention and actions change</b>The desk's "collect the balance" action disappears. The payment attention item drops. The PM's readiness action stays.<span class="mono">actions · attention</span></div>
+    <div><span class="step">5 · Customer's side</span><b>Their to‑do and their sentence change</b>"Pay the balance" leaves the list. The line becomes: dispatch on 16 Sep waits on your site being ready and the keys.<span class="mono">customerActions · customerLine</span></div>
+    <div><span class="step">6 · Surfaces</span><b>Every screen agrees</b>Homes row, PM queue, the profile, the headless status, and the answer to "why is Pune not dispatched" all read from the same state and cite the same event.<span class="mono">console · intelligence · customer page</span></div>
+  </div>
+
+  <h2>4. How the database connects</h2>
+  <p>Two stores with a wall between them. Identity lives in a vault keyed by customer reference and is joined only inside the app, by id, after a role check that is itself logged. Everything else is the ledger and what is derived from it. Files are never copied in: quotes, drawings, BOMs and factory files stay in SpaceCraft and SAP and are referenced by version.</p>
+  <div class="two">
+    <div class="panel">
+      <h3>Entities and who owns them</h3>
+      <table class="ent">
+        <thead><tr><th>Entity</th><th>Key</th><th>Owner</th><th>Stored as</th></tr></thead>
+        <tbody>
+          <tr><td>Customer identity <span class="pii">PII</span></td><td>customerRef</td><td><span class="own" style="--c:var(--lane-salesforce)">Salesforce</span></td><td>Vault row: name, phones, emails, PAN, GST, address. Joined in‑app only.</td></tr>
+          <tr><td>Order</td><td>orderId, customerRef</td><td><span class="own" style="--c:var(--lane-salesforce)">Salesforce</span></td><td>Created by <code>order.created</code>; the ledger partition key.</td></tr>
+          <tr><td>Event</td><td>eventId (order + seq)</td><td><span class="own" style="--c:var(--lane-oms)">OMS</span></td><td>at, actor, type, data (JSONB), reason. Append only.</td></tr>
+          <tr><td>Order state</td><td>orderId, asOf</td><td><span class="own" style="--c:var(--lane-oms)">OMS</span></td><td>Materialised read model rebuilt from events; cache, not truth.</td></tr>
+          <tr><td>Catalogue item</td><td>catalogueRef, catalogueVersion</td><td><span class="own" style="--c:var(--lane-spacecraft)">SpaceCraft</span></td><td>A layer item: material, finish, hardware, accessory, appliance, service. Price basis and unit; input‑material lines. Versioned.</td></tr>
+          <tr><td>Module</td><td>moduleRef</td><td><span class="own" style="--c:var(--lane-spacecraft)">SpaceCraft</span></td><td>A composition of layer items with a pricing basis (per running ft, per sq ft, per unit). What the designer places.</td></tr>
+          <tr><td>Design version</td><td>orderId, designVersion</td><td><span class="own" style="--c:var(--lane-spacecraft)">SpaceCraft</span></td><td>Rooms with placed modules, their finish overrides and dimensions, against a catalogue version. Every quote and BOM version points at one.</td></tr>
+          <tr><td>Quote, 2D set, BOM, factory file</td><td>version, scRef, sapRef</td><td><span class="own" style="--c:var(--lane-spacecraft)">SpaceCraft</span> <span class="own" style="--c:var(--lane-sap)">SAP</span></td><td>Referenced by version in events; the file stays at source.</td></tr>
+          <tr><td>Purchase order, material availability</td><td>poRef</td><td><span class="own" style="--c:var(--lane-sap)">SAP</span></td><td>Read into events; never written from the OMS.</td></tr>
+          <tr><td>Payment</td><td>milestoneId, receiptRef</td><td><span class="own" style="--c:var(--lane-gateway)">Gateway</span></td><td>Amount and time in the event; bank and UPI handle masked.</td></tr>
+          <tr><td>Transcript</td><td>meetingId, linkedTask</td><td><span class="own" style="--c:var(--lane-gateway)">ASR</span></td><td>Any session, any stage: kind, mode, participant roles, themes, mood. Redacted at capture; speaker roles, never names.</td></tr>
+          <tr><td>Extraction: persona, decision, expectation change, commitment heard</td><td>meetingId → eventId</td><td><span class="own" style="--c:var(--lane-gateway)">ASR</span> <span class="own" style="--c:var(--lane-people)">confirmed by a person</span></td><td>Events proposed by the stack, confirmed or corrected in the console. An expectation stays open until a quote, decision, drawing or plan change reflects it; a commitment is tracked against the task it names.</td></tr>
+          <tr><td>Conversation message</td><td>eventId</td><td><span class="own" style="--c:var(--lane-oms)">OMS</span></td><td>Redacted text, speaker role, channel, linked task.</td></tr>
+          <tr><td>Vocabulary</td><td>id</td><td><span class="own" style="--c:var(--lane-oms)">OMS</span></td><td>Tasks, roles, gates, metrics, permissions. Code, ratified, versioned.</td></tr>
+          <tr><td>Query log</td><td>queryId, personRef</td><td><span class="own" style="--c:var(--lane-oms)">OMS</span></td><td>Every Intelligence question, its plan, the events it cited.</td></tr>
+          <tr><td>Reveal audit <span class="pii">PII</span></td><td>auditId</td><td><span class="own" style="--c:var(--lane-oms)">OMS</span></td><td>Who unmasked which field on which order, when, in which role.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Relationships</h3>
+      <pre class="mermaid">
+erDiagram
+  CUSTOMER_VAULT ||--o{ ORDER : "customerRef (joined in-app only)"
+  ORDER ||--|{ EVENT : "orderId, seq"
+  EVENT }o--|| VOCABULARY : "type in EVENT_TYPES"
+  EVENT ||--o| ORDER_STATE : "derived, rebuilt on append"
+  ORDER_STATE ||--o{ ACTION : "obligations evaluated"
+  ORDER_STATE ||--o{ ATTENTION : "gates, overdue, promise, pulse"
+  EVENT }o--o| DESIGN_VERSION : "rooms, placed modules"
+  DESIGN_VERSION }o--|| CATALOGUE_VERSION : "priced against"
+  CATALOGUE_VERSION ||--|{ MODULE : "composes"
+  MODULE ||--|{ CATALOGUE_ITEM : "material, finish, hardware, accessory, appliance, service"
+  DESIGN_VERSION ||--o{ SPACECRAFT_ARTEFACT : "generates quote, 2D, 3D, BOM, files"
+  ASR_TRANSCRIPT }o--o{ CATALOGUE_ITEM : "persona prefers or avoids"
+  EVENT }o--o| SAP_RECORD : "PO, material, BOM of record"
+  EVENT }o--o| GATEWAY_RECEIPT : "milestoneId"
+  EVENT }o--o| ASR_TRANSCRIPT : "meetingId, redacted"
+  ASR_TRANSCRIPT ||--o{ EVENT : "extracts persona, decision, expectation, commitment"
+  PERSON ||--o{ QUERY_LOG : "asks"
+  QUERY_LOG }o--o{ EVENT : "cites"
+  PERSON ||--o{ REVEAL_AUDIT : "unmasks"
+  REVEAL_AUDIT }o--|| CUSTOMER_VAULT : "field, order, time"
+      </pre>
+      <p style="margin-top:12px">Read the diagram as two halves. The left half is the wall: the vault touches the order only through the customer reference, and only the audit table knows who looked. The right half is the ledger and its neighbours: every external object is referenced, not copied, and every derived object hangs off state that can be rebuilt from events alone.</p>
+    </div>
+  </div>
+
+  <h2>5. Stage by stage: who acts, what is recorded, what is derived</h2>
+  <p>Generated from the same data that draws the swimlanes. Event names are the ones in <code>EVENT_TYPES</code>; gates are the ones in <code>GATES</code>. Where a stage is not yet on the ledger the events are marked proposed.</p>
+  <div class="tablewrap"><table class="stages" id="stages"></table></div>
+
+  <div class="foot">Open questions carried from the model: the pre‑production tranche computation; the timeline flip categories; when the project manager is assigned relative to masking; how site‑service vendors are engaged; the shape of SAP purchase orders; voice‑capture consent and persona ownership; which of the customer's side the customer may see directly. None of them change the shape above; they change values inside it.</div>
+</div>
+
+<script>
+// Lanes, in drawing order. The OMS lane carries the spine.
+const LANES = [
+  { id: 'customer',   label: 'Customer',        c: 'var(--lane-customer)' },
+  { id: 'people',     label: 'Our people',      c: 'var(--lane-people)' },
+  { id: 'salesforce', label: 'Salesforce',      c: 'var(--lane-salesforce)' },
+  { id: 'spacecraft', label: 'SpaceCraft Pro',  c: 'var(--lane-spacecraft)' },
+  { id: 'oms',        label: 'OMS ledger',      c: 'var(--lane-oms)' },
+  { id: 'sap',        label: 'SAP',             c: 'var(--lane-sap)' },
+  { id: 'gateway',    label: 'Gateway · Voice',   c: 'var(--lane-gateway)' },
+];
+// Each stage: title; nodes in causal order [lane, text, event tag]; gate; derived.
+// The OMS node is the spine and is always present.
+const CHAPTERS = [
+  { id: 'A', title: 'Before we met', sub: 'Lead to booking. Five to ten quote versions today; the thesis is two to four with voice capture and a persona.', stages: [
+    { t: 'Lead received', n: [['customer', 'Enquires on the website or via a partner'], ['salesforce', 'Creates lead and customer', 'order.created'], ['oms', 'Order opened; identity to vault', 'order.created']], d: 'Task lead_received actual; customer PII split to vault.' },
+    { t: 'Inside sales contacts', n: [['people', 'Inside sales calls', 'lead.contacted'], ['oms', 'Contact recorded', 'lead.contacted']], d: 'Task contacted actual; first touch on the ledger.' },
+    { t: 'Appointment booked', n: [['people', 'Sales champ fixes the slot', 'appointment.booked'], ['salesforce', 'Assigns sales roles', 'stakeholder.assigned'], ['oms', 'Meeting scheduled', 'appointment.booked']], d: 'Next touch = the visit; stakeholders sales group.' },
+    { t: 'Experience Centre visit', n: [['customer', 'Visits, walks the showroom'], ['people', 'Designer hosts', 'meeting.done'], ['gateway', 'Session transcribed, redacted', 'meeting.transcribed'], ['oms', 'Meeting and transcript recorded', 'meeting.done']], d: 'ec_visit actual; transcript themes.' },
+    { t: 'Design session', n: [['people', 'Designer places catalogue modules in the space', 'meeting.done'], ['spacecraft', 'Design v1; quote v1 priced from it', 'design.version · quote.version'], ['gateway', 'Persona extracted', 'customer.persona_updated'], ['oms', 'Quote v1 and persona on ledger', 'quote.version']], d: 'design_session actual; persona: budget, style, must‑haves, avoid.' },
+    { t: 'First quote, then the call', n: [['spacecraft', 'Quote emailed', 'quote.version'], ['customer', 'Reads it; call with designer and sales champ'], ['people', 'Designer and sales champ on the call', 'meeting.done'], ['gateway', 'Call transcribed; expectation change extracted', 'meeting.transcribed · expectation.changed'], ['oms', 'quote_sent; expectation open until v2', 'expectation.changed']], d: 'quote_sent actual; an expectation change stays open until a later version, decision or plan change reflects it.' },
+    { t: 'Alignment sessions', n: [['customer', 'Asks for changes; decides'], ['people', 'Designer revises; central design rules', 'design.customisation_decided'], ['spacecraft', 'Design v2..vN; each re‑prices', 'design.version · quote.version'], ['gateway', 'Decisions heard', 'decision.recorded'], ['oms', 'Versions, decisions, requests', 'design.customisation_requested']], d: 'versionsToBook counts here; decisions with reasons; customisation open > 3 days → attention.' },
+    { t: 'Order booked', n: [['customer', 'Pays booking: 10%, or 5% if site not ready'], ['gateway', 'Receipt', 'payment.received'], ['salesforce', 'Books the order; assigns design roles', 'order.booked'], ['oms', 'Scope, tranches, plan, promise', 'scope.set · milestones.set · plan.set · promise.made'], ['people', 'CM welcomes; measurement fixed', 'meeting.scheduled']], d: 'Status Order Booked; chapter Design; promise as told; date driver and tags set.' },
+  ] },
+  { id: 'B', title: 'Designing the home', sub: 'Booking to Ready to Produce. Two payment gates and one quality gate.', stages: [
+    { t: 'Collect to 10%', n: [['people', 'Order desk sends the link', 'payment.link_sent'], ['customer', 'Pays A1'], ['gateway', 'Receipt', 'payment.received'], ['oms', 'A1 paid', 'payment.received']], g: 'a1 paid → Site Measurement', d: 'Gate site_measurement; desk obligation fires 7 days before measurement if unpaid.' },
+    { t: 'Site measurement', n: [['people', 'Designer measures on site', 'task.done'], ['customer', 'Present; talks through the rooms'], ['gateway', 'On‑site conversation transcribed', 'meeting.transcribed · expectation.changed'], ['oms', 'site_measurement actual; what was heard', 'task.done']], d: 'Status Design In Progress; expectation changes heard on site attach to the measurement.' },
+    { t: 'Revision', n: [['people', 'Designer fits the design to the measured space', 'task.done'], ['spacecraft', 'Design version to site; quote re‑priced', 'design.version · quote.version'], ['oms', 'space_planning_done', 'task.done']], d: 'Space plan done; versions continue counting to R2P.' },
+    { t: '3D and quote finalisation', n: [['customer', 'Agrees the 3D; pays A2 to 20%'], ['people', 'Designer finalises; first‑cut 2D to QC', 'task.done'], ['spacecraft', '2D and 3D from the design; price version', 'drawing.version · quote.version'], ['gateway', 'Receipt', 'payment.received'], ['oms', 'Value set; A2 paid', 'order.value_set']], g: 'a2 paid → Design Finalize Payment Milestone', d: 'Design QC approves first cut; timeline type may flip to ETC on categories.' },
+    { t: 'Site masking', n: [['people', 'Designer and PM mask the site', 'meeting.done'], ['customer', 'Walks the masking; changes on the wall'], ['gateway', 'Transcribed; changes and commitments heard', 'meeting.transcribed · commitment.heard'], ['oms', 'site_masking actual; heard', 'task.done']], d: 'PM appears here [to confirm vs later assignment]; commitments said on site are tracked against the plan.' },
+    { t: 'Final design, material deck', n: [['customer', 'Accepts materials and process', 'design.material_deck_accepted'], ['people', 'Designer uploads final 2D', 'task.done'], ['spacecraft', 'Final 2D set; quote', 'drawing.version'], ['oms', 'Deck accepted; final_design_qc_uploaded', 'design.material_deck_accepted']], d: 'Customer to‑do "accept the deck" clears.' },
+    { t: 'Internal design QC', n: [['people', 'Design QC approves or rejects', 'drawing.status'], ['spacecraft', 'Re‑upload on rejection', 'drawing.version'], ['oms', 'Rejections counted; delay reasons', 'drawing.status']], d: 'qc_rejections metric; designer obligation on rejection; delay ledger attributes days here.' },
+    { t: 'Sign‑off and works contract', n: [['people', 'PM approves SOW; designer signs off', 'task.done'], ['customer', 'Signs the works contract', 'task.done'], ['gateway', 'Sign‑off session transcribed', 'meeting.transcribed'], ['oms', 'Three tasks actual; promise reaffirmed', 'task.done · promise.revised']], d: 'Customer to‑do "sign the works contract"; promise revised if the date moved.' },
+    { t: 'Ready to Produce', n: [['customer', 'Pays the pre‑production tranche'], ['gateway', 'Receipt', 'payment.received'], ['oms', 'R2P clears; pre‑production paid', 'task.done']], g: '2D approved + sign‑off + contract → R2P; pre‑production paid → Production Start', d: 'Status R2P Done; chapter Build; versionsToR2P frozen; tranche % is [to confirm].' },
+  ] },
+  { id: 'C', title: 'Building', sub: 'Factory, services and procurement in parallel. Balance collected before dispatch.', stages: [
+    { t: 'Factory and files', n: [['people', 'Planner assigns factory; files reviewed', 'factory.assigned'], ['spacecraft', 'BOM exploded from the design version; cutlist, MPR, edge band', 'bom.version · factory_file.synced'], ['sap', 'BOM of record; sales order', 'bom.synced'], ['oms', 'Files received and reviewed', 'task.done']], d: 'received_files, reviewed_files; BOM synced to SAP is the MBOM.' },
+    { t: 'Production start and KOM', n: [['people', 'Planner starts; PM holds kick‑off', 'meeting.done'], ['customer', 'Attends kick‑off'], ['gateway', 'KOM transcribed; dates said are tracked', 'meeting.transcribed · commitment.heard'], ['oms', 'production_start; KOM; commitments', 'task.done']], g: 'pre‑production paid + files reviewed → Production Start', d: 'Status In Production; PM KOM obligation; owner of the customer moves to the PM.' },
+    { t: 'Procurement and services', n: [['sap', 'POs raised; material availability', 'po.status · material.availability'], ['people', 'Planner engages service vendors', 'service.ordered'], ['oms', 'Procurement and services on ledger', 'procurement.ordered · service.scheduled']], d: 'material_pct; pre‑install service pending near delivery → attention.' },
+    { t: 'Change requests', n: [['customer', 'Asks for a change after R2P', 'change.requested'], ['people', 'Planner decides; cost and days', 'change.decided'], ['spacecraft', 'Quote re‑priced [to confirm]', 'quote.version'], ['oms', 'Change with days attributed', 'change.decided']], d: 'Approved days appear on the affected task as a customer reason. Proposed.' },
+    { t: 'Produced and procured', n: [['people', 'Planner marks produced', 'task.done'], ['sap', 'Procured', 'task.done'], ['oms', 'produced, procured actual', 'task.done']], d: 'Scope items → Ready to ship / In stock; balance becomes due.' },
+    { t: 'Balance before dispatch', n: [['people', 'Desk sends the link; reminds at 3 days', 'payment.link_sent'], ['customer', 'Pays the balance to 100%'], ['gateway', 'Receipt', 'payment.received'], ['oms', 'Dispatch Payment Milestone clears', 'task.done']], g: 'balance paid → Dispatch Payment Milestone', d: 'Desk obligation 7 days before expected dispatch; customer to‑do "pay the balance".' },
+    { t: 'Site readiness and dispatch', n: [['customer', 'Finishes own scope; hands over keys'], ['people', 'PM fills readiness; IM dispatches', 'readiness.updated'], ['gateway', 'Check‑in calls transcribed', 'meeting.transcribed'], ['oms', 'Readiness complete; dispatch', 'readiness.updated · task.done']], g: 'DPM done + readiness + produced → Dispatch', d: 'PM obligation 7 days before dispatch; customer to‑do site work and keys; promise revised if dispatch moves.' },
+    { t: 'Delivery at site', n: [['people', 'Delivery manager delivers', 'task.done'], ['customer', 'Receives'], ['oms', 'deliver_at_site actual', 'task.done']], d: 'Status Delivered At Site; scope items → At site; chapter Build continues.' },
+  ] },
+  { id: 'D', title: 'Installing and handing over', sub: 'Segregation, pre‑install services, modular install, painting, QC, handover.', stages: [
+    { t: 'Segregation, pre‑install services', n: [['people', 'PM segregates; false ceiling done', 'service.done'], ['oms', 'segregation; service done', 'task.done · service.done']], d: 'Service item → Done.' },
+    { t: 'Modular installation', n: [['people', 'Carcass, shutters, install', 'task.done'], ['customer', 'Site access per constraints'], ['oms', 'installation actual', 'task.done']], d: 'Status Installed; scope items → Installed; site constraints govern hours.' },
+    { t: 'Painting after install', n: [['people', 'Painting vendor finishes', 'service.done'], ['oms', 'service done', 'service.done']], d: 'After‑install service → Done.' },
+    { t: 'Installation QC and snags', n: [['people', 'Install QC visits; PM raises snags', 'snag.raised'], ['customer', 'Reports issues; approves fixes', 'snag.status'], ['gateway', 'Walkthrough and calls transcribed; mood heard', 'meeting.transcribed · feedback.received'], ['oms', 'IQC, snags, approvals, pulse', 'meeting.done · snag.status']], d: 'IQC obligation on reschedules; snags for approval within 2 days; pulse from feedback; escalation if raised.' },
+    { t: 'Ready for handover', n: [['oms', 'Gate: IQC done and no open snags', 'task.done']], g: 'IQC done + no open snags → Ready for Handover', d: 'Handover reason obligation if expected past planned.' },
+    { t: 'Handover', n: [['customer', 'Signs handover; feedback', 'feedback.received'], ['people', 'PM hands over; warranty issued', 'task.done'], ['gateway', 'Handover walkthrough transcribed', 'meeting.transcribed'], ['oms', 'handover actual; promise kept or not', 'task.done']], d: 'Status Handed Over; health done; promise drift final; chapter After.' },
+  ] },
+];
+
+// Legend
+document.getElementById('legend').innerHTML = LANES.map((l) => `<span style="--c:${l.c}">${l.label}</span>`).join('') + '<span class="g">Gate</span>';
+
+// Draw each chapter as an SVG swimlane.
+const LANE_H = 80, HEAD_H = 46, LABEL_W = 118, COL_MIN = 140, NODE_H = 48;
+const laneIdx = Object.fromEntries(LANES.map((l, i) => [l.id, i]));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function wrap(text, max) { const words = text.split(' '); const lines = []; let cur = ''; for (const w of words) { if ((cur + ' ' + w).trim().length > max) { lines.push(cur.trim()); cur = w } else cur += ' ' + w } if (cur.trim()) lines.push(cur.trim()); return lines.slice(0, 3) }
+function drawChapter(ch) {
+  const n = ch.stages.length, colW = Math.max(COL_MIN, Math.floor((1240 - LABEL_W) / n));
+  const W = LABEL_W + colW * n, H = HEAD_H + LANE_H * LANES.length + 8;
+  let g = '';
+  LANES.forEach((l, i) => { const y = HEAD_H + i * LANE_H; g += `<line class="lane-line" x1="0" y1="${y}" x2="${W}" y2="${y}"/><rect x="0" y="${y}" width="4" height="${LANE_H}" fill="${l.c}"/><text class="lane-label" x="14" y="${y + LANE_H / 2 + 4}" style="fill:${l.c}">${esc(l.label)}</text>` });
+  ch.stages.forEach((st, ci) => {
+    const x0 = LABEL_W + ci * colW;
+    if (ci) g += `<line class="col-line" x1="${x0}" y1="${HEAD_H - 6}" x2="${x0}" y2="${H}"/>`;
+    g += `<text class="col-n" x="${x0 + 10}" y="18">${ch.id}${ci + 1}</text>`;
+    wrap(st.t, Math.floor(colW / 7)).forEach((ln, k) => { g += `<text class="col-title" x="${x0 + 10}" y="${34 + k * 14}">${esc(ln)}</text>` });
+    const pts = [];
+    st.n.forEach(([lane, text, ev]) => {
+      const li = laneIdx[lane]; const cx = x0 + colW / 2, cy = HEAD_H + li * LANE_H + LANE_H / 2; const w = colW - 22;
+      const lines = wrap(text, Math.floor(w / 6.3)); const h = NODE_H + (lines.length > 2 ? 12 : 0);
+      g += `<g class="node"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="3" style="stroke:${LANES[li].c}"/>`;
+      lines.forEach((ln, k) => { g += `<text x="${cx - w / 2 + 8}" y="${cy - h / 2 + 15 + k * 13}">${esc(ln)}</text>` });
+      if (ev) g += `<text class="ev" x="${cx - w / 2 + 8}" y="${cy + h / 2 - 6}">${esc(ev.split(' · ')[0])}${ev.includes(' · ') ? ' +' : ''}</text>`;
+      g += `</g>`; pts.push({ li, cx, top: cy - h / 2, bot: cy + h / 2 });
+    });
+    for (let k = 0; k + 1 < pts.length; k++) { const a = pts[k], b = pts[k + 1]; if (a.li === b.li) continue; const down = b.li > a.li; const y1 = down ? a.bot : a.top, y2 = down ? b.top : b.bot; const xa = a.cx + (down ? -18 : 18); g += `<path class="edge" d="M${xa},${y1} L${xa},${y2 + (down ? -4 : 4)}" marker-end="url(#arr)"/>` }
+    if (st.g) { const li = laneIdx.oms; const cy = HEAD_H + li * LANE_H + LANE_H / 2; const gx = x0 + colW - 16, gy = cy - NODE_H / 2 - 2; g += `<g class="gate"><polygon points="${gx},${gy - 9} ${gx + 9},${gy} ${gx},${gy + 9} ${gx - 9},${gy}"/></g>`; const gt = 'gate: ' + st.g.split(' → ')[0]; g += `<g class="gate"><text x="${x0 + 10}" y="${HEAD_H + LANES.length * LANE_H - 2}">${esc(gt.length > colW / 6 ? gt.slice(0, Math.floor(colW / 6) - 1) + '…' : gt)}</text></g>` }
+  });
+  // spine along the OMS lane
+  const sy = HEAD_H + laneIdx.oms * LANE_H + LANE_H / 2;
+  for (let ci = 0; ci + 1 < n; ci++) { const x1 = LABEL_W + ci * colW + colW / 2 + (colW - 22) / 2, x2 = LABEL_W + (ci + 1) * colW + colW / 2 - (colW - 22) / 2; g += `<path class="spine" d="M${x1},${sy} L${x2 - 5},${sy}" marker-end="url(#arrs)"/>` }
+  return `<section class="chapter"><div class="chapter__head"><h3>${ch.id}. ${esc(ch.title)}</h3><span class="sub">${esc(ch.sub)}</span></div><div class="chapter__scroll"><svg class="lanes" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--ink-3)"/></marker><marker id="arrs" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--lane-oms)"/></marker></defs>${g}</svg></div></section>`;
+}
+document.getElementById('chapters').innerHTML = CHAPTERS.map(drawChapter).join('');
+
+// The stage table, from the same data.
+const laneOf = Object.fromEntries(LANES.map((l) => [l.id, l]));
+let rows = `<thead><tr><th>#</th><th>Stage</th><th>Customer</th><th>Our people</th><th>Systems</th><th>Events appended</th><th>Gate</th><th>Derived</th></tr></thead><tbody>`;
+for (const ch of CHAPTERS) {
+  rows += `<tr class="ch"><td colspan="8">${ch.id}. ${esc(ch.title)}</td></tr>`;
+  ch.stages.forEach((st, i) => {
+    const by = (lane) => st.n.filter((x) => x[0] === lane).map((x) => esc(x[1])).join('; ') || '<span style="color:var(--ink-3)">·</span>';
+    const sys = st.n.filter((x) => !['customer', 'people'].includes(x[0])).map((x) => `<span class="sys" style="--c:${laneOf[x[0]].c}">${esc(laneOf[x[0]].label)}</span>`).join('');
+    const evs = [...new Set(st.n.flatMap((x) => (x[2] || '').split(' · ')).filter(Boolean))].map((e) => `<span class="ev">${esc(e)}</span>`).join('');
+    rows += `<tr><td class="n">${ch.id}${i + 1}</td><td class="t">${esc(st.t)}</td><td>${by('customer')}</td><td>${by('people')}</td><td>${sys}</td><td>${evs}</td><td>${st.g ? `<span class="gt">${esc(st.g)}</span>` : ''}</td><td>${esc(st.d)}</td></tr>`;
+  });
+}
+document.getElementById('stages').innerHTML = rows + '</tbody>';
+</script>

@@ -1,0 +1,39 @@
+[
+ {
+  "id": "bengaluru-hsr-layout",
+  "name": "HomeLane HSR Layout",
+  "city": "Bengaluru",
+  "area": "HSR Layout",
+  "street": "1147, 2nd Floor, Sri Ranga Complex, Garden Layout, Sector 2, HSR Layout",
+  "postalCode": "560102",
+  "region": "Karnataka",
+  "lat": 12.9116,
+  "lng": 77.6374,
+  "hours": {
+   "days": "Every day",
+   "opens": "11:00",
+   "closes": "20:00"
+  },
+  "phoneFact": "phone",
+  "visit": [
+   "Open the drawers and feel the finishes for each tier side by side",
+   "A designer builds your home in 3D while you watch",
+   "Your range becomes one quote once we have your floor plan",
+   "Bring whoever else is deciding"
+  ],
+  "nearby": [
+   "Koramangala",
+   "BTM Layout",
+   "Bellandur",
+   "Sarjapur Road",
+   "Electronic City"
+  ],
+  "source": "homelane.com Bengaluru page: \"HomeLane HSR Sector 2 ... 1147, 2nd Floor, Sri Ranga Complex, Garden Layout, Sector 2, HSR Layout, Bengaluru, Karnataka, 560102\", \"Monday to Sunday | 11AM to 8PM\", 18001024663",
+  "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+  "checked": "2026-10-11",
+  "status": "approved",
+  "note": "Address, hours and phone confirmed on the Bengaluru city page, 11 Oct 2026.",
+  "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+  "approvedOn": "2026-10-11"
+ }
+]

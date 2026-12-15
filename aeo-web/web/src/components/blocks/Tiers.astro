@@ -1,0 +1,26 @@
+---
+import Rich from '../Rich.astro';
+import Icon from '../Icon.astro';
+import { shared } from '../../lib/shared';
+import { BRAND } from '../../brand';
+const { b } = Astro.props;
+const { tiers } = await shared();
+---
+<section class="section subtle">
+  <div class="wrap">
+    <h2><Rich text={b.heading} /></h2>
+    {b.intro && <p class="lede measure"><Rich text={b.intro} /></p>}
+    <div class="grid-3" style="margin-top:20px">
+      {tiers.map((t) => (
+        <article class="card tier">
+          <h3>{t.name}</h3>
+          <p class="line">{t.line}</p>
+          <ul>{t.detail.map((d) => <li>{d}</li>)}</ul>
+          {BRAND.estimates
+            ? <p class="locked"><Icon name="lock" /> <span>Real prices for this tier show after you share your number. <a href="/estimate">Get your estimate</a></span></p>
+            : <p class="locked"><span>Your {BRAND.person} prices this tier for your home in an itemised proposal. <a href="/estimate">{BRAND.cta.label}</a></span></p>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

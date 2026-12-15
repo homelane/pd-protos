@@ -1,0 +1,82 @@
+[
+  {
+    "id": "dc-kitchen-1",
+    "room": "kitchen",
+    "name": "A Kitchen Design With Wooden Laminate",
+    "img": "https://media.designcafe.com/wp-content/uploads/2020/11/27120700/modular-kitchen-design-with-wooden-laminate.jpg",
+    "alt": "Modular kitchen design with wooden laminate",
+    "tier": "essential",
+    "pageUrl": "https://www.designcafe.com/interior-design/modular-kitchen-design/a-kitchen-design-with-wooden-laminate/",
+    "shape": "L-Shaped"
+  },
+  {
+    "id": "dc-kitchen-2",
+    "room": "kitchen",
+    "name": "A Parallel Shaped Kitchen In Blue And Light Wood Laminate",
+    "img": "https://media.designcafe.com/wp-content/uploads/2021/01/27160917/parallel-shaped-kitchen-in-blue-and-light-wood-laminate.jpg",
+    "alt": "Parallel shaped kitchen in blue and light wood laminate",
+    "tier": "comfort",
+    "pageUrl": "https://www.designcafe.com/interior-design/modular-kitchen-design/a-parallel-shaped-kitchen-in-blue-and-light-wood-laminate/",
+    "shape": "Parallel"
+  },
+  {
+    "id": "dc-kitchen-3",
+    "room": "kitchen",
+    "name": "An Urban Modern Kitchen With A Pinch Of Pink",
+    "img": "https://media.designcafe.com/wp-content/uploads/2020/05/09162330/straight-kitchen-in-lacquered-glass-and-wood-finish-gives-urban-modern-kitchen.jpg",
+    "alt": "Straight kitchen design with lacquered glass and wood finish makes a urban modern kitchen",
+    "tier": "luxury",
+    "pageUrl": "https://www.designcafe.com/interior-design/modular-kitchen-design/urban-modern-kitchen-with-a-pinch-of-pink/",
+    "shape": "Straight"
+  },
+  {
+    "id": "dc-kitchen-4",
+    "room": "kitchen",
+    "name": "A Sleek U Shaped Kitchen Design With A Marble Countertop",
+    "img": "https://media.designcafe.com/wp-content/uploads/2021/02/25170017/sleek-u-shaped-kitchen-with-marble-countertop.jpg",
+    "alt": "Sleek u shaped kitchen with marble countertop",
+    "tier": "luxury",
+    "pageUrl": "https://www.designcafe.com/interior-design/modular-kitchen-design/a-sleek-u-shaped-kitchen-design-with-a-marble-countertop/",
+    "shape": "U-Shaped"
+  },
+  {
+    "id": "dc-wardrobe-5",
+    "room": "wardrobe",
+    "name": "A Simple Wardrobe Design In Dark Wood And White Laminate",
+    "img": "https://media.designcafe.com/wp-content/uploads/2020/04/14132104/four-door-dark-wood-wardrobe-design-with-mirror.jpg",
+    "alt": "Wardrobe design in simple style with 4 door dark wood and white laminate",
+    "tier": "essential",
+    "pageUrl": "https://www.designcafe.com/interior-design/wardrobe-design/a-simple-wardrobe-design-in-dark-wood-and-white-laminate/",
+    "shape": null
+  },
+  {
+    "id": "dc-wardrobe-6",
+    "room": "wardrobe",
+    "name": "A Sliding-Door Wardrobe Design Finished With White And Light Wood Laminate",
+    "img": "https://media.designcafe.com/wp-content/uploads/2021/10/26125534/sliding-wardrobe-doors-in-light-wood-finish-with-loft-storage.jpg",
+    "alt": "Sliding wardrobe doors in a light wood finish introduces natural vibes in the bedroom with loft storage",
+    "tier": "comfort",
+    "pageUrl": "https://www.designcafe.com/interior-design/wardrobe-design/a-sliding-door-wardrobe-design-finished-with-white-and-light-wood-laminate/",
+    "shape": null
+  },
+  {
+    "id": "dc-wardrobe-7",
+    "room": "wardrobe",
+    "name": "A Floor-To-Ceiling Wardrobe Design With Glass Shutters",
+    "img": "https://media.designcafe.com/wp-content/uploads/2021/10/30144748/floor-to-ceiling-wardrobe-with-glass-shutter.jpg",
+    "alt": "Floor to ceiling wardrobe with glass shutters look and feel premium in this modern bedroom",
+    "tier": "luxury",
+    "pageUrl": "https://www.designcafe.com/interior-design/wardrobe-design/a-floor-to-ceiling-wardrobe-design-with-glass-shutters/",
+    "shape": null
+  },
+  {
+    "id": "dc-wardrobe-8",
+    "room": "wardrobe",
+    "name": "A Sliding Wardrobe Finished In Laquered Glass And A Pull-Out Dresser Unit",
+    "img": "https://media.designcafe.com/wp-content/uploads/2020/07/29171340/sliding-wardrobe-in-laquered-glass-pull-out-dresser-unit.jpg",
+    "alt": "Sliding wardrobe in laquered glass pull out and dresser unit",
+    "tier": "luxury",
+    "pageUrl": "https://www.designcafe.com/interior-design/wardrobe-design/a-sliding-wardrobe-finished-in-laquered-glass-and-a-pull-out-dresser-unit/",
+    "shape": null
+  }
+]

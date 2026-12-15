@@ -1,0 +1,621 @@
+[
+  {
+    "n": 27,
+    "at": "2026-08-29T10:00:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Production started at the factory",
+    "summary": "The bot told her production had started and that the furniture should be ready around Mon 14 Sep. She asked straight away whether the puja unit was in this lot with the raised shelf; the bot confirmed it was, as the designer changed it after measurement.",
+    "customerSaid": [
+      "Finally!",
+      "Amma keeps asking if it is being made with the higher shelf."
+    ],
+    "wants": [
+      "The puja unit made with its lowest shelf raised"
+    ],
+    "worries": [],
+    "decided": [],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "Furniture ready around Mon 14 Sep (about 16 days in the factory)",
+        "by": "2026-09-14",
+        "kept": true,
+        "keptNote": "production complete Mon 14 Sep"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "engaged",
+    "facts": [
+      "Production started Sat 29 Aug 2026",
+      "His mother follows the puja unit closely, especially the raised lowest shelf"
+    ]
+  },
+  {
+    "n": 28,
+    "at": "2026-09-02T19:48:00+05:30",
+    "channel": "app",
+    "with": [
+      "HomeLane assistant",
+      "D. Pillai (project manager)"
+    ],
+    "title": "When does the painter come?",
+    "summary": "Site services (false ceiling and electrical) started in the morning. In the evening she asked when the painter comes and whether painting is done before the furniture, because she wants to bring his mother to the puja corner only after the paint smell has gone. The bot answered from the plan and handed it to D. Pillai, who confirmed the days within half an hour.",
+    "customerSaid": [
+      "My cousin says painting has to be finished before the furniture comes, is that how you do it?",
+      "Perfect. That's exactly what I needed to know."
+    ],
+    "wants": [
+      "Painting finished before the furniture comes",
+      "Bring his mother to see the puja corner only after the paint smell has gone"
+    ],
+    "worries": [
+      "Paint smell for his mother"
+    ],
+    "decided": [],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "D. Pillai to confirm the painter's days in the app",
+        "by": "2026-09-02",
+        "kept": true,
+        "keptNote": "D. Pillai replied at 20:15 the same evening"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "False ceiling and electrical finished",
+        "by": "2026-09-05",
+        "kept": true,
+        "keptNote": "finished Sat 5 Sep, confirmed on the Mon 7 Sep call"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Painter from Tue 8 Sep, putty, primer and two coats, finished",
+        "by": "2026-09-12",
+        "kept": true,
+        "keptNote": "last coat on the morning of Sat 12 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Final touch-up coat after installation, before the deep clean",
+        "by": null,
+        "kept": true,
+        "keptNote": "the painter went round every room before the deep clean on Thu 8 Oct (his message, Fri 9 Oct)"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Perfect. That's exactly what I needed to know. Thank you.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "Site services (false ceiling, electrical) started Wed 2 Sep 2026",
+      "She checks the order of work and wants it in writing",
+      "She plans his mother's visits around dust and smell"
+    ]
+  },
+  {
+    "n": 29,
+    "at": "2026-09-07T18:00:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "First fortnightly check-in: puja light moved, dates ahead",
+    "summary": "With her husband on speaker, D. Pillai confirmed the false ceiling and electrical were done and explained why he moved the puja light into the ceiling and the switch away from the jaali doors' swing, at 1,000 mm. He gave the balance (₹…) and said the link comes when production finishes around Mon 14 Sep, with delivery likely Thu 17 Sep. He sent it all in writing with photos after the call; she confirmed his mother is happy with the switch height.",
+    "customerSaid": [
+      "You thought of that before Amma did. Thank you.",
+      "She was worried about wires near the diya, she said it twice at the masking.",
+      "At our old flat, with the carpenter, nobody told us anything."
+    ],
+    "wants": [
+      "To hear about changes before she sees them on site",
+      "His mother's first puja in the new home before Navratri",
+      "Moved in by mid-October; lease ends 31 Oct"
+    ],
+    "worries": [
+      "Being kept in the dark, as with the old carpenter",
+      "Her husband: no surprise charges at the end"
+    ],
+    "decided": [
+      "Puja light in the false ceiling in front of the unit; switch at 1,000 mm, away from the doors (his mother approved the height the same evening)"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Photo of the new puja light and switch, and a written summary, in the app after the call",
+        "by": "2026-09-07",
+        "kept": true,
+        "keptNote": "sent 18:20 the same evening"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Balance link when production finishes, around Mon 14 Sep",
+        "by": "2026-09-14",
+        "kept": true,
+        "keptNote": "link sent Mon 14 Sep 10:00"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Firm delivery date by Sat 12 Sep",
+        "by": "2026-09-12",
+        "kept": true,
+        "keptNote": "called Sat 12 Sep 11:15"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Delivery likely Thu 17 Sep, installation from Fri 18 Sep",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "delivered Thu 17 Sep; installation started Fri 18 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Next check-in call Mon 21 Sep, 6 pm",
+        "by": "2026-09-21",
+        "kept": true,
+        "keptNote": "called Mon 21 Sep 18:00"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "You thought of that before Amma did.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "Puja light moved into the false ceiling; switch at 1,000 mm on the side away from the jaali doors; no wire near the puja unit",
+      "His mother sits on a stool and opens both jaali doors fully",
+      "Balance ₹… is one rupee more than the 60% payment (rounding); nothing more due on the order after it",
+      "Her husband is in Pune from Tue 15 Sep for the week",
+      "Her husband: \"We said fifteen. I only want it to stay where we agreed.\""
+    ]
+  },
+  {
+    "n": 30,
+    "at": "2026-09-12T11:15:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "Delivery date confirmed: Thu 17 Sep",
+    "summary": "D. Pillai confirmed the furniture would be ready Mon 14 Sep with the balance link that day, dispatch Tue 15 Sep, and delivery Thu 17 Sep between 9 and 12, with him on site from 9 to receive and count everything himself. She admitted she gets nervous at this stage; he explained what he does if anything comes damaged and said everything is in good hands.",
+    "customerSaid": [
+      "So the \"likely\" has become the real one.",
+      "I get nervous at this part.",
+      "\"Everything is in good hands.\" I'm holding you to that."
+    ],
+    "wants": [
+      "To pay early on Tue 15 Sep, before her daughter's school bus",
+      "Not to be at the site during her Thursday calls"
+    ],
+    "worries": [
+      "Damage on the truck",
+      "The carpenter story",
+      "A friend waited two months for a cracked wardrobe door"
+    ],
+    "decided": [
+      "She pays the balance by 8 on Tue 15 Sep"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "On site Thu 17 Sep from 9 to receive and count everything himself",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "received the truck and counted it on Thu 17 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Delivery Thu 17 Sep between 9 and 12",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "crates up by 11:50"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Any damage photographed, written on the delivery note before the truck leaves, and told to her the same day",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "AO/MND notice at 13:10 and his own reply at 13:38 on Thu 17 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Count and photos in the app by Thursday afternoon",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "delivery, damage and sorting photos sent through Thu 17 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Installation from Fri 18 Sep at 9 with R. Gowda's team",
+        "by": "2026-09-18",
+        "kept": true,
+        "keptNote": "started Fri 18 Sep"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "\"Everything is in good hands.\" I'm holding you to that.",
+        "tone": "neutral"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Painter finished on the morning of Sat 12 Sep",
+      "Service lift at Wing 4 booked for Thu 17 Sep, 9 to 1",
+      "Her salary shows late on Mondays",
+      "His mother wants to see the site; the PM keeps a clear path for her stick"
+    ]
+  },
+  {
+    "n": 31,
+    "at": "2026-09-14T10:00:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Production complete; balance link",
+    "summary": "The bot said production was complete and sent the balance payment card for ₹…. Her husband checked it was the last payment on the order; she said she would pay first thing Tuesday and the bot confirmed delivery stays Thu 17 Sep if paid early.",
+    "customerSaid": [
+      "I'll pay first thing tomorrow morning, the salary shows late on Mondays."
+    ],
+    "wants": [],
+    "worries": [
+      "Her husband: whether anything more is due after the balance"
+    ],
+    "decided": [
+      "Pay the balance early on Tue 15 Sep"
+    ],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "Truck leaves once the payment shows; delivery Thu 17 Sep, 9 to 12, if paid early Tuesday",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "left the factory Tue 15 Sep; delivered Thu 17 Sep"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "calm",
+    "facts": [
+      "Production complete Mon 14 Sep 2026",
+      "Balance ₹… is the last payment on the order"
+    ]
+  },
+  {
+    "n": 32,
+    "at": "2026-09-15T09:40:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Balance paid; furniture dispatched",
+    "summary": "She paid the balance by IMPS at 7:46 on Tue 15 Sep, before the school bus, as she had said. The bot confirmed receipt of ₹… and that the furniture had left the factory that morning for delivery Thu 17 Sep.",
+    "customerSaid": [
+      "Paid the balance by IMPS just now.",
+      "Thank you. Two more days."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "Delivery Thu 17 Sep, between 9 and 12",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "delivered Thu 17 Sep by 11:50"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "calm",
+    "facts": [
+      "Balance ₹… paid Tue 15 Sep 2026 by IMPS; order fully paid",
+      "Furniture left the factory Tue 15 Sep"
+    ]
+  },
+  {
+    "n": 33,
+    "at": "2026-09-16T17:00:00+05:30",
+    "channel": "whatsapp",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Delivery tomorrow, installation Friday",
+    "summary": "The bot confirmed delivery on Thu 17 Sep, 9 to 12, with D. Pillai on site from 9, and installation from Fri 18 Sep with R. Gowda's team. She asked if she needed to be there; the bot said no, the PM signs for it and sends the count and photos.",
+    "customerSaid": [
+      "Do I need to be there? I have calls till 1."
+    ],
+    "wants": [
+      "Not to take time off for the delivery"
+    ],
+    "worries": [],
+    "decided": [],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "D. Pillai on site from 9 on Thu 17 Sep to receive and count everything",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "he was there and counted"
+      },
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "Installation starts Fri 18 Sep at 9",
+        "by": "2026-09-18",
+        "kept": true,
+        "keptNote": "started Fri 18 Sep"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "calm",
+    "facts": [
+      "Installation team led by R. Gowda (lead carpenter)"
+    ]
+  },
+  {
+    "n": 34,
+    "at": "2026-09-17T13:10:00+05:30",
+    "channel": "app",
+    "with": [
+      "HomeLane assistant",
+      "D. Pillai (project manager)"
+    ],
+    "title": "Damaged panels and missing handles",
+    "summary": "An hour after the delivery, the bot posted the AO/MND notice: 10 shutter panels crushed at the corners in transit and 6 handles missing, replacements on site by Tue 22 Sep, installation going ahead around them. She was upset and tied it to the carpenter who vanished; D. Pillai answered himself within half an hour with what he had done, a written list by unit, and a promise to show her new beside old before fitting. Her husband asked for an exact shade match.",
+    "customerSaid": [
+      "This is exactly what I was scared of.",
+      "Last time the carpenter vanished for three weeks and now this.",
+      "At least you were there and told me straight.",
+      "I want to see the new ones next to the old ones before they go up."
+    ],
+    "wants": [
+      "A written list of which panel from which unit",
+      "To see a new panel beside the old before fitting",
+      "An exact match of the blue"
+    ],
+    "worries": [
+      "That this would push the whole timeline, the move and his mother's puja before Navratri",
+      "That the replacements won't match the shade"
+    ],
+    "decided": [
+      "Installation goes ahead from Fri 18 Sep around the missing pieces"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Replacement panels and handles on site",
+        "by": "2026-09-22",
+        "kept": true,
+        "keptNote": "on site Tue 22 Sep; the panels fitted that day, the handles with all the others on Tue 29 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Factory remakes her 10 panels first, ahead of other orders",
+        "by": "2026-09-22",
+        "kept": true,
+        "keptNote": "finished Sat 19 Sep and sent that night"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Transporter charged for the damage; nothing to her",
+        "by": null,
+        "kept": true,
+        "keptNote": "nothing on her bill: the order value and her payments did not change"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Nothing else delayed; installation starts Fri 18 Sep",
+        "by": "2026-09-18",
+        "kept": true,
+        "keptNote": "carcasses up in the kitchen and all bedrooms by Mon 21 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Written list of the damaged and missing items by unit",
+        "by": "2026-09-17",
+        "kept": true,
+        "keptNote": "sent 14:25 the same day"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Update when the new panels leave the factory",
+        "by": "2026-09-22",
+        "kept": true,
+        "keptNote": "sent Sat 19 Sep 18:30 without being asked"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Side-by-side photo, new beside old, before fitting",
+        "by": "2026-09-22",
+        "kept": true,
+        "keptNote": "sent Tue 22 Sep 11:20, before fitting"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "At least you were there and told me straight.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "upset",
+    "facts": [
+      "AO/MND on Thu 17 Sep 2026: 10 shutter panels crushed in transit (7 kitchen fronts, 3 master wardrobe shutters) and 6 wardrobe handles missing",
+      "Damage noted on the delivery note and signed by the driver",
+      "Her husband: \"Please make sure the blue matches exactly, she will notice.\"",
+      "A transit or delivery problem brings back the old carpenter story; tell her early, in writing, with photos"
+    ]
+  },
+  {
+    "n": 35,
+    "at": "2026-09-21T18:00:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "Second check-in: what went wrong, and what's next",
+    "summary": "Still shaken, she said she hadn't slept properly since Thursday. D. Pillai told her plainly what happened: the transporter's handling, but also a packing miss at the factory (no corner guards on two crates) and a handle packet the factory never packed. He confirmed the carcasses were up in the kitchen and all bedrooms, the replacements arriving the next day, templating on Thu 24 Sep, and invited her and his mother to come on Saturday.",
+    "customerSaid": [
+      "I haven't slept properly since Thursday.",
+      "Thank you for not putting it all on the driver. Somehow that makes me feel better, not worse.",
+      "Not fully. But better than Thursday. When I see the new panels up, I'll be okay."
+    ],
+    "wants": [
+      "To see the new panels up",
+      "To bring his mother to the site on Saturday",
+      "A handover date in time for the move and Navratri"
+    ],
+    "worries": [
+      "The move, the lease and Navratri",
+      "Whether anything else slips"
+    ],
+    "decided": [
+      "She may come with his mother on Sat 26 Sep and will tell the PM the night before",
+      "Handover date to be given once installation is done"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Replacement panels fitted and the handles on site",
+        "by": "2026-09-22",
+        "kept": true,
+        "keptNote": "panels fitted Tue 22 Sep; the 6 handles went on with all the handles on Tue 29 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Side-by-side photo in the morning, fitted photos by the afternoon",
+        "by": "2026-09-22",
+        "kept": true,
+        "keptNote": "11:20 and 15:00 on Tue 22 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Countertop templating by M. Ali on Thu 24 Sep",
+        "by": "2026-09-24",
+        "kept": true,
+        "keptNote": "the counter was in place by the site visit on Sat 26 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Installation complete by the end of September",
+        "by": "2026-09-30",
+        "kept": true,
+        "keptNote": "complete Wed 30 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Handover date once installation is done",
+        "by": "2026-10-02",
+        "kept": true,
+        "keptNote": "proposed Sat 10 Oct on the Fri 2 Oct call"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Clear floor and the ramp at the door for his mother's stick if they visit Saturday",
+        "by": "2026-09-26",
+        "kept": true,
+        "keptNote": "planks over every threshold and a clear floor on the 26 Sep visit"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Next check-in call Mon 5 Oct, 6 pm",
+        "by": "2026-10-05",
+        "kept": true,
+        "keptNote": "called Mon 5 Oct"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Thank you for not putting it all on the driver.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "anxious",
+    "facts": [
+      "Cause of the damage: two shutter crates loaded on edge without corner guards (factory packing miss) and the load shifted on the road (transporter's handling); handle packet missed at factory packing",
+      "Carcasses up in the kitchen and all three bedrooms by Mon 21 Sep",
+      "Their daughter's mauve wardrobe shutters came undamaged",
+      "She reads back every call's points at the end"
+    ]
+  },
+  {
+    "n": 36,
+    "at": "2026-09-22T15:00:00+05:30",
+    "channel": "app",
+    "with": [
+      "HomeLane assistant",
+      "D. Pillai (project manager)"
+    ],
+    "title": "Replacements fitted on the promised day",
+    "summary": "D. Pillai sent the side-by-side photo before fitting, as promised, and the bot confirmed at 15:00 that all 10 replacement panels were fitted and the 6 handles were on site. She said the blue matched and she could breathe again; her husband thanked the team for closing it on the date.",
+    "customerSaid": [
+      "Saw the photos. The blue matches.",
+      "I can breathe now."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [],
+    "promises": [],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Thank you, and please thank the team.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "AO/MND closed Tue 22 Sep 2026: 10 panels replaced and fitted and 6 handles on site, on the promised date (the handles went on with all the others on Tue 29 Sep)"
+    ]
+  }
+]

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRO Experiments · Product spec</title>
+<meta name="description" content="Research on AI-led conversion for homelane.com, plus a homepage prototype where a chat estimator gives a price range before asking for a phone number; for PD.">
+<meta name="spec-project" content="CRO Experiments">
+<meta name="spec-state" content="dormant">
+<meta name="spec-updated" content="2026-10-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>CRO Experiments</h1>
+  <p class="lede">homelane.com keeps the price behind a form, while buyers increasingly ask chats and AI engines first. This project researched where AI moves conversion and built a homepage where a chat gives a real range first, then invites the visitor to a studio.</p>
+  <div class="chips">
+    <span class="chip state-dormant"><b>Dormant</b></span>
+    <span class="chip">Updated <b>14 Oct 2026</b></span>
+    <span class="chip">Run <code>open ai-cro/homepage.html</code></span>
+    <span class="chip">Opens at <b>the file, in Chrome</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">3</div><div class="l">Pages: brief, homepage, rationale</div></div>
+    <div class="card"><div class="n">8</div><div class="l">Prototype candidates scored</div></div>
+    <div class="card"><div class="n">6</div><div class="l">Page states that reorder the sections</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Model calls: the chat is scripted</div></div>
+    <div class="card"><div class="n">2</div><div class="l">Ideas carried into AEO Web Alterego</div></div>
+  </div>
+  <ul>
+    <li>A research brief on three conversion surfaces: the page, the conversation and the agent.</li>
+    <li>Eight prototype ideas scored on effort and what they would teach; two picked to build first.</li>
+    <li>A homepage where a chat asks four or five questions and shows a priced range, with what is not included.</li>
+    <li>It then invites the visitor to a named studio and shows the brief the sales caller would get.</li>
+    <li>Dormant since 28 Aug 2026. Nothing links to it in code; its ideas went on in AEO Web Alterego.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>On homelane.com the main actions are "Get Free Estimate" and "Book Free Design Session", and the price sits on the other side of the form (brief, 27 Aug 2026). That is the biggest point of friction on the site, and it is the question people now take to AI assistants instead. The brief also warns that a chat which invents a price, at a ticket size in lakhs, is worse than no chat.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>PD</td><td>Reads the research and the rationale; decides what, if anything, to build next</td></tr>
+      <tr><td>Website visitor (simulated)</td><td>Chats to a price range, then books a studio visit or an online session</td></tr>
+      <tr><td>Sales caller (simulated)</td><td>Reads the cue card before the first call: the goal of the call, what the visitor saw, what not to do</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li>Answer before you ask: give the visitor a number before asking for contact details (brief, 27 Aug 2026). AEO Web later moved the own-home price behind a phone number (PD, 9 Oct 2026).</li>
+    <li>The model never does the arithmetic: every number comes from the rate card, computed in the browser. Here there is no model at all.</li>
+    <li>Measure what follows the lead: studio visits per 1,000 sessions and meeting-held rate, not lead count.</li>
+    <li>Show the bad news up front: what is not in the number, with rupee ranges, next to the number.</li>
+    <li>Visible work must be real: the work log names steps the code actually does.</li>
+    <li>The visitor picks a description of themselves ("Sensible" to "Fully specified"), not a material by name.</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul>
+      <li>Research brief and its eight candidates</li>
+      <li>One homepage concept with a chat estimator</li>
+      <li>The design rationale for that homepage</li>
+    </ul></div>
+    <div class="box"><h3>Out, for now</h3><ul>
+      <li>Model calls, real prices and real studios</li>
+      <li>Sending a lead anywhere</li>
+      <li>Any live test against the current site</li>
+      <li>The other candidates, including the post-lead qualifier</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-08-27"><td>Research</td><td>"Three conversion surfaces" brief: six patterns with the evidence rated, why AI breaks A/B testing, the HomeLane lens, sources</td><td><span class="status">Built</span></td><td class="when">27 Aug</td><td><code>ai-cro/brief.html</code></td><td>Vendor lift figures flagged as self-reported</td></tr>
+      <tr data-status="built" data-since="2026-08-27"><td>Research</td><td>Eight prototype candidates, scored on effort and learning value, each with the metric it must move; build the estimator and a post-lead qualifier first</td><td><span class="status">Built</span></td><td class="when">27 Aug</td><td><code>ai-cro/brief.html</code></td><td>A recommendation in the brief, not recorded as PD's decision</td></tr>
+      <tr data-status="planned" data-since="2026-08-27"><td>Research</td><td>Post-lead qualifier: a short chat after the form that builds the designer's brief</td><td><span class="status">Planned</span></td><td class="when">27 Aug</td><td><code>ai-cro/brief.html</code></td><td>Second pick in the brief; never built before the project went dormant</td></tr>
+      <tr data-status="built" data-since="2026-08-28"><td>Homepage</td><td>Chat estimator: two doors (when is your home ready, recommended; or what will it cost), chips or typed text, a work log and a four-step meter</td><td><span class="status">Built</span></td><td class="when">28 Aug</td><td><code>ai-cro/homepage.html</code></td><td>Scripted. Typed text is read for BHK, city, scope, budget words or amounts, and possession</td></tr>
+      <tr data-status="built" data-since="2026-08-28"><td>Homepage</td><td>Estimate panel: your home with assumed values marked, the ballpark with its band, line by line, "Not in this number", what is included</td><td><span class="status">Built</span></td><td class="when">28 Aug</td><td><code>#panel</code>, <code>drawPanel()</code></td><td>Band: ±18% less 3 points per known detail, never under ±5%. The range shows only once all five are known, so it always reads ±5%; the narrowing from ±20% in the rationale isn't visible</td></tr>
+      <tr data-status="built" data-since="2026-08-28"><td>Homepage</td><td>Studio invitation and booking: the honest limit, the nearest studio, then name, mobile, a preferred day, WhatsApp, optional email; a booked card with a named caller</td><td><span class="status">Built</span></td><td class="when">28 Aug</td><td><code>invite()</code>, <code>capture()</code>, <code>booked()</code></td><td>Or "start online". Nothing is sent anywhere</td></tr>
+      <tr data-status="built" data-since="2026-08-28"><td>Homepage</td><td>Sales cue card: goal of the call, who, the home, the number shown, the read on them, what they asked, how to open, what not to do</td><td><span class="status">Built</span></td><td class="when">28 Aug</td><td><code>cueCard()</code></td><td>Shown to the visitor too, so they see what was captured</td></tr>
+      <tr data-status="built" data-since="2026-08-28"><td>Homepage</td><td>Sections below reorder by conversation state: five sections, six states, with a line naming the state</td><td><span class="status">Built</span></td><td class="when">28 Aug</td><td><code>ORD</code>, <code>sync()</code></td><td>The header button changes with the state too</td></tr>
+      <tr data-status="built" data-since="2026-08-28"><td>Rationale</td><td>"The road to the studio": the real conversion is the studio visit; research constraints rated by strength; every change with the metric that would prove it</td><td><span class="status">Built</span></td><td class="when">28 Aug</td><td><code>ai-cro/architecture.html</code></td><td>Lists per-item finish controls and city comparables; neither is in <code>homepage.html</code></td></tr>
+      <tr data-status="partial" data-since="2026-08-28"><td>Data</td><td>Rate card: 8 items at 4 levels, size and city factors</td><td><span class="status">Partial</span></td><td class="when">28 Aug</td><td><code>RATES</code>, <code>SIZE</code>, <code>CITY</code></td><td>Placeholder, not HomeLane pricing. "Replace before any test"</td></tr>
+      <tr data-status="partial" data-since="2026-08-28"><td>Data</td><td>Studio list for eight city choices, with the named caller</td><td><span class="status">Partial</span></td><td class="when">28 Aug</td><td><code>STUDIO</code></td><td>Invented for the demo, including staff names</td></tr>
+      <tr data-status="planned" data-since="2026-08-28"><td>Measurement</td><td>Test the homepage as one concept arm against today's page, on studio-visit bookings per 1,000 sessions</td><td><span class="status">Planned</span></td><td class="when">28 Aug</td><td><code>ai-cro/architecture.html</code></td><td>Needs funnel data, real rates and real studios first</td></tr>
+      <tr data-status="dropped" data-since="2026-10-09"><td>Homepage</td><td>Own-home price before any phone number</td><td><span class="status">Dropped</span></td><td class="when">9 Oct</td><td><code>ai-cro/homepage.html</code></td><td>Still works here. Replaced in AEO Web Alterego: real price values only after a phone number (PD, 9 Oct 2026)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Carried forward, and tracked in <a href="../AEO%20Web%20Alterego/SPEC.html#tracker">AEO Web Alterego's spec</a> rather than here: answer-first pages with one assistant running every tool, and the estimator behind a phone number (published ranges in public, the own-home estimate after one phone step). Both were built there from 9 Oct 2026.</p>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+
+  <h3>A visitor uses the chat estimator</h3>
+  <p>A visitor lands on the homepage prototype. The chat opens with two doors; nothing asks for a name or number until the visitor agrees to a next step.</p>
+  <div class="flow">
+    <div class="node"><small>Visitor</small>Picks a door or types</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Asks home, city, scope, budget</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Shows the range and exclusions</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Invites to a studio</div><span class="arrow">→</span>
+    <div class="node"><small>Visitor</small>Books with name and mobile</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Named caller and cue card</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Visitor</td><td>Chat</td><td>Picks "When is your home ready?" or "What will it cost?", or types something like a BHK, city and possession month</td><td>Page memory only</td></tr>
+      <tr><td>2</td><td>Assistant</td><td>Chat</td><td>The timeline door gives back arithmetic first (45 days to build, two to three weeks to design). Then it asks the home, the city, the scope and a budget; "No idea yet" turns into a self-description. The cost door asks the timeline last, just before the number (the rationale says after; the code asks before)</td><td>Page memory only</td></tr>
+      <tr><td>3</td><td>Assistant</td><td>Chat, panel</td><td>A work log names its steps, then shows the range against the full range for that BHK. The panel shows the ballpark, line by line and what is not included; the sections below reorder</td><td>Nothing</td></tr>
+      <tr><td>4</td><td>Visitor</td><td>Chat</td><td>Optionally asks what is not included and what would change the number, then taps See it in person</td><td>Page memory only</td></tr>
+      <tr><td>5</td><td>Assistant</td><td>Chat</td><td>Names the limit of a range, then shows the nearest studio: what happens there, about 90 minutes, free. Offers Book a visit or start online</td><td>Nothing</td></tr>
+      <tr><td>6</td><td>Visitor</td><td>Chat form</td><td>Gives a name and a 10-digit mobile, a preferred day, WhatsApp on by default, email optional</td><td>Page memory only; nothing is sent</td></tr>
+      <tr><td>7</td><td>Assistant</td><td>Chat</td><td>A booked card with a named caller who calls within the hour from HomeLane's number, and the sales cue card</td><td>Nothing. <span class="status partial">Partial</span> studios and caller are invented</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>From research to build order, and on to AEO</h3>
+  <p>How the work ran over two days in August, and where it went in October.</p>
+  <div class="flow">
+    <div class="node"><small>27 Aug</small>Research brief</div><span class="arrow">→</span>
+    <div class="node"><small>27 Aug</small>Eight candidates scored</div><span class="arrow">→</span>
+    <div class="node"><small>28 Aug</small>Estimator built as a homepage</div><span class="arrow">→</span>
+    <div class="node"><small>28 Aug</small>Rationale written</div><span class="arrow">→</span>
+    <div class="node"><small>9 Oct</small>Ideas carried into AEO Web</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Research, for PD</td><td>Brief</td><td>Maps three surfaces and six patterns, rates the evidence, and explains why AI experiences break classic A/B tests</td><td><code>ai-cro/brief.html</code></td></tr>
+      <tr><td>2</td><td>Research, for PD</td><td>Brief</td><td>Scores eight candidates and recommends two: the estimator to excite, the qualifier as the honest control. Asks for funnel drop-off, a rate card and web or mobile</td><td><code>ai-cro/brief.html</code></td></tr>
+      <tr><td>3</td><td>Build</td><td>Homepage</td><td>The estimator becomes a full homepage, on a placeholder rate card and an invented studio list</td><td><code>ai-cro/homepage.html</code></td></tr>
+      <tr><td>4</td><td>Build</td><td>Rationale</td><td>Names the studio visit as the real conversion and rates each change by its evidence</td><td><code>ai-cro/architecture.html</code></td></tr>
+      <tr><td>5</td><td>Nobody</td><td>Brief</td><td><span class="status planned">Planned</span> The post-lead qualifier and the test against today's page were not started; dormant from 28 Aug</td><td>Nothing</td></tr>
+      <tr><td>6</td><td>PD</td><td>AEO Web Alterego</td><td>The AEO plan picks up answer-first pages and puts the own-home estimate behind a phone number</td><td><code>../AEO Web Alterego/PLAN.md</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Research brief</td><td>The case and the candidate list</td><td><code>ai-cro/brief.html</code></td></tr>
+      <tr><td>Chat</td><td>The scripted conversation, the typed-text reader and the work log</td><td><code>ai-cro/homepage.html</code>: <code>opening()</code> to <code>booked()</code>, <code>parse()</code>, <code>bot()</code></td></tr>
+      <tr><td>Pricing</td><td>Item cost by level, BHK and city; the range and its band</td><td><code>costOf()</code>, <code>est()</code>, <code>BASE</code>, <code>STEP</code>, <code>FLOOR</code></td></tr>
+      <tr><td>Panel and meter</td><td>What is known or assumed, the ballpark, the breakdown</td><td><code>drawPanel()</code>, <code>drawMeter()</code></td></tr>
+      <tr><td>Sections below</td><td>Cost, extras, studios, how it works, why HomeLane, in the order the state asks for</td><td><code>#s-cost</code>, <code>#s-excl</code>, <code>#s-xp</code>, <code>#s-how</code>, <code>#s-why</code>, <code>ORD</code></td></tr>
+      <tr><td>Design rationale</td><td>Why the homepage is built this way</td><td><code>ai-cro/architecture.html</code></td></tr>
+      <tr><td>Logo</td><td>Unused; the homepage inlines its own</td><td><code>ai-cro/hl-logo.svg</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Rate card, size and city factors</td><td><code>RATES</code>, <code>SIZE</code>, <code>CITY</code> in <code>ai-cro/homepage.html</code></td><td>source, placeholder</td></tr>
+      <tr><td>Budget levels, self-descriptions, exclusions</td><td><code>BUDGETS</code>, <code>REG</code>, <code>EXCL</code></td><td>source, placeholder</td></tr>
+      <tr><td>Studios and named callers</td><td><code>STUDIO</code></td><td>source, invented</td></tr>
+      <tr><td>Company facts and the payment schedule</td><td>The page's sections, taken from homelane.com</td><td>source</td></tr>
+      <tr><td>What the visitor types and picks</td><td>Page memory</td><td>runtime, never sent</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>AEO Web Alterego</td><td>OUT, by hand</td><td>Ideas: answer-first pages, the estimator behind a phone number</td><td>The AEO plan, 9 Oct 2026; no code link</td></tr>
+      <tr><td>Roster sandbox</td><td>None</td><td>Left out of the sandbox story</td><td><code>../OMS Alterego/sandbox-plan/Roster-Sandbox-Plan.md</code></td></tr>
+      <tr><td>Protos doctor</td><td>IN, reads</td><td>Checks the Protos index lists this folder</td><td><code>../tools/doctor.mjs</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code># Static HTML: no build, no server
+open -a "Google Chrome" ai-cro/homepage.html
+open -a "Google Chrome" ai-cro/brief.html
+open -a "Google Chrome" ai-cro/architecture.html</code></pre>
+  <ul>
+    <li>Fonts fall back to the system font offline.</li>
+    <li>The rate card is a placeholder and the studio list is invented, staff names included. Replace both before showing it to anyone outside.</li>
+    <li>Whatever a visitor types stays in page memory; reload to start again.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">27 Aug</td><td>Build the conversational estimator and a post-lead qualifier first</td><td>Recommended in the brief</td></tr>
+      <tr><td class="when">28 Aug</td><td>The conversion is the studio visit, not the estimate or the form; timeline is the recommended first door</td><td>Design rationale</td></tr>
+      <tr><td class="when">28 Aug</td><td>Scripted chat with no model call; every number computed in the browser</td><td>Homepage prototype</td></tr>
+      <tr><td class="when">9 Oct</td><td>Real price values only after a phone number</td><td>PD, in the AEO plan</td></tr>
+      <tr><td class="when">10 Oct</td><td>Dormant since 28 Aug; ideas carried on in AEO Web Alterego</td><td>Protos index, <code>README.md</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>Revive this folder, or keep it as the record behind AEO Web. PD's call.</li>
+    <li>Is the post-lead qualifier still worth building, perhaps inside AEO Web's assistant? PD's call.</li>
+    <li>A live test needs funnel data, real rates and a legal look at the promises; parked as team steps.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>This spec written and checked against the files</span></li>
+    <li data-date="2026-10-10"><span class="d">10 Oct 2026</span><span>README written and the state set to dormant; folder in the Protos git baseline</span></li>
+    <li data-date="2026-10-09"><span class="d">9 Oct 2026</span><span>Ideas carried into AEO Web Alterego: answer-first pages, the own-home estimate behind a phone number. The Roster sandbox plan leaves the CRO pages out</span></li>
+    <li data-date="2026-08-28"><span class="d">28 Aug 2026</span><span>Homepage prototype (chat estimator, estimate panel, studio invitation, cue card, reordering sections) and the design rationale. Last change before going dormant</span></li>
+    <li data-date="2026-08-27"><span class="d">27 Aug 2026</span><span>Research brief "Three conversion surfaces", with eight candidates and a build-first pick</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li>Nothing is scheduled; the project is dormant.</li>
+    <li>Before any test: replace <code>RATES</code> and <code>STUDIO</code>, and take out the invented names.</li>
+    <li>The rationale describes per-item finish controls and city comparables that the homepage doesn't have.</li>
+    <li>The brief's asks (funnel drop-off, a rate card, web or mobile) have no answer recorded in this folder.</li>
+    <li><code>ai-cro/hl-logo.svg</code> is unused.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 14 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "timeline-alterego-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Timeline Alterego API: quote source, classifier and back-scheduler",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^10.1.2",
+    "@fastify/static": "^10.1.5",
+    "fastify": "^5.12.5",
+    "pdfjs-dist": "^6.3.289"
+  }
+}
