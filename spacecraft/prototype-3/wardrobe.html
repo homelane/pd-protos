@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SpaceCraft · Wardrobe builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f5f3ef; --panel:#fff; --ink:#22262b; --muted:#646363; --line:#e4e0d8; --soft:#efece6; --accent:#284180; --warn:#8a5a00; --ok:#1a7f37; --bad:#b42318; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 Lato, Arial, Helvetica, sans-serif; }
+  .app { display:grid; grid-template-columns:1fr 380px; grid-template-rows:auto auto 1fr; height:100vh; }
+  header { grid-column:1/3; display:flex; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+  header b { font-size:16px; } header .sub { color:var(--muted); font-size:12px; } header .sp { flex:1; }
+  button { font:inherit; border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:6px 12px; cursor:pointer; color:var(--ink); }
+  button:hover { border-color:#bdb7ab; } button:disabled { color:#aaa; cursor:default; }
+  button.pri { background:var(--accent); color:#fff; border-color:var(--accent); }
+  #starts { grid-column:1/2; display:flex; gap:8px; padding:8px 16px; border-bottom:1px solid var(--line); background:var(--panel); overflow-x:auto; align-items:center; }
+  #starts .lab { font-size:12px; color:var(--muted); white-space:nowrap; }
+  #starts .st { flex:none; width:118px; padding:4px; border-radius:8px; font-size:11px; line-height:1.25; text-align:left; }
+  #starts .st svg { width:100%; height:64px; display:block; margin-bottom:3px; }
+  #starts .st.on { outline:2px solid var(--ink); }
+  #modebar { grid-column:2/3; grid-row:2/3; padding:8px 16px; border-bottom:1px solid var(--line); border-left:1px solid var(--line); background:var(--panel); font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:10px; }
+  #name { margin-left:auto; width:150px; font:inherit; font-size:12.5px; padding:3px 6px; border:1px solid var(--line); border-radius:6px; }
+  main { grid-column:1/2; grid-row:3/4; position:relative; min-width:0; min-height:0; padding:12px 16px 8px; overflow:hidden; display:flex; flex-direction:column; }
+  #view { flex:1; min-height:0; width:100%; touch-action:none; }
+  #serve { flex:none; border-top:1px solid var(--line); padding-top:6px; }
+  #serve .rowv { display:flex; gap:6px; overflow-x:auto; align-items:center; padding:3px 0; }
+  #serve .lab { font-size:11.5px; color:var(--muted); width:62px; flex:none; }
+  #serve .v { flex:none; width:92px; padding:3px; border-radius:8px; font-size:10.5px; line-height:1.2; text-align:left; }
+  #serve .v svg { width:100%; height:58px; display:block; margin-bottom:2px; } #serve .v.on { outline:2px solid var(--ink); }
+  #serve .v:disabled { opacity:.45; } #serve .v .why { color:var(--bad); } #view svg { width:100%; height:100%; display:block; }
+  #hint { position:absolute; right:16px; top:12px; font-size:12px; color:var(--muted); background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:8px; padding:4px 10px; }
+  aside { grid-column:2/3; grid-row:3/4; border-left:1px solid var(--line); background:var(--panel); overflow-y:auto; padding:14px 16px 24px; }
+  aside h2 { font-size:16px; margin:0 0 4px; }
+  h3 { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:18px 0 6px; }
+  .meta { color:var(--muted); font-size:12px; }
+  .f { margin:10px 0; } .f > label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { border-radius:999px; padding:4px 10px; font-size:12.5px; }
+  .chips button[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .sw { display:grid; grid-template-columns:repeat(auto-fill, minmax(26px, 1fr)); gap:5px; }
+  .sw button { aspect-ratio:1; border:1px solid var(--line); border-radius:6px; padding:0; cursor:pointer; }
+  .sw button[aria-pressed="true"] { outline:2px solid var(--ink); outline-offset:1px; } .sw .none { font-size:12px; color:var(--muted); }
+  .row { display:flex; gap:8px; align-items:center; } .row input[type=range] { flex:1; }
+  .row input[type=number] { width:72px; font:inherit; padding:3px 6px; border:1px solid var(--line); border-radius:6px; } .unit { color:var(--muted); font-size:12px; }
+  .parts { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 4px; } .parts button { font-size:12px; padding:3px 9px; border-radius:999px; }
+  .parts button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  ul.rules { list-style:none; margin:0; padding:0; }
+  ul.rules li { display:flex; gap:8px; padding:5px 0; border-bottom:1px solid var(--soft); font-size:12.5px; }
+  ul.rules .dot { width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none; background:var(--ok); }
+  ul.rules li.must .dot { background:var(--bad); } ul.rules li.good .dot { background:#d4a017; }
+  ul.rules .why { color:var(--bad); } ul.rules li.good .why { color:var(--warn); } ul.rules .src { color:var(--muted); font-size:11px; }
+  ul.rules li.ok b { font-weight:400; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  ul.words { margin:4px 0 0 18px; padding:0; font-size:12.5px; }
+  #toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:#22262b; color:#fff; padding:8px 14px; border-radius:8px; font-size:13px; z-index:50; }
+</style></head>
+<body><div class="app">
+  <header><b>Wardrobe builder</b><span class="sub">Pick one of the ten, then serve it in another facade or colour combination below. Click a part to change it, drag its edges to size it; the rules decide how far it goes. The run is SKU Creator V3's. A prototype: not priced or laid in a home yet.</span><span class="sp"></span>
+    <button id="undo" disabled>Undo</button><button id="save" class="pri">Save</button><button id="copy">Copy as JSON</button></header>
+  <div id="starts"></div>
+  <div id="modebar"><span id="mode"></span><input id="name" placeholder="Name to save it by"></div>
+  <main><div id="view"></div><div id="serve"></div><div id="hint">Click the wardrobe, a box, the loft, the open end or a handle. Drag an edge to size it. Esc lets go.</div></main>
+  <aside><div id="part"></div><div id="words"></div><div id="rules"></div></aside>
+</div><div id="toast" hidden></div>
+<script src="js/tv_wall_rules.js?v=25"></script><script src="js/wardrobe_rules.js?v=3"></script><script src="js/wardrobe_builder.js?v=3"></script>
+</body></html>

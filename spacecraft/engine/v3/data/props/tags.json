@@ -1,0 +1,5049 @@
+{
+ "made": "2026-12-12",
+ "about": "Each model is one of SpaceCraft's photoreal props (js/props3d.js) at one size, tagged to the real units of the same kind, shape, finish and size. A tag is a rule's match, not a person's check; for now (PD, 12 Dec 2026).",
+ "rule": {
+  "chimney": "same shape (pyramid, box or T, inclined glass, curved glass), black or steel, and width (60, 75 or 90 cm, from the name or the store's size); shape from the name or store words where they say it, else the store photo read by Claude",
+  "oven": "built-in, black or steel, 60 cm wide at full (595) or compact (455) height",
+  "microwave": "built-in (600 wide, 388 or 455 high) or on the counter (to 50 mm), by finish",
+  "otg": "by finish, to 50 mm",
+  "fridge": "two door (freezer on top) or four door, black or grey, to 50 mm",
+  "tambour": "V2's Wall Tambour Units, black by default"
+ },
+ "sources": {
+  "units": "SKU Creator V2 through SpaceCraft's V2 export (data/v2/hl_catalogue.js)",
+  "words_and_photos": "the HomeLane Store, as SKU Creator V2 staged it",
+  "models": "SpaceCraft Alterego/prototype-3/js/props3d.js"
+ },
+ "counts": {
+  "models": 48,
+  "units_tagged": 264,
+  "untagged": 46
+ },
+ "models": [
+  {
+   "id": "chimney-inclined-black-600",
+   "kind": "chimney",
+   "variant": "inclined-black",
+   "size_mm": {
+    "w": 600
+   },
+   "shape": "inclined",
+   "glb": "models/chimney-inclined-black-600.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000300-001",
+     "name": "Glen GL 6079 TS 60 cm Black Wall Mount Chimney (CH6079TS60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      425,
+      700
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000300-002",
+     "name": "Glen GL 6079 TS 60 cm Black Wall Mount Chimney (CH6079TS60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      425,
+      700
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000795-000",
+     "name": "Glen 6073 SX BL MS AC 60 Cm 1200 m3/hr Wall Mounted Chimney (CH6073SXAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      369,
+      600,
+      807
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000817-000",
+     "name": "Crompton Senso Smart Incl 60Cm 1290 m3/hr Wall Mounted Chimney (CHD-SSI60FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      597,
+      340,
+      830
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000824-000",
+     "name": "Crompton Quiet Pro Inv Incl 60Cm 1780 m3/hr Wall Mounted Chimney (CHD-QPVI60FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      600,
+      390,
+      800
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000863-000",
+     "name": "KAFF ALBURY60-DC 60Cm 1280 m3/hr Wall Mounted Chimney (ALBURY60-DC)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      600,
+      370,
+      920
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000895-000",
+     "name": "Hafele Essentia Series Renata Inclined 60 Hood 60cm 1300mÂ³/h Wall Mount Chimney (534.84.511)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      597,
+      848,
+      340
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000903-000",
+     "name": "Faber Hood Zenith FL HC SC BK IN 60 CM 1400 m3/hr Wall Mount Chimney (330.0710.826)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      340,
+      850
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000903-001",
+     "name": "Faber Hood Zenith FL HC SC BK IN 60 CM 1400 m3/hr Wall Mount Chimney (330.0710.826)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      340,
+      850
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000917-000",
+     "name": "Faber HOOD COMET BLDC FL HC SC BK IN 60 CM 1500 m3/hr Wall mounted Chimney (330.0727.932)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      598,
+      420,
+      850
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000923-000",
+     "name": "Kaff LYNN 60 DC 1600m3/h 60 CM Wall Mounted Chimney",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      600,
+      420,
+      1000
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000925-000",
+     "name": "Glen Cookerhood  6064 BL MS AC 60cm 1200 m3/hr Wall mounted Chimney (CH6064AC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      340,
+      600,
+      2159
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000926-000",
+     "name": "Glen Cookerhood 6076 HSR BL BLDC AC 60cm 1600 m3/hr Wall mounted Chimney (CH6076HSRDCAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      414,
+      600,
+      1880
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000926-001",
+     "name": "Glen Cookerhood 6076 HSR BL BLDC AC 60cm 1600 m3/hr Wall mounted Chimney (CH6076HSRDCAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      414,
+      600,
+      1880
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000927-000",
+     "name": "Glen Cookerhood 6073 HSR BL BLDC AC 60cm 1600m3/hr Wall mounted Chimney (CH6073HSRDCAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      390,
+      600,
+      2159
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000927-001",
+     "name": "Glen Cookerhood 6073 HSR BL BLDC AC 60cm 1600m3/hr Wall mounted Chimney (CH6073HSRDCAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      390,
+      600,
+      2159
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000988-000",
+     "name": "Electrolux 60cm 700 Series chimney extractor hood (ECS6931GB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      370,
+      825
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000990-000",
+     "name": "Electrolux 60cm 700 Series chimney extractor hood (ECS6941GB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      325,
+      845
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000994-000",
+     "name": "Electrolux 60cm 700 Series chimney extractor hood (ECS6932KB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      325,
+      845
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000997-000",
+     "name": "B2B - Electrolux 60cm 700 Series chimney extractor hood (ECS6931GB)",
+     "brand": "B2B",
+     "live": true,
+     "size_mm": [
+      600,
+      370,
+      825
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001005-000",
+     "name": "Beyond Appliances Eris 60 1500 m3/hr Wall Mount chimney (BA-SL-ER-AD-60-CH)",
+     "brand": "Beyond",
+     "live": true,
+     "size_mm": [
+      60,
+      42,
+      71
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001047-000",
+     "name": "KENT Stax S2-60 60 cm 1700 m3/hr Ducted Chimney (141007)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      382,
+      603,
+      841
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001050-000",
+     "name": "KENT Lexa S1-60 60Cm 1400 m3/hr Ducted Chimney (141010)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      376,
+      600,
+      815
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001053-000",
+     "name": "KENT Nexo C1-60 60Cm 1700 m3/hr Ducted Chimney (141004)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      430,
+      600,
+      520
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001056-000",
+     "name": "KENT Trex T1-60 60Cm 1700 m3/hr Ducted Chimney (141001)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      396,
+      600,
+      476
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001059-000",
+     "name": "KENT Aeris D1-60 60Cm 1500 m3/hr Plug 'N' Play Chimney Chimney (141013)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      443,
+      595,
+      556
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001011-000",
+     "name": "Glen Vertical Glass Push Buttons 60cm 1000 m3/h Wall Mount Chimney (CH6079PB60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      425,
+      700
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-inclined-black-900",
+   "kind": "chimney",
+   "variant": "inclined-black",
+   "size_mm": {
+    "w": 900
+   },
+   "shape": "inclined",
+   "glb": "models/chimney-inclined-black-900.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000409-001",
+     "name": "Glen GL 6079 1000 90 cm Black Wall Mount Chimney (CH6079PB90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      900,
+      600,
+      955
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000797-000",
+     "name": "Glen 6073 SX BL MS AC 90 Cm 1200 m3/hr Wall Mounted Chimney (CH6073SXAC90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      415,
+      895,
+      915
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000804-000",
+     "name": "Hafele Aella 90 Cm 1320 m3/hr Wall Mounted Chimney (538.81.683)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      416,
+      505
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000826-000",
+     "name": "Crompton Quiet Pro Inv Incl 90Cm 1710 m3/hr Wall Mounted Chimney (CHD-QPVI90FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      890,
+      390,
+      800
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000893-000",
+     "name": "Hafele Essentia Series Renata Inclined 90 Hood 90cm 1300mÂ³/h Wall Mount Chimney (534.84.513)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      897,
+      848,
+      340
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000906-000",
+     "name": "Faber HOODZENITHFL HC SC BKIN90 1400 m3/hr Wall mounted Black Chimney (330.0710.828)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      480,
+      720
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000906-001",
+     "name": "Faber HOODZENITHFL HC SC BKIN90 1400 m3/hr Wall mounted Black Chimney (330.0710.828)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      898,
+      480,
+      700
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000919-000",
+     "name": "Faber HOOD COMET BLDC FL HC SC BK IN 90 CM 1500 m3/hr Wall mounted Chimney (330.0727.934)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      400,
+      900
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000926-004",
+     "name": "Glen Cookerhood 6076 HSR BL BLDC AC 90cm 1600m3/hr Wall mounted Chimney (CH6076HSRDCAC90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      415,
+      900,
+      1880
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000926-005",
+     "name": "Glen Cookerhood 6076 HSR BL BLDC AC 90cm 1600m3/hr Wall mounted Chimney (CH6076HSRDCAC90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      415,
+      900,
+      1880
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000927-004",
+     "name": "Glen Cookerhood 6073 HSR BL BLDC AC 90cm 1600m3/hr Wall mounted Chimney (CH6073HSRDCAC90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      390,
+      900,
+      2464
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000927-005",
+     "name": "Glen Cookerhood 6073 HSR BL BLDC AC 90cm 1600m3/hr Wall mounted Chimney (CH6073HSRDCAC90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      390,
+      900,
+      2464
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000989-000",
+     "name": "Electrolux 90cm 700 Series chimney extractor hood (ECS9931GB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      900,
+      370,
+      825
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000991-000",
+     "name": "Electrolux 90cm 700 Series chimney extractor hood (ECS9941GB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      900,
+      325,
+      855
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000993-000",
+     "name": "Electrolux 90cm 700 Series chimney extractor hood (ECS9939KB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      900,
+      420,
+      675
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000995-000",
+     "name": "Electrolux 90cm 700 Series chimney extractor hood (ECS9932KB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      900,
+      325,
+      855
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001049-000",
+     "name": "KENT Stax S2-90 90 CM 1900 m3/hr Ducted Chimney (141009)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      382,
+      903,
+      841
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001052-000",
+     "name": "KENT Lexa S1-90 90 CM 1600 m3/hr Ducted Chimney (141012)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      376,
+      900,
+      815
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001055-000",
+     "name": "KENT Nexo C1-90 90 CMS 1900 m3/hr Ducted Chimney (141006)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      430,
+      900,
+      674
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001058-000",
+     "name": "KENT Trex T1-90 90 CMS 1900 m3/hr Ducted Chimney (141003)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      415,
+      900,
+      476
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-curved-black-600",
+   "kind": "chimney",
+   "variant": "curved-black",
+   "size_mm": {
+    "w": 600
+   },
+   "shape": "curved",
+   "glb": "models/chimney-curved-black-600.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000515-000",
+     "name": "Capella Cookerhood Volta Bldc Ac60Bl1200 Black Wall Mount Chimney (CHCVOLTADCACBL60)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      600,
+      520,
+      600
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000612-000",
+     "name": "Glen Cooker Hood 6070 JU BL 60Cm BFLTW 1000M3/Hr Suction Ducted Chimney (CH6070JUBL60BFLTW)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      470,
+      545
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000757-000",
+     "name": "Faber HOOD ZEST IN HC SC FL BK 60 Wall Mount Chimney (60cm, Black) (320.0690.894)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      415,
+      475
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000782-000",
+     "name": "Faber HOOD SUNNY IN HC SC FL LG 60Cm 1200 m3/hr Wall Mounted Chimney (330.0690.923)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      415,
+      475
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000789-001",
+     "name": "Glen 6071 IN 60 Cm 1100 m3/hr BLK Wall Mounted Chimney (CH6071IN60BF)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      520,
+      600,
+      600
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000803-000",
+     "name": "Faber MAGNUS IN HC SC FL EBK 60 Cm 1500 m3/hr Wall Mounted Chimney (325.0707.567)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      480,
+      540
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000806-000",
+     "name": "Faber Hood Ace Pro IN 3D HC PB FL BK 60 Cm Wall Mounted Chimney (325.0703.843)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      415,
+      475
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000847-000",
+     "name": "Crompton Quiet Pro Inv Curv 60Cm 1420 m3/hr Wall Mounted Chimney (CHD-QPVC60FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      600,
+      480,
+      522
+     ],
+     "shape": "curved",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000878-000",
+     "name": "Glen Cooker Hood 6071R BLDC BL AC 60Cm 1400 m3/hr Wall Mounted Chimney (CH6071RBLDCBAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      470,
+      450
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000914-000",
+     "name": "Faber HOOD MYSTIC BLDC IN HC SC FL BK 60 CM 1500 m3/hr Wall Mounted Chimney (325.0728.278)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      480,
+      600
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000940-000",
+     "name": "Kaff KEC60A 1450 m3/hr 60 CM Wall Mounted chimney (KEC60A)",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      1511,
+      1245,
+      1367
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000984-000",
+     "name": "Electrolux 60cm 700 Series chimney extractor hood (ECC6841GB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      420,
+      455
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000998-000",
+     "name": "Beyond Appliances Arista 60 1408 m3/hr Wall Mount chimney (BA-CR-AR-AI-60-CH)",
+     "brand": "Beyond",
+     "live": true,
+     "size_mm": [
+      600,
+      450,
+      516
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001000-000",
+     "name": "Beyond Appliances Asteria 60 1408 m3/hr Wall Mount chimney (BA-CR-AS-AD-60-CH)",
+     "brand": "Beyond",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      532
+     ],
+     "shape": "curved",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001060-000",
+     "name": "KENT Maxi C5-60 60Cm 1400 m3/hr Ducted Chimney (141020)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      603,
+      495,
+      457
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000891-001",
+     "name": "Crompton Intelli Motion Curv 60Cm 1206 m3/hr Wall Mounted Chimney (CHD-IMC60FLE-IND) (Ductless)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      595,
+      426,
+      479
+     ],
+     "shape": "curved",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-straight-black-600",
+   "kind": "chimney",
+   "variant": "straight-black",
+   "size_mm": {
+    "w": 600
+   },
+   "shape": "box",
+   "glb": "models/chimney-straight-black-600.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000701-000",
+     "name": "Glen Cooker Hood 6062 Blk 60Cm 1000M3 BF LTW Wall Mount Chimney (CH6062XBL60XBF)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      520,
+      620
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000755-000",
+     "name": "Faber HOOD BONITO 3D IND HC SC FL BK 60 Wall Mount Chimney (60 cm, Black) (325.0682.704)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      400,
+      510
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000762-000",
+     "name": "Faber HOOD CYGNUS 3D IN HC SC FL BK 60 Auto Clean 60Cm 1400 m3/hr Wall Mount Chimney (325.0698.591)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      415,
+      470
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000821-000",
+     "name": "Crompton Quiet Pro Inv Box 60Cm 1450 m3/hr Wall Mounted Chimney (CHD-QPVB60FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      600,
+      450,
+      550
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000897-000",
+     "name": "Hafele Essentia Series Renata T-60 Hood 60cm 1300mÂ³/h Wall Mount Chimney (534.84.711)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      597,
+      438,
+      456
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000902-000",
+     "name": "Hafele Premium Series Teresa T-60 BLDC Cookerhood 60 CM 1200 m3/hr Wall Mount Chimney (534.84.501)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      600,
+      405,
+      545
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000920-000",
+     "name": "Faber HOOD DAZZLE BLDC IN HC SC FL BK 60 CM 1500 m3/hr Wall mounted Chimney (325.0727.858)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      600,
+      415,
+      11938
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000945-000",
+     "name": "Kaff KET60A 1450 m3/hr 60 CM Wall Mounted chimney (KET60A)",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      1511,
+      1270,
+      1651
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000986-000",
+     "name": "Electrolux 60cm 700 Series chimney extractor hood (ECT6841KB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      416,
+      495
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000992-000",
+     "name": "Electrolux 60cm 700 Series chimney extractor hood (ECS6939KB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      420,
+      675
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-001010-000",
+     "name": "Glen 60cm 1100 m3/h Wall Mounted Ductless Chimney -Black (CH6052DFMSBFBL60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      430,
+      600,
+      395
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001016-000",
+     "name": "Glen  1250 m3 Ceiling Mount chimney (CH1022MSISBL60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      800
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-001028-000",
+     "name": "Glen  1600 m3 wall Mounting chimney (CH6053HSRDCBAC60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      480,
+      750
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001062-000",
+     "name": "KENT Enso T5-60 60Cm 1400 m3/hr Ducted Chimney (141014)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      602,
+      430,
+      454
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001064-000",
+     "name": "KENT Amber T6-60 60Cm 1400 m3/hr Ducted Chimney (141017)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      600,
+      450,
+      445
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001066-000",
+     "name": "Glen 60CM 1400 m3/h Auto Clean Filter less Slim Chimney (CH6052SLBLDCB60)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      450,
+      620
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-inclined-black-750",
+   "kind": "chimney",
+   "variant": "inclined-black",
+   "size_mm": {
+    "w": 750
+   },
+   "shape": "inclined",
+   "glb": "models/chimney-inclined-black-750.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000796-000",
+     "name": "Glen 6073 SX BL MS AC 75 Cm 1200 m3/hr Wall Mounted Chimney (CH6073SXAC75)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      415,
+      750,
+      902
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000825-000",
+     "name": "Crompton Quiet Pro Inv Incl 75Cm 1660 m3/hr Wall Mounted Chimney (CHD-QPVI75FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      750,
+      390,
+      800
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000894-000",
+     "name": "Hafele Essentia Series Renata Inclined 75 Hood 75cm 1300mÂ³/h Wall Mount Chimney (534.84.512)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      747,
+      848,
+      340
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000905-000",
+     "name": "Faber HoodZenithFL HC SC BKIN75 1400 m3/hr Wall mounted Black Chimney (330.0710.827)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      470,
+      760
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000905-001",
+     "name": "Faber HoodZenithFL HC SC BKIN75 1400 m3/hr Wall mounted Black Chimney (330.0710.827)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      400,
+      800
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000918-000",
+     "name": "Faber HOOD COMET BLDC FL HC SC BK IN 75 CM 1500 m3/hr Wall mounted Chimney (330.0727.933)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      430,
+      950
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000926-002",
+     "name": "Glen Cookerhood 6076 HSR BL BLDC AC 75cm 1600m3/hr Wall mounted Chimney (CH6076HSRDCAC75)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      415,
+      750,
+      1880
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000926-003",
+     "name": "Glen Cookerhood 6076 HSR BL BLDC AC 75cm 1600m3/hr Wall mounted Chimney (CH6076HSRDCAC75)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      415,
+      750,
+      1880
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000927-002",
+     "name": "Glen Cookerhood 6073 HSR BL BLDC AC 75cm 1600m3/hr Wall mounted Chimney (CH6073HSRDCAC75)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      390,
+      750,
+      2159
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000927-003",
+     "name": "Glen Cookerhood 6073 HSR BL BLDC AC 75cm 1600m3/hr Wall mounted Chimney (CH6073HSRDCAC75)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      390,
+      750,
+      2159
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001014-000",
+     "name": "Glen 6074 AC 75CM 1600 m3/h Wall Mount Chimney (CH6074AC75)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      750,
+      390,
+      830
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-001046-000",
+     "name": "Faber 1500m3/hr Auto clean Wall Mounted Chimney(330.0741.681)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      480,
+      1050
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-001048-000",
+     "name": "KENT Stax S2-75 75 CM 1800 m3/hr Ducted Chimney (141008)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      382,
+      753,
+      841
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001051-000",
+     "name": "KENT Lexa S1-75 75 cms 1500 m3/hr Ducted Chimney (141011)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      376,
+      750,
+      815
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001054-000",
+     "name": "KENT Nexo C1-75 75 cms 1800 m3/hr Ducted Chimney (141005)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      430,
+      750,
+      596
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001057-000",
+     "name": "KENT Trex T1-75 75 cms 1800 m3/hr Ducted Chimney (141002)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      425,
+      750,
+      476
+     ],
+     "shape": "inclined",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-curved-black-900",
+   "kind": "chimney",
+   "variant": "curved-black",
+   "size_mm": {
+    "w": 900
+   },
+   "shape": "curved",
+   "glb": "models/chimney-curved-black-900.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000757-001",
+     "name": "Faber HOOD ZEST IN HC SC FL BK 90 Wall Mount Chimney (90cm, Black) (320.0690.895)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      410,
+      435
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000782-002",
+     "name": "Faber HOOD SUNNY IN HC SC FL LG 90Cm 1200 m3/hr Wall Mounted Chimney (330.0690.924)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      415,
+      475
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000803-001",
+     "name": "Faber MAGNUS IN HC SC FL EBK 90 Cm 1500 m3/hr Wall Mounted Chimney (325.0707.574)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      480,
+      540
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000807-000",
+     "name": "Faber Hood Ace Pro IN 3D HC PB FL BK 90 Cm Wall Mounted Chimney (325.0703.844)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      415,
+      475
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000820-000",
+     "name": "Crompton Quiet Pro Inv Curv 90Cm 1420 m3/hr Wall Mounted Chimney (CHD-QPVC90FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      875,
+      500,
+      547
+     ],
+     "shape": "curved",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000875-000",
+     "name": "KAFF VASCO 90-DC 90Cm 1480 m3/hr Wall Mounted Chimney (VASCO 90-DC)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      900,
+      480,
+      485
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000879-000",
+     "name": "Glen Cooker Hood 6071R BLDC BL AC 90Cm 1400 m3/hr Wall Mounted Chimney (CH6071RBLDCBAC90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      470
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000898-000",
+     "name": "Hafele Essentia Series Renata Curved 90 Hood 90cm 1400mÂ³/h Wall Mount Chimney (534.84.703)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      895,
+      550,
+      450
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000916-000",
+     "name": "Faber HOOD MYSTIC BLDC IN HC SC FL BK 90 CM 1500 m3/hr Wall Mounted Chimney (325.0728.279)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      898,
+      500,
+      620
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000941-000",
+     "name": "Kaff KEC90A 1450 m3/hr 90 CM Wall Mounted chimney (KEC90A)",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      2273,
+      1270,
+      1367
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000985-000",
+     "name": "Electrolux 90cm 700 Series chimney extractor hood (ECC9841GB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      900,
+      420,
+      455
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000999-000",
+     "name": "Beyond Appliances Arista 90 1408 m3/hr Wall Mount chimney (BA-CR-AR-AI-90-CH)",
+     "brand": "Beyond",
+     "live": true,
+     "size_mm": [
+      900,
+      450,
+      516
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001001-000",
+     "name": "Beyond Appliances Asteria 90 1408 m3/hr Wall Mount chimney (BA-CR-AS-AD-90-CH)",
+     "brand": "Beyond",
+     "live": true,
+     "size_mm": [
+      900,
+      500,
+      532
+     ],
+     "shape": "curved",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001061-000",
+     "name": "KENT Maxi C5-90 90 CMS 1400 m3/hr Ducted Chimney (141022)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      903,
+      496,
+      459
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "APL-CHM-GLEN-6071TSBL90",
+     "name": "Glen 90 cm curved glass chimney, touch sensor, baffle filters, 1250 m3/h, black (6071 TS BL 90)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      900,
+      515,
+      600
+     ],
+     "shape": "curved",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-straight-chrome-900",
+   "kind": "chimney",
+   "variant": "straight-chrome",
+   "size_mm": {
+    "w": 900
+   },
+   "shape": "box",
+   "glb": "models/chimney-straight-chrome-900.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000231-000",
+     "name": "Hafele Appliances-Premium Abens 90 Ducted Wall Mount Chimney (539.80.303)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      500,
+      428
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000522-000",
+     "name": "Capella Cookerhood Maddox LX TS 90 Silver Wall Mount Chimney (CHCMADDOXLXTS90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000522-001",
+     "name": "Capella Cookerhood Maddox LX TS 90 Silver Wall Mount Chimney (CHCMADDOXLXTS90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000523-000",
+     "name": "Capella Cookerhood Maddox TS 90 1250m3/h Silver Wall Mount Chimney (CHCMADDOX90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000523-001",
+     "name": "Capella Cookerhood Maddox TS 90 1250m3/h Silver Wall Mount Chimney (CHCMADDOX90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000535-000",
+     "name": "Capella Cooker Hood Bella 90 1250m3/h Silver Wall Mount Chimney (CHCBELLA90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000535-001",
+     "name": "Capella Cooker Hood Bella 90 1250m3/h Silver Wall Mount Chimney (CHCBELLA90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000554-000",
+     "name": "Hafele Appliances-Premium Abens 90 Ductless Ductless Wall Mount Chimney (539.80.303)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      500,
+      428
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000753-000",
+     "name": "Hafele Abens 90 Silver 1200 m3/hr Wall Mounted Chimney (539.80.303)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      480,
+      750
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000753-001",
+     "name": "Hafele Abens 90 Silver 1200 m3/hr Wall Mounted Chimney (539.80.303)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      500,
+      780
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001043-000",
+     "name": "Siemens Wall-Mounted 90 cm Stainless Steel Cooker Hood (LC97BBK60I)",
+     "brand": "Siemens",
+     "live": true,
+     "size_mm": [
+      900,
+      500,
+      954
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001044-000",
+     "name": "Siemens Wall-Mounted 90 cm Stainless Steel Cooker Hood (LC97BIP50I)",
+     "brand": "Siemens",
+     "live": true,
+     "size_mm": [
+      954,
+      898,
+      500
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001045-000",
+     "name": "Siemens Wall-Mounted 90 cm Stainless Steel Cooker Hood (LC97BCP50I)",
+     "brand": "Siemens",
+     "live": true,
+     "size_mm": [
+      954,
+      898,
+      500
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-straight-chrome-600",
+   "kind": "chimney",
+   "variant": "straight-chrome",
+   "size_mm": {
+    "w": 600
+   },
+   "shape": "box",
+   "glb": "models/chimney-straight-chrome-600.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000384-000",
+     "name": "Glen GL 6001 SS PB BF 60 cm Silver Wall Mount Chimney (CH6001SS60PBBFLTW)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      140
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000384-001",
+     "name": "Glen GL 6001 SS PB BF 60 cm Silver Wall Mount Chimney (CH6001SS60PBBFLTW)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      140
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000385-000",
+     "name": "Glen GL 6001 SS TS 60 cm Silver Wall Mount Chimney (CH6001SS60TSBFLTW)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      140
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000385-001",
+     "name": "Glen GL 6001 SS TS 60 cm Silver Wall Mount Chimney (CH6001SS60TSBFLTW)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      140
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000387-000",
+     "name": "Glen GL 6014 SS PB BF LTW Silver Wall Mount Chimney (CH6014SS60PBBFLTW)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      900,
+      500,
+      150
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000508-000",
+     "name": "Capella Cookerhood Maddox LX TS 60 Silver Wall Mount Chimney (CHCMADDOXLXTS60)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      600,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000508-001",
+     "name": "Capella Cookerhood Maddox LX TS 60 Silver Wall Mount Chimney (CHCMADDOXLXTS60)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      600,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000509-000",
+     "name": "Capella Cookerhood Maddox TS 60 1250m3/h Silver Wall Mount Chimney (CHCMADDOX60)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      600,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000509-001",
+     "name": "Capella Cookerhood Maddox TS 60 1250m3/h Silver Wall Mount Chimney (CHCMADDOX60)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      600,
+      520,
+      600
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000737-000",
+     "name": "Hafele Nebel Inox 60Stainless steel1200 m3/hrWall MountedChimney (533.87.212)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      820
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-straight-black-900",
+   "kind": "chimney",
+   "variant": "straight-black",
+   "size_mm": {
+    "w": 900
+   },
+   "shape": "box",
+   "glb": "models/chimney-straight-black-900.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000755-001",
+     "name": "Faber HOOD BONITO 3D IND HC SC FL BK 90 Wall Mount Chimney (90cm, Black) (325.0682.705)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      450,
+      510
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000762-001",
+     "name": "Faber HOOD CYGNUS 3D IN HC SC FL BK 90 Auto Clean 90Cm 1400 m3/hr Wall Mount Chimney (325.0698.592)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      415,
+      470
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000896-000",
+     "name": "Hafele Essentia Series Renata T-90 Hood 90cm 1300mÂ³/h Wall Mount Chimney (534.84.713)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      895,
+      438,
+      456
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000922-000",
+     "name": "Faber HOOD DAZZLE BLDC INHC SC FL BK 90 CM CM 1500 m3/hr Wall mounted Chimney (325.0727.859)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      900,
+      415,
+      11938
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000946-000",
+     "name": "Kaff KET90A 1450 m3/hr 90 CM Wall Mounted chimney (KET90A)",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      2273,
+      1270,
+      1651
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000987-000",
+     "name": "Electrolux 90cm 700 Series chimney extractor hood (ECT9841KB)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      900,
+      432,
+      490
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001007-000",
+     "name": "Beyond Appliances Orion 90 1600 m3/hr Wall Mount chimney (BA-IT-OR-AD-90-CH)",
+     "brand": "Beyond",
+     "live": true,
+     "size_mm": [
+      900,
+      380,
+      880
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-001063-000",
+     "name": "KENT Enso T5-90 90 CMS 1400 m3/hr Ducted Chimney (141016)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      900,
+      430,
+      454
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-001065-000",
+     "name": "KENT Amber T6-90 90 CMS 1400 m3/hr Ducted Chimney (141019)",
+     "brand": "KENT",
+     "live": true,
+     "size_mm": [
+      900,
+      450,
+      445
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-inclined-chrome-900",
+   "kind": "chimney",
+   "variant": "inclined-chrome",
+   "size_mm": {
+    "w": 900
+   },
+   "shape": "inclined",
+   "glb": "models/chimney-inclined-chrome-900.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000543-000",
+     "name": "Hafele Appliances-Premium Frida 90 Ducted Wall Mount Chimney (536.88.313)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      570,
+      900,
+      620
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000550-000",
+     "name": "Hafele Appliances-Premium Frida 90 Ductless Ductless Wall Mount Chimney (536.88.313)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      570,
+      900,
+      620
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000721-000",
+     "name": "Glen 1065 TR GLASS 4 Burner Built-In Hob (534.80.045)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      900,
+      350,
+      1000
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000725-000",
+     "name": "Hafele Frida 90Ceramic1200 m3/hrWall MountedChimney (536.88.313)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      620,
+      570
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000725-001",
+     "name": "Hafele Frida 90Ceramic1200 m3/hrWall MountedChimney (536.88.313)",
+     "brand": "Hafele",
+     "live": true,
+     "size_mm": [
+      900,
+      620,
+      570
+     ],
+     "shape": "inclined",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-straight-black-750",
+   "kind": "chimney",
+   "variant": "straight-black",
+   "size_mm": {
+    "w": 750
+   },
+   "shape": "box",
+   "glb": "models/chimney-straight-black-750.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000786-000",
+     "name": "Faber HOOD CYGNUS IN 3D HC SC FL BK 75Cm 1400 m3/hr Wall Mounted Chimney (325.0698.593)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      415,
+      470
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    },
+    {
+     "code": "HLS-APP-0000-000822-000",
+     "name": "Crompton Quiet Pro Inv Box 75CM 1390 m3/hr Wall Mounted Chimney (CHD-QPVB75FLE-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      750,
+      505,
+      550
+     ],
+     "shape": "box",
+     "shape_by": "name or store words",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000907-000",
+     "name": "FABER HOOD BONITO 3D IN HC SC FL BK 75 CM 1250 m3/hr Wall Mounted Chimney (325.0698.596)",
+     "brand": "FABER",
+     "live": true,
+     "size_mm": [
+      750,
+      425,
+      11938
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000907-001",
+     "name": "FABER HOOD BONITO 3D IN HC SC FL BK 75 CM 1250 m3/hr Wall Mounted Chimney (325.0698.596)",
+     "brand": "FABER",
+     "live": true,
+     "size_mm": [
+      750,
+      425,
+      11938
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000921-000",
+     "name": "Faber HOOD DAZZLE BLDC IN HC SC FL BK 75 CM CM 1500 m3/hr Wall mounted Chimney (325.0728.280)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      415,
+      11938
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-curved-black-750",
+   "kind": "chimney",
+   "variant": "curved-black",
+   "size_mm": {
+    "w": 750
+   },
+   "shape": "curved",
+   "glb": "models/chimney-curved-black-750.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000516-000",
+     "name": "Capella Cookerhood Volta Bldc Ac76Bl1200 Black Wall Mount Chimney (CHCVOLTADCACBL76)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      760,
+      520,
+      600
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000782-001",
+     "name": "Faber HOOD SUNNY IN HC SC FL LG 75Cm 1200 m3/hr Wall Mounted Chimney (325.0698.600)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      415,
+      475
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000910-000",
+     "name": "Faber HOODÂMAGNUS IN HC SC FL EBK 75 CM 1500 m3/hr Wall Mounted Chimney (325.0707.579)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      500,
+      700
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000910-001",
+     "name": "Faber HOODÂMAGNUS IN HC SC FL EBK 75 CM 1500 m3/hr Wall Mounted Chimney (325.0707.579)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      750,
+      500,
+      700
+     ],
+     "shape": "curved",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-pyramid-black-600",
+   "kind": "chimney",
+   "variant": "pyramid-black",
+   "size_mm": {
+    "w": 600
+   },
+   "shape": "pyramid",
+   "glb": "models/chimney-pyramid-black-600.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000769-000",
+     "name": "Kaff BASE 60 700 m3/hr Wall Mounted Chimney (BASE 60)",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      600,
+      475,
+      580
+     ],
+     "shape": "pyramid",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000780-000",
+     "name": "Kaff MELL60B 60Cm 1025 m3/h Wall Mounted Chimney (MELL60B)",
+     "brand": "Kaff",
+     "live": true,
+     "size_mm": [
+      600,
+      400,
+      210
+     ],
+     "shape": "pyramid",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "APL-CHM-GLEN-6050DXBL60",
+     "name": "Glen 60 cm pyramid chimney, baffle filters, 1000 m3/h, black (6050 DX BL)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      500,
+      685
+     ],
+     "shape": "pyramid",
+     "shape_by": "name or store words",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "chimney-straight-chrome-750",
+   "kind": "chimney",
+   "variant": "straight-chrome",
+   "size_mm": {
+    "w": 750
+   },
+   "shape": "box",
+   "glb": "models/chimney-straight-chrome-750.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000719-000",
+     "name": "Glen 1074 SQ HT Total DB TR 77 4 Burner Built-In Hob (539.80.303)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      770,
+      510,
+      110
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0000-000866-000",
+     "name": "KAFF CASTO75-DC 75Cm 1480 m3/hr Wall Mounted Chimney (CASTO75-DC)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      750,
+      385,
+      450
+     ],
+     "shape": "box",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    }
+   ]
+  },
+  {
+   "id": "chimney-pyramid-chrome-900",
+   "kind": "chimney",
+   "variant": "pyramid-chrome",
+   "size_mm": {
+    "w": 900
+   },
+   "shape": "pyramid",
+   "glb": "models/chimney-pyramid-chrome-900.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0000-000519-000",
+     "name": "Capella Cooker Hood Veronica TS 90 SS Silver Wall Mount Chimney (CHCVERONICATS90)",
+     "brand": "Capella",
+     "live": true,
+     "size_mm": [
+      900,
+      520,
+      600
+     ],
+     "shape": "pyramid",
+     "shape_by": "store photo, read by Claude",
+     "sure": false
+    }
+   ]
+  },
+  {
+   "id": "fridge-four-door-grey-900-1700",
+   "kind": "fridge",
+   "variant": "four-door-grey",
+   "size_mm": {
+    "w": 900,
+    "h": 1700,
+    "d": 730
+   },
+   "shape": "four door",
+   "glb": "models/fridge-four-door-grey-900-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000018-000",
+     "name": "Electrolux 547L 600 Series Quad door refrigerator (EQE5400D-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      730,
+      1725
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0228-000022-000",
+     "name": "Electrolux 565L 600 Series French door refrigerator (EHE5600D-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      730,
+      1725
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-FRG-4D-547",
+     "name": "Electrolux 547 L four door (quad door) refrigerator, stainless look (EQE5400D-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      730,
+      1725
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-black-700-1700",
+   "kind": "fridge",
+   "variant": "two-door-black",
+   "size_mm": {
+    "w": 700,
+    "h": 1700,
+    "d": 760
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-black-700-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000027-000",
+     "name": "Samsung 5-in-1 Convertible 396 L Double door Door Refrigerator (RT41HB6A4222HL)",
+     "brand": "Samsung",
+     "live": true,
+     "size_mm": [
+      700,
+      755,
+      1710
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0228-000015-000",
+     "name": "Electrolux 431L 700 Series top freezer refrigerator (ETM4302C-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      699,
+      723,
+      1725
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-FRG-2D-396",
+     "name": "Samsung 396 L double door refrigerator, black (RT41HB6A4222HL)",
+     "brand": "Samsung",
+     "live": true,
+     "size_mm": [
+      700,
+      755,
+      1710
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-grey-600-1800",
+   "kind": "fridge",
+   "variant": "two-door-grey",
+   "size_mm": {
+    "w": 600,
+    "h": 1800,
+    "d": 650
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-grey-600-1800.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000012-000",
+     "name": "Electrolux 341L 700 Series top freezer refrigerator (ETM3400L-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      598,
+      650,
+      1756
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-FRG-2D-341",
+     "name": "Electrolux 341 L double door refrigerator, silver (ETM3400L-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      598,
+      650,
+      1756
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-four-door-grey-900-1800",
+   "kind": "fridge",
+   "variant": "four-door-grey",
+   "size_mm": {
+    "w": 900,
+    "h": 1800,
+    "d": 750
+   },
+   "shape": "four door",
+   "glb": "models/fridge-four-door-grey-900-1800.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000020-000",
+     "name": "Electrolux 564L 700 Series Quad door refrigerator (EQE5600B-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      726,
+      1795
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0228-000006-000",
+     "name": "Electrolux 609L UltimateTaste 900 French Door Refrigerator",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      913,
+      749,
+      1782
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-four-door-black-900-1700",
+   "kind": "fridge",
+   "variant": "four-door-black",
+   "size_mm": {
+    "w": 900,
+    "h": 1700,
+    "d": 730
+   },
+   "shape": "four door",
+   "glb": "models/fridge-four-door-black-900-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000023-000",
+     "name": "Electrolux 565L 600 Series French door refrigerator (EHE5600D-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      730,
+      1725
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0228-000019-000",
+     "name": "Electrolux 547L 600 Series Quad door refrigerator (EQE5400D-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      730,
+      1725
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-black-600-1700",
+   "kind": "fridge",
+   "variant": "two-door-black",
+   "size_mm": {
+    "w": 600,
+    "h": 1700,
+    "d": 680
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-black-600-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000009-000",
+     "name": "Electrolux 341L 700 Series top freezer refrigerator (ETM3400L-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      600,
+      677,
+      1720
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-grey-800-1700",
+   "kind": "fridge",
+   "variant": "two-door-grey",
+   "size_mm": {
+    "w": 800,
+    "h": 1700,
+    "d": 720
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-grey-800-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000016-000",
+     "name": "Electrolux 503L 700 Series top freezer refrigerator (ETM5002C-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      796,
+      723,
+      1725
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-grey-700-1800",
+   "kind": "fridge",
+   "variant": "two-door-grey",
+   "size_mm": {
+    "w": 700,
+    "h": 1800,
+    "d": 800
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-grey-700-1800.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000005-000",
+     "name": "Electrolux 537L UltimateTaste 500 Top Freezer Refrigerator",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      723,
+      796,
+      1825
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-four-door-black-900-1800",
+   "kind": "fridge",
+   "variant": "four-door-black",
+   "size_mm": {
+    "w": 900,
+    "h": 1800,
+    "d": 730
+   },
+   "shape": "four door",
+   "glb": "models/fridge-four-door-black-900-1800.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000021-000",
+     "name": "Electrolux 564L 700 Series Quad door refrigerator (EQE5600B-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      896,
+      726,
+      1795
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-black-800-1700",
+   "kind": "fridge",
+   "variant": "two-door-black",
+   "size_mm": {
+    "w": 800,
+    "h": 1700,
+    "d": 720
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-black-800-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000017-000",
+     "name": "Electrolux 503L 700 Series top freezer refrigerator (ETM5002C-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      796,
+      723,
+      1725
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-black-600-1800",
+   "kind": "fridge",
+   "variant": "two-door-black",
+   "size_mm": {
+    "w": 600,
+    "h": 1800,
+    "d": 650
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-black-600-1800.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000013-000",
+     "name": "Electrolux 341L 700 Series top freezer refrigerator (ETM3400L-B)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      598,
+      650,
+      1756
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-grey-700-1700",
+   "kind": "fridge",
+   "variant": "two-door-grey",
+   "size_mm": {
+    "w": 700,
+    "h": 1700,
+    "d": 720
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-grey-700-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000014-000",
+     "name": "Electrolux 431L 700 Series top freezer refrigerator (ETM4302C-S)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      699,
+      723,
+      1725
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-black-650-1800",
+   "kind": "fridge",
+   "variant": "two-door-black",
+   "size_mm": {
+    "w": 650,
+    "h": 1800,
+    "d": 740
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-black-650-1800.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000026-000",
+     "name": "Samsung 5-in-1 Convertible 350 L Double door Door Refrigerator (RT38HG5A43B1HL)",
+     "brand": "Samsung",
+     "live": true,
+     "size_mm": [
+      630,
+      1780,
+      740
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-two-door-black-650-1700",
+   "kind": "fridge",
+   "variant": "two-door-black",
+   "size_mm": {
+    "w": 650,
+    "h": 1700,
+    "d": 740
+   },
+   "shape": "two door, freezer on top",
+   "glb": "models/fridge-two-door-black-650-1700.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0228-000025-000",
+     "name": "Samsung 5-in-1 Convertible 330 L Double door Door Refrigerator (RT34HG5A43B1HL)",
+     "brand": "Samsung",
+     "live": true,
+     "size_mm": [
+      630,
+      1710,
+      740
+     ],
+     "shape": "two door, freezer on top",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "fridge-four-door-grey-900-1900",
+   "kind": "fridge",
+   "variant": "four-door-grey",
+   "size_mm": {
+    "w": 900,
+    "h": 1900,
+    "d": 730
+   },
+   "shape": "four door",
+   "glb": "models/fridge-four-door-grey-900-1900.glb",
+   "units": [
+    {
+     "code": "APL-FRG-4D-650",
+     "name": "Samsung 650 L four door French door refrigerator, white (RF65DB90BD12TL)",
+     "brand": "Samsung",
+     "live": true,
+     "size_mm": [
+      912,
+      731,
+      1850
+     ],
+     "shape": "four door",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-black-600-388",
+   "kind": "microwave",
+   "variant": "black",
+   "size_mm": {
+    "w": 600,
+    "h": 388
+   },
+   "shape": "built-in microwave",
+   "glb": "models/microwave-black-600-388.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000130-000",
+     "name": "Faber FBI MWO 20 SG BK Built in Microwave (131.0654.030)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      344,
+      382
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000190-000",
+     "name": "Electrolux UltimateTaste 500 60cm built-in grill microwave oven with 25L capacity (EMSB25XG)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      594,
+      385,
+      389
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000014-000",
+     "name": "Faber FBIMWO Black 25L Builtin Microwave Oven (131.0323.640)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      594,
+      470,
+      388
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000191-000",
+     "name": "Electrolux UltimateTaste 700 60cm built-in combination microwave oven with 25L capacity (EMSB25XC)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      594,
+      385,
+      389
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000162-000",
+     "name": "Crompton GrandArt Convection 25L Built-in Microwave (MWO-GACON25L-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      655,
+      536,
+      533
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000016-000",
+     "name": "Faber FBIMWO 32L GLB BK 32L Builtin Microwave (131.0335.399)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      477,
+      388
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000192-000",
+     "name": "Electrolux UltimateTaste 900 60cm built-in combination microwave oven with 30L capacity (EMSB30XCF)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      594,
+      416,
+      389
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000079-000",
+     "name": "Glen Built-In 671 Black 25L Grill, Microwave (MO-671)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      594,
+      403,
+      382
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000173-000",
+     "name": "Hafele Essentia Series Aida 28 28 L Built-in Microwave (539.30.190)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      394,
+      390
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000067-000",
+     "name": "KAFF KB4A Black 28L Built in Microwave (KB4A)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      564,
+      580,
+      380
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000053-000",
+     "name": "KAFF KMW 8A BLK Black 25L Built in Microwave (KMW8ABLK)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      564,
+      580,
+      380
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000018-000",
+     "name": "KAFF KMW HN 6 Black 28L Built in Microwave (KMWHN6-BLK)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      564,
+      580,
+      380
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000058-000",
+     "name": "Hafele Appliances-Premium Diamond 77 Mwo Black Built In Microwave-Oven(Combi) (538.01.411)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      568
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000017-000",
+     "name": "KAFF KMW 5PJ Black 20L Built in Microwave (KMW5PJ)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      564,
+      580,
+      380
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-black-600-455",
+   "kind": "microwave",
+   "variant": "black",
+   "size_mm": {
+    "w": 600,
+    "h": 455
+   },
+   "shape": "built-in microwave",
+   "glb": "models/microwave-black-600-455.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000142-000",
+     "name": "Faber FBIMWO 44L CGS TC Built-in Microwave-Oven (Combi) (131.0617.250)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      568,
+      454
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000161-000",
+     "name": "Crompton Voila Solo 20L Built-in Microwave (MWO-VOSOL20L-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      650,
+      404,
+      449
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000172-000",
+     "name": "Hafele Premium Series Enzo 28L 28 L Built-in Microwave (538.31.590)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      388,
+      468
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000105-000",
+     "name": "Hafele Appliances-Premium Diamond 34 Mwo Black Built In Microwave (538.01.279)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      388,
+      468
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-counter-steel-450-250",
+   "kind": "microwave",
+   "variant": "counter-steel",
+   "size_mm": {
+    "w": 450,
+    "h": 250,
+    "d": 360
+   },
+   "shape": "counter microwave",
+   "glb": "models/microwave-counter-steel-450-250.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000177-000",
+     "name": "Faber FMW InstaCook 20_S 20 L Free Standing Microwave (131.0685.004)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      440,
+      358,
+      258
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000178-000",
+     "name": "Faber FMW Instacook 20_S Digital 20 L Free Standing Microwave (131.0685.005)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      440,
+      359,
+      259
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-steel-600-388",
+   "kind": "microwave",
+   "variant": "steel",
+   "size_mm": {
+    "w": 600,
+    "h": 388
+   },
+   "shape": "built-in microwave",
+   "glb": "models/microwave-steel-600-388.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000128-000",
+     "name": "Faber FBI MWO 20L SG Built in Microwave (131.0520.808)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      344,
+      382
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-MWO-GLEN-MO675",
+     "name": "Glen 25 L built-in microwave with grill, glass finish (MO 675)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      401,
+      388
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-counter-black-600-400",
+   "kind": "microwave",
+   "variant": "counter-black",
+   "size_mm": {
+    "w": 600,
+    "h": 400,
+    "d": 400
+   },
+   "shape": "counter microwave",
+   "glb": "models/microwave-counter-black-600-400.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000181-000",
+     "name": "Faber MICROWAVE FBIMWO 25SG 25 L Free Standing Microwave (131.0697.114)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      388,
+      401
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000081-000",
+     "name": "Glen GL 675 Black 25L Microwave cum Convection Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      401,
+      388
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-steel-600-455",
+   "kind": "microwave",
+   "variant": "steel",
+   "size_mm": {
+    "w": 600,
+    "h": 455
+   },
+   "shape": "built-in microwave",
+   "glb": "models/microwave-steel-600-455.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000041-000",
+     "name": "Hafele Appliances-Premium Maria 28 Silver Built In Microwave (538.31.360)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      388,
+      468
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000119-000",
+     "name": "Hafele Aida 28L Built-In Microwave (539.30.190)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      388,
+      468
+     ],
+     "shape": "built-in microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-counter-steel-500-300",
+   "kind": "microwave",
+   "variant": "counter-steel",
+   "size_mm": {
+    "w": 500,
+    "h": 300,
+    "d": 450
+   },
+   "shape": "counter microwave",
+   "glb": "models/microwave-counter-steel-500-300.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000179-000",
+     "name": "Faber FMW Instacook 30C 29 L Convection Microwave (131.0685.007)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      523,
+      449,
+      300
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-counter-black-600-500",
+   "kind": "microwave",
+   "variant": "counter-black",
+   "size_mm": {
+    "w": 600,
+    "h": 500,
+    "d": 380
+   },
+   "shape": "counter microwave",
+   "glb": "models/microwave-counter-black-600-500.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000180-000",
+     "name": "Faber MICROWAVE FBIMWO 34 CGS BK 34 L Convection Microwave (131.0697.115)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      595,
+      382,
+      492
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-counter-steel-600-400",
+   "kind": "microwave",
+   "variant": "counter-steel",
+   "size_mm": {
+    "w": 600,
+    "h": 400,
+    "d": 470
+   },
+   "shape": "counter microwave",
+   "glb": "models/microwave-counter-steel-600-400.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000080-000",
+     "name": "Glen GL 674 Silver 25L Microwave cum Convection Oven (MO-674)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      594,
+      470,
+      388
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "microwave-counter-black-500-300",
+   "kind": "microwave",
+   "variant": "counter-black",
+   "size_mm": {
+    "w": 500,
+    "h": 300,
+    "d": 450
+   },
+   "shape": "counter microwave",
+   "glb": "models/microwave-counter-black-500-300.glb",
+   "units": [
+    {
+     "code": "APL-MWO-FABER-INSTACOOK30C",
+     "name": "Faber 30 L convection microwave, countertop, black (FMW Instacook 30C)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      523,
+      449,
+      300
+     ],
+     "shape": "counter microwave",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "otg-steel-550-350",
+   "kind": "otg",
+   "variant": "steel",
+   "size_mm": {
+    "w": 550,
+    "h": 350,
+    "d": 400
+   },
+   "shape": "oven toaster grill",
+   "glb": "models/otg-steel-550-350.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0237-000014-000",
+     "name": "Glen SA 5035 Digital 35L Oven Toaster Grill (SA5035DIGI)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      525,
+      380,
+      335
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0237-000015-000",
+     "name": "Glen SA 5045 Digital 45L Oven Toaster Grill (SA5045DIGI)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      560,
+      400,
+      340
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "otg-black-550-350",
+   "kind": "otg",
+   "variant": "black",
+   "size_mm": {
+    "w": 550,
+    "h": 350,
+    "d": 410
+   },
+   "shape": "oven toaster grill",
+   "glb": "models/otg-black-550-350.glb",
+   "units": [
+    {
+     "code": "APL-OTG-GLEN-SA5035DIGI",
+     "name": "Glen 35 L digital oven toaster grill (OTG), convection, rotisserie, black (SA5035DIGI)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      525,
+      380,
+      335
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-OTG-GLEN-SA5045DIGI",
+     "name": "Glen 45 L digital oven toaster grill (OTG), convection, rotisserie, black (SA5045DIGI)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      553,
+      410,
+      365
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "otg-black-600-400",
+   "kind": "otg",
+   "variant": "black",
+   "size_mm": {
+    "w": 600,
+    "h": 400,
+    "d": 450
+   },
+   "shape": "oven toaster grill",
+   "glb": "models/otg-black-600-400.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0237-000016-000",
+     "name": "Glen SA 5060 60 Litre BL Oven Toaster Griller (SA5060)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      450,
+      380
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "otg-black-500-300",
+   "kind": "otg",
+   "variant": "black",
+   "size_mm": {
+    "w": 500,
+    "h": 300,
+    "d": 400
+   },
+   "shape": "oven toaster grill",
+   "glb": "models/otg-black-500-300.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0237-000017-000",
+     "name": "Glen SA 5035 Rot+Con Black Oven Toaster Grill (SA5035BLRC)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      520,
+      400,
+      310
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "otg-black-650-350",
+   "kind": "otg",
+   "variant": "black",
+   "size_mm": {
+    "w": 650,
+    "h": 350,
+    "d": 400
+   },
+   "shape": "oven toaster grill",
+   "glb": "models/otg-black-650-350.glb",
+   "units": [
+    {
+     "code": "APL-OTG-GLEN-SA5060",
+     "name": "Glen 60 L oven toaster grill (OTG), convection, rotisserie, black (SA5060)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      645,
+      397,
+      372
+     ],
+     "shape": "oven toaster grill",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "oven-black-600-595",
+   "kind": "oven",
+   "variant": "black",
+   "size_mm": {
+    "w": 600,
+    "h": 595
+   },
+   "shape": "built-in oven",
+   "glb": "models/oven-black-600-595.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000075-000",
+     "name": "Glen BO 661 Touch MR+Turbo Black 65L Convection Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      575,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000183-000",
+     "name": "Faber FBIO 83L 18F TFT BK N 83 L Built in Oven (131.0702.439)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      594,
+      594,
+      569
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000209-000",
+     "name": "Glen Built in Oven Air Fryer 60Ltr with Convection Fan and 3 Control Knobs (BO662AF)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      575,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000188-000",
+     "name": "Electrolux UltimateTaste 900 60cm built-in single oven with 70L capacity (KOAAS31X)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      595,
+      567,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000205-000",
+     "name": "Eelctrolux UltimateTaste 500 65L built-in oven (KOD3H50BK)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      595,
+      567,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000184-000",
+     "name": "Electrolux UltimateTaste 300 60cm built-in single oven with 68L capacity (KOHLH00KA)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      595,
+      569,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000204-000",
+     "name": "Eelctrolux UltimateTaste 300 65L built-in oven (KOH3H00BK)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      595,
+      569,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000185-000",
+     "name": "Electrolux UltimateTaste 500 60cm built-in single oven with 72L capacity (KOIGH00KA2)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      595,
+      567,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000206-000",
+     "name": "Eelctrolux 600 Series 72L Built-in steam oven (KODDP77H)",
+     "brand": "Electrolux",
+     "live": true,
+     "size_mm": [
+      596,
+      569,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000156-000",
+     "name": "Crompton Voila Convection Pro 78L Built-in Oven (BIO-VOCONPRO-78L)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      693,
+      665,
+      650
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000157-000",
+     "name": "Crompton GrandArt Pyrolytic 78L Built-in Oven (BIO-GAPYR78L-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      645,
+      660,
+      650
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000159-000",
+     "name": "Crompton GrandArt Pyrolytic Pro 78L Built-in Oven (BIO-GAPYRPRO-78L)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      693,
+      665,
+      650
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000160-000",
+     "name": "Crompton GrandArt TFT 78L Built-in Oven (BIO-GATFTPRO-78L)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      693,
+      665,
+      650
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000012-001",
+     "name": "Faber FBIO 80L 6F BK Built-in Oven (116.0680.241)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      594,
+      569,
+      594
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000182-000",
+     "name": "Faber FBIO 80L 4F BK 80 L Conventinal Oven (116.0680.002)",
+     "brand": "Faber",
+     "live": true,
+     "size_mm": [
+      594,
+      594,
+      569
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000158-000",
+     "name": "Crompton GrandArt Steam 78L Built-in Oven (BIO-GASTM78L-MBL)",
+     "brand": "Crompton",
+     "live": true,
+     "size_mm": [
+      645,
+      660,
+      650
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000174-000",
+     "name": "Hafele Premium Series Midora 81 81 L Built-In Full Steam Oven (538.61.631)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      568
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000049-000",
+     "name": "Hafele Appliances-Premium Iris 70 Black Built In Oven (539.00.051)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      568
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000108-000",
+     "name": "Kaff CSOV6 BS Black 73L Built In Oven (CSOV6BS)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      564,
+      580,
+      585
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000022-000",
+     "name": "KAFF KOV 73 MRFT Black 73L Built in Oven (KOV73MRFT)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      585,
+      564,
+      580
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000106-000",
+     "name": "Hafele Appliances-Premium Diamond 77 Bio Black Built In Oven (538.01.421)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      568
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000168-000",
+     "name": "Hafele Essentia Series Aurora 80 80 L Built In Oven (538.61.621)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      575
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000175-000",
+     "name": "Hafele Premium Series Diamond 77 Cst 72 L Built-In Combi Steam Oven (538.61.461)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      568
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000056-000",
+     "name": "KAFF OV 81 TCBL Black 81L Built in Oven (OV81TCBL)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      564,
+      580,
+      585
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000060-000",
+     "name": "Hafele Appliances-Premium J70Bio Plus Black Built In Oven (538.01.321)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      595,
+      568
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000228-000",
+     "name": "Siemens BE550LMR0I 25 L Built in Oven",
+     "brand": "Siemens",
+     "live": true,
+     "size_mm": [
+      382,
+      594,
+      388
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000229-000",
+     "name": "Siemens HJ852GYB0I 76 L Built in Oven",
+     "brand": "Siemens",
+     "live": true,
+     "size_mm": [
+      595,
+      594,
+      548
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "oven-steel-600-595",
+   "kind": "oven",
+   "variant": "steel",
+   "size_mm": {
+    "w": 600,
+    "h": 595
+   },
+   "shape": "built-in oven",
+   "glb": "models/oven-steel-600-595.glb",
+   "units": [
+    {
+     "code": "HLS-APP-0003-000220-000",
+     "name": "Glen BO662AF 60 ltr Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      565,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-OVN-60S",
+     "name": "Built-in oven 60 cm (sample)",
+     "brand": "Sample brand",
+     "live": true,
+     "size_mm": [
+      595,
+      548,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000221-000",
+     "name": "Glen BO-664BLGAS 75 ltr Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      575,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000219-000",
+     "name": "Glen BO-660MRTBL 65 Ltr Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      600,
+      580,
+      600
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000218-000",
+     "name": "Glen BO-651MRTBL 70 Ltr Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      565,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000225-000",
+     "name": "Glen MO-679 34 Liters Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      468,
+      388
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000222-000",
+     "name": "Glen MO-674BL 25 Litres Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      594,
+      470,
+      388
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000045-000",
+     "name": "Hafele Appliances-Premium Ribb 70 Silver Built In Oven (538.01.361)",
+     "brand": "Hafele Appliances",
+     "live": true,
+     "size_mm": [
+      595,
+      568,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000223-000",
+     "name": "Glen MO-676 25 Litres Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      592,
+      380,
+      390
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "HLS-APP-0003-000224-000",
+     "name": "Glen MO-678 25 Litres Built in Oven",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      500,
+      368
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-OVN-GLEN-BO607T",
+     "name": "Glen 59 L built-in oven, turbo fan, 9 functions (BO-607T)",
+     "brand": "Glen",
+     "live": true,
+     "size_mm": [
+      595,
+      575,
+      595
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "APL-OVN-KAFF-OV72G6F",
+     "name": "KAFF 72 L built-in oven 60 cm, grey glass, 3D hot air (OV 72 G6F)",
+     "brand": "KAFF",
+     "live": true,
+     "size_mm": [
+      595,
+      566,
+      596
+     ],
+     "shape": "built-in oven",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  },
+  {
+   "id": "tambour-black-600-1240-330",
+   "kind": "tambour",
+   "variant": "black",
+   "size_mm": {
+    "w": 600,
+    "h": 1240,
+    "d": 330
+   },
+   "shape": "tambour unit",
+   "note": "black by default (PD, 12 Dec 2026); its silver twin is the same unit",
+   "glb": "models/tambour-black-600-1240-330.glb",
+   "units": [
+    {
+     "code": "WTMB-V1",
+     "name": "Wall Tambour Unit",
+     "brand": "HomeLane",
+     "live": true,
+     "size_mm": [
+      null,
+      null,
+      null
+     ],
+     "shape": "tambour unit",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "WTMB",
+     "name": "Wall Tambour Unit",
+     "brand": "HomeLane",
+     "live": true,
+     "size_mm": [
+      null,
+      null,
+      null
+     ],
+     "shape": "tambour unit",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "DW-WTMB-V1",
+     "name": "Doowup Wall Tambour Unit",
+     "brand": "Doowup",
+     "live": true,
+     "size_mm": [
+      null,
+      null,
+      null
+     ],
+     "shape": "tambour unit",
+     "shape_by": "its name and role",
+     "sure": true
+    },
+    {
+     "code": "DW-WTMB",
+     "name": "Doowup Wall Tambour Unit",
+     "brand": "Doowup",
+     "live": true,
+     "size_mm": [
+      null,
+      null,
+      null
+     ],
+     "shape": "tambour unit",
+     "shape_by": "its name and role",
+     "sure": true
+    }
+   ]
+  }
+ ],
+ "untagged": [
+  {
+   "code": "HLS-APP-0000-000387-001",
+   "name": "Glen GL 6014 SS PB BF LTW Silver Wall Mount Chimney (CH6014SS60PBBFLTW)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    500,
+    150
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": false,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000388-000",
+   "name": "Glen GL 6014 SS PB BF 90 ltw Silver Wall Mount Chimney (CH6014SSPBBF90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    500,
+    150
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": false,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000388-001",
+   "name": "Glen GL 6014 SS PB BF 90 ltw Silver Wall Mount Chimney (CH6014SSPBBF90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    500,
+    150
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": false,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000413-000",
+   "name": "Glen GL 6052 SS Island 90 cm Black Island Chimney (CH6052ISBF)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    600,
+    1100
+   ],
+   "shape": "island",
+   "shape_by": "store photo, read by Claude",
+   "sure": true,
+   "why": "no island chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000413-001",
+   "name": "Glen GL 6052 SS Island 90 cm Black Island Chimney (CH6052ISBF)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    600,
+    1100
+   ],
+   "shape": "island",
+   "shape_by": "store photo, read by Claude",
+   "sure": true,
+   "why": "no island chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000518-000",
+   "name": "Capella Cooker Hood Amelia 60 Silver Wall Mount Chimney (CHCAMELIA60)",
+   "brand": "Capella",
+   "live": true,
+   "size_mm": [
+    600,
+    300,
+    500
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": true,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000518-001",
+   "name": "Capella Cooker Hood Amelia 60 Silver Wall Mount Chimney (CHCAMELIA60)",
+   "brand": "Capella",
+   "live": true,
+   "size_mm": [
+    600,
+    300,
+    500
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": true,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000531-000",
+   "name": "Capella Cooker Hood Amelia 90 Silver Wall Mount Chimney (CHCAMELIA90)",
+   "brand": "Capella",
+   "live": true,
+   "size_mm": [
+    900,
+    300,
+    500
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": false,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000531-001",
+   "name": "Capella Cooker Hood Amelia 90 Silver Wall Mount Chimney (CHCAMELIA90)",
+   "brand": "Capella",
+   "live": true,
+   "size_mm": [
+    900,
+    300,
+    500
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": false,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000915-000",
+   "name": "Faber HOOD MYSTIC BLDC IN HC SC BK 75 CM 1500 m3/hr Wall Mounted Chimney (325.0728.332)",
+   "brand": "Faber",
+   "live": true,
+   "size_mm": [
+    750,
+    450,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001002-000",
+   "name": "Beyond Appliances Cube 1400 m3/hr Wall Mount chimney (BA-CU-CB-PP-60-CH-V1)",
+   "brand": "Beyond",
+   "live": true,
+   "size_mm": [
+    595,
+    340,
+    510
+   ],
+   "shape": "other",
+   "shape_by": "store photo, read by Claude",
+   "sure": false,
+   "why": "no other chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-001017-000",
+   "name": "Glen  1250 m3 Ceiling Mount chimney (CH6052MSISSS90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    600,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001018-000",
+   "name": "Glen  1250 m3 Ceiling Mount chimney (CH6052MSISBL90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    600,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001019-000",
+   "name": "Glen  1250 m3 Ceiling Mount chimney (CH6052MSISBL120)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    1200,
+    600,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001020-000",
+   "name": "Glen  1250 m3  chimney (CH1010INCS95BL)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    420,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001021-000",
+   "name": "Glen  1250 m3  chimney (CH1010INCS120BL)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    400,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001022-000",
+   "name": "Glen  1500 m3 wall Mounting chimney (CH6080HSRACBL60)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    480,
+    850
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001023-000",
+   "name": "Glen  1500 m3 wall Mounting chimney (CH6080HSRACBL76)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    450,
+    1050
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001024-000",
+   "name": "Glen  1500 m3 wall Mounting chimney (CH6080HSRACBL90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    480,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001025-000",
+   "name": "Glen  1400 m3 wall Mounting chimney (CH6075AC60)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    450,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001026-000",
+   "name": "Glen  1400 m3 wall Mounting chimney (CH6075AC75)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    750,
+    400,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001027-000",
+   "name": "Glen  1400 m3 wall Mounting chimney (CH6075AC90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    480,
+    950
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001029-000",
+   "name": "Glen  1600 m3 wall Mounting chimney (CH6053HSRDCBAC76)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    450,
+    1100
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001030-000",
+   "name": "Glen  1600 m3 wall Mounting chimney (CH6053HSRDCBAC90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    500,
+    750
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001031-000",
+   "name": "Glen  1600 m3 wall Mounting chimney (CH6061LCDDCAC60)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    480,
+    950
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001032-000",
+   "name": "Glen  1600 m3 wall Mounting chimney (CH6061LCDDCAC76)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    480,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001033-000",
+   "name": "Glen  1600 m3 wall Mounting chimney (CH6061LCDDCAC90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    450,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001034-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6069HSRDCAC60)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    500,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001035-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6069HSRDCAC76)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    480,
+    750
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001036-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6069HSRDCAC90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    500,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001037-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6073HSRMGAC60)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    480,
+    750
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001038-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6073HSRMGAC75)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    750,
+    500,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001039-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6073HSRMGAC90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    500,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001040-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6074MGAC60)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    600,
+    360,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001041-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6074MGAC75)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    750,
+    420,
+    900
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0000-001042-000",
+   "name": "Glen  1600 wall Mounting chimney (CH6074MGAC90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    460,
+    1000
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0228-000024-000",
+   "name": "Samsung 5-in-1 Convertible 653 L Side By Side Door Refrigerator (RS76CG8113B1HL)",
+   "brand": "Samsung",
+   "live": true,
+   "size_mm": [
+    912,
+    610,
+    1780
+   ],
+   "shape": "side by side",
+   "shape_by": "its name and role",
+   "sure": true,
+   "why": "no side-by-side fridge model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000829-000",
+   "name": "Crompton Grand Art Island 90Cm 1350 m3/hr Island Chimney (CHD-GAL90BFE-INX)",
+   "brand": "Crompton",
+   "live": true,
+   "size_mm": [
+    895,
+    603,
+    658
+   ],
+   "shape": "island",
+   "shape_by": "store photo, read by Claude",
+   "sure": true,
+   "why": "no island chimney model yet"
+  },
+  {
+   "code": "HLS-APP-0000-000759-000",
+   "name": "Faber HOOD CLASS PRO PB BK LTW 60 Wall Mount Chimney (60cm, Black) (320.0677.454) (Ducted)",
+   "brand": "Faber",
+   "live": true,
+   "size_mm": [
+    600,
+    500,
+    560
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  },
+  {
+   "code": "HLS-APP-0228-000030-000",
+   "name": "Samsung 5-in-1 Convertible 653 L Side By Side Door Refrigerator (RS76CB81A333HL)",
+   "brand": "Samsung",
+   "live": true,
+   "size_mm": [
+    912,
+    1780,
+    716
+   ],
+   "shape": "side by side",
+   "shape_by": "its name and role",
+   "sure": true,
+   "why": "no side-by-side fridge model yet"
+  },
+  {
+   "code": "HLS-APP-0228-000029-000",
+   "name": "Samsung 5-in-1 Convertible 633 L Side By Side Door Refrigerator (RS78CG8543B1HL)",
+   "brand": "Samsung",
+   "live": true,
+   "size_mm": [
+    912,
+    1780,
+    716
+   ],
+   "shape": "side by side",
+   "shape_by": "its name and role",
+   "sure": true,
+   "why": "no side-by-side fridge model yet"
+  },
+  {
+   "code": "HLS-APP-0228-000028-000",
+   "name": "Samsung 5-in-1 Convertible 615 L Side By Side Door Refrigerator (RS7HCG8543B1HL)",
+   "brand": "Samsung",
+   "live": true,
+   "size_mm": [
+    912,
+    1780,
+    716
+   ],
+   "shape": "side by side",
+   "shape_by": "its name and role",
+   "sure": true,
+   "why": "no side-by-side fridge model yet"
+  },
+  {
+   "code": "APL-FRG-1D-189",
+   "name": "Samsung 189 L single door refrigerator, 5 star (RR21H2G25S8)",
+   "brand": "Samsung",
+   "live": true,
+   "size_mm": [
+    565,
+    710,
+    1220
+   ],
+   "shape": "single door",
+   "shape_by": "its name and role",
+   "sure": true,
+   "why": "no single-door fridge model yet"
+  },
+  {
+   "code": "APL-FRG-SXS-653",
+   "name": "Samsung 653 L side-by-side (almirah) refrigerator, black (RS76CG8113B1HL)",
+   "brand": "Samsung",
+   "live": true,
+   "size_mm": [
+    912,
+    716,
+    1780
+   ],
+   "shape": "side by side",
+   "shape_by": "its name and role",
+   "sure": true,
+   "why": "no side-by-side fridge model yet"
+  },
+  {
+   "code": "APL-CHM-GLEN-6052IS90",
+   "name": "Glen 90 cm island chimney, stainless steel, baffle filters, 1250 m3/h (6052 IS)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    600,
+    1100
+   ],
+   "shape": "island",
+   "shape_by": null,
+   "sure": true,
+   "why": "no island chimney model yet"
+  },
+  {
+   "code": "APL-CHM-GLEN-6072SXAC90",
+   "name": "Glen 90 cm filterless auto-clean glass chimney, motion sensor, 1400 m3/h, black (6072 SX AC 90)",
+   "brand": "Glen",
+   "live": true,
+   "size_mm": [
+    900,
+    390,
+    830
+   ],
+   "shape": null,
+   "shape_by": null,
+   "sure": false,
+   "why": "shape not read yet"
+  }
+ ]
+}

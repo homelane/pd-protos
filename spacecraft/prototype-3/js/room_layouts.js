@@ -145,6 +145,18 @@
     return Object.keys(n).sort((a,b)=>n[b]-n[a])[0] || null; }
   const sigOf=rec=>(rec.units||[]).map(u=>[u.t, Math.round(u.x*2), Math.round(u.y*2), Math.round(u.rot||0)].join(',')).concat((rec.pieces||[]).filter(p=>!p.prop).map(p=>[p.id, Math.round(p.x*2), Math.round(p.y*2)].join(','))).sort().join('|');
 
+  /* ---------------- which layout is best, and why (PD, 13 Dec 2026) ---------------- */
+  // "The recommendation should be that this is most ideal according to the system, and here are the lesser ideal
+  // options": each layout is judged as it is laid (js/space_rules.js judgeSpace: the living space; kitchens and bedrooms
+  // not judged yet), the best marked recommended, the rest ranked under it, each with its reasons
+  const judge=room=>kindOf(room)==='living' && window.SpaceRules && SpaceRules.judge ? SpaceRules.judge(room) : null;
+  function rank(list){
+    const scored=list.filter(v=>v.judge); if(scored.length<2) return list;
+    const order=scored.slice().sort((a,b)=>b.judge.score-a.judge.score);
+    order.forEach((v,i)=>{ v.rank=i+1; v.best=i===0; });
+    return list;
+  }
+
   /* ---------------- finding a room's layouts ---------------- */
   // the design on the canvas, to put back as it was (as an option is laid: js/options.js apply)
   function hold_(){ const r=SCHomes.snapshot();
@@ -162,6 +174,7 @@
     let list=choices(h);
     const first={ choice:list[0] || choice(h) || null, name:k==='living' ? null : nameOf(h, list[0], nowRec), rec:nowRec, sig:nowSig, now:true };
     if(!HEADLESS && opt.pictures!==false){ first.plan=planPic(parts); first.view=viewPic(h); }
+    first.judge=judge(h);
     window.SC_COMPARING=true;                            // each laid as a first design is, the budget fit too: the layout as it would be chosen
     try{
       // the living space's arrangements: laid once with the scan on, as the rules lay it without a choice
@@ -177,7 +190,7 @@
         if(k==='kitchen' && !rec.units.some(u=>['hob','sink'].includes((MODULES[u.t]||{}).d2) || /hob|sink/i.test(((MODULES[u.t]||{}).hl||{}).role||''))) continue;   // no place for the hob and sink
         if(k==='bed' && !rec.pieces.some(p=>window.isBedSku && isBedSku(p.id))) continue;
         const sig=sigOf(rec); if(out.some(v=>v.sig===sig)) continue;
-        const v={ choice:rest[i], name:nameOf(h, rest[i], rec), rec, sig };
+        const v={ choice:rest[i], name:nameOf(h, rest[i], rec), rec, sig, judge:judge(h) };
         if(!HEADLESS && opt.pictures!==false){ v.plan=planPic(parts); v.view=viewPic(h); }
         out.push(v); if(opt.found) opt.found(v);
       }
@@ -186,6 +199,7 @@
       if(window.SCOptions && SCOptions.apply) SCOptions.apply(base); else { clearDesign(); SCHomes.rebuildDesign(base); }
       window.SC_COMPARING=false;
     }
+    rank(out);
     const names=new Map(); out.forEach(v=>{ const n=names.get(v.name)||0; names.set(v.name, n+1); if(n) v.name+=n===1 ? ', another way' : `, way ${n+1}`; });
     cache.set(id, out); return out;
   }
@@ -295,6 +309,11 @@
   #rlModal .rl-c{ padding:10px 12px; display:flex; flex-direction:column; gap:8px; flex:1; }
   #rlModal .rl-n{ font-weight:800; font-size:13.5px; } #rlModal .rl-tag{ font-size:10.5px; font-weight:800; border-radius:6px; padding:2px 6px; background:#EAF4FB; color:#284180; margin-left:6px; }
   #rlModal .rl-p{ font-size:18px; font-weight:900; color:#284180; } #rlModal .rl-p span{ font-size:11.5px; font-weight:700; color:#646363; margin-left:6px; }
+  #rlModal .rl-tag.rec{ background:#E71C24; color:#fff; margin-left:0; } #rlModal .rl-tag.alt{ background:#f0f0f0; color:#646363; margin-left:0; }
+  #rlModal .rl-card.best{ border-color:#E71C24; box-shadow:0 0 0 1px #E71C24 inset; }
+  #rlModal .rl-why{ font-size:12px; line-height:1.4; display:flex; flex-direction:column; gap:3px; } #rlModal .rl-why b{ font-size:11px; color:#284180; }
+  #rlModal .rl-why div{ padding-left:14px; position:relative; color:#33363d; } #rlModal .rl-why div:before{ position:absolute; left:0; font-weight:900; }
+  #rlModal .rl-why .g:before{ content:'+'; color:#284180; } #rlModal .rl-why .b:before{ content:'-'; color:#E71C24; }
   #rlModal .rl-looks{ display:flex; gap:6px; flex-wrap:wrap; }
   #rlModal .rl-look{ display:flex; align-items:center; gap:6px; border:1px solid #d8dade; border-radius:999px; padding:3px 9px 3px 4px; cursor:pointer; font:700 11px Lato,Arial; color:#33363d; background:#fff; }
   #rlModal .rl-look.on{ border-color:#284180; color:#284180; box-shadow:0 0 0 1px #284180 inset; }
@@ -311,7 +330,8 @@
     const old=document.getElementById('rlModal'); if(old) old.remove();
     const m=document.createElement('div'); m.id='rlModal'; document.body.appendChild(m);
     const title=kind==='living' ? `${esc(name)} and its open space: layouts` : `${esc(name)}: layouts`;
-    const frame=body=>{ m.innerHTML=`<div class="rl"><div class="rl-bar"><div class="rl-t"><b>${title}</b><span>Each layout as it would be built, in this home's colours. Pick a layout and its colours; each price is the room's.</span></div>${undoStep ? '<button class="rl-b" data-a="undo">Put back the last layout</button>' : ''}<button class="rl-b" data-a="close">Close</button></div>${body}</div>`;
+    let ranked=0;
+    const frame=body=>{ m.innerHTML=`<div class="rl"><div class="rl-bar"><div class="rl-t"><b>${title}</b><span>${ranked ? `SpaceCraft laid ${ranked} layouts of this space and judged each: the sofa's view of the TV, the floor between them, the dining's own place, the walkways and the floor left unused. The first is its recommendation; the rest follow, best first, each with why it ranks lower.` : "Each layout as it would be built, in this home's colours. Pick a layout and its colours; each price is the room's."}</span></div>${undoStep ? '<button class="rl-b" data-a="undo">Put back the last layout</button>' : ''}<button class="rl-b" data-a="close">Close</button></div>${body}</div>`;
       m.querySelector('[data-a="close"]').onclick=()=>m.remove();
       const u=m.querySelector('[data-a="undo"]'); if(u) u.onclick=()=>{ if(undo()){ toast('The room is back as it was.'); m.remove(); } }; };
     frame(`<div class="rl-wait">Laying out the room's layouts…</div>`);
@@ -320,12 +340,18 @@
     try{ list=await find(h, { step:(i,n)=>say(`Laying layout ${i+1} of ${n}…`) }); }catch(e){ console.warn('[layouts]', e); return frame(`<div class="rl-wait">The layouts could not be laid: ${esc(e.message||e)}</div>`); }
     if(list.length<2){ return frame(`<div class="rl-wait">This room takes only the layout it has: its walls, doors and windows leave no other way that keeps the walking room.</div>`); }
     try{ await picture(h, list, { step:(i,n)=>say(`Picturing layout ${i+1} of ${n}…`) }); }catch(e){ console.warn('[layouts] pictures', e); }
+    // best first, as judged (the room as it is keeps its Now tag wherever it ranks)
+    if(list.some(v=>v.rank)){ list.sort((a,b)=>(a.rank||99)-(b.rank||99)); ranked=list.filter(v=>v.rank).length; }
+    const why=v=>{ const J=v.judge; if(!J) return '';
+      const items=v.best ? J.good.slice(0, 3).map(t=>['+', t]).concat(J.bad.slice(0, 1).map(t=>['-', t])) : J.bad.slice(0, 2).map(t=>['-', t]).concat(J.good.slice(0, 1).map(t=>['+', t]));
+      return `<div class="rl-why"><b>${v.best ? 'Why SpaceCraft recommends it' : 'Why it ranks lower'}</b>${items.map(([k,t])=>`<div class="${k==='+' ? 'g' : 'b'}">${esc(t)}</div>`).join('')}</div>`; };
     const L=looks(h, 3), pick={};                       // the colours picked on each card
     const card=(v, i)=>{ const lk=pick[i] || (L.find(x=>x.now)||L[0]||{}).id;
       const img=v.view ? `<img class="v" src="${v.view}" alt="">${v.plan ? `<img class="p" src="${v.plan}" alt="">` : ''}` : v.plan ? `<img class="p" src="${v.plan}" alt="">` : 'No picture';
-      return `<div class="rl-card${v.now ? ' now' : ''}" data-i="${i}">
+      return `<div class="rl-card${v.best ? ' best' : v.now ? ' now' : ''}" data-i="${i}">
         <div class="rl-img${v.view ? '' : ' plan-only'}">${img}</div>
-        <div class="rl-c"><div class="rl-n">${esc(v.name)}${v.now ? '<span class="rl-tag">Now</span>' : ''}</div>
+        <div class="rl-c"><div class="rl-n">${v.best ? '<span class="rl-tag rec">Recommended</span> ' : v.rank ? `<span class="rl-tag alt">Option ${v.rank}</span> ` : ''}${esc(v.name)}${v.now ? '<span class="rl-tag">Laid now</span>' : ''}</div>
+        ${why(v)}
         <div class="rl-p">${v.now ? esc(inr(Math.round((v.pays||0)/1000)*1000)) : esc(diff(v.delta||0))}<span>${v.now ? (kind==='living' ? 'the space now' : 'the room now') : 'than now'}</span></div>
         <div class="rl-looks">${L.map(x=>`<button class="rl-look${x.id===lk ? ' on' : ''}" data-look="${esc(x.id)}" title="${esc(x.name)}"><span class="rl-sw">${x.hex.map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</span>${esc(x.name)}</button>`).join('')}</div>
         <div class="rl-act"><button class="rl-b go" data-use="${i}">${v.now ? 'Keep this, in these colours' : 'Use this layout'}</button></div></div></div>`; };

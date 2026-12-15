@@ -2,7 +2,7 @@
 
 # SpaceCraft: tests
 
-107 named tests in 14 files. Every one runs without Claude and without the network unless its file says otherwise; agent evals are in [EVALS.md](EVALS.md). How the whole of Protos is tested: [docs/products/TESTING.md](../../../docs/products/TESTING.md).
+125 named tests in 18 files. Every one runs without Claude and without the network unless its file says otherwise; agent evals are in [EVALS.md](EVALS.md). How the whole of Protos is tested: [docs/products/TESTING.md](../../../docs/products/TESTING.md).
 
 ## How they run
 
@@ -203,3 +203,41 @@ The plan lab: a corrected plan drawn over a sheet becomes a plan the home flow d
 3. rooms opened into one space share a join; a door keeps its hinge and swing; an opening its lintel
 4. overlaps and the match between two drawings of a room
 5. the lab saves a corrected plan, keeps only what a plan is made of, refuses junk, and discards on request
+
+## `agents/test/composer.test.mjs`
+
+The space composer's answer check (composer/agent.mjs validate). Since 14 Dec 2026 (PD: "Just have it pick from these 10"): the answer picks one of PD's ten TV walls and may edit it only with the edits a laid wall takes. No Claude: the answers are written here.
+
+1. one of the ten, with edits it takes, holds
+2. a wall that is not one of the ten is refused
+3. an edit a laid wall does not take, or a value it does not take, is refused
+
+## `agents/test/harness.test.mjs`
+
+The harness's promises, on a throwaway store: decisions need a named person, seeds never overwrite a person's status, a finding keeps its status across runs, tool inputs are checked before a tool runs, the caps stop a call.
+
+1. a rule changes status only by a named person, and a seed never overwrites it
+2. the agent proposes a rule once; proposing it again does not add another
+3. a finding keeps a person's status when found again, and is gone when not
+4. tool inputs are checked against their schema
+5. a run over its cap makes no call
+6. a review of some rooms marks gone only what it looked at; a failed run marks nothing gone
+
+## `engine/test/tv-wall.test.mjs`
+
+A TV wall from the builder, translated for a home in the backend (engine/tv-wall.mjs, 13 Dec 2026)
+
+1. PD's ten and the study's 24 are served with the catalogue release, the ten first
+2. an edited wall: a panel on the panel stands proud, the fronts go as bays, shelves hang at their height
+3. every reference translates into catalogue parts that stay on the usable stretch
+4. a door swing narrows the wall; too little left is said, not laid
+5. a bottom or left wall lays the drawing as faced: each place the mirror of a top wall's
+
+## `engine/test/wardrobe-look.test.mjs`
+
+The wardrobe builder's rulebook (prototype-3/js/wardrobe_rules.js, PD 14 Dec 2026: the TV wall's way for wardrobes): its numbers are SKU Creator V3's, its starts hold every must, and a run that breaks V3's sizes is caught.
+
+1. the builder's run is V3's: heights, plinth, depths, lofts, shutter and sliding widths
+2. PD's ten hold every must, in every colour combination
+3. a colour combination moves the fronts to its main shade and the parts in another shade to its second
+4. a run V3 does not make, a loft over the ceiling and a knob on glass are caught

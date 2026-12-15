@@ -26,10 +26,12 @@ import * as WI from './loops/wi.mjs';
 import * as W3 from './loops/w3.mjs';
 import * as WF from './loops/wf.mjs';
 import * as W4 from './loops/w4.mjs';
+import * as W5 from './loops/w5.mjs';
 import * as FX from './loops/fx.mjs';
+import * as A1 from './loops/a1.mjs';
 import { passes } from './checks.mjs';
 
-export const LOOPS = { K1, K2, K3, K4, K5, K6, K7, K8, K9, K10, K11, K12, K13, W1, W2, WI, W3, WF, W4, FX };
+export const LOOPS = { K1, K2, K3, K4, K5, K6, K7, K8, K9, K10, K11, K12, K13, W1, W2, WI, W3, WF, W4, W5, FX, A1 };
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LIVE = path.join(ROOT, 'data/live.json');
 export const readLive = () => (fs.existsSync(LIVE) ? JSON.parse(fs.readFileSync(LIVE, 'utf8')) : { made: null, loops: [] });

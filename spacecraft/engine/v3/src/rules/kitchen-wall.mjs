@@ -6,7 +6,7 @@
 // two 100 mm upright rails at the rear; a Gola wall unit's bottom 23 mm short of the front, for the fingers.
 import { RULES } from './kitchen-base.mjs';
 
-export const K7_RULES_VERSION = 'K7.2026-12-10.1'; // the wall box (PD, 10 Dec 2026: "Start the next loop ... till all the loops are completed")
+export const K7_RULES_VERSION = 'K7.2026-12-14.2'; // the wall box (PD, 10 Dec 2026: "Start the next loop ... till all the loops are completed")
 
 // heights on the 32 mm grid, the height less one board a whole number of 32 mm steps (PD's grid, as the base box): 592 for
 // the 600 most homes bought, 720 for 700, 912 for 900; the microwave's open unit 464 for its 450
@@ -30,14 +30,14 @@ export const WALL_RULES = {
   open: { ...RULES.open, widths: [200, 900] },
   insideDepth: WALL.D - RULES.back.groove.fromRear - RULES.back.groove.width,
 };
-export const K8_RULES_VERSION = 'K8.2026-12-10.1'; // the Gola wall unit
-export const K9_RULES_VERSION = 'K9.2026-12-10.1'; // the wall unit open underneath (Nucleus's aqua unit)
-export const K10_RULES_VERSION = 'K10.2026-12-10.1'; // the wall corner units
+export const K8_RULES_VERSION = 'K8.2026-12-14.2'; // the Gola wall unit
+export const K9_RULES_VERSION = 'K9.2026-12-14.2'; // the wall unit open underneath (Nucleus's aqua unit)
+export const K10_RULES_VERSION = 'K10.2026-12-14.2'; // the wall corner units
 // the wall L corner (Nucleus WLC2S): K6's L at the wall's depth, two arms 650 to 750 (as sold), the folding door as K6's;
 // the wall blind corner (Nucleus WBC): Nucleus's 70 mm return and 50 mm filler, its door the rest (W - D - 72), 700 to 800
 export const WALL_L = { widths: [650, 750], usual: [650, 700, 750], D: WALL.D, src: 'sold' };
 export const WALL_BLIND = { widths: [700, 800], usual: [700, 750, 800], doorMin: 298, src: 'nucleus' };
-export const K11_RULES_VERSION = 'K11.2026-12-10.1'; // the lift-ups
+export const K11_RULES_VERSION = 'K11.2026-12-14.2'; // the lift-ups
 // the lift-up (Nucleus W1TL, W1TLAG, WDLAG): a stay lift for one front, a bi-fold lift for two fronts folding in the middle.
 // The maker's fitting is picked by its power factor, the cabinet's height (mm) times the front's weight (kg), as the makers
 // size them (Blum's Aventos and Hettich's Lift Advanced both publish ranges this way); the ranges, the weights a square metre

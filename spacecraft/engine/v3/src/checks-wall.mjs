@@ -13,7 +13,7 @@ export const WALL_CHECKS = [
 export function checkWall(u, heights = WALL.heights) {
   const out = [], put = (id, ok, what) => out.push({ id, severity: WALL_CHECKS.find((c) => c.id === id).severity, ok, what });
   const part = (id) => u.parts.find((p) => p.id === id), { H, D, t } = u;
-  put('K7.height', heights.includes(H) && (H - t) % 32 === 0, `${H} mm, of the wall heights ${heights.join(', ')}`);
+  put('K7.height', inR(heights, H), `${H} mm, of the wall heights ${heights.join(', ')}`);
   {
     const bad = [], hs = ['L', 'R'].map((s) => u.side[s].holes.filter((h) => h.purpose === 'hanger screw'));
     if (u.legs.length) bad.push('legs on a wall unit');
@@ -85,6 +85,8 @@ export function checkWallCorner(u) {
 
 // ---------- loop K11: the lift-ups
 import { LIFT } from './rules/kitchen-wall.mjs';
+// a size anywhere from its kind's least to its most, in 1 mm steps (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed")
+const inR = (L, v) => Number.isInteger(v) && v >= Math.min(...L) && v <= Math.max(...L);
 export const LIFT_CHECKS = [
   { id: 'K11.lift', severity: 'must', rule: "A lift-up: a stay lift for one front, a bi-fold lift for two; the fitting's power factor (the cabinet's height times the front's weight) inside its range; its mechanism on both sides on grid lines; its arm fixed to the (upper) front; a bi-fold's fronts joined by 2 middle hinges (3 over 800 mm)." },
   { id: 'K11.data', severity: 'should', rule: "The lift's power factor ranges, the fronts' weights and the hole places are the maker's own; until its drawings come they are typical figures, said as assumed." },

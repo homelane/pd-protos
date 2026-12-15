@@ -13,7 +13,7 @@
 //   sold     the profiles HomeLane buys, in Nucleus's hardware list: all Hettich, in any kitchen (no other maker's Gola
 //            profile for base units is enabled), each in 6 finishes
 //   PD       the 3-drawer stack's C channel under the top drawer (10 Dec 2026)
-export const K3_RULES_VERSION = 'K3.2026-12-10.1'; // the Gola channel on K1's and K2's boxes (PD, 10 Dec 2026)
+export const K3_RULES_VERSION = 'K3.2026-12-14.2'; // the Gola channel on K1's and K2's boxes (PD, 10 Dec 2026)
 
 export const GOLA = {
   top: { h: 35, depth: 36 }, // the L profile's channel at the top of the box

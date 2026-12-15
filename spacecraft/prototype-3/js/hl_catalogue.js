@@ -142,7 +142,8 @@
   window.HL_RESOLVE = function(id){
     if(MODULES[id]) return true;
     const at=String(id).indexOf('@');
-    if(at>0){ const src=id.slice(0, at), loft=id.slice(at+1), role=((MODULES[src]||{}).hl||{}).role; return !!(role && HL_RESOLVE(loft) && HL_CLOSURE(role, loft, src)===id); }
+    if(at>0){ const src=id.slice(0, at), rest=id.slice(at+1), mc=/^(.*)~c(\d+)$/.exec(rest), loft=mc ? mc[1] : rest, role=((MODULES[src]||{}).hl||{}).role;
+      return !!(role && HL_RESOLVE(loft) && HL_CLOSURE(role, loft, src, mc ? +mc[2]/MMF : null)===id); }
     const ml=/^(.*)-m(\d+)$/.exec(id); if(ml && MODULES[ml[1]]) return lineMade(ml[1], +ml[2])===id;
     const mw=/^(.*)-wc(\d+)-d(\d+)(?:-h(\d+))?$/.exec(id); if(mw && MODULES[mw[1]]) return overWc(mw[1], +mw[2], +mw[3], mw[4] ? +mw[4] : null)===id;
     const m=/^(.*)-d(\d+)-t(\d+)(?:-h(\d+))?$/.exec(id); if(!m || !MODULES[m[1]]) return false;
@@ -193,12 +194,15 @@
   const SHUTTER_LINE = 25/MMF;
   // from: the closure a saved design names (<closure>@<loft>), made again from that unit even when it is closed now (8 Nov
   // 2026: on SKU Creator V2, which has no loft top filler yet, a saved home lost its own); else the role's first open one
-  window.HL_CLOSURE = function(role, loftId, from){
+  // ceilFt: how high joinery goes in its room (js/hl_complete.js HL_JOINERY_CEIL: under a false ceiling, its underside),
+  // in the id as ~c<mm> where it isn't the wall's height
+  window.HL_CLOSURE = function(role, loftId, from, ceilFt){
     const src=from && MODULES[from] ? from : (HL_ROLE[role]||[])[0], L=MODULES[loftId]; if(!src || !L) return null;
-    const id=`${src}@${loftId}`; if(MODULES[id]) return id;
+    const wallH=(typeof WALL_H==='number' ? WALL_H : 9), cMm=ceilFt ? Math.round(ceilFt*MMF) : null, own=cMm && Math.abs(cMm-wallH*MMF)>=3;
+    const id=`${src}@${loftId}${own ? '~c'+cMm : ''}`; if(MODULES[id]) return id;
     const S=MODULES[src], base=/^loftBase/.test(role), vertical=role==='loftBaseKV', top=role==='loftTopFiller', thick=36/MMF;
     const line=/^loftPush/.test((L.hl||{}).role||'') ? 0 : SHUTTER_LINE;
-    const ceil=(typeof WALL_H==='number' ? WALL_H : 9), frameTop=(L.mountFt||0)+L.heightFt-100/MMF;
+    const ceil=own ? cMm/MMF : wallH, frameTop=(L.mountFt||0)+L.heightFt-100/MMF;
     if(top && ceil-frameTop < 30/MMF) return null;                                     // no filler space to close
     const mount=base ? (L.mountFt||0)-thick : top ? frameTop : (L.mountFt||0);
     // a side panel, and a base's vertical, runs up to the ceiling and not past it (7 Nov 2026: made to the loft's stated
@@ -211,6 +215,14 @@
       mat: S.mat + ` · made to ${L.hl ? L.hl.code : 'the loft'} it closes (${Math.round(L.depthFt*MMF)} mm deep)` });
     return id;
   };
+  // how high a loft goes (ft): under its room's false ceiling where it can be made down to it from where it sits, else to
+  // the slab, the false ceiling then cut round it (js/hl_complete.js fcPlan; a sliding wardrobe made at 2100 or 2250 only,
+  // a kitchen's wall row at 2130, leave a loft less than its least under a 2443 mm underside)
+  window.HL_LOFT_CEIL_FOR = (room, d, mountFt) => { const H=(typeof WALL_H==='number' ? WALL_H : 9), c=window.HL_JOINERY_CEIL && room ? HL_JOINERY_CEIL(room) : H;
+    if(c>=H-1e-6) return H; const sh=((d||{}).sizes||{}).h, least=sh ? sh.min : 400; return (c-(mountFt||0))*MMF>=least-0.5 ? c : H; };
+  window.HL_LOFT_CEIL = g => { const d=MODULES[g.getAttr('modType')]||{}; return HL_LOFT_CEIL_FOR(typeof roomOf==='function' ? roomOf(g) : null, d, d.mountFt); };
+  // a closure for a loft laid in a room, made to how high the loft goes
+  window.HL_CLOSURE_AT = (role, loftG, from) => HL_CLOSURE(role, loftG.getAttr('modType'), from, HL_LOFT_CEIL(loftG));
   Object.keys(MODULES).filter(id=>{ const d=MODULES[id]; return d.toWidth && d.hl && /^loft|Loft$/.test(d.hl.role||'') && !d.closureOf; })
     .forEach(id=>['loftSideL','loftSideR','loftBaseK','loftBaseKV','loftTopFiller'].forEach(r=>HL_CLOSURE(r, id)));
 
@@ -344,8 +356,11 @@
   };
   window.HL_SNAP_W = (def, mm, how) => HL_SNAP(def, 'w', mm, how);
   // its cost at a size (mm), read off the line between the two sizes SKU Creator costed either side of it
-  const costAt = (at, mm) => { if(mm<=at[0][0]) return at[0][1]; for(let i=1;i<at.length;i++){ const [x1,y1]=at[i-1], [x2,y2]=at[i];
-    if(mm<=x2) return y1+(y2-y1)*(mm-x1)/(x2-x1); } return at[at.length-1][1]; };
+  // past the sizes it was costed at (a V3 unit made wider than the code it is priced as, PD 14 Dec 2026: 1 mm steps over V3's
+  // own range): pro rata from the nearest costed size, never flat at it; an estimate until V3 prices by material
+  const costAt = (at, mm) => { if(mm<at[0][0]) return at[0][1]*mm/at[0][0]; for(let i=1;i<at.length;i++){ const [x1,y1]=at[i-1], [x2,y2]=at[i];
+    if(mm<=x2) return y1+(y2-y1)*(mm-x1)/(x2-x1); } const [xl, yl]=at[at.length-1]; return yl*mm/xl; };
+  const pastCosted = (at, mm) => at && at.length>1 && (mm<at[0][0]-1 || mm>at[at.length-1][0]+1);
   const pct = k => `${k>=1?'+':''}${Math.round((k-1)*1000)/10}%`;
   // the shutter finish a finish key is (SKU Creator's finish codes): a style's shade says it; SpaceCraft's own are
   // laminates and acrylics
@@ -367,7 +382,7 @@
     if(s) [['w',L,'wide'],['h',H,'high'],['d',D,'deep']].forEach(([a, ft, word])=>{
       const r=s[a]; if(!r || !ft) return; const mm=Math.round(ft*304.8); if(Math.abs(mm-r.built)<=1) return;
       const at=s[a==='w' ? 'at' : 'at_'+a], ok=at && at.length>1, x=ok ? costAt(at, mm)/costAt(at, r.built) : mm/r.built; k*=x;
-      lines.push(`${mm} ${word} (catalogue ${r.built}): ${pct(x)} ${ok ? 'by its cut-list cost (SKU Creator, market rates)' : 'pro rata, no cut list to cost it'}`); });
+      lines.push(`${mm} ${word} (catalogue ${r.built}): ${pct(x)} ${ok ? (pastCosted(at, mm) ? `past the sizes it was costed at (${at[0][0]} to ${at[at.length-1][0]}): pro rata from the nearest, an estimate` : 'by its cut-list cost (SKU Creator, market rates)') : 'pro rata, no cut list to cost it'}`); });
     const fam=HL_FAMILY(fk), F=def.hl && def.hl.finishes; let unoffered=null;
     if(fam && F && F.cost && fam!==F.base){
       if(F.cost[fam] && F.cost[F.base]){ const x=F.cost[fam]/F.cost[F.base]; k*=x; lines.push(`${FAM_NAME[fam]||fam} shutters (its price is in ${FAM_NAME[F.base]||F.base}): ${pct(x)} by its cost`); }

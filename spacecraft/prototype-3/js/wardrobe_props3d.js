@@ -1110,6 +1110,19 @@
     b.build(holder, true); return holder;
   }
 
+  // a wardrobe opened in 3D (js/open3d.js, Open: click a front) is kept with these things, not open3d's own plain boxes
+  // (PD, 13 Dec 2026: "we've done a bunch of work on making the clothes ... feel more real. I don't see those changes
+  // coming through"): the zones are read with the open fronts hidden, so a door swung out is not taken for the inside
+  const openFill=ctx=>{
+    if(!ctx || ctx.kind!=='wardrobe' || !ctx.unit) return false;
+    const hid=[]; ctx.unit.traverse(o=>{ if(!o.isMesh || !o.visible) return; for(let p=o;p && p!==ctx.unit;p=p.parent) if(p.userData && (p.userData.openPivot || p.userData.openInside || p.userData.front)){ o.visible=false; hid.push(o); return; } });
+    let r=null; try{ let plan=null; try{ plan=ctx.node && window.HL_INTERNALS_OF ? HL_INTERNALS_OF(ctx.node) : null; }catch(e){}
+      r=fillWardrobe(ctx.unit, { bays:plan, density:'lived' }); }
+    finally{ hid.forEach(o=>{ o.visible=true; }); }
+    return !!(r && r.instances);
+  };
+  (function hook(n){ if(window.SCOpen && SCOpen.fill) SCOpen.fill(openFill); else if(n<40) setTimeout(()=>hook(n+1), 250); })(0);
+
   window.SCWardrobeProps={
     fill, zonesOf, fillWardrobe, wardrobes, clear, isGlass, make,
     kinds:()=>Object.keys(K).filter(k=>K[k].group!=='part').map(k=>({ id:k, name:K[k].name, group:K[k].group })),

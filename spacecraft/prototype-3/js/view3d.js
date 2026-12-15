@@ -87,7 +87,7 @@ function build3DScene(){
     x:r.x()/FT, y:r.y()/FT, w:r.width()/FT, h:r.height()/FT, rtype:r.getAttr('rtype')||null, accent:r.getAttr('accent')||null, accent2:r.getAttr('accent2')||null, paint:r.getAttr('paint')||null,
     ops:(r.openings||[]).map(o=>({
       side:o.getAttr('side'), c:o.getAttr('off')/FT, w:o.getAttr('wpx')/FT,
-      type:o.getAttr('openType'), dh:o.getAttr('dh'), sill:o.getAttr('sill'), head:o.getAttr('head'), slide:!!o.getAttr('slide')
+      type:o.getAttr('openType'), dh:o.getAttr('dh'), sill:o.getAttr('sill'), head:o.getAttr('head'), slide:!!o.getAttr('slide'), open:!!o.getAttr('open')
     }))
   }));
   const rugs = layer.find('.rug').map(g=>({cx:g.x()/FT, cy:g.y()/FT, rot:g.rotation()||0, w:g.getAttr('wft'), d:g.getAttr('dft'), col:g.getAttr('rugCol')}));
@@ -119,6 +119,7 @@ function build3DScene(){
   const span=Math.max(maxX-minX, maxZ-minZ, 8);
 
   const scene=new THREE.Scene();
+  scene.userData.ctr={ x:ctrX, z:ctrZ };   // the plan's centre in feet: a piece placed from the plan is at (x-ctr.x, z-ctr.z)
   scene.background=new THREE.Color(0xeef1f5);
   scene.environment=v3_env;                                   // image-based lighting (PBR)
   // lighting: a strong directional KEY (for grounding shadows) over a restrained ambient, so forms read
@@ -192,13 +193,19 @@ function build3DScene(){
   const minus=(a, b, cuts)=>{ let segs=[[a, b]]; cuts.forEach(([c, d])=>{ segs=segs.flatMap(([p, q])=> d<=p || c>=q ? [[p, q]] : [[p, Math.max(p, c)], [Math.min(q, d), q]].filter(([u, v])=>v-u>0.02)); }); return segs; };
   const NRM={ T:new THREE.Vector3(0,0,-1), B:new THREE.Vector3(0,0,1), L:new THREE.Vector3(-1,0,0), R:new THREE.Vector3(1,0,0) };
   const wallMeshes=[]; scene.userData.walls=wallMeshes;
+  // every piece of wall a room's face shows, short ones too (over a door, above and below a window), for a look to repaint
+  // the room's walls in one go: the look took only the tall pieces, and the strip over a door kept the room's own paint, a
+  // different colour from the walls round it (PD, 14 Dec 2026: "the paint over the door seems to be a whole different
+  // colour than the room ... There's something off in the logic")
+  const faceMeshes=[]; scene.userData.faces=faceMeshes;
+  const shellBoxes=[];   // every wall piece built, for the seamless shell below
   // one panel from a..b (ft from the side's start corner), y0..y1 high: 'in' the room's half, 'out' the outer half, 'full' centred (glass, balconies)
   function panel(r, side, a, b, y0, y1, mat, mode){
     mode=mode||'in'; const len=b-a, hgt=y1-y0, cy=(y0+y1)/2, t=mode==='full' ? WALL_T : HT, k=mode==='in' ? 1 : mode==='out' ? -1 : 0; let m;
     if(side==='T'||side==='B'){ const z=(side==='T' ? r.y+k*HT/2 : r.y+r.h-k*HT/2); m=addBox(len, hgt, t, ox(r.x+(a+b)/2), cy, oz(z), mat,'cast'); }
     else { const x=(side==='L' ? r.x+k*HT/2 : r.x+r.w-k*HT/2); m=addBox(t, hgt, len, ox(x), cy, oz(r.y+(a+b)/2), mat,'cast'); }
     if(mat!==glassMat && hgt>WALL_H*0.5){ m.userData.nrm=NRM[side]; wallMeshes.push(m); }   // tall opaque segments only
-    m.userData.room=r.node; return m;
+    m.userData.room=r.node; shellBoxes.push(new THREE.Box3().setFromObject(m)); if(mode==='in' && mat!==glassMat) faceMeshes.push(m); return m;
   }
   const solid=q=>q.rtype!=='balcony';                                                  // a balcony is open: it doesn't stand for a wall's other half
   // a door or an open way in a T or B wall at one of its ends (end: the far one): that wall is not there to own the corner
@@ -236,7 +243,7 @@ function build3DScene(){
     const near=(side, end)=>{ const L=(side==='T'||side==='B') ? r.w : r.h, a=end ? L-0.3 : 0, b=end ? L : 0.3; return covers(r, side, solid).some(([p, q])=>q>a && p<b); };
     [['T','L',r.x,r.y,0,0],['T','R',r.x+r.w,r.y,1,0],['B','L',r.x,r.y+r.h,0,1],['B','R',r.x+r.w,r.y+r.h,1,1]].forEach(([h, v, cx, cz, xe, ze])=>{
       if(near(h, xe) || near(v, ze)) return;
-      addBox(HT, WALL_H, HT, ox(cx+(xe ? HT/2 : -HT/2)), WALL_H/2, oz(cz+(ze ? HT/2 : -HT/2)), wallMat,'cast'); });
+      shellBoxes.push(new THREE.Box3().setFromObject(addBox(HT, WALL_H, HT, ox(cx+(xe ? HT/2 : -HT/2)), WALL_H/2, oz(cz+(ze ? HT/2 : -HT/2)), wallMat,'cast'))); });
   }
 
   const RAIL_H=3.3;   // balcony parapet/railing height, ft
@@ -255,6 +262,66 @@ function build3DScene(){
       cornerPosts(r);
     }
   });
+  // its columns, beams and walls that step out, in the room's paint (js/structure.js, PD 14 Dec 2026)
+  // each a face of its room's walls, so a look repaints it with them (js/style3d.js roomLook finds them by their room)
+  // (a beam is the ceiling's, never a wall face)
+  if(window.SCStructure) try{ const made=[]; SCStructure.build3D(rooms, (...a)=>{ const m=addBox(...a); if(m){ m.userData.structure=true; made.push(m); } return m; }, ox, oz, r=>r.paint ? paintMat(r.paint) : wallMat, WALL_H);
+    made.filter(m=>!m.userData.beam).forEach(m=>{ m.userData.paint='body'; faceMeshes.push(m); }); }catch(e){ console.warn('[3D] structure', e); }
+
+  // ---- one seamless shell (PD, 13 Dec 2026: "the corner of the wall is basically breaking apart ... make the entire house in
+  // one seam, across all the walls, or joints, corners"). Each room builds its half of each wall, so where rooms meet
+  // unevenly (an opening as wide as the passage beyond it, a T-junction, a room a little short of its neighbour) a notch or
+  // a step was left. The home's wall mass is worked out once: every room's edge widened by half a wall, less every room's
+  // inside; an opening cuts it only as wide as the clear way through it (an opening is a way, not a wall end: it never
+  // stops the walls beside it). What no piece built above covers is filled, in the paint of the room it faces.
+  (function seamless(){
+    const home=rooms.filter(r=>r.rtype!=='balcony'), xs=new Set(), zs=new Set(), q3=v=>Math.round(v*1000)/1000;
+    rooms.forEach(r=>{ [r.x-HT, r.x+HT, r.x+r.w-HT, r.x+r.w+HT].forEach(v=>xs.add(q3(v))); [r.y-HT, r.y+HT, r.y+r.h-HT, r.y+r.h+HT].forEach(v=>zs.add(q3(v))); });
+    const cuts=[];
+    rooms.forEach(r=>r.ops.forEach(o=>{
+      const H=o.side==='T'||o.side==='B', L=H ? r.w : r.h, start=H ? r.x : r.y, line=o.side==='T' ? r.y : o.side==='B' ? r.y+r.h : o.side==='L' ? r.x : r.x+r.w;
+      (H ? xs : zs).add(q3(start+o.c-o.w/2)); (H ? xs : zs).add(q3(start+o.c+o.w/2));                    // the pieces above end there
+      let a=Math.max(o.c-o.w/2, HT), b=Math.min(o.c+o.w/2, L-HT);
+      rooms.forEach(q=>{ if(q===r) return; const os=OPP[o.side], ql=os==='T' ? q.y : os==='B' ? q.y+q.h : os==='L' ? q.x : q.x+q.w; if(Math.abs(ql-line)>TOL) return;
+        const qa=(H ? q.x : q.y)-start+HT, qb=(H ? q.x+q.w : q.y+q.h)-start-HT; if(qb<=a || qa>=b) return; a=Math.max(a, qa); b=Math.min(b, qb); });
+      if(b-a<0.05) return;
+      (H ? xs : zs).add(q3(start+a)); (H ? xs : zs).add(q3(start+b));
+      const solidY=o.type==='door' ? [[Math.min(o.dh||7, WALL_H), WALL_H]] : [[0, o.sill||0], [Math.min(o.head||WALL_H, WALL_H), WALL_H]];
+      cuts.push({ box:H ? { x0:start+a, x1:start+b, z0:line-HT, z1:line+HT } : { x0:line-HT, x1:line+HT, z0:start+a, z1:start+b }, solidY });
+    }));
+    const X=[...xs].sort((p, q)=>p-q), Z=[...zs].sort((p, q)=>p-q), inR=(r, x, z, e)=>x>r.x-e && x<r.x+r.w+e && z>r.y-e && z<r.y+r.h+e;
+    const minusY=(need, cov)=>{ let out=need; cov.forEach(([c, d])=>{ out=out.flatMap(([p, q])=>d<=p || c>=q ? [[p, q]] : [[p, Math.max(p, c)], [Math.min(q, d), q]].filter(([u, v])=>v-u>0.03)); }); return out; };
+    const sideOf=(r, x, z)=>{ const d={ T:Math.abs(z-r.y), B:Math.abs(z-(r.y+r.h)), L:Math.abs(x-r.x), R:Math.abs(x-(r.x+r.w)) }; return Object.keys(d).sort((p, q)=>d[p]-d[q])[0]; };
+    const matOf=(r, side)=>r.accent && r.accent.side===side ? (r.accent.wallpaper ? wallpaperMat(r.accent.col) : accentMat(r.accent.col)) : r.accent2 && r.accent2.side===side ? (r.accent2.wallpaper ? wallpaperMat(r.accent2.col) : accentMat(r.accent2.col)) : r.paint ? paintMat(r.paint) : wallMat;
+    const fills=[];
+    for(let i=0;i<X.length-1;i++) for(let j=0;j<Z.length-1;j++){
+      const x0=X[i], x1=X[i+1], z0=Z[j], z1=Z[j+1]; if(x1-x0<0.004 || z1-z0<0.004) continue;
+      const cx=(x0+x1)/2, cz=(z0+z1)/2;
+      if(!home.some(r=>inR(r, cx, cz, HT)) || rooms.some(r=>inR(r, cx, cz, -HT))) continue;          // not wall: outside the home, or a room's inside
+      const cut=cuts.find(k=>cx>k.box.x0 && cx<k.box.x1 && cz>k.box.z0 && cz<k.box.z1);
+      const sx=ox(cx), sz=oz(cz), cov=shellBoxes.filter(b=>sx>b.min.x-0.002 && sx<b.max.x+0.002 && sz>b.min.z-0.002 && sz<b.max.z+0.002).map(b=>[b.min.y, b.max.y]);
+      minusY(cut ? cut.solidY.filter(([p, q])=>q-p>0.03) : [[0, WALL_H]], cov).forEach(([p, q])=>fills.push({ x0, x1, z0, z1, p, q, cx, cz }));
+    }
+    // cells side by side at the same heights made one piece, then each laid in its room's paint, with its wall for the cut-away
+    fills.sort((a, b)=>a.z0-b.z0 || a.p-b.p || a.q-b.q || a.x0-b.x0);
+    const merged=[]; fills.forEach(f=>{ const m=merged[merged.length-1]; if(m && Math.abs(m.z0-f.z0)<1e-4 && Math.abs(m.z1-f.z1)<1e-4 && Math.abs(m.p-f.p)<1e-4 && Math.abs(m.q-f.q)<1e-4 && Math.abs(m.x1-f.x0)<1e-4){ m.x1=f.x1; m.cx=(m.x0+m.x1)/2; } else merged.push(Object.assign({}, f)); });
+    let n=0;
+    merged.forEach(f=>{ const cx=(f.x0+f.x1)/2, cz=(f.z0+f.z1)/2, own=home.find(r=>inR(r, cx, cz, 0)) || home.find(r=>inR(r, cx, cz, HT)), side=own ? sideOf(own, cx, cz) : 'T';
+      const m=addBox(f.x1-f.x0, f.q-f.p, f.z1-f.z0, ox(cx), (f.p+f.q)/2, oz(cz), own ? matOf(own, side) : wallMat, 'cast');
+      m.userData.shell=true; if(own){ m.userData.room=own.node; if(f.q-f.p>WALL_H*0.5){ m.userData.nrm=NRM[side]; wallMeshes.push(m); } } n++;
+      // each face of it on a room's wall (the same plane, beside that wall's end) shows that wall's paint, and a look repaints it:
+      // at an outside corner where a wall ends at an open way, the half wall past the room's edge was the other room's colour
+      // (PD, 14 Dec 2026: a white strip down the corner of Living's papered wall by the passage)
+      const faces=[['R', 'x', f.x0, -1], ['L', 'x', f.x1, 1], ['B', 'z', f.z0, -1], ['T', 'z', f.z1, 1]];
+      faces.forEach(([s, ax, v, k])=>{ const r=home.find(q=>{ const plane=s==='R' ? q.x+q.w-HT : s==='L' ? q.x+HT : s==='B' ? q.y+q.h-HT : q.y+HT; if(Math.abs(plane-v)>0.003) return false;
+          return ax==='x' ? f.z0>q.y-HT-0.003 && f.z1<q.y+q.h+HT+0.003 : f.x0>q.x-HT-0.003 && f.x1<q.x+q.w+HT+0.003; });
+        if(!r) return; const mm=matOf(r, s);
+        const t=0.004, w=ax==='x' ? t : f.x1-f.x0, d=ax==='x' ? f.z1-f.z0 : t, sx=ax==='x' ? v+k*t/2 : cx, sz=ax==='x' ? cz : v+k*t/2;
+        const skin=addBox(w, f.q-f.p, d, ox(sx), (f.p+f.q)/2, oz(sz), mm, 'no'); skin.userData.shell=true; skin.userData.room=r.node; faceMeshes.push(skin);
+        skin.userData.paint=(r.accent && r.accent.side===s) ? (r.accent.wallpaper ? 'paper' : 'accent') : (r.accent2 && r.accent2.side===s) ? (r.accent2.wallpaper ? 'paper' : 'accent') : (r.paint ? 'body' : null);
+        if(f.q-f.p>WALL_H*0.5){ skin.userData.nrm=NRM[s]; wallMeshes.push(skin); } }); });
+    scene.userData.shellFilled=n;
+  })();
 
   // The 3D wall is WALL_T thick on the room's edge; the 2D plan draws it thinner and lays what stands against it there,
   // so here it sat about 26 mm into the wall, and a thin piece vanished in it: a TV's screen, the wall panel behind it
@@ -471,18 +538,30 @@ function build3DScene(){
     const rect=(m,d)=>{ const w=m.wft||d.wFt, dp=m.dft||d.depthFt, t=turned(m); return { x0:m.cx-(t?dp:w)/2, x1:m.cx+(t?dp:w)/2, z0:m.cy-(t?w:dp)/2, z1:m.cy+(t?w:dp)/2 }; };
     const over=(a,b)=>Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>0.05 && Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0)>0.01;
     const capMat=new THREE.MeshStandardMaterial({color:0xf4f2ee, roughness:0.95}); capMat.envMapIntensity=0.6;
+    // the ceiling over a unit: under a false ceiling its underside, which the joinery stops at (PD, 14 Dec 2026: "The false
+    // ceiling needs to be built correctly, and the wardrobe needs to be below it"; js/hl_complete.js HL_JOINERY_CEIL)
+    const ceilOf=m=>{ if(!window.HL_JOINERY_CEIL || typeof layer==='undefined') return WALL_H; const F=typeof FT==='number' ? FT : 26;
+      const r=layer.find('.room').find(q=>m.cx*F>=q.x() && m.cx*F<=q.x()+q.width() && m.cy*F>=q.y() && m.cy*F<=q.y()+q.height());
+      return r ? Math.min(WALL_H, HL_JOINERY_CEIL(r)) : WALL_H; };
     // the loft's own shutter material: its largest flat panel
     const shutterMat=m=>{ let best=null, area=0;
-      if(m._grp) m._grp.traverse(o=>{ if(!o.isMesh || !o.geometry) return; o.geometry.computeBoundingBox(); const s=o.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(o.scale);
+      // (its finish, never the black plane that draws the shutters' joints, 'reveals': PD, 13 Dec 2026, "at the top, the filler
+      // is black for some reason")
+      let fin=null; if(m._grp) m._grp.traverse(o=>{ if(!fin && o.isMesh && o.material && !Array.isArray(o.material) && o.material.userData && o.material.userData.fin) fin=o.material; });
+      if(fin) return fin;
+      if(m._grp) m._grp.traverse(o=>{ if(!o.isMesh || !o.geometry || o.name==='reveals' || (o.material && o.material.color && o.material.color.getHex()===0)) return; o.geometry.computeBoundingBox(); const s=o.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(o.scale);
         const dims=[Math.abs(s.x),Math.abs(s.y),Math.abs(s.z)].sort((p,q)=>p-q), a=dims[1]*dims[2]; if(a>area){ area=a; best=o.material; } });
       return best || new THREE.MeshStandardMaterial({ color:new THREE.Color(((window.FINISHES||{})[m.finish]||{}).col || '#eceef0'), roughness:0.6 }); };
     placed.forEach(({m,d})=>{
       const role=roleOf(d); if(!(isLoft(d) || /^loftSide|^loftTopFiller/.test(role))) return;
       const R=rect(m,d);
       // the ceiling over it, 3 mm inside the footprint: flush with the panels' faces, its edge flickered through them
-      addBox(R.x1-R.x0-0.02, 0.03, R.z1-R.z0-0.02, ox((R.x0+R.x1)/2), WALL_H-0.015, oz((R.z0+R.z1)/2), capMat, 'no');
+      // (a loft that can't be made down to it from where it sits, and its closures, go to the slab: js/hl_catalogue.js HL_LOFT_CEIL)
+      const CEIL=(()=>{ const c=ceilOf(m); if(c>=WALL_H-1e-6) return WALL_H; const L=(d.closureOf && MODULES[d.closureOf]) || d;
+        return (c-(L.mountFt||0))*MMF>=((((L.sizes||{}).h)||{}).min||400)-0.5 ? c : WALL_H; })();
+      addBox(R.x1-R.x0-0.02, 0.03, R.z1-R.z0-0.02, ox((R.x0+R.x1)/2), CEIL-0.015, oz((R.z0+R.z1)/2), capMat, 'no');
       if(!isLoft(d)) return;
-      const frameTop=(d.mountFt||0)+d.heightFt-100/MMF, gap=WALL_H-frameTop;
+      const frameTop=(d.mountFt||0)+(m.hft||d.heightFt)-100/MMF, gap=CEIL-frameTop;
       if(gap<25/MMF || placed.some(x=>roleOf(x.d)==='loftTopFiller' && over(rect(x.m,x.d), R))) return;
       // between its side panels: they run up to the ceiling at the ends of the run
       const t=turned(m); let lo=t?R.z0:R.x0, hi=t?R.z1:R.x1;
@@ -493,6 +572,17 @@ function build3DScene(){
       const cx=(t?m.cx:mid)+fx*off, cz=(t?mid:m.cy)+fz*off;
       const strip=addBox(t?T:w, gap, t?w:T, ox(cx), frameTop+gap/2, oz(cz), shutterMat(m), 'cast');
       strip.userData.loftFiller=true;
+      // and round an open end (PD, 13 Dec 2026: "the top filler is missing on the sides"): where no loft carries on in line
+      // and no side panel stands, the strip turns the corner and closes the side up to the ceiling, the loft's depth
+      const dp=m.dft||d.depthFt, ends=[[lo, t?R.z0:R.x0], [hi, t?R.z1:R.x1]];
+      ends.forEach(([e, edge], i)=>{ if(Math.abs(e-edge)>0.05) return;                                       // a side panel took this end
+        const along=x=>{ const P=rect(x.m, x.d); return t ? [P.z0, P.z1, P.x0, P.x1] : [P.x0, P.x1, P.z0, P.z1]; }, me=along({ m, d });
+        const goesOn=placed.some(x=>x.m!==m && (isLoft(x.d) || /^loftSide|^loftTopFiller/.test(roleOf(x.d))) && (()=>{ const P=along(x);
+          return Math.min(P[3], me[3])-Math.max(P[2], me[2])>0.1 && (i ? Math.abs(P[0]-e)<0.05 || (P[0]<e && P[1]>e) : Math.abs(P[1]-e)<0.05 || (P[0]<e && P[1]>e)); })());
+        if(goesOn) return;
+        const at=i ? e-T/2 : e+T/2, sx=t?m.cx:at, sz=t?at:m.cy;
+        const side=addBox(t?dp:T, gap, t?T:dp, ox(sx), frameTop+gap/2, oz(sz), shutterMat(m), 'cast');
+        side.userData.loftFiller=true; });
     });
   })();
 

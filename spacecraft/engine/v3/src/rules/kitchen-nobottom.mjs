@@ -14,7 +14,7 @@
 // The counter (PD's grid, one run): a box with no bottom is the base box above the plinth, its sides carried on to the
 // floor in place of the legs, so its counter lands with the run's. Nucleus's own H for these is the height from the floor;
 // its fronts are read at H + the plinth and set down by it, so a skirting unit's fronts are a legged unit's.
-export const K5_RULES_VERSION = 'K5.2026-12-10.1'; // the no-bottom box (PD, 10 Dec 2026: "Start the next loop")
+export const K5_RULES_VERSION = 'K5.2026-12-14.2'; // the no-bottom box (PD, 10 Dec 2026: "Start the next loop")
 
 export const K5 = {
   floorGap: 10, // a side frame, a back and the fronts stop this far off the floor (Nucleus: z = 10)

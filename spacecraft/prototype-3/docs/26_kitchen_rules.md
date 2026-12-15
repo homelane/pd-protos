@@ -42,6 +42,51 @@ a drawer and a shutter, one shutter, two shutters. Units the catalogue doesn't m
 own. Each box and front is priced by Nucleus's own front formulas (V2's bill). The BOM works out the final parts and the
 drilling pattern from what was chosen. Status: partly. The facade swaps on the same box (`js/kitchen_kit.js`, the kit's Replace), but each facade is still a whole catalogue unit; box and front modules priced by Nucleus's formulas are planned.
 
+## Carcass first, facade on it
+
+PD, 13 Dec 2026: "If I have laid out a certain carcase structure, all the changes I do must be within that structure. The
+facade change on the same carcase needs to happen. To change carcase is a separate flow."
+
+- **A facade change keeps the carcass.** Drawers to shutters, two shutters to one, a plain door to glass: the new unit is
+  the same kind (base for base, wall for wall, tall for tall, wardrobe for wardrobe) at exactly the carcass's width. A
+  facade not made at that width is not offered. The design chat's `swap_module` refuses anything else (`js/chat.js`), and
+  the canvas's Replace list and the kitchen's facade panel list another width as "Another carcass" and refuse it
+  (`js/unit_tools.js` alternates).
+- **Changing a carcass's size is its own flow, one carcass at a time.** Nothing is pushed along. To turn a 400 and a 600
+  side by side into 500 and 500: shrink the 600 to 500 first (the space it frees on the 400's side), then widen the 400
+  into it. Each step is checked after the one before; a widening with no free space beside it is refused with "shrink the
+  unit beside it first". The design chat's `resize_unit` (`js/chat.js`) and the width field on the canvas
+  (`js/unit_tools.js` setWidth, which used to push the units beside it along) both work this way. A shrink between two
+  units frees its space beside the one that can be made that much wider (a pull-out made only at 150 or 300 can't).
+- **The fillers are worked out again after every change of size** (PD, 13 Dec 2026: "if I'm changing the width of any of
+  the items, the filler should readjust after it has done my work. Every time I change any dimension, width, the pull,
+  anything, the filler analysis should run again and make sure it's consumed exactly as required"). After a width typed
+  on the canvas, a resize from the design chat or a pull of a unit's handle, the kitchen row it stands in is laid end to
+  end again (`js/kitchen_kit.js` HL_KITCHEN_BEFORE and HL_KITCHEN_REFILL): a gap that stood there before (a deliberate one)
+  stays, a gap the change left closes, and the hob, sink or chimney goes with the unit it sits on. At each end of the row
+  that meets a wall, a corner unit or a tall unit, the filler goes back to its own width (50 mm). Space a narrowing freed
+  goes to the far end, where the unit beside the filler (never the one just sized, unless it is the only one) is made
+  wider to take it, so the filler stays 50 mm; at an end that had no filler, that unit grows into the space and no filler
+  is added. A widening may take the filler's space too, nearest end first (a filler may come down under 50 mm or go). An
+  end at a door, its swing or nothing stays open: the row just closes up towards its walls. The counter and skirting
+  follow the row's ends; the lofts are made to the boxes under them again. Tested on PD's test home (13 Dec 2026): a 450
+  drawer unit made 400 left its 50 mm to the far wall's filler, the 475 unit beside it made 525, the filler back at 50;
+  a wall unit made 600 from 650, the unit at the corner end grew 528 to 575 with no filler added.
+  **A filler stays 50 mm; 100 mm at the very most** (PD, 13 Dec 2026: "Stop at 50 mm. If you need to and you have an
+  exceptional case, then call it out to the human in the loop, and then increase above 50, but nothing goes above 100 at
+  most"). A widening may take a filler's space only down to 50 mm, and is refused past that, saying the fillers are at
+  their 50 mm. A filler over 50 mm, where the units beside it can't be made wider, stays as an exception said in the
+  change's note for the person to check; one that would pass 100 mm is not made: the unit just sized takes the rest back
+  on its own steps (a 500 unit asked to 400 is made 455 and the filler 95, said as such). `KITCHEN_RULES.fillerHardMaxMm`
+  (100) is the ceiling.
+- **No bare counter beside a corner unit** (13 Dec 2026, the release gate: Lakeside, 375 mm between a 1150 blind corner
+  unit and the fridge, too narrow for the narrowest base unit and too wide for a filler). A corner unit made to measure
+  (a blind corner unit, 950 to 1200 mm) takes such a gap where its range allows; otherwise it is made narrower so the
+  kit's narrowest unit fits beside it, the end filler kept (`js/hl_reveal.js` madeToRun). The design check measures
+  each counter on its own: a wall with two counters (the fridge or a door between them) is not one counter over a gap.
+- **Why:** a swap that laid a wider unit around the old one's centre overlapped its neighbours (PD's kitchen, 13 Dec 2026:
+  a pull-out inside a shutter unit, two shutter units 325 mm into each other, the doors clashing when opened).
+
 ## By budget
 
 | | Lean | Mid | Premium |

@@ -135,6 +135,18 @@
     const fromCorner=Math.min(c-w/2, L-c-w/2);
     return { off:c, label: label || `${ftIn(Math.max(0,fromCorner))} from the corner` };
   }
+  // the free stretch of its wall an opening may grow into, [a, b] along the wall: the corners less the 6 in return (or where it
+  // already is, if it sits closer), and the other doors and windows on this wall or the other face of it
+  function freeSpan(o){
+    const room=o.room, side=o.getAttr('side'), L=H(side)?room.width():room.height(), off=o.getAttr('off'), w=o.getAttr('wpx'), l=off-w/2, r=off+w/2;
+    let a=Math.min(RETURN, Math.max(0, l)), b=Math.max(L-RETURN, Math.min(L, r));
+    const start=H(side)?room.x():room.y();
+    const add=(rm, sd)=>(rm.openings||[]).forEach(q=>{ if(q===o || q===o.twin || isOpen(q) || q.getAttr('side')!==sd) return;
+      const qc=(H(sd)?rm.x():rm.y())+q.getAttr('off')-start, qw=q.getAttr('wpx');
+      if(qc+qw/2<=l+0.5) a=Math.max(a, qc+qw/2+2); else if(qc-qw/2>=r-0.5) b=Math.min(b, qc-qw/2-2); });
+    add(room, side); const B=across(room, side, off); if(B) add(B, oppSide(side));
+    return [a, b];
+  }
   // the width that suits a spot
   function widthFor(type, room, side, off){
     const L=H(side)?room.width():room.height(), B=across(room, side, off), t=room.getAttr('rtype'), tb=B&&B.getAttr('rtype');
@@ -269,9 +281,19 @@
              (r.openings||[]).filter(q=>q!==o && q.getAttr('side')===sd && !isOpen(q) && (()=>{ const c=start+q.getAttr('off'); return c>a && c<b; })()).forEach(q=>{ if(q.twin && alive(q.twin) && q.twin!==o.twin) dropOpening(q.twin); dropOpening(q); });
              o.setAttrs({ off:(a+b)/2-start, wpx:Math.min(b-a, L-0.4*FT) }); }),
     lintel: on=>edit(o=>{ if(kindOf(o)==='open') o.setAttr('dh', on ? DOOR_H : OPEN_DH); }),
-    wider: ()=>edit(o=>{ const w=o.getAttr('wpx')+STEP, s=snapOff(o.room, o.getAttr('side'), o.getAttr('off'), w, o, true);   // not into the next door or window
-             if(s && Math.abs(s.off-o.getAttr('off'))<1) o.setAttr('wpx', w); else showHint('It would run into the next door or window on this wall.', 1800); }),
+    wider: ()=>A.width(o=>o.getAttr('wpx')+STEP),
     narrower: ()=>edit(o=>o.setAttr('wpx', o.getAttr('wpx')-STEP)),
+    // a width, from the toolbar's box or [ and ] (PD, 13 Dec 2026: at a corner, or against the next door or window, it still grows
+    // on the side that has room, as far as that side goes; and the width can be typed, not only stepped by 3 in): its centre moves
+    // by at most what it grows, so it never jumps to another spot on the wall
+    width: f=>edit(o=>{ const was=o.getAttr('wpx'), off=o.getAttr('off'), want=Math.max(1.5*FT, typeof f==='function' ? f(o) : f);
+             if(want<=was){ o.setAttr('wpx', want); return; }
+             // the stretch of wall it may take: from the corner (less its 6 in return) or the next door or window on one side, to the
+             // same on the other; it grows into whichever side has room, its centre moving only as far as it must
+             const [a, b]=freeSpan(o), w=Math.min(want, b-a), c=Math.max(a+w/2, Math.min(b-w/2, off));
+             if(w<=was+0.5){ showHint('No room to widen it here: a corner or the next door or window on both sides.', 2200); return; }
+             if(w<want-0.5) showHint(`As wide as this wall allows here: ${ftIn(w)}. A corner or the next door or window stops it.`, 2200);
+             o.setAttrs({ wpx:w, off:c }); }),
     setKind: k=>edit(o=>setKind(o, k)),
     kind:  ()=>{ const o=sel(); if(o) A.setKind(KINDS[(KINDS.indexOf(kindOf(o))+1)%KINDS.length]); },   // T: door, sliding door, window, opening, round again
     slide: ()=>{ const o=sel(); if(o) A.setKind(kindOf(o)==='slide' ? 'door' : 'slide'); },
@@ -309,7 +331,7 @@
   /* ---------------- the toolbar on the selected door or window ---------------- */
   const CSS=`#opBar{ position:absolute; z-index:44; display:flex; gap:4px; align-items:center; background:#1b2230; color:#fff; border-radius:11px; padding:5px; box-shadow:0 8px 24px rgba(20,30,60,.3); font:600 11.5px Inter,Arial,sans-serif; transform:translate(-50%,-100%); white-space:nowrap; }
   #opBar button{ border:none; background:rgba(255,255,255,.1); color:#fff; border-radius:7px; padding:5px 8px; font:700 11.5px Inter,Arial,sans-serif; cursor:pointer; }
-  #opBar button:hover{ background:rgba(255,255,255,.22); } #opBar .w{ min-width:42px; text-align:center; font-family:ui-monospace,Menlo,monospace; }
+  #opBar button:hover{ background:rgba(255,255,255,.22); } #opBar .w{ width:58px; text-align:center; font:700 11.5px ui-monospace,Menlo,monospace; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); border-radius:6px; padding:4px 2px; } #opBar .w:focus{ outline:none; background:#fff; color:#1b2230; }
   #opBar .del{ background:#E71C24; } #opBar .sep{ width:1px; align-self:stretch; background:rgba(255,255,255,.18); margin:0 2px; }
   #opBar .kinds{ display:flex; gap:2px; background:rgba(255,255,255,.08); border-radius:8px; padding:2px; } #opBar .kinds button{ background:transparent; padding:4px 8px; }
   #opBar .kinds button.on{ background:#fff; color:#1b2230; }`;
@@ -324,11 +346,17 @@
     if(!bar){ bar=document.createElement('div'); bar.id='opBar'; document.getElementById('stageWrap').appendChild(bar);
       bar.addEventListener('mousedown', e=>e.stopPropagation());
       bar.addEventListener('click', e=>{ const k=e.target.closest('[data-k]'); if(k){ A.setKind(k.dataset.k); return; }
-        const b=e.target.closest('[data-a]'); if(b && A[b.dataset.a]) A[b.dataset.a](); }); }
+        const b=e.target.closest('[data-a]'); if(b && A[b.dataset.a]) A[b.dataset.a](); }); 
+      // the width typed in the toolbar: Enter or leaving the box sets it; Esc puts the old one back
+      bar.addEventListener('keydown', e=>{ if(!e.target.matches('input.w')) return; e.stopPropagation();
+        if(e.key==='Enter') e.target.blur(); else if(e.key==='Escape'){ e.target.dataset.cancel='1'; e.target.blur(); } });
+      bar.addEventListener('focusout', e=>{ const i=e.target; if(!i.matches || !i.matches('input.w')) return;
+        if(i.dataset.cancel){ delete i.dataset.cancel; placeBar(); return; }
+        const ft=parseFt(i.value); if(isNaN(ft) || !(ft>0)){ showHint('Type a width, such as 4\'2" or 4.5', 1800); placeBar(); return; } A.width(ft*FT); }); }
     if(final()){ bar.innerHTML=`<span style="padding:2px 8px">Plan is final</span><button onclick="PlanStage.edit()">Edit plan</button>`; }
     else { const kd=kindOf(o);
       bar.innerHTML = (kd==='door' ? `<button data-a="flip" title="Flip which way it swings (F)">&#8645; Swing</button><button data-a="hinge" title="Hinge on the other side (H)">&#8644; Hinge</button><span class="sep"></span>` : '')
-        + `<button data-a="narrower" title="Narrower ([)">&minus;</button><span class="w">${ftIn(o.getAttr('wpx'))}</span><button data-a="wider" title="Wider (])">+</button><span class="sep"></span>`
+        + `<button data-a="narrower" title="Narrower ([)">&minus;</button><input class="w" value="${ftIn(o.getAttr('wpx')).replace(/"/g,'&quot;')}" title="Type a width (4'2&quot;, 4.5 or 50&quot;) and press Enter"><button data-a="wider" title="Wider (])">+</button><span class="sep"></span>`
         + `<span class="kinds" title="Door, sliding door, window or opening (T)">${KINDS.map(k=>`<button data-k="${k}" class="${kd===k?'on':''}">${k==='slide'?'Sliding door':KIND_NAME[k]}</button>`).join('')}</span><span class="sep"></span>`
         + (kd==='open' ? `<button data-a="whole" title="Open the whole wall between the two rooms">Whole wall</button><span class="sep"></span>` : '')
         + `<button class="del" data-a="remove" title="Delete (Del)">Delete</button>`; }

@@ -68,14 +68,14 @@ const HOME_TEMPLATES = [
       ['Kitchen',           'kitchen',   15.44, 0,     7.5,   7.0,   'kitchen','LK'],
       ['Passage',           'passage',   15.44, 7.0,   7.5,   3.52,  null,     'LK'],
       ['Dining',            'living',    22.94, 0,     8.06,  10.52, null,     'LK'],
-      ['Foyer',             'vestibule', 15.44, 10.52, 4.0,   5.08,  'foyer',  'LK'],
-      ['Living',            'living',    19.44, 10.52, 11.56, 5.08,  'living', 'LK'],
+      ['Living',            'living',    15.44, 10.52, 15.56, 5.08,  'living', 'LK'],   // no foyer: the main door opens into the living room (PD, 13 Dec 2026)
       ['Toilet 1',          'toilet',    34.55, 10.52, 8.0,   5.08],
       ['Toilet 2',          'toilet',    0,     10.52, 8.04,  5.08],
       ['Utility',           'utility',   31,    10.52, 3.55,  5.08],
       ['Balcony',           'balcony',   22.8,  -3.6,  8.2,   3.6],
     ],
-    doors:{ add:[['M. Bedroom','Dining',2.9,'b'],['Utility','Living',2.5]] } },
+    doors:{ add:[['M. Bedroom','Dining',2.9,'b'],['Utility','Living',2.5]], main:['Living','L'] },   // the main door where the builder drew it
+    windows:{ remove:[['Living','B'],['Living','L']] } },   // the south wall a plain wall for the TV unit (PD, 13 Dec 2026)
 
   // The Roster test journeys' homes (data/roster_ids.js maps each customer ID to its plan). Drawn for the journey's
   // size, not traced from a builder's plan: test data, like the journeys themselves.

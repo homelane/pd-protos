@@ -62,6 +62,13 @@
   // a unit's fronts, tagged in its own group's frame (buildModule3D's group: x along its width, +z its face, y up)
   function tagUnit(G, def){
     if(!G || !def || !def.hl || def.d2!=='hl' || def.closureOf || NONE.test(def.hl.role||'')) return;
+    // a unit whose drawing says what each front is (SKU Creator V3's units, js/v3_units.js): opened as it says
+    const said=tagged(G); if(said.some(o=>o.userData.front.v3)){ G.userData.openUnit={ fronts:said.length };
+      // behind glass, what it holds shows while it is shut (PD, 12 Dec 2026: first hazy, then after an open and a close "it
+      // starts showing detailing inside, like containers": a unit was filled only when first opened)
+      const gl=said.find(o=>o.userData.front.glass && o.userData.front.kind!=='drawer');
+      if(gl){ let n=0; const fill=()=>{ if(!G.parent){ if(++n<20) setTimeout(fill, 50); return; } try{ const st=prep(gl); if(st) inside(st); }catch(e){ console.warn('[open3d] glass inside', e); } }; setTimeout(fill, 0); }
+      return; }
     const K=kinds(def); G.updateMatrixWorld(true);
     const inv=new THREE.Matrix4().copy(G.matrixWorld).invert(), all=new THREE.Box3(), list=[];
     const u=Math.abs(MM);                                                         // the group's units are feet
@@ -147,7 +154,8 @@
       else if(fh<300*u && f.w>1.4*fh && f.b.max.y<1100*u) tag(f, { kind:'drawer' });     // a low front wider than it is high: a drawer, whatever the name says
       else tag(f, { kind:'hinged', hinge:hingeOf(f), angle:K.corner ? 95 : 100 });
     });
-    if(id) G.userData.openUnit={ fronts:id };
+    // a front the unit's own drawing tagged (js/v3_units.js: a wicker basket on its runners) counts as one of its fronts
+    const own=tagged(G).length-id; if(id || own>0) G.userData.openUnit={ fronts:id+Math.max(0, own) };
   }
   const _b3=window.buildModule3D;
   if(typeof _b3==='function') window.buildModule3D=function(def){ const G=_b3.apply(this, arguments);
@@ -197,6 +205,14 @@
     let hinge=t.hinge||'L';
     if(lead){ const ac=lead.fb.getCenter(new THREE.Vector3()).dot(right); hinge=Math.abs(ac-r0)<Math.abs(ac-r1) ? 'L' : 'R'; }
     if(hinge==='auto'){ const hb=boxIn(host, new THREE.Matrix4().copy(frame.matrixWorld).invert()), mid=(dot(hb, right, false)+dot(hb, right, true))/2; hinge=(r0+r1)/2<mid-0.02 ? 'L' : (r0+r1)/2>mid+0.02 ? 'R' : 'L'; }
+    // a door with no handle to say its side (a Gola door), beside a corner unit: hinged away from the corner, as a fitter
+    // hangs it, so the corner's folding door and this one don't swing into each other (PD, 13 Dec 2026)
+    if(t.hinge==='auto' && t.kind==='hinged'){ try{ const sc=SC(), own=unitG;
+      const corners=[]; sc && sc.traverse(g=>{ const n=g.userData && g.userData.node; if(!n || g===own || (g.parent && g.parent.userData && g.parent.userData.node)) return;
+        const d=(typeof MODULES!=='undefined' && MODULES[n.getAttr('modType')])||{}; if(/corner/i.test(`${d.n||''} ${(d.hl||{}).role||''}`)) corners.push(new THREE.Box3().setFromObject(g)); });
+      if(corners.length){ const c=fb.getCenter(new THREE.Vector3()), at=e=>frame.localToWorld(c.clone().addScaledVector(right, e-c.dot(right)).addScaledVector(out, back-c.dot(out)-60*u));
+        const nearL=corners.some(b=>b.containsPoint(at(r0-40*u))), nearR=corners.some(b=>b.containsPoint(at(r1+40*u)));
+        if(nearL && !nearR) hinge='R'; else if(nearR && !nearL) hinge='L'; } }catch(e){} }
     const P=fb.getCenter(new THREE.Vector3()), along=(v, k)=>P.addScaledVector(v, k-P.dot(v));
     along(out, face);
     if(t.kind==='hinged' || t.kind==='leaf') along(right, hinge==='L' ? r0 : r1);
@@ -227,10 +243,16 @@
   function pose(st, k){
     const t=st.t, pv=st.pv; st.cur=k;
     if(t.kind==='leaf') return;                                                 // its lead moves it
-    if(t.kind==='hinged'){ const a=(t.angle||100)*Math.PI/180*(st.hinge==='L' ? -1 : 1);
+    const movers=()=>{ if(st.movers===undefined){ st.movers=[]; (st.unitG || st.host).traverse(o=>{ if(o.userData && Array.isArray(o.userData.movers)) st.movers.push(...o.userData.movers); }); }
+      st.movers.forEach(fn=>{ try{ fn(k); }catch(e){} }); };
+    if(t.own){ movers(); return; }                                              // a front its drawing moves (js/v3_units.js: an L corner's folding door)
+    if(t.kind==='hinged'){ const a=Math.min(t.angle||100, st.clearA==null ? 999 : st.clearA)*Math.PI/180*(st.hinge==='L' ? -1 : 1);
       const fold=st.leafSt && t.fold==='flat', ka=fold ? ease(phase(k, 0.3, 1)) : ease(k);
       pv.quaternion.setFromAxisAngle(UP, a*ka);
-      if(st.leafSt){ const L=st.leafSt; L.cur=k; L.pv.quaternion.setFromAxisAngle(UP, L.foldA*(fold ? ease(phase(k, 0, 0.36)) : ease(k))); } }
+      if(st.leafSt){ const L=st.leafSt; L.cur=k; L.pv.quaternion.setFromAxisAngle(UP, L.foldA*(fold ? ease(phase(k, 0, 0.36)) : ease(k))); }
+      // a fitting the unit's drawing moves with its door (js/v3_units.js: a Magic Corner's trays, CargoMan's shelves), the
+      // door first, as Hettich's videos show them
+      movers(); }
     else if(t.kind==='lift') pv.quaternion.setFromAxisAngle(st.right, -(t.angle||95)*Math.PI/180*ease(k));
     else if(t.kind==='flap') pv.quaternion.setFromAxisAngle(st.right, (t.angle||32)*Math.PI/180*ease(k));
     else if(t.kind==='slide') pv.position.copy(st.P).addScaledVector(st.right, (t.slide||1)*st.travel*ease(k));
@@ -241,10 +263,40 @@
     host.traverse(o=>{ if(o.name==='reveals') o.visible=!any; }); }
 
   /* ---------------- moving ---------------- */
+  // how far a door can swing before it would pass into a unit beside it or a wall (PD, 12 Dec 2026: "Opening this cylinder
+  // door is basically merging that door into the next drawer and becoming invisible ... It needs to sit on top of the other
+  // unit of the drawer and be visible"): its open angle, down from its own in 5 degree steps, the first at which points
+  // along it, front and back at its middle height, stand in no other unit and no wall. A door turns on its front edge, so
+  // at 90 degrees it stands just in front of its neighbour's face; past that it went into it
+  const _wb=new WeakMap(), _id=new THREE.Matrix4();
+  const worldBox=o=>{ let b=_wb.get(o); if(!b){ o.updateWorldMatrix(true, true); b=boxIn(o, _id); _wb.set(o, b); } return b; };
+  function clearAngle(st){
+    const sc=SC(); if(!sc || !st.pv || !st.pv.parent || st.lead) return null;
+    const own=nodeGroup(st.o), host=st.host, obst=[];
+    sc.traverse(o=>{ if(!o.userData || !o.userData.node || (o.parent && o.parent.userData && o.parent.userData.node) || o===own || o===host) return;
+      if(o.visible===false || !shownAbove(o)) return; const b=worldBox(o); if(!b.isEmpty()) obst.push(b); });
+    ((sc.userData||{}).walls||[]).forEach(w=>{ if(w.visible!==false){ const b=worldBox(w); if(!b.isEmpty()) obst.push(b); } });
+    if(!obst.length) return null;
+    const par=st.pv.parent; par.updateWorldMatrix(true, false);
+    const W=st.r1-st.r0, dir=st.right.clone().multiplyScalar(st.hinge==='L' ? 1 : -1), T=Math.max(0, st.face-st.back), y=(st.fb.min.y+st.fb.max.y)/2-st.P.y, sh=4*MM;
+    const inside=p=>obst.some(b=>p.x>b.min.x+sh && p.x<b.max.x-sh && p.y>b.min.y+sh && p.y<b.max.y-sh && p.z>b.min.z+sh && p.z<b.max.z-sh);
+    // a unit right beside its hinge edge: it stops at 90 degrees, where it stays within its own width; past that it leans
+    // over the neighbour's front and into a door that opens toward it (PD, 13 Dec 2026: "the doors are ramming into each other")
+    let want=st.t.angle||100;
+    { const hp=par.localToWorld(st.P.clone().addScaledVector(dir, -30*st.u).addScaledVector(st.out, -40*st.u).setY(st.P.y+y));
+      if(inside(hp)) want=Math.min(want, 90); }
+    for(let ang=want; ang>=40; ang-=5){ const q=new THREE.Quaternion().setFromAxisAngle(UP, ang*Math.PI/180*(st.hinge==='L' ? -1 : 1));
+      let hit=false;
+      for(const f of [0.3, 0.6, 1]){ for(const z of [0, -T]){ const v=dir.clone().multiplyScalar(W*f).addScaledVector(st.out, z); v.y=y; v.applyQuaternion(q);
+        const p=par.localToWorld(st.P.clone().add(v)); if(inside(p)){ hit=true; break; } } if(hit) break; }
+      if(!hit) return ang; }
+    return 40;
+  }
   const DUR={ hinged:0.62, leaf:0.62, lift:0.6, flap:0.4, slide:0.7, drawer:0.48, pullout:0.52 };
   function go(st, to, now){
     if(st.t.kind==='leaf' && st.lead) st=st.lead;
     st.to=to; if(to>0) inside(st);
+    if(to>0 && st.t.kind==='hinged' && !st.t.own && st.clearA===undefined){ try{ st.clearA=clearAngle(st); }catch(e){ st.clearA=null; console.warn('[open3d] clear angle', e); } }
     if(now){ pose(st, to); reveals(st); return st; }
     st.t0=performance.now(); st.from=st.cur; S.anim.add(st); reveals(st); return st;
   }
@@ -324,6 +376,9 @@
     const k=st.t.kind;
     if(k==='drawer' || k==='pullout'){ if(!st.box){ st.box=true; try{ (k==='drawer' ? drawerBox : pullRack)(st); }catch(e){ console.warn('[open3d] inside', e); } } return; }
     const host=st.host; if(S.insides.get(host)) return; S.insides.set(host, true);
+    // a unit with its own fitting inside (a corner fitting, a carousel, baskets: js/v3_units.js) is shown as made, never
+    // given shelves or things on them
+    let fitted=false; host.traverse(o=>{ if(o.userData.fitted) fitted=true; }); if(fitted) return;
     S.made=[]; try{ shelves(st); }catch(e){ console.warn('[open3d] shelves', e); }
     const made=S.made; S.made=null; made.forEach(p=>{ if(p.parent) try{ bake(p); }catch(e){ console.warn('[open3d] bake', e); } });
   }
@@ -387,8 +442,8 @@
     const fy0=Math.min(...sameFrame.map(s=>s.fb.min.y)), fy1=Math.max(...sameFrame.map(s=>s.fb.max.y)), Y0=fy0+18*u, Y1=fy1-18*u;
     if(R1-R0<120*u || front-Oback<120*u || Y1-Y0<200*u) return;
     // a board already there (a glass unit keeps its shelves): its own
-    let has=false; host.traverse(o=>{ if(has || !o.isMesh || o.userData.openInside) return; const m=[].concat(o.material)[0]; if(!m || isMetal(m)) return; const b=boxIn(o, inv);
-      if(b.max.y-b.min.y<=26*u && b.min.y>Y0+40*u && b.max.y<Y1-40*u && dot(b, right, true)-dot(b, right, false)>=0.6*(R1-R0) && dot(b, out, true)-dot(b, out, false)>0.4*(front-Oback)) has=true; });
+    let has=false; const own=[]; host.traverse(o=>{ if(!o.isMesh || o.userData.openInside) return; const m=[].concat(o.material)[0]; if(!m || isMetal(m)) return; const b=boxIn(o, inv);
+      if(b.max.y-b.min.y<=26*u && b.min.y>Y0+40*u && b.max.y<Y1-40*u && dot(b, right, true)-dot(b, right, false)>=0.6*(R1-R0) && dot(b, out, true)-dot(b, out, false)>0.4*(front-Oback)){ has=true; own.push([b.min.y, b.max.y]); } });
     const def=defOf(st)||{}, h=def.hl||{}, role=h.role||'', words=`${h.name||''} ${def.n||''}`;
     const tmp=new THREE.Group(); tmp.userData.openInside=true; frame.add(tmp);
     const { box, cyl }=builder(Object.assign({}, st, { right, out }), tmp), T=18*u;
@@ -398,6 +453,61 @@
     if(wardrobe){ let back=false; host.traverse(o=>{ if(back || !o.isMesh || o.userData.openInside) return; const b=boxIn(o, inv); if(dot(b, out, true)-dot(b, out, false)<=25*u && dot(b, out, false)<Oback+20*u && dot(b, right, true)-dot(b, right, false)>0.6*(R1-R0)) back=true; });
       if(!back) box(R0-T, R1+T, Y0-T, Y1+T, Oback-12*u, Oback-4*u, M.board());
       return bays(st, box, cyl, box0, def); }
+    // a cylinder unit (PD, 12 Dec 2026: "It should basically have a cylinder and no shelves"): its model's shelves hidden,
+    // a domestic gas cylinder on the floor behind its shutter (below)
+    if(/cylinder/i.test(words)){
+      host.traverse(o=>{ if(!o.isMesh || o.userData.openInside) return; const m=[].concat(o.material)[0]; if(!m || isMetal(m)) return; const b=boxIn(o, inv);
+        if(b.max.y-b.min.y<=26*u && b.min.y>Y0+40*u && b.max.y<Y1-40*u && dot(b, right, true)-dot(b, right, false)>=0.6*(R1-R0)) o.visible=false; });
+      const fr=sameFrame.filter(s=>s.out.equals(out)), d0=fr.length ? Math.min(...fr.map(s=>dot(s.fb, right, false))) : R0, d1=fr.length ? Math.max(...fr.map(s=>dot(s.fb, right, true))) : R1;
+      const r=Math.min(160*u, (R1-R0)/2-10*u, (front-Oback)/2-10*u); if(r<80*u) return;
+      const x=Math.min(R1-r-10*u, Math.max(R0+r+10*u, (d0+d1)/2)), z=(Oback+front)/2, floor=Math.min(Y0, fy0, B.min.y), Hc=Math.min(600*u, Y1-floor-20*u);
+      // the cylinder as India's 14.2 kg domestic ones are (PD, 12 Dec 2026, with a photo: "a typical LPG cylinder in India"): about
+      // 320 across and 600 high, weathered matte red steel with a raised weld seam round its middle, a foot ring with its slots, a
+      // round shoulder, the guard ring held over it on three flat straps, and a brass valve with its cap. Its materials are named
+      // steel or fitting, so the looks (js/style3d.js) leave them as made.
+      const k=Hc/(600*u), s=r/(160*u), R=v=>v*s*u, Y=v=>v*k*u, rnd=(n=>()=>(n=(n*16807)%2147483647)/2147483647)(7);
+      const tex=(w, h, f, srgb)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; f(c.getContext('2d'), w, h); const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.anisotropy=4; if(srgb) t.encoding=THREE.sRGBEncoding; return t; };
+      const once=(key, f)=>MAT[key] || mat(key, f());
+      const coat=(x, w, h)=>{ x.fillStyle='#9a2a1b'; x.fillRect(0, 0, w, h);                                                       // red paint, worn: dark patches, paler scuffs, scratches
+        for(let i=0;i<w*h/1800;i++){ const cx=rnd()*w, cy=rnd()*h, rr=8+rnd()*w/7, g=x.createRadialGradient(cx, cy, 0, cx, cy, rr), dark=rnd()<0.6;
+          g.addColorStop(0, dark ? `rgba(55,20,12,${0.12+0.2*rnd()})` : `rgba(215,115,85,${0.08+0.12*rnd()})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(cx-rr, cy-rr, 2*rr, 2*rr); }
+        for(let i=0;i<w*h/90;i++){ x.fillStyle=`rgba(${rnd()<0.5 ? '60,18,10' : '235,170,140'},${0.04+0.08*rnd()})`; x.fillRect(rnd()*w, rnd()*h, 1+rnd()*4, 1+rnd()*2); }
+        x.strokeStyle='rgba(215,160,130,0.22)'; x.lineWidth=1; for(let i=0;i<w/8;i++){ const a=rnd()*w, b=rnd()*h; x.beginPath(); x.moveTo(a, b); x.lineTo(a+(rnd()-0.5)*40, b+(rnd()-0.5)*10); x.stroke(); } };
+      const look={ roughness:0.72, metalness:0.06 }, MAP=()=>MAT['lpg-steel'] ? MAT['lpg-steel'].map : tex(512, 512, coat, true);
+      const paint=once('lpg-steel', ()=>Object.assign({ map:MAP() }, look)), ring=once('lpg-steel-ring', ()=>Object.assign({ map:MAP(), side:THREE.DoubleSide }, look));
+      const foot=once('lpg-steel-foot', ()=>Object.assign({ side:THREE.DoubleSide, map:tex(512, 64, (x, w, h)=>{ coat(x, w, h); x.fillStyle='#1d0e0a';   // its slots, dark inside
+          for(let i=0;i<7;i++){ const cx=w*(i+0.5)/7; x.fillRect(cx-w*0.022, h*0.36, w*0.044, h*0.2); } x.beginPath(); x.arc(w*0.07, h*0.68, h*0.05, 0, 7); x.fill(); }, true) }, look));
+      const brass=mat('lpg-brass-fitting', { color:lin('#9c7a3e'), metalness:0.85, roughness:0.4 }), cap=mat('lpg-cap-fitting', { color:lin('#4d4840'), metalness:0.6, roughness:0.45 });
+      const G=new THREE.Group(); G.position.copy(right.clone().multiplyScalar(x)).addScaledVector(out, z); G.position.y=floor; G.rotation.y=Math.atan2(out.x, out.z); tmp.add(G);
+      const add=(geo, m, y, rx)=>{ const g=new THREE.Mesh(geo, m); g.position.y=y; if(rx) g.rotation.x=rx; G.add(g); return g; };
+      add(new THREE.LatheGeometry([[0, 44], [60, 45], [104, 51], [134, 62], [151, 78], [159, 98], [160, 120], [160, 278], [163.5, 282], [163.5, 290], [160, 294], [160, 425],
+        [158, 446], [152, 463], [141, 478], [125, 491], [104, 501], [80, 508], [54, 513], [36, 515], [30, 518], [30, 528], [0, 528]].map(([a, b])=>new THREE.Vector2(R(a), Y(b))), 48), paint, 0);   // the body, its seam
+      add(new THREE.CylinderGeometry(R(142), R(142), Y(62), 56, 1, true), foot, Y(31)); [3, 60].forEach(y=>add(new THREE.TorusGeometry(R(142), R(3.5), 6, 56), paint, Y(y), Math.PI/2));   // the foot ring, its rolled edges
+      add(new THREE.CylinderGeometry(R(100), R(100), Y(24), 48, 1, true), ring, Y(588)); [576, 600].forEach(y=>add(new THREE.TorusGeometry(R(100), R(4.5), 6, 48), paint, Y(y), Math.PI/2));   // the guard ring
+      [Math.PI/3, Math.PI, -Math.PI/3].forEach(a=>{ const g=add(new THREE.BoxGeometry(R(38), Y(100), R(6)), paint, Y(530)); g.rotation.y=a; g.position.x=Math.sin(a)*R(96); g.position.z=Math.cos(a)*R(96); });   // its three straps
+      add(new THREE.CylinderGeometry(R(17), R(17), Y(30), 6), brass, Y(543)); add(new THREE.CylinderGeometry(R(9), R(11), Y(12), 14), brass, Y(564));        // the valve
+      { const o=add(new THREE.CylinderGeometry(R(7), R(7), R(26), 10), brass, Y(546)); o.rotation.z=Math.PI/2; o.position.x=R(24); }                          // its outlet
+      add(new THREE.CylinderGeometry(R(14), R(14), Y(12), 16), cap, Y(576)); add(new THREE.CylinderGeometry(R(15), R(15), Y(3), 16), cap, Y(571));                // its cap
+      G.traverse(o=>{ if(o.isMesh){ o.castShadow=o.receiveShadow=true; o.userData.openInside=true; } });
+      return; }
+    // a wall unit with the water purifier inside it (js/rules_complete.js puts it there, PD 15 Nov and 11 Dec 2026: "inside a
+    // wall cabinet, which you can open and see the filter there"): no shelf or jar through it (PD, 13 Dec 2026: "AquaGuard is
+    // against shelves, which doesn't make sense"); its shelves under the purifier's top are taken out, things only above it
+    { const node=st.unitG && st.unitG.userData && st.unitG.userData.node, uid=node && node.getAttr && node.getAttr('uid');
+      const ro=uid && typeof layer!=='undefined' ? layer.find('.sku').find(n=>n.getAttr('housedIn')===uid) : null;
+      if(ro){ const S=(typeof SKUS!=='undefined' && SKUS[ro.getAttr('skuId')])||{}, topY=Y0+((S.h||1.4)*304.8+40)*u;
+        host.traverse(o=>{ if(!o.isMesh || o.userData.openInside) return; const m=[].concat(o.material)[0]; if(!m || isMetal(m)) return; const b=boxIn(o, inv);
+          if(b.max.y-b.min.y<=26*u && b.min.y>Y0+40*u && b.min.y<topY && dot(b, right, true)-dot(b, right, false)>=0.6*(R1-R0)) o.visible=false; });
+        const lv=own.filter(x=>x[0]>=topY).sort((p, q)=>p[0]-q[0]), tops=lv.map(x=>x[1]), bots=lv.slice(1).map(x=>x[0]).concat([Y1]);
+        if(!has && Y1-topY>260*u){ const y=topY+10*u; box(R0, R1, y, y+T, Oback, front, M.board()); tops.push(y+T); bots.push(Y1); }
+        tops.forEach((y, i)=>{ const y1=bots[i]-30*u; if(y1-y>90*u) things(box, cyl, R0, R1, y, y1, Oback, front, i+5, u); });
+        tmp.updateMatrixWorld(true); return; } }
+    // its own shelves (a V3 unit's, a glass unit's): a kitchen's things on each and on its bottom, so a glass unit shows
+    // them shut as it does open (PD, 12 Dec 2026: the containers showed only after an open and a close)
+    if(has && /^(k|gola)/.test(role) && !/sink|oven|micro|chimney|^loft|Loft$/i.test(role+' '+words)){
+      const lv=own.sort((p, q)=>p[0]-q[0]).filter((x, i, a)=>!i || x[0]-a[i-1][1]>30*u), tops=[Y0].concat(lv.map(x=>x[1])), bots=lv.map(x=>x[0]).concat([Y1]);
+      tops.forEach((y, i)=>{ const y1=bots[i]-30*u; if(y1-y>90*u) things(box, cyl, R0, R1, y, y1, Oback, front, i+(h.group==='Wall' ? 5 : 2), u); });
+      tmp.updateMatrixWorld(true); return; }
     if(has || /sink|oven|micro|chimney|^loft|Loft$/i.test(role+' '+words)) return;
     const H=Y1-Y0, n=/^k?Tall|^golaTall|pantry|crockery|Tall/i.test(role) ? Math.max(2, Math.round(H/(380*u))-1) : H>520*u ? (h.group==='Wall' ? 2 : 1) : H>330*u ? 1 : 0;
     const kitchen=/^(k|gola)/.test(role);

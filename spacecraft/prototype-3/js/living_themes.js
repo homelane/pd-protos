@@ -265,14 +265,14 @@
     // a floor-standing TV unit as the floating one of its width (every photo's unit hangs off the floor): the catalogue's
     // suspended Fusion unit, its drawers and open shelf, in its place
     if(con && roleOf(con)==='tvConsole'){ const w=Math.round((con.getAttr('wft')||defOf(con).wFt)*304.8), c0=along(room, side, con);
-      const hang=Object.keys(MODULES).filter(id=>{ const d=MODULES[id]; return d && d.hl && d.hl.role==='tvHanging' && !d.closed && !d.src && !d.hl.preset && Math.abs(Math.round(d.wFt*304.8)-w)<=5; })
+      const hang=Object.keys(MODULES).filter(id=>{ const d=MODULES[id]; return d && d.hl && d.hl.role==='tvHanging' && !d.v3tv && !d.closed && !d.src && !d.hl.preset && Math.abs(Math.round(d.wFt*304.8)-w)<=5; })
         .sort((a, b)=>(/OSPO/.test(MODULES[b].hl.code) ? 1 : 0)-(/OSPO/.test(MODULES[a].hl.code) ? 1 : 0))[0];
       if(hang){ const fin=con.getAttr('finish'), g=placeModAt(hang, room, side, c0); if(g){ if(fin) g.setAttr('finish', fin); redrawModule(g); repriceModule(g); con.destroy(); con=g; did.push(`Feature wall: the TV unit floating (${MODULES[hang].hl.code})`); } } }
     if(!con || !vp || typeof HL_LINE_MADE!=='function'){ did.push('Feature wall: no TV unit or backdrop panel in the catalogue'); return; }
     const ext=g=>{ const c=along(room, side, g), w=(g.getAttr('wft')||defOf(g).wFt||0)*F; return [c-w/2, c+w/2]; };
     const [ca, cb]=ext(con), d=defOf(con), top=(d.mountFt||0)+(con.getAttr('hft')||d.heightFt||0), wallH=(typeof WALL_H==='number' ? WALL_H : 9);
     const mountFt=top+0.15, mMm=Math.round(mountFt*304.8), hMm=Math.min(2100, Math.round((wallH-0.55-mountFt)*304.8)); if(hMm<900){ did.push('Feature wall: too little wall over the TV unit'); return; }
-    const paint=(g, code)=>{ if(code && window.SCFinishes && SCFinishes.paint) SCFinishes.paint(code, 'selected', { quiet:true, units:[g] }); };
+    const paint=(g, code)=>{ if(code && window.SCFinishes && SCFinishes.paint) SCFinishes.paint(code, 'selected', { quiet:true, byLook:true, units:[g] }); };
     const out=(g, mm)=>{ const r0=g.rotation()*Math.PI/180; g.position({ x:g.x()-Math.sin(r0)*MM(mm), y:g.y()+Math.cos(r0)*MM(mm) }); };
     // a thin panel where two rooms' outlines overlap at the wall comes out a step at a time until it reads as this room's
     // (as js/hl_reveal.js HL_TV_PANEL_LAY lays the TV panel)
@@ -406,7 +406,7 @@
   function cabinets(t, did){
     const C=t.cabinets; if(!C || !window.SCFinishes || !SCFinishes.paint) return;
     const lib=(cat().finish_library||[]), nm=code=>((lib.find(x=>x.code===code)||{}).name)||code, said=[];
-    const go=(code, target, units)=>{ if(!code) return; const r=SCFinishes.paint(code, target, Object.assign({ quiet:true }, units ? { units } : {})); if(r && r.count) said.push(`${target==='tv' ? (units ? 'TV panels' : 'TV wall') : target} ${nm(code)}`); };
+    const go=(code, target, units)=>{ if(!code) return; const r=SCFinishes.paint(code, target, Object.assign({ quiet:true, byLook:true }, units ? { units } : {})); if(r && r.count) said.push(`${target==='tv' ? (units ? 'TV panels' : 'TV wall') : target} ${nm(code)}`); };
     go(C.base, 'base'); go(C.wall, 'wall'); go(C.tall||C.base, 'tall'); go(C.wall, 'loft');   // tall units in the base units' colour (PD, 22 Nov 2026, later: "we should take the colour of the base cabinet and not the wall units")
     go(C.wardrobe, 'wardrobes'); go(C.wardrobeLoft || C.wardrobe, 'wardrobeLofts');
     go(C.tv, 'tv');

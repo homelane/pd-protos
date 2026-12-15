@@ -2,7 +2,7 @@
 // (src/rules/kitchen-base.mjs) hold everything not said here; every number with its source.
 import { RULES } from './kitchen-base.mjs';
 
-export const W2_RULES_VERSION = 'W2.2026-12-11.1'; // the hinged wardrobe (PD, 10 Dec 2026: "... till all the loops are completed")
+export const W2_RULES_VERSION = 'W2.2026-12-14.2'; // the hinged wardrobe (PD, 10 Dec 2026: "... till all the loops are completed")
 // the carcass's heights on the 32 mm grid (H - 16 a multiple of 32) over Nucleus's 1,800 to 2,250 overall, on its 100 mm
 // plinth: 1,712 (1,812 overall, six feet), 2,000 (2,100, seven feet: what nearly every home bought) and 2,128 (2,228)
 const grid = []; for (let h = 1712; h <= 2150; h += 32) grid.push(h);

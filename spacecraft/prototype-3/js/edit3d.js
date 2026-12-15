@@ -48,6 +48,7 @@
     if(!on3D()) return false;
     if(window.SCOpen && SCOpen.click(cx, cy, cam || CAM())) return true;            // Click to open is on: a front opens or closes (js/open3d.js)
     const h=hitAt(cx, cy, cam || CAM());
+    if(window.SCTvEdit3D) try{ SCTvEdit3D.pick(h && h.obj); }catch(e){}                  // a part of a laid TV wall (js/tv_wall_edit3d.js)
     if(h && h.node && h.node.getLayer()){
       if(h.node===sel() && window.SCSelect && window.SCOpen && SCOpen.frontOf){                 // the selected unit again: one drawer or shutter of it
         const f=(h.glass && SCOpen.frontOf(h.glass)) || SCOpen.frontOf(h.obj);
@@ -55,6 +56,9 @@
         if(SCSelect.part()){ SCSelect.clear(); show(); return true; }                          // its body: back to the whole unit
       }
       choose(h.node); return true; }
+    // a column, beam or wall step (js/structure.js): picked, its figures on the card, in the walk too
+    if(h && h.room && h.room.getLayer() && h.obj.userData.structId && window.SCStructure && !locked()){ SCStructure.pick(h.room, h.obj.userData.structId); choose(h.room); return true; }
+    if(window.SCStructure && SCStructure.picked()) SCStructure.pick(SCStructure.picked().room, null);
     if(inWalk) return false;
     if(h && h.room && h.room.getLayer()){ choose(h.room); return true; }
     selectNode(null); return true;
@@ -91,6 +95,7 @@
   /* ---------------- the card beside it ---------------- */
   let card=null, open=null;
   const CSS=`
+  #e3Card.e3-docked{ position:static !important; width:auto !important; max-height:none !important; box-shadow:none; border:none; border-bottom:1px solid #e3e6ec; border-radius:0; margin:-2px -4px 10px; }
   #e3Card{ position:absolute; z-index:6; width:286px; background:#fff; border:1px solid #e3e6ec; border-radius:13px; box-shadow:0 16px 40px -14px rgba(20,30,60,.5); font:13px Lato,Arial; color:#1b2230; display:none; }
   #e3Card .e3-h{ display:flex; gap:8px; align-items:flex-start; padding:10px 11px 8px; }
   #e3Card .e3-h b{ display:block; font-size:13px; line-height:1.3; } #e3Card .e3-h small{ display:block; color:#4a4f59; font-size:11.5px; margin-top:2px; }
@@ -113,10 +118,15 @@
   #e3Card .e3-more span{ font-size:11.5px; color:#646363; }
   #e3Card .e3-more button{ border:1px solid #284180; background:#284180; color:#fff; border-radius:9px; padding:8px 10px; font:700 12.5px Lato,Arial; cursor:pointer; text-align:left; }
   #e3Card .e3-more button small{ display:block; font-weight:400; font-size:11px; opacity:.85; margin-top:2px; }`;
+  // with the design chat open, the card sits at the top of what is selected, in the chat's column (js/lean_side.js), not
+  // over the 3D: one place for what you click (PD, 15 Dec 2026)
+  const slot=()=>document.querySelector('#scChatDock #scSelCard');
   function mount(){
-    const box=BOX(); if(!box) return null; if(card && box.contains(card)) return card;
+    const box=BOX(); if(!box) return null; const sl=slot(), host=sl || box;
+    if(card && host.contains(card)){ card.classList.toggle('e3-docked', !!sl); return card; }
+    if(card){ if(sl) sl.prepend(card); else box.appendChild(card); card.classList.toggle('e3-docked', !!sl); return card; }
     if(!document.getElementById('e3Css')){ const st=document.createElement('style'); st.id='e3Css'; st.textContent=CSS; document.head.appendChild(st); }
-    card=document.createElement('div'); card.id='e3Card'; box.appendChild(card);
+    card=document.createElement('div'); card.id='e3Card'; if(sl) sl.prepend(card); else box.appendChild(card); card.classList.toggle('e3-docked', !!sl);
     ['pointerdown','pointerup','wheel','keydown','click'].forEach(t=>card.addEventListener(t, e=>e.stopPropagation()));
     card.addEventListener('click', e=>{ const b=e.target.closest('[data-e3]'); if(!b || b.disabled) return; act(b.dataset.e3, b.dataset.v); });
     return card;
@@ -135,9 +145,13 @@
     if(!mount()) return; highlight();
     const pi=window.SCSelect && SCSelect.info();
     if(pi){ showPart(n, pi); return; }
+    // a part of a TV wall laid from the builder: that part's edits, checked and laid again (js/tv_wall_edit3d.js)
+    if(window.SCTvEdit3D && SCTvEdit3D.covers(n)){ card.classList.remove('uc-wide'); card.innerHTML=SCTvEdit3D.html(n); card.style.display='block'; follow(); return; }
     // a kitchen unit: every control for it on this card (js/unit_card.js; PD, 11 Dec 2026: "Either I get all the controls
     // at the side, or I would rather get all the controls here itself")
     card.classList.toggle('uc-wide', !!(window.SCUnitCard && SCUnitCard.covers(n)));
+    // with the selection card (js/lean_side.js) the unit's card is there, whole: one card, never two
+    if(window.SCLean && window.SCUnitCard && SCUnitCard.covers(n)){ card.style.display='none'; return; }
     if(window.SCUnitCard && SCUnitCard.covers(n)){
       card.innerHTML=`<div class="e3-h"><span><b>${esc(nameOf(n))}</b><small>${esc(lineOf(n))}</small></span><button class="e3-x" data-e3="close" title="Let go (Esc)">×</button></div><div class="e3-uc"></div>`;
       SCUnitCard.mount(card.querySelector('.e3-uc'), n, {});
@@ -161,6 +175,8 @@
     const lib=fin && window.SCFinishes ? SCFinishes.library().length : 0, curF=FINISHES[n.getAttr('finish')]||{};
     if(open==='fin' && fin) body=`<div class="e3-sw">${FINISH_ORDER.map(k=>`<button data-e3="fin" data-v="${k}" class="${n.getAttr('finish')===k?'on':''}" title="${esc(FINISHES[k].n)}" style="background:${FINISHES[k].col}"></button>`).join('')}</div>`
       + (lib ? `<div class="e3-more">${curF.lib ? `<span>Now: ${esc(curF.n)}${curF.code ? ' · '+esc(curF.code) : ''}</span>` : ''}<button data-e3="lib">All finishes · ${lib.toLocaleString('en-IN')}<small>laminate, PU, membrane, acrylic, glass, stainless</small></button></div>` : '');
+    const piece=isRoom(n) && window.SCStructure ? SCStructure.card3D(n) : '';
+    if(piece){ card.innerHTML=`<div class="e3-h"><span><b>${esc(nameOf(n))}</b><small>Change a figure and the units re-fit</small></span><button class="e3-x" data-e3="close" title="Let go (Esc)">×</button></div>${piece}`; card.style.display='block'; follow(); return; }
     if(isRoom(n)){
       const surf=window.SCFinder ? SCFinder.index().filter(e=>e.kind==='surface') : [], paints=surf.filter(e=>e.group==='Paint'), wps=surf.filter(e=>e.group==='Wallpaper');
       body=(paints.length ? `<div class="e3-note" style="border:none;padding-bottom:0">Paint</div><div class="e3-sw">${paints.map(e=>`<button data-e3="surf" data-v="${esc(e.key)}" title="${esc(e.name)}" class="${n.getAttr('hlPaint')===e.id?'on':''}" style="background:${e.hex}"></button>`).join('')}</div>` : '')
@@ -188,7 +204,7 @@
   }
   // the card stays beside the item as the view moves
   function follow(){
-    if(!card || card.style.display==='none' || !anchor || !CAM()) return;
+    if(!card || card.style.display==='none' || !anchor || !CAM() || card.classList.contains('e3-docked')) return;
     const box=BOX(), W=box.clientWidth, H=box.clientHeight, v=anchor.clone().project(CAM()), cw=card.offsetWidth||286;
     // below the selection trail (js/select_trail.js) and the view's own controls; a tall card (a kitchen unit's, js/unit_card.js) scrolls
     const tr=document.getElementById('scTrail'), bt=box.getBoundingClientRect(), tb=tr && tr.offsetParent ? tr.getBoundingClientRect().bottom-bt.top+8 : 0, top0=Math.max(56, tb);

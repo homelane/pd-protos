@@ -158,6 +158,9 @@ function nodeBox(n){
 const WALL_HALF = 3;                              // half of the 6px wall stroke
 const WALL_PX = WALL_HALF*2;                      // wall thickness in px (2D)
 function snapEdges(node, thrScreen){
+  // a move made in 3D goes exactly where it was dragged (PD, 15 Dec 2026: "the base unit just wouldn't move"): a piece whose whole
+  // reach was inside the snap was pulled back where it started every time (js/face3d.js sets _exact for its move)
+  if(node && node._exact) return [];
   // screen-distance threshold, capped in WORLD units so low zoom can't yank a piece far (was the "drifts down" bug)
   const thr = Math.min((thrScreen||14)/stage.scaleX(), 0.6*FT);
   const isRoom = node.hasName('room');
@@ -522,7 +525,7 @@ function reachEveryRoom(){
   const H=s=>s==='T'||s==='B';
   const leadsTo=r=>(r.openings||[]).filter(o=>o.getAttr('openType')==='door' || o.getAttr('open')).map(o=>{ const s=o.getAttr('side'), at=(H(s)?r.x():r.y())+o.getAttr('off');
     const n=neighborsAll(r).find(x=>x.side===s && at>=x.a-2 && at<=x.b+2); return { o, to:n?n.node:null }; });
-  const entry=r=>leadsTo(r).some(d=>!d.to && d.o.getAttr('openType')==='door' && !d.o.getAttr('slide') && !d.o.getAttr('open'));
+  const entry=r=>leadsTo(r).some(d=>!d.to && d.o.getAttr('openType')==='door' && !d.o.getAttr('slide') && (!d.o.getAttr('open') || d.o.getAttr('passage')));   // an opening counts as a way in, as a door does
   for(let pass=0; pass<R.length; pass++){
     const seen=new Set(R.filter(entry)); if(!seen.size) return;              // no main door yet: the plan check asks for one
     const q=[...seen];
@@ -612,7 +615,8 @@ function rugsAtBeds(){
 // opening spans (local, along a wall) on a side
 function openingSpans(room, side, opts){
   return (room.openings||[]).filter(o=>o.getAttr('side')===side && !(opts&&opts.ignoreWindows&&o.getAttr('openType')==='window'))   // kitchens may sit cabinetry in front of windows
-    .map(o=>{ const c=o.getAttr('off'),w=o.getAttr('wpx'); return [c-w/2, c+w/2]; });
+    .map(o=>{ const c=o.getAttr('off'),w=o.getAttr('wpx'); return [c-w/2, c+w/2]; })
+    .concat(window.SCStructure ? SCStructure.spans(room, side) : []);   // a column or a wall that steps out (js/structure.js, PD 14 Dec 2026)
 }
 // spans along `side` that a door SWING blocks — including doors on OTHER walls whose swing
 // arc reaches into this wall's near-wall band (so a run never protrudes into a door's swing).
@@ -675,8 +679,12 @@ function freeAlong(g, room, side){
   const strip=side==='T' ? { x:rx, y:ry, w:rw, h:dpx+WALL_HALF } : side==='B' ? { x:rx, y:ry+rh-dpx-WALL_HALF, w:rw, h:dpx+WALL_HALF }
     : side==='L' ? { x:rx, y:ry, w:dpx+WALL_HALF, h:rh } : { x:rx+rw-dpx-WALL_HALF, y:ry, w:dpx+WALL_HALF, h:rh };
   const occ=openingSpans(room, side, { ignoreWindows:hi<3.2 }).concat(def.mountFt ? [] : swingSpansOnSide(room, side, dpx));
+  // a wall panel is cladding on the wall (PD, 14 Dec 2026, the TV wall's pieces): a shelf, a console or a unit stands in front
+  // of it, so a panel takes the wall only from another panel (unless one is laid on the other), a unit only from a unit
+  const clad=(x, d)=>((d.hl||{}).group==='Wall panelling') || /^(wallPanel|flutedPanel)$/.test((d.hl||{}).role||''), mine=clad(g, def);
   layer.find('.modular').forEach(u=>{ if(u===g || roomOf(u)!==room) return; const d=MODULES[u.getAttr('modType')]||{}, a=d.mountFt||d.baseFt||0, b=a+(d.heightFt||u.getAttr('hft')||0);
     if(!(a<hi-0.05 && b>lo+0.05)) return;
+    if(clad(u, d)!==mine || (mine && (u.getAttr('onPanel') || g.getAttr('onPanel')))) return;
     const t=(((Math.round(u.rotation())%180)+180)%180)!==0, uw=u.getAttr('wft')*FT, ud=u.getAttr('dft')*FT;   // its own footprint, not its outline
     const B={ x:u.x()-(t ? ud : uw)/2, y:u.y()-(t ? uw : ud)/2, w:t ? ud : uw, h:t ? uw : ud }; if(!overlapsRect(strip, { x:B.x+0.5, y:B.y+0.5, w:B.w-1, h:B.h-1 })) return;
     occ.push(H ? [B.x-rx, B.x+B.w-rx] : [B.y-ry, B.y+B.h-ry]); });
@@ -709,6 +717,7 @@ function cornerEnd(g){
 // and resizing them is": a unit dragged to another wall stayed side-on, one dropped on the run sat on the unit there,
 // and "for the corner, L corner, it's just about placing that piece and then figuring it out afterwards")
 function seatModule(g, from){
+  if(window.SC_WR_DROP){ const w=SC_WR_DROP(g, from); if(w) return w; }   // a wardrobe dragged whole (js/wardrobe_extend.js, PD 14 Dec 2026)
   const room=roomOf(g), def=MODULES[g.getAttr('modType')]; if(!room || !def || /island/i.test(((def.hl||{}).group||'')+' '+(def.n||''))) return null;
   const at={ x:g.x(), y:g.y() }, rx=room.x(), ry=room.y(), rw=room.width(), rh=room.height(), wpx=g.getAttr('wft')*FT;
   const dist={ T:at.y-ry, B:ry+rh-at.y, L:at.x-rx, R:rx+rw-at.x }, sides=Object.keys(dist).sort((a,b)=>dist[a]-dist[b]), corner=cornerEnd(g);
@@ -1531,20 +1540,27 @@ function roomProps(room){
   const swatches=['#f2efe6','#e7e1d6','#e6ddcf','#dfe3e0','#d9dee6'].map(c=>`<span onclick="setRoomPaint('${c}')" title="${c}" style="display:inline-block;width:22px;height:22px;border-radius:5px;background:${c};border:2px solid ${room.getAttr('paint')===c?'#284180':'#d8dade'};cursor:pointer;margin-left:6px"></span>`).join('');
   const mods=layer.find('.modular').filter(g=>roomOf(g)===room), skus=layer.find('.sku').filter(g=>roomOf(g)===room);
   let contents='';
-  if(mods.length||skus.length){ contents=`<div class="side-h" style="margin-top:15px">In this room</div>`
+  // folded to one line until wanted (PD, 12 Dec 2026: the right side "only has the elements that are required"): what is
+  // in the room is on the canvas and in the quote; services are said on their line. Each fold remembers if left open.
+  const roomTot=mods.reduce((s,g)=>s+(+g.getAttr('price')||0),0)+skus.reduce((s,g)=>s+(+g.getAttr('price')||0),0);
+  if(mods.length||skus.length){ contents=`<details class="fold" data-fold="room-items" ${scFoldOpen('room-items')?'open':''} ontoggle="scFold(this)"><summary>In this room<span class="fold-n">${mods.length+skus.length} item${mods.length+skus.length>1?'s':''} · ${inr(roomTot)}</span></summary>`
     + mods.map(g=>`<div class="prop-row"><span class="k">${MODULES[g.getAttr('modType')].n}</span><span class="v">${inr(g.getAttr('price'))}</span></div>`).join('')
-    + skus.map(g=>`<div class="prop-row"><span class="k" style="font-weight:400;color:#8a8f96">${g.getAttr('skuName')} · loose</span><span class="v" style="color:#8a8f96">${inr(g.getAttr('price'))}</span></div>`).join(''); }
+    + skus.map(g=>`<div class="prop-row"><span class="k" style="font-weight:400;color:#8a8f96">${g.getAttr('skuName')} · loose</span><span class="v" style="color:#8a8f96">${inr(g.getAttr('price'))}</span></div>`).join('') + `</details>`; }
   const svcTotal=['falseCeiling','lighting','wallpaper','painting','electrical'].reduce((s,k)=>s+(svc[k]?roomServiceCost(room,k):0),0);
   return `<div class="pn">${lbl}</div>
     <div class="prop-row"><span class="k">Width</span><input class="pf" value="${wv}" onkeydown="if(event.key==='Enter')this.blur()" onchange="applyRoomDim('w',this.value)"></div>
     <div class="prop-row"><span class="k">Depth</span><input class="pf" value="${dv}" onkeydown="if(event.key==='Enter')this.blur()" onchange="applyRoomDim('h',this.value)"></div>
     <div class="prop-row"><span class="k">Area</span><span class="v">${((sz.w/FT)*(sz.d/FT)).toFixed(1)} sq.ft</span></div>
-    <div class="side-h" style="margin-top:15px">Home decor services${svcTotal?` <span style="color:var(--royal)">· ${inr(svcTotal)}</span>`:''}</div>
+    <details class="fold" data-fold="room-svc" ${scFoldOpen('room-svc')?'open':''} ontoggle="scFold(this)"><summary>Home decor services<span class="fold-n">${(()=>{ const n=['falseCeiling','lighting','wallpaper','painting','electrical'].filter(k=>svc[k]).length; return n ? `${n} in quote · ${inr(svcTotal)}` : 'none in quote'; })()}</span></summary>
     ${chips}
-    <div class="prop-row"><span class="k">Wall paint</span><span>${swatches}</span></div>
+    <div class="prop-row"><span class="k">Wall paint</span><span>${swatches}</span></div></details>
     ${contents}
     <button class="btn danger" style="margin-top:12px" onclick="deleteSelected()"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M9 7V5h6v2M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Delete room</button>`;
 }
+// a fold in the right panel, open or shut as it was left (localStorage, this browser)
+function scFoldOpen(k){ try{ return localStorage.getItem('spacecraft.fold.'+k)==='1'; }catch(e){ return false; } }
+function scFold(el){ try{ localStorage.setItem('spacecraft.fold.'+el.dataset.fold, el.open ? '1' : '0'); }catch(e){} }
+window.scFoldOpen=scFoldOpen; window.scFold=scFold;
 // toggle a home-decor service on the selected room (live re-price + 3D refresh)
 function toggleRoomService(key){
   if(!selected||!selected.hasName('room')) return;
@@ -1613,7 +1629,7 @@ function modularProps(g){
   rows += `<button class="btn danger" onclick="deleteSelected()"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M9 7V5h6v2M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Delete</button>`;
   return rows;
 }
-function repriceModule(g){ const def=MODULES[g.getAttr('modType')]; g.setAttr('price', unitPrice(def, g.getAttr('wft'), g.getAttr('hft'), g.getAttr('dft'), g.getAttr('grade'), g.getAttr('brands')||{}, g.getAttr('finish'))+(window.HL_SWAP_PRICE ? HL_SWAP_PRICE(g) : 0)+((window.HL_SIDE_PANELS && HL_SIDE_PANELS(g))||{ price:0 }).price); if(window.HL_MARK) HL_MARK(g); }   // (and a wardrobe's bays swapped from SKU Creator's, its side panels at open ends: js/hl_complete.js)   // a catalogue unit: its size and finish (and which sizes are made to measure)
+function repriceModule(g){ const def=MODULES[g.getAttr('modType')], base=unitPrice(def, g.getAttr('wft'), g.getAttr('hft'), g.getAttr('dft'), g.getAttr('grade'), g.getAttr('brands')||{}, g.getAttr('finish')); g.setAttr('price', base+(window.HL_BACK_PRICE ? HL_BACK_PRICE(g, base) : 0)+(window.HL_SWAP_PRICE ? HL_SWAP_PRICE(g) : 0)+((window.HL_SIDE_PANELS && HL_SIDE_PANELS(g))||{ price:0 }).price); if(window.HL_MARK) HL_MARK(g); }   // (and a wardrobe's bays swapped from SKU Creator's, its side panels at open ends: js/hl_complete.js)   // a catalogue unit: its size and finish (and which sizes are made to measure)
 function redrawModule(g){ const def=MODULES[g.getAttr('modType')]; drawModule2D(g, def, g.getAttr('wft')*FT, g.getAttr('dft')*FT, g.getAttr('finish')); }
 function applyModuleLen(val){
   if(!selected || !selected.getAttr('isModular')) return;
@@ -1633,11 +1649,13 @@ function addModule(id){
   g.setAttrs({ isModular:true, uid:scUid('u'), modType:id, wft:lf, dft:def.depthFt, hft:def.heightFt, finish:(def.d2==='hl' || !def.finish ? (currentParams&&currentParams.finish) : def.finish)||'oak', grade:'premium', brands:{}, label:def.n });   // a cabinet added later takes the home's finish, never white ('asis' draws white); a counter top keeps its stone
   g.setAttr('price', unitPrice(def, lf, def.heightFt, def.depthFt, 'premium', {}));
   drawModule2D(g, def, L, D, g.getAttr('finish'));
-  g.on('dragmove', ()=>{ g.position({x:snap(g.x()), y:snap(g.y())}); drawSnapGuides(snapEdges(g)); updateSelLabel(); });
+  // the move is snapped, in 10 mm steps, not the place (PD, 14 Dec 2026, of a wardrobe slid along its wall: "The runthrough isn't very smooth
+  // ... even if it's jumpy"): a unit seated against a wall is rarely on the grid, and rounding its place jumped it off the wall
+  g.on('dragmove', ()=>{ const f=g._from; const st=FT*10/304.8, q=v=>Math.round(v/st)*st; g.position(f ? { x:f.x+q(g.x()-f.x), y:f.y+q(g.y()-f.y) } : { x:snap(g.x()), y:snap(g.y()) }); drawSnapGuides(snapEdges(g)); updateSelLabel(); });
   g.on('dragstart', ()=>{ g._from={ x:g.x(), y:g.y(), rot:g.rotation() }; });
   g.on('dragend', ()=>{ clearSnapGuides(); const r=seatModule(g, g._from); if(!r) snapEdges(g, 28);
-    else if(!r.put && typeof toast==='function') toast(`No room for ${g.getAttr('label')||'it'} on that wall: it went back where it was.`, 4000);
-    selectNode(g); updateSelLabel(); updateSummary(); layer.batchDraw(); if(typeof refresh3DIfActive==='function') refresh3DIfActive(); });
+    else if(!r.put && window.SCHomes && SCHomes.toast) SCHomes.toast(`No room for ${g.getAttr('label')||'it'} on that wall: it went back where it was.`, 4000);
+    if(g.getLayer()) selectNode(g); updateSelLabel(); updateSummary(); layer.batchDraw(); if(typeof refresh3DIfActive==='function') refresh3DIfActive(); });   // a wardrobe laid again on its drop is new pieces
   g.on('transformend', ()=>{ clearSnapGuides(); updateSelLabel(); });
   g.on('mouseenter', ()=>{ if(tool==='select'&&!panning) stage.container().style.cursor='move'; });
   g.on('mouseleave', ()=>{ if(!panning) stage.container().style.cursor = tool==='room'?'crosshair':'default'; });
@@ -1726,7 +1744,7 @@ function updateSummary(){
   renderProps();
 }
 /* ---- budget reconciliation: re-grade modular materials to hit a target (no items removed) ---- */
-function priceAtGrade(g, gk){ const def=MODULES[g.getAttr('modType')]; return unitPrice(def, g.getAttr('wft'), g.getAttr('hft'), g.getAttr('dft'), gk, g.getAttr('brands')||{}, g.getAttr('finish'))+(window.HL_SWAP_PRICE ? HL_SWAP_PRICE(g) : 0)+((window.HL_SIDE_PANELS && HL_SIDE_PANELS(g))||{ price:0 }).price; }
+function priceAtGrade(g, gk){ const def=MODULES[g.getAttr('modType')], base=unitPrice(def, g.getAttr('wft'), g.getAttr('hft'), g.getAttr('dft'), gk, g.getAttr('brands')||{}, g.getAttr('finish')); return base+(window.HL_BACK_PRICE ? HL_BACK_PRICE(g, base) : 0)+(window.HL_SWAP_PRICE ? HL_SWAP_PRICE(g) : 0)+((window.HL_SIDE_PANELS && HL_SIDE_PANELS(g))||{ price:0 }).price; }
 function setAllGrade(gk){ layer.find('.modular').forEach(g=>{ g.setAttr('grade',gk); repriceModule(g); redrawModule(g); }); }   // redraw: alu-glass fronts appear at premium/luxe
 function modTotals(){ let hi=0, lo=0; layer.find('.modular').forEach(g=>{ hi+=priceAtGrade(g,'premium'); lo+=priceAtGrade(g,'economy'); }); return {hi, lo}; }
 function gradeName(gk){ return (window.GRADES[gk]||{}).n||gk; }
@@ -1852,7 +1870,12 @@ window.openReconcile=openReconcile; window.overrideGrade=overrideGrade;
 // living room's side of a shared wall read as the bedroom's beyond it, Lakeside, 21 Oct 2026)
 function roomOf(node){ const b=node.getClientRect({relativeTo:layer}); const cx=b.x+b.width/2, cy=b.y+b.height/2;
   const R=layer.find('.room').filter(r=>r.getAttr('rtype')!=='balcony'), inR=(r, t)=>cx>=r.x()-t && cx<=r.x()+r.width()+t && cy>=r.y()-t && cy<=r.y()+r.height()+t;
-  return R.find(r=>inR(r, 0)) || R.find(r=>inR(r, 3)); }
+  const hit=R.find(r=>inR(r, 0)) || R.find(r=>inR(r, 3)); if(hit) return hit;
+  // its middle in no room (a unit pushed through a wall into a balcony, or past a room's edge): the room it overlaps most,
+  // so it is still that room's (PD, 15 Dec 2026: the master's wardrobe half in Balcony 1 belonged to no room, and the chat
+  // changed only half the run)
+  const ov=r=>Math.max(0, Math.min(b.x+b.width, r.x()+r.width())-Math.max(b.x, r.x()))*Math.max(0, Math.min(b.y+b.height, r.y()+r.height())-Math.max(b.y, r.y()));
+  let best=null, area=0; R.forEach(r=>{ const a=ov(r); if(a>area){ area=a; best=r; } }); return best || undefined; }
 function inr(n){ return '₹'+Math.round(n).toLocaleString('en-IN'); }
 // the release the quote's prices come from, as the customer's papers say it: 'release 48 (21 Oct 2026)' (js/kept_prices.js)
 function priceVersion(){ return window.SCKeep ? SCKeep.label(null, { older:false }) : ''; }
@@ -1877,13 +1900,16 @@ function buildQuoteData(){
 // is steered to land the payable at the customer's budget, then clamped to the band, so the blend (~25-35%)
 // never looks random and every customer still gets a real discount.
 function quoteTotals(){   // the maths is the engine's (engine/quote.js): the canvas's units, pieces, services and budget go into it
-  const units=layer.find('.modular').map(g=>{ const def=MODULES[g.getAttr('modType')], d2=def.d2, appliance=d2==='hob'||d2==='sink'||d2==='chimney', furnishing=d2==='hlcurtain';   // curtains and blinds: furnishings, not woodwork
+  // an appliance made optional (the customer may have one: js/chat.js, PD 13 Dec 2026) stays on the plan as a suggestion, outside the quote
+  const optional=g=>{ const d2=(MODULES[g.getAttr('modType')]||{}).d2; return !!g.getAttr('optional') && (d2==='hob'||d2==='sink'||d2==='chimney'); };
+  const units=layer.find('.modular').filter(g=>!optional(g)).map(g=>{ const def=MODULES[g.getAttr('modType')], d2=def.d2, appliance=d2==='hob'||d2==='sink'||d2==='chimney', furnishing=d2==='hlcurtain';   // curtains and blinds: furnishings, not woodwork
     // work done on site that stands as a unit (a glass partition, trim panelling): SKU Creator prices it as a service
     // (its price_class), so it takes the services' discount, not the woodwork's (SKU Creator price rule, 21 Oct 2026)
     const service=!appliance && !furnishing && ((def.hl||{}).price_class==='services');
     const c=!appliance && !furnishing && !service && window.moduleCost ? moduleCost(g) : null; return { price:g.getAttr('price'), appliance, furnishing, service, cost:c ? c.full : null }; })
     .concat(window.SCPanels ? SCPanels.units() : []);   // wall panels drawn by hand: woodwork made to order, estimated (js/panel_draw.js)
-  const pieces=layer.find('.sku').map(g=>({ price:g.getAttr('price')||0, accepted:!!g.getAttr('accepted') }));
+  const pieces=layer.find('.sku').map(g=>({ price:g.getAttr('price')||0, accepted:!!g.getAttr('accepted') }))
+    .concat(layer.find('.modular').filter(optional).map(g=>({ price:g.getAttr('price')||0, accepted:false })));
   // the budget in the panel (pre-filled with the customer's; a designer may set another), else the customer's
   const bi=document.getElementById('budgetInput'), typed=bi ? parseInt(String(bi.value||'').replace(/[^\d]/g,''),10) : 0;
   return SCEngine.totals({ units, pieces, svc:computeServices(), recSvc:computeRecServices(), budgetTyped:typed,
@@ -2016,7 +2042,9 @@ function buildQuoteHTML(customer, renders){
   </div>`;
   // ---- home decor services ----
   const svcCats=['falseCeiling','painting','wallpaper','lighting','electrical','glassPanel','wiring'].filter(k=>q.servicesBreakdown.cats[k]);
-  let svcRows=''; svcCats.forEach(k=>{ svcRows+=`<tr><td class="u-n">${window.SERVICES[k].n}</td><td class="u-p num">${inr(q.servicesBreakdown.cats[k])}</td></tr>`; });
+  // each kind, then the rooms it is in (PD, 14 Dec 2026: "the complete quote for people"): a false ceiling with its design
+  let svcRows=''; svcCats.forEach(k=>{ svcRows+=`<tr><td class="u-n">${window.SERVICES[k].n}</td><td class="u-p num">${inr(q.servicesBreakdown.cats[k])}</td></tr>`;
+    (q.servicesBreakdown.items||[]).filter(x=>x.cat===k && x.lbl).forEach(x=>{ svcRows+=`<tr><td class="u-n" style="color:#646363;padding-left:18px;font-size:12px">${x.lbl}${x.name ? ` · ${String(x.name).replace(/</g,'&lt;')}` : ''}${x.qty!=null ? ` · ${x.qty} ${x.unit||''}` : ''}</td><td class="u-p num" style="color:#646363;font-size:12px">${inr(x.v)}</td></tr>`; }); });
   const svcBlock = q.services ? `<details class="rm" open><summary class="rm-hd"><span class="rm-t">Home decor services <span class="rm-c">ceiling · paint · wallpaper · lighting · electrical</span></span><span class="rm-s num">${inr(q.services)}</span></summary><table class="u-tbl">${svcRows}</table></details>` : '';
   // ---- Zone B: RECOMMENDED for you (optional) — recommended loose furniture + recommended services ----
   let recRows='';
@@ -2381,7 +2409,7 @@ function buildDeckHTML(renders){
   // the home decor services, room by room, as the quotation lists them (engine/quote.js items), twelve to a slide
   const svcItems=(q.servicesBreakdown && q.servicesBreakdown.items) || [], SVN=k=>((window.SERVICES||{})[k]||{}).n || k;
   for(let i=0; q.services>0 && i<Math.max(1, svcItems.length); i+=12){
-    const rows=svcItems.slice(i, i+12).map(x=>`<tr><td><b>${esc(SVN(x.cat))}</b><small>${esc(x.lbl)}${x.qty!=null ? ` · ${x.qty} ${esc(x.unit||'')}` : ''}</small></td><td class="r">${f(x.v)}</td></tr>`).join('')
+    const rows=svcItems.slice(i, i+12).map(x=>`<tr><td><b>${esc(SVN(x.cat))}</b><small>${esc(x.lbl)}${x.name ? ` · ${esc(x.name)}` : ''}${x.qty!=null ? ` · ${x.qty} ${esc(x.unit||'')}` : ''}</small></td><td class="r">${f(x.v)}</td></tr>`).join('')
       || ['falseCeiling','painting','wallpaper','lighting','electrical','glassPanel','wiring'].filter(k=>q.servicesBreakdown.cats[k]).map(k=>`<tr><td><b>${esc(SVN(k))}</b></td><td class="r">${f(q.servicesBreakdown.cats[k])}</td></tr>`).join('');
     slides.push(`<section class="slide pad">${L}<div class="ey">Home decor services</div><h2 class="disp">${i ? 'And the rest of the services' : 'Ceilings, walls and lighting'}</h2>
       <table class="rtbl wide">${rows}</table>${i+12>=svcItems.length ? `<div class="rtot"><span>Home decor services</span><span>${f(q.services)}</span></div>` : ''}</section>`);
@@ -2614,7 +2642,7 @@ function selectCustomer(id){
     setAllGrade(currentParams.startGrade); setAllFinish(currentParams.finish);
     const bi=document.getElementById('budgetInput'); if(bi) bi.value=currentParams.budgetPeak.toLocaleString('en-IN');
     updateSummary(); layer.batchDraw();
-    const fr=document.getElementById('fitResult'); if(fr) fr.innerHTML=`<b>${c.name}</b> — ${currentParams.summary}.<br>Applied ${window.GRADES[currentParams.startGrade].n} grade · ${FINISHES[currentParams.finish].n} finish. Budget target ₹${currentParams.budgetPeak.toLocaleString('en-IN')}.`;
+    const fr=document.getElementById('fitResult'); if(fr) fr.innerHTML='';   // was the first prototype's brief summary: the name (undefined with no project), persona jargon, an old colour (PD, 14 Dec 2026)
   } else {                      // earlier-stage lead — nothing to design yet
     currentParams=null;
     if(typeof clearDesign==='function') clearDesign();

@@ -3,7 +3,7 @@
 // everything not said here.
 import { RULES } from './kitchen-base.mjs';
 
-export const W1_RULES_VERSION = 'W1.2026-12-11.1'; // the loft (PD, 10 Dec 2026: "... till all the loops are completed")
+export const W1_RULES_VERSION = 'W1.2026-12-14.2'; // the loft (PD, 10 Dec 2026: "... till all the loops are completed")
 // heights on the 32 mm grid over Nucleus's 400 to 1,300 (the base box's grid rule: H - 16 a multiple of 32)
 const grid = []; for (let h = 400; h <= 1300; h += 32) grid.push(h);
 export const LOFT = {

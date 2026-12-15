@@ -7,7 +7,7 @@ import { RULES } from './kitchen-base.mjs';
 import { WARD } from './wardrobe.mjs';
 import { LOFT } from './loft.mjs';
 
-export const W4_RULES_VERSION = 'W4.2026-12-11.1'; // the storage unit (PD's brief: "W4 is the storage unit ... flat top rails or full top, with a back")
+export const W4_RULES_VERSION = 'W4.2026-12-14.2'; // the storage unit (PD's brief: "W4 is the storage unit ... flat top rails or full top, with a back")
 // the carcass on the 32 mm grid (H - 16 a multiple of 32), over Nucleus's 300 to 1,200 overall less its 100 mm base: 208 to
 // 1,104 (308 to 1,204 overall). Homes bought 500 overall most, then 900, 300 and 700:
 // 400 is 500 exactly; 208 is 308 (Nucleus's 300); 592 is 692 (700); 784 is 884 and 816 is 916 (900 to 920)

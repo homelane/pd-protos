@@ -121,7 +121,9 @@
   // the shade of a finish nearest the unit's colour now (the colour stays; the type changes)
   function nearestShade(g, how, def){
     const now=FINISHES[window.SCFronts ? SCFronts.baseOf(g.getAttr('finish')) : g.getAttr('finish')]||{}, c=rgb(now.col);
-    const d=def || defOf(g), L=lib().filter(f=>f.finish===how.fam && (!how.lacquered || /lacquer/i.test(`${f.family} ${f.name}`)) && f.swatch!==false);
+    const d=def || defOf(g), all=lib().filter(f=>f.finish===how.fam && (!how.lacquered || /lacquer/i.test(`${f.family} ${f.name}`)) && f.swatch!==false);
+    // the shades offered (the 50 most used, data/shade_colours.js, PD 13 Dec 2026); a type none of them is in keeps its own, so the type can still be had
+    const top=all.filter(f=>!window.SCShadeColours || !SCShadeColours.offered || SCShadeColours.offered(f)), L=top.length ? top : all;
     const ok=L.filter(f=>{ const p=window.HL_PRICE ? HL_PRICE(d, g.getAttr('wft'), g.getAttr('hft'), g.getAttr('dft'), 'fl:'+f.code) : null; return !p || !p.unoffered; });
     return ok.map(f=>{ const x=rgb(f.hex); return { f, e:(x[0]-c[0])**2+(x[1]-c[1])**2+(x[2]-c[2])**2 }; }).sort((a, b)=>a.e-b.e).map(o=>o.f)[0] || null;
   }

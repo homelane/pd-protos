@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SpaceCraft design review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1c1c1c;--soft:#646363;--line:#e6e4df;--bg:#faf9f5;--blue:#284180;--blue2:#3777b6;--pale:#eaf4fb;--red:#e71c24;--amber:#f18e48;--yellow:#ffc766}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Lato,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:18px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;color:var(--blue);font-weight:800}
+header .st{color:var(--soft);font-size:13px}header .grow{flex:1}
+input,button,select{font:inherit}input[type=text]{border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:#fff}
+button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 11px;cursor:pointer}button:hover{border-color:var(--blue2)}
+button.go{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}button:disabled{opacity:.45;cursor:default}
+nav{display:flex;gap:4px}nav button{border:none;background:none;color:var(--soft);font-weight:700}nav button.on{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 56px)}
+aside{border-right:1px solid var(--line);background:#fff;overflow:auto;max-height:calc(100vh - 56px);position:sticky;top:56px}
+aside input{margin:12px;width:calc(100% - 24px)}
+.home{padding:9px 14px;border-top:1px solid var(--line);cursor:pointer}.home:hover{background:var(--bg)}.home.on{background:var(--pale)}
+.home b{display:block;font-size:13px}.home span{color:var(--soft);font-size:12px}
+section{padding:18px 24px;max-width:1150px}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0 18px}
+.nums div{background:#fff;padding:10px 12px}.nums b{display:block;font-size:20px;color:var(--blue)}.nums span{color:var(--soft);font-size:12px}
+h2{font-size:16px;margin:4px 0 2px}h3{font-size:14px;margin:18px 0 8px;color:var(--blue)}
+.muted{color:var(--soft)}.small{font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px;display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.card.done{opacity:.6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.chip{font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.sev-must{background:var(--red);color:#fff;border-color:var(--red)}.sev-should{background:var(--amber);color:#fff;border-color:var(--amber)}.sev-check{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.L-harness{color:var(--blue);border-color:var(--blue)}.L-tool{color:var(--blue2);border-color:var(--blue2)}.L-free{color:#8a5a00;border-color:var(--amber)}
+.card .t{font-weight:700;font-size:14px}.card p{margin:3px 0}
+.act{background:var(--pale);border-radius:6px;padding:6px 9px;margin-top:6px}.act b{color:var(--blue)}
+.ev{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ev img{height:78px;border-radius:4px;border:1px solid var(--line);cursor:zoom-in}
+.side{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:120px}
+.log{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:340px;overflow:auto;font-size:13px}
+.log div{padding:2px 0}.log .th{color:var(--soft);font-style:italic}.log .tl{color:var(--blue2)}.log .er{color:var(--red)}
+.shots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.shots img{height:90px;border-radius:4px;border:1px solid var(--line);cursor:zoom-in}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;font-size:13px}th{background:var(--bg);color:var(--soft);font-size:12px}
+.summary{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;white-space:pre-wrap}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:20}#zoom img{max-width:94vw;max-height:94vh}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.layers div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}.layers b{color:var(--blue)}
+</style></head><body>
+<header><h1>SpaceCraft design review</h1><nav><button data-tab="review" class="on">Review</button><button data-tab="rules">Rules</button><button data-tab="how">How it works</button></nav>
+<span class="grow"></span><span class="st" id="st"></span><input type="text" id="me" placeholder="Your name" style="width:140px"></header>
+<main><aside><input type="text" id="q" placeholder="Find a home"><div id="homes"></div></aside>
+<section id="view"></section></main>
+<div id="zoom" onclick="this.style.display='none'"><img></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(p,o)=>{const r=await fetch(p,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j};
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[*-] /gm,'• ');
+let homes=[],cur=null,tab='review',live=null;
+const me=$('#me');me.value=localStorage.getItem('scReviewMe')||'';me.oninput=()=>{localStorage.setItem('scReviewMe',me.value.trim());render()};
+const who=()=>me.value.trim();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render()});
+function zoom(src){$('#zoom img').src=src;$('#zoom').style.display='flex'}
+async function status(){try{const s=await api('/api/status');$('#st').textContent=`${s.key?'Claude key on':'No Claude key'} · $${s.spent.toFixed(2)} of $${s.cap} spent · ${s.model}${s.running?' · reviewing '+s.running.home:''}`}catch(e){$('#st').textContent='server not answering'}}
+async function loadHomes(){homes=(await api('/api/homes')).homes;drawHomes()}
+function drawHomes(){const q=$('#q').value.toLowerCase();$('#homes').innerHTML=homes.filter(h=>!q||(h.id+' '+h.name).toLowerCase().includes(q)).map(h=>`<div class="home ${cur===h.id?'on':''}" data-id="${esc(h.id)}"><b>${esc(h.id)}</b><span>${esc(h.name)} · ${h.rooms} room${h.rooms===1?'':'s'} · ${h.units} units${h.kitchen&&h.kitchen.shape?' · '+esc(h.kitchen.shape):''}</span></div>`).join('');
+  document.querySelectorAll('.home').forEach(d=>d.onclick=()=>{cur=d.dataset.id;tab='review';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='review'));drawHomes();render()})}
+$('#q').oninput=drawHomes;
+async function render(){ if(tab==='rules') return rules(); if(tab==='how') return how(); return reviewView() }
+function shotUrl(run,f){return `/api/runs/${run}/shots/${encodeURIComponent(f)}`}
+async function reviewView(){
+  const v=$('#view'); if(!cur){v.innerHTML='<h2>Pick a saved home on the left</h2><p class="muted">The agent opens it in SpaceCraft v3 read-only, runs the code checks, then looks at every room in plan and in 3D, and says what a person should fix. It never changes the design.</p>';return}
+  const [{runs},{findings}]=await Promise.all([api('/api/runs?home='+encodeURIComponent(cur)),api('/api/findings?home='+encodeURIComponent(cur))]);
+  const last=runs[0], st=await api('/api/status'), busy=!!st.running;
+  const open=findings.filter(f=>f.status==='open'), order={must:0,should:1,check:2};
+  const by=s=>findings.filter(f=>f.status===s).length;
+  v.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><h2 style="flex:1">${esc(cur)}</h2><button class="go" id="go" ${busy?'disabled':''}>${busy?(st.running.home===cur?'Reviewing…':'Another review is running'):'Review this design'}</button></div>
+  <p class="muted small">Each review costs about $1 to $3 of Claude (capped at $${st.runCap} a run). Nothing is saved to the home.</p>
+  ${last?`<div class="nums"><div><b>${open.filter(f=>f.severity==='must').length}</b><span>open, must fix</span></div><div><b>${open.length}</b><span>open in all</span></div><div><b>${by('accepted')}</b><span>accepted</span></div><div><b>${by('dismissed')}</b><span>dismissed</span></div><div><b>${last.layers.harness} · ${last.layers.tool} · ${last.layers.free}</b><span>last run: code · rules by eye · own eye</span></div><div><b>$${(last.usd||0).toFixed(2)}</b><span>${last.turns} turns · ${esc(last.status)}</span></div></div>`:'<p>No review yet.</p>'}
+  <div id="live"></div>
+  ${last&&last.summary&&!(busy&&st.running.id===last.id)?`<h3>The agent's summary</h3><div class="summary">${md(last.summary)}</div>`:''}
+  ${last&&last.why&&last.status!=='done'?`<p class="small" style="color:var(--red)">${esc(last.why)}</p>`:''}
+  <h3>Findings</h3><div id="fl">${findings.length?findings.slice().sort((a,b)=>(a.status!=='open')-(b.status!=='open')||order[a.severity]-order[b.severity]).map(card).join(''):'<p class="muted">None yet.</p>'}</div>
+  ${last&&last.shots&&last.shots.length?`<h3>Everything the agent looked at, last run</h3><div class="shots">${last.shots.map(f=>`<img src="${shotUrl(last.id,f)}" title="${esc(f)}" onclick="zoom(this.src)">`).join('')}</div>`:''}`;
+  $('#go').onclick=start;
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>decide(b.dataset.f,b.dataset.s));
+  if(busy&&st.running.home===cur) follow(st.running.id);
+}
+function card(f){const done=f.status!=='open';const ev=(f.evidence||[]).map(e=>`<img src="${shotUrl(f.lastRun,e)}" title="${esc(e)}" onclick="zoom(this.src)">`).join('');
+  const h=(f.history||[]).slice(-1)[0];
+  return `<div class="card ${done?'done':''}"><div><div class="chips"><span class="chip sev-${esc(f.severity)}">${esc(f.severity)}</span><span class="chip L-${esc(f.layer)}">${f.layer==='harness'?'code':f.layer==='tool'?'rule, by eye':'own eye'}</span>${f.rule?`<span class="chip">${esc(f.ruleRef||f.rule)}${f.ruleStatus==='proposed'?' (proposed rule)':''}</span>`:''}${f.confidence&&f.layer!=='harness'?`<span class="chip">${esc(f.confidence)} confidence</span>`:''}<span class="chip">${esc(f.room||'')}${f.wall?' · wall '+esc(f.wall):''}${(f.units||[]).length?' · '+esc(f.units.join(', ')):''}</span>${done?`<span class="chip">${esc(f.status)}${h?' by '+esc(h.by):''}</span>`:''}</div>
+  <div class="t">${esc(f.title)}</div><p>${esc(f.what)}</p>${f.why?`<p class="muted">${esc(f.why)}</p>`:''}<div class="act"><b>Recommended:</b> ${esc(f.action)}</div>${ev?`<div class="ev">${ev}</div>`:''}</div>
+  <div class="side">${done?`<button data-f="${f.id}" data-s="open" ${who()?'':'disabled'}>Reopen</button>`:`<button data-f="${f.id}" data-s="accepted" ${who()?'':'disabled'}>Accept</button><button data-f="${f.id}" data-s="fixed" ${who()?'':'disabled'}>Fixed</button><button data-f="${f.id}" data-s="dismissed" ${who()?'':'disabled'}>Dismiss</button>`}${who()?'':'<span class="small muted">Type your name at the top</span>'}</div></div>`}
+async function decide(id,s){let why='';if(s==='dismissed'){why=prompt('Why dismiss it? (the agent sees this next time)')||'';}try{await api('/api/findings/'+id,{status:s,by:who(),why});render()}catch(e){alert(e.message)}}
+async function start(){try{await api('/api/reviews',{home:cur});render()}catch(e){alert(e.message)}}
+function line(id,e){if(e.kind==='note')return `<div class="${e.thinking?'th':''}">${esc(e.text)}</div>`;if(e.kind==='tool')return `<div class="${e.error?'er':'tl'}">${e.error?'✗':'→'} ${esc(e.name)} ${esc(e.error||JSON.stringify(e.input||{}))}</div>`;
+  if(e.kind==='finding')return `<div><b>● ${esc(e.severity)}</b> ${esc(e.title)}</div>`;if(e.kind==='rule')return `<div><b>+ proposed rule</b> ${esc(e.title)}</div>`;if(e.kind==='turn')return `<div class="small muted">turn ${e.turn}, $${e.usd.toFixed(2)} so far</div>`;return ''}
+function paintLive(){const b=$('#live');if(!b||!live)return;b.innerHTML='<h3>Live</h3><div class="log" id="lg">'+live.events.map(e=>line(live.id,e)).join('')+'</div><div class="shots" id="ls">'+live.events.filter(e=>e.kind==='shot').flatMap(e=>e.files).map(f=>`<img src="${shotUrl(live.id,f)}" onclick="zoom(this.src)">`).join('')+'</div>';$('#lg').scrollTop=1e9}
+function follow(id){if(live&&live.id===id)return paintLive();if(live)live.es.close();const es=new EventSource('/api/events?run='+id);live={id,es,events:[]};paintLive();
+  es.onmessage=m=>{const e=JSON.parse(m.data);if(e.kind==='done'){es.close();live=null;status();setTimeout(render,400);return}
+    live.events.push(e);if(e.kind==='turn')status();const lg=$('#lg'),ls=$('#ls');if(!lg)return paintLive();
+    if(e.kind==='shot')e.files.forEach(f=>ls.insertAdjacentHTML('beforeend',`<img src="${shotUrl(id,f)}" onclick="zoom(this.src)">`));else lg.insertAdjacentHTML('beforeend',line(id,e));lg.scrollTop=lg.scrollHeight}}
+async function rules(){const {rules}=await api('/api/rules'),v=$('#view'),L={harness:'Code',tool:'Rule, by eye'};
+  const row=r=>{const h=(r.history||[]).slice(-1)[0];return `<tr><td><b>${esc(r.title)}</b><div class="small muted">${esc(r.check||'')}</div><div class="small muted">${esc(r.source||'')}</div></td><td>${L[r.layer]||r.layer}</td><td><b>${esc(r.status)}</b>${h?`<div class="small muted">${esc(h.by)}, ${esc(String(h.at).slice(0,10))}${h.why?': '+esc(h.why):''}</div>`:''}</td>
+  <td style="white-space:nowrap">${r.status!=='acknowledged'?`<button data-r="${r.id}" data-s="acknowledged" ${who()?'':'disabled'}>Acknowledge</button> `:''}${r.status!=='put down'?`<button data-r="${r.id}" data-s="put down" ${who()?'':'disabled'}>Put down</button>`:''}</td></tr>`};
+  const grp=(t,list)=>list.length?`<h3>${t} (${list.length})</h3><table><tr><th>Rule</th><th>Checked</th><th>Status</th><th></th></tr>${list.map(row).join('')}</table>`:'';
+  v.innerHTML=`<h2>The rule register</h2><p class="muted">The agent holds every design to the acknowledged and proposed rules, and never to a rule put down. The agent proposes rules; only a person acknowledges or puts one down. ${who()?'':'Type your name at the top to decide.'}</p>
+  ${grp('Proposed, waiting for a person',rules.filter(r=>r.status==='proposed'))}${grp('Acknowledged',rules.filter(r=>r.status==='acknowledged'))}${grp('Put down',rules.filter(r=>r.status==='put down'))}`;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const why=prompt(b.dataset.s==='put down'?'Why put it down?':'Anything to add? (optional)')??null;if(why===null)return;try{await api('/api/rules/'+b.dataset.r,{status:b.dataset.s,by:who(),why});rules()}catch(e){alert(e.message)}})}
+async function how(){const {runs}=await api('/api/runs'),t={harness:0,tool:0,free:0};runs.forEach(r=>{for(const k in t)t[k]+=r.layers[k]||0});const n=t.harness+t.tool+t.free||1,pc=k=>Math.round(100*t[k]/n);
+  $('#view').innerHTML=`<h2>How the agent is built</h2><p class="muted">Three layers. The first is the same for every agent SpaceCraft will have; the second and third are what makes this one a design reviewer.</p>
+  <div class="layers"><div><b>Harness, code (${pc('harness')}% of findings so far)</b><p>Opens the design in SpaceCraft read-only (every write refused), runs the release gate's design check and SpaceCraft's rule register, records what they find, writes Claude's brief. Caps the spend (per run and in all) and the turns, keeps every picture, the transcript, the findings and the rule register. Same answer every time; no Claude.</p></div>
+  <div><b>Tools, rules by eye (${pc('tool')}%)</b><p>Claude checks the written rules the code can't, by looking: the plan of each room, its units' numbers, the room in 3D from above and from each wall at eye height. Every finding cites its rule and its pictures. Its only tools read; the one that writes records a finding or proposes a rule.</p></div>
+  <div><b>Free flow, own eye (${pc('free')}%)</b><p>What no rule covers yet: Claude's own judgement as an experienced designer. Each such finding can come with a proposed rule; once a person acknowledges it, it is checked every time, and the next agent can move it into code.</p></div></div>
+  <h3>Runs so far</h3><table><tr><th>When</th><th>Home</th><th>Status</th><th>Code · rule · own</th><th>Turns</th><th>Cost</th></tr>${runs.map(r=>`<tr><td>${esc(r.started.slice(0,16).replace('T',' '))}</td><td>${esc(r.subject)}</td><td>${esc(r.status)}</td><td>${r.layers.harness} · ${r.layers.tool} · ${r.layers.free}</td><td>${r.turns}</td><td>$${(r.usd||0).toFixed(2)}</td></tr>`).join('')}</table>`}
+status();loadHomes().then(render);setInterval(status,15000);
+</script></body></html>

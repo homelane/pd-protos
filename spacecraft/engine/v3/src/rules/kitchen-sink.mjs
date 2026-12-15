@@ -13,7 +13,7 @@
 //
 // Sources: nucleus (Nucleus's construction rows, as Module Analytics took them apart: the rails' 100 mm, the bottom rear
 // rail, no back, the widths homes were sold); assumed (named below).
-export const K4_RULES_VERSION = 'K4.2026-12-10.1'; // the sink and hob box (PD, 10 Dec 2026: "Start the next loop")
+export const K4_RULES_VERSION = 'K4.2026-12-14.2'; // the sink and hob box (PD, 10 Dec 2026: "Start the next loop")
 
 export const UPRIGHT = {
   rail: { h: 100, src: 'nucleus' }, // each upright rail's height (a 16 mm board on edge)

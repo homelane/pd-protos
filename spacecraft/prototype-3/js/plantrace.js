@@ -440,7 +440,7 @@
   #ptNext .pn-go{ border:none; background:linear-gradient(135deg,#f34133,#E71C24); color:#fff; border-radius:9px; padding:8px 14px; font:800 12px Inter,Arial; cursor:pointer; box-shadow:0 4px 12px rgba(231,28,36,.3); }
   #ptNext .pn-c{ border:1px solid #dfe3eb; background:#fff; color:#284180; border-radius:9px; padding:7px 12px; font:800 12px Inter,Arial; cursor:pointer; }
   #ptNext .pn-x{ margin-left:auto; border:none; background:#f1f3f7; color:#6b7280; border-radius:8px; width:28px; height:28px; font-size:16px; cursor:pointer; }
-  #ptOverlayBar{ position:absolute; top:14px; left:14px; z-index:30; display:flex; align-items:center; gap:9px; background:#fff; border:1px solid #e3e7ee; border-radius:12px; padding:7px 10px; box-shadow:0 8px 22px -10px rgba(20,30,60,.4); font:700 11.5px Inter,Arial; color:#284180; }
+  #ptOverlayBar{ position:absolute; top:14px; right:14px; z-index:30; display:flex; align-items:center; gap:9px; background:#fff; border:1px solid #e3e7ee; border-radius:12px; padding:7px 10px; box-shadow:0 8px 22px -10px rgba(20,30,60,.4); font:700 11.5px Inter,Arial; color:#284180; }
   #ptOverlayBar input{ width:90px; accent-color:#284180; } #ptOverlayBar button{ border:1px solid #e3e7ee; background:#fff; color:#4a4f59; border-radius:7px; padding:4px 9px; font:700 11px Inter,Arial; cursor:pointer; }
   ${window.SCClaude ? SCClaude.KEY_CSS : ''}`;
 
@@ -884,13 +884,24 @@
     OV.layer=new Konva.Layer({listening:false}); stage.add(OV.layer); uiLayer.moveToTop();
     OV.img=new Konva.Image({ image:c, x:60-minX/s*FT, y:60-minY/s*FT, scaleX:FT/s, scaleY:FT/s, opacity:0.55 });
     OV.layer.add(OV.img); OV.layer.batchDraw();
+    // its style, also when no plan was traced on this page (a home opened with its plan's drawing: the bar sat under the
+    // canvas, its Hide and Remove unclickable, PD 13 Dec 2026); top right, clear of the floor buttons at the top left
+    if(!document.getElementById('ptCss')){ const st=document.createElement('style'); st.id='ptCss'; st.textContent=CSS; document.head.appendChild(st); }
     let bar=document.getElementById('ptOverlayBar');
     if(!bar){ bar=document.createElement('div'); bar.id='ptOverlayBar'; document.getElementById('stageWrap').appendChild(bar); }
     bar.innerHTML=`Plan overlay <input type="range" min="0" max="100" value="55"><button data-o="hide">Hide</button><button data-o="remove">Remove</button>`;
     bar.querySelector('input').oninput=e=>{ OV.img.opacity(e.target.value/100); OV.layer.batchDraw(); };
-    bar.querySelector('[data-o=hide]').onclick=e=>{ const v=!OV.layer.visible(); OV.layer.visible(v); e.target.textContent=v?'Hide':'Show'; };
+    // Hide is remembered in this browser (PD, 15 Dec 2026: "clean the canvas behind it"): a home opened later starts with the
+    // drawing hidden until Show
+    const hid=()=>{ try{ return localStorage.getItem('sc.planOverlay')==='off'; }catch(e){ return false; } };
+    if(hid()){ OV.layer.visible(false); bar.querySelector('[data-o=hide]').textContent='Show'; }
+    bar.querySelector('[data-o=hide]').onclick=e=>{ const v=!OV.layer.visible(); OV.layer.visible(v); e.target.textContent=v?'Hide':'Show'; try{ localStorage.setItem('sc.planOverlay', v ? 'on' : 'off'); }catch(x){} };
     bar.querySelector('[data-o=remove]').onclick=removeOverlay;
   }
+  // the drawing lies under the 2D plan only: in 3D its bar would sit over the 3D view's own controls at the top right (PD, 13 Dec 2026)
+  if(typeof window.setView==='function' && !window.setView._pt){ const _sv=window.setView;
+    window.setView=function(mode){ const r=_sv.apply(this, arguments); const b=document.getElementById('ptOverlayBar'); if(b) b.style.display = mode==='3d' ? 'none' : ''; return r; };
+    window.setView._pt=true; }
   function removeOverlay(){ if(OV.layer){ OV.layer.destroy(); OV.layer=null; OV.img=null; } const b=document.getElementById('ptOverlayBar'); if(b) b.remove(); }
 
   /* ---------------- engine glue: open edges (no wall, no door) ---------------- */

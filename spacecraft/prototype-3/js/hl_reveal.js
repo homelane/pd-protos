@@ -52,8 +52,9 @@
   // it where its heights allow, the loft over it from 2100 to the ceiling. Returns the loft's { topFt, heightFt }, or null
   const WARDROBE_STD_MM = 2100;
   const stdHeight = g=>{ const d=MODULES[g.getAttr('modType')]||{}, sh=(d.sizes||{}).h; if(!sh || /Sliding/i.test((d.hl||{}).role||'')) return null;
-    const mm=Math.min(sh.max, Math.max(sh.min, WARDROBE_STD_MM)); if(Math.abs((g.getAttr('hft')||d.heightFt||0)*304.8-mm)<3) return null;
-    const wallH=typeof WALL_H==='number' ? WALL_H : 9, top=mm/304.8; if(wallH-top<300/304.8) return null;   // a loft at least 300 mm
+    const cMm=window.HL_JOINERY_CEIL ? Math.round(HL_JOINERY_CEIL(roomOf(g))*304.8) : 9e9, st=sh.step||1;   // under a false ceiling, low enough for a 410 mm loft under it (PD, 14 Dec 2026)
+    const mm=Math.min(sh.max, Math.max(sh.min, Math.min(WARDROBE_STD_MM, sh.min+Math.floor((cMm-410-sh.min)/st)*st))); if(Math.abs((g.getAttr('hft')||d.heightFt||0)*304.8-mm)<3) return null;
+    const wallH=window.HL_JOINERY_CEIL ? HL_JOINERY_CEIL(roomOf(g)) : (typeof WALL_H==='number' ? WALL_H : 9), top=mm/304.8;   // under a false ceiling, its underside if(wallH-top<300/304.8) return null;   // a loft at least 300 mm
     g.setAttr('hft', top); redrawModule(g); repriceModule(g); return { topFt:top, heightFt:wallH-top }; };
   const loftOn = (room, side, belowId, a, b, o)=>{ if(b-a<toPx(250) || !window.HL_LOFT) return null;
     const pieces=window.HL_LOFTS ? HL_LOFTS(belowId, (b-a)/MMPX, o) : [{ id:HL_LOFT(belowId, o), mm:(b-a)/MMPX }];
@@ -276,6 +277,19 @@
       if(r>KITCHEN_RULES.fillerMaxMm && MADE_PULL){ const pw=mmw(MADE_PULL), rest=r-pw;   // (the pull-out closing it to the wall needs no filler there)
         if(rest>=-1 && rest<=KITCHEN_RULES.fillerMaxMm){ const wp=toPx(pw), atLo=gp.e==='hi' ? true : gp.e==='lo' ? false : (L.length || !R.length), it=atLo ? { id:MADE_PULL, a, b:a+wp, kind:'base' } : { id:MADE_PULL, a:b-wp, b, kind:'base' };
           if(!sp.items.some(o=>o.a<it.b-1 && o.b>it.a+1)){ sp.items.push(it); if(atLo) a=it.b; else b=it.a; r=toMm(b-a); } } }
+      // still too wide, beside a corner unit made to measure (a blind corner unit, 950 to 1200 mm): the corner unit takes it,
+      // else it is made narrower so the kit's narrowest unit fits beside it; never bare under the counter (13 Dec 2026, the
+      // release gate: Lakeside's 375 mm between a 1150 blind corner unit and the fridge, too narrow for a 400 unit)
+      if(r>KITCHEN_RULES.fillerMaxMm && MADE_FILL.length && window.HL_SIZES){
+        const C=sp.items.find(i=>i.kind==='corner' && (near(i.b, a) || near(i.a, b))), cz=C && HL_SIZES(MODULES[C.id], 'w');
+        if(C && cz && cz.max>cz.min){ const lo=near(C.b, a), cNow=toMm(C.b-C.a), keepMm=gp.e==='between' ? 0 : toMm(least), code=(MODULES[C.id].hl||{}).code;
+          const setC=w=>{ const d=toPx(w-cNow); if(lo){ C.b+=d; a+=d; } else { C.a-=d; b-=d; } made.push({ code, from:cNow, to:Math.round(w) }); r=toMm(b-a); };
+          const free=(x, y)=>!sp.items.some(o=>o!==C && o.a<y-1 && o.b>x+1);
+          if(cNow+(r-keepMm)<=cz.max+0.5) setC(cNow+(r-keepMm));
+          else { const opts=MADE_FILL.map(x=>({ x, z:HL_SIZES(MODULES[x], 'w') })).filter(o=>o.z).sort((p, q)=>p.z.min-q.z.min), o=opts[0];
+            const need=o ? o.z.min+keepMm-r : Infinity, w2=cNow-need;
+            if(o && need>0 && w2>=cz.min-0.5){ setC(w2); const wp=toPx(o.z.min), it=lo ? { id:o.x, a, b:a+wp, kind:'base' } : { id:o.x, a:b-wp, b, kind:'base' };
+              if(free(it.a, it.b)){ sp.items.push(it); made.push({ code:MODULES[o.x].hl.code, from:mmw(o.x), to:o.z.min }); if(lo) a=it.b; else b=it.a; r=toMm(b-a); } } } } }
       if(r>=KITCHEN_RULES.fillerMinMm){ if(r<=KITCHEN_RULES.fillerMaxMm) keepF.push([a, b, gp.e]); else keepW.push([a, b, gp.e]); }
     });
     sp.fillers=keepF; sp.wide=keepW;
@@ -463,7 +477,22 @@
     const homeSq=(()=>{ const c=(typeof currentCustomer!=='undefined' && currentCustomer) || {}, s=c.signals||{}; if(s.homeSqft) return +s.homeSqft;
       return layer.find('.room').reduce((t,r)=>t+r.width()*r.height(), 0)/(FT*FT); })();
     const lead=homeSq>=1500 ? pick(kit.lead) : null, fillIds=kit.fill.map(pick).filter(Boolean), once=kit.once ? pick(kit.once) : null;
-    const hob=pick(kit.hob), sink=pick(kit.sink), corner=pick(kit.corner);
+    // under the hob, tandem drawers, or a built-in oven where the customer wants one (PD, 12 Dec 2026: "tandem drawers under the
+    // hob or an integrated oven under the hob, whichever the customer wants"): the brief's words or its appliances. The oven
+    // hob unit only where the catalogue has one live (V3 hasn't built it yet: SKU Creator V3's catalogue map, BBOHM)
+    const sig=((typeof currentCustomer!=='undefined' && currentCustomer && currentCustomer.signals)||{});
+    const wantsOven=/\b(oven|otg|bak(e|es|ing)|baker)\b/.test(plan.brief||'') || (sig.appliances||[]).map(String).some(a=>/oven/i.test(a));
+    const ovenHob=wantsOven ? pick(plan.gola ? 'golaHobOvenBase' : 'kHobOvenBase') : null;
+    const hob=ovenHob || pick(kit.hob), sink=pick(kit.sink), corner=pick(kit.corner);
+    if(wantsOven) kNote(ovenHob ? 'Kitchen: a built-in oven under the hob, as the brief asks.' : 'Kitchen: the brief asks for an oven, but this catalogue has no hob unit with a built-in oven yet, so the hob keeps its drawers.');
+    // a gas cylinder unit in every kitchen (PD, 12 Dec 2026: "One thing that every kitchen should have by default is ... a
+    // cylinder unit"): the one-shutter cylinder unit of the run's own line (B2S's G1S, GOLA-B2S's GOLA-G1S), at its built
+    // width; beside the hob on the side the oil pull-out doesn't take, else in the shutter unit nearest the hob, never under
+    // the sink. A catalogue with no cylinder unit (SKU Creator V2's) lays none and says so
+    const cylOf=n=>{ const f=fillIds[0], code=f && ((MODULES[f].hl||{}).code||''), want=code.replace(/B2S.*$/, 'G'+n+'S'); if(!want || want===code) return null;
+      const ok=id=>{ const d=MODULES[id], h=d && d.hl; return !!(h && h.code===want && h.room==='Kitchen' && !d.discontinued && !(window.SCV3_SUNSET && SCV3_SUNSET.old(id))); };
+      return Object.keys(MODULES).filter(ok).sort((p, q)=>mmw(p)-mmw(q))[0] || null; };
+    const cyl=cylOf(1), cyl2=cylOf(2);                                               // its two-shutter one only takes a shutter unit's place (below)
     MADE_FILL=[...fillIds, pick(kit.lead)].filter(Boolean); MADE_PULL=kit.once ? pick(kit.once) : null;
     // the counter sits on whichever base units this kitchen uses; the hob and sink sit on the counter
     const baseH = Math.max(...[lead, ...fillIds, hob].filter(Boolean).map(id=>MODULES[id].heightFt));
@@ -821,6 +850,7 @@
         if(e==='hi'){ sp.hi=ga; sp.counter.hi=ga; } else { sp.lo=gb; sp.counter.lo=gb; } bays.push(r); return; }
       if(r<=KR.fillerMaxMm){ fillers.push(r); (sp.fillers=sp.fillers||[]).push([ga, gb, e]); } else { wide.push(r); (sp.wide=sp.wide||[]).push([ga, gb, e]); } };
     let pulled=false;                                                                // the oil pull-out laid once in the kitchen
+    let cylLaid=false;                                                               // the cylinder unit, once, beside the hob
     all().forEach(sp=>{
       const anc=sp.items.filter(i=>i.kind==='hob' || i.kind==='sink').sort((p,q)=>p.a-q.a), [dl,dh]=DEAD(sp);
       // where each may stand: its own spot first, then 25 mm steps out to 1.2 m either way
@@ -877,11 +907,14 @@
         const fromA = L_ && R_ ? (L_.kind==='hob' || R_.kind!=='hob') : !!L_ || !R_, from = fromA ? L_ : R_;
         // beside the hob: the oil pull-out against it, then the drawer stack (a larger home), once in the kitchen
         const atHob=!!(from && from.kind==='hob' && !pulled && once && toMm(b-a)>=mmw(once));
-        let f=atHob ? fillUnits(b-a, fillIds, [once, lead].filter(Boolean), null) : fillUnits(b-a, fillIds, from && from.kind==='hob' ? lead : null, null);
+        const atHob2=!atHob && !!(from && from.kind==='hob' && cyl && !cylLaid && toMm(b-a)>=mmw(cyl));   // the hob's other side: the cylinder unit
+        let f=atHob ? fillUnits(b-a, fillIds, [once, lead].filter(Boolean), null) : atHob2 ? fillUnits(b-a, fillIds, [cyl, lead].filter(Boolean), null) : fillUnits(b-a, fillIds, from && from.kind==='hob' ? lead : null, null);
         // never at the cost of a gap wider than a filler: then the stretch is filled without it, and it goes in a shutter unit
         // elsewhere in the kitchen (below; Avalon Park F3: 249 mm left bare between the corner unit and the pull-out)
         if(atHob && f.ids[0]===once && f.gapMm>KR.fillerMaxMm){ const g2=fillUnits(b-a, fillIds, lead, null); if(g2.gapMm<=KR.fillerMaxMm) f=g2; }
         if(atHob && f.ids[0]===once) pulled=true;
+        if(atHob2 && f.ids[0]===cyl && f.gapMm>KR.fillerMaxMm){ const g2=fillUnits(b-a, fillIds, lead, null); if(g2.gapMm<=KR.fillerMaxMm) f=g2; }
+        if(atHob2 && f.ids[0]===cyl) cylLaid=true;
         let p = fromA ? a : b; const dir = fromA ? 1 : -1;
         f.ids.forEach((id, k)=>{ const w=f.ws ? toPx(f.ws[k]) : wpx(id), x = dir>0 ? p : p-w; sp.items.push({ id, a:x, b:x+w, kind:'base' }); p+=dir*w; });   // each at the width the fill made it
         const ga = fromA ? p : a, gb = fromA ? b : p, r=Math.round(toMm(gb-ga));
@@ -898,6 +931,21 @@
       all().forEach(sp=>sp.items.forEach(it=>{ if(it.kind!=='base' || !fillIds.includes(it.id)) return; const z=window.HL_SIZES && HL_SIZES(MODULES[it.id], 'w'), w=it.b-it.a;
         if(z && toMm(w-W)>=z.min && (!best || w>best.it.b-best.it.a)) best={ sp, it }; }));
       if(best){ const { sp, it }=best; it.b-=W; sp.items.push({ id:once, a:it.b, b:it.b+W, kind:'base' }); pulled=true; } }
+    // the cylinder unit not laid beside the hob: the shutter unit nearest the hob (on its run first) becomes one, at its own
+    // width, where a cylinder unit (one or two shutters) is made that wide; else that unit gives the one-shutter cylinder
+    // unit its width at the end towards the hob, where it is still made that narrow
+    if(cyl && !cylLaid){ const W=toPx(mmw(cyl)), sz=id=>window.HL_SIZES && id && HL_SIZES(MODULES[id], 'w');
+      const takes=mm=>[cyl, cyl2].find(id=>{ const z=sz(id); return z && mm>=z.min-0.5 && mm<=z.max+0.5; }) || null;
+      let best=null;
+      all().forEach(sp=>{ const h=sp.items.find(i=>i.kind==='hob');
+        sp.items.forEach(it=>{ if(it.kind!=='base' || !fillIds.includes(it.id)) return; const z=sz(it.id), mm=toMm(it.b-it.a), as=takes(mm);
+          const split=!as && z && mm-mmw(cyl)>=z.min; if(!as && !split) return;
+          const d=(h ? Math.abs((it.a+it.b)/2-(h.a+h.b)/2) : 1e6)+(as ? 0 : 1e-3);       // (a swap before a split at the same distance)
+          if(!best || d<best.d) best={ sp, it, d, as, toLo:!!h && (h.a+h.b)/2<(it.a+it.b)/2 }; }); });
+      if(best){ const { sp, it, as, toLo }=best;
+        if(as) it.id=as;
+        else if(toLo){ sp.items.push({ id:cyl, a:it.a, b:it.a+W, kind:'base' }); it.a+=W; } else { it.b-=W; sp.items.push({ id:cyl, a:it.b, b:it.b+W, kind:'base' }); }
+        cylLaid=true; } }
     const baseMm=all().reduce((t,sp)=>t+sp.items.filter(i=>i.kind!=='tall').reduce((u,i)=>u+(i.b-i.a),0),0)/MMPX;
     const underWin = sinkIt && wins(sinkIt.sp.side).some(o=>{ const c=o.getAttr('off'), w=o.getAttr('wpx'); return c+w/2>sinkIt.a && c-w/2<sinkIt.b; });
     // rules in order, never traded (PD, 11 Dec 2026, Meridian Park d2: "the kitchen is completely off because the sink should be
@@ -1147,11 +1195,22 @@
     // hob's wall; else the widest. A plain wall unit at a width the two-shutter glass unit is made in, and a corner unit,
     // each in its glass twin, keeps its place and its width, and its loft is made to it (two shutters over two glass doors).
     // KR.glassWallUnits (how many) stands in until SKU Creator's kitchen rules send it
-    const glassId=wpick(kit.glass), cornerGlass=kit.wallCorner ? wpick(kit.wallCorner+'Glass') : null, nGlass=RK && RK.glass<0.5 ? 0 : (KR.glassWallUnits ?? 2), plainIds=kit.wall.slice(0, 2).map(wpick).filter(Boolean);
+    if(!cyl) kNote('Kitchen: this catalogue has no cylinder unit in the run\'s line, so none is laid (every kitchen should have one: PD, 12 Dec 2026).');
+    else if(!layer.find('.modular').some(g=>roomOf(g)===K && g.getAttr('modType')===cyl)) kNote('Kitchen: no shutter unit wide enough to take the cylinder unit; place one by hand.');
+    // in every kitchen, whatever homes like it have (PD, 12 Dec 2026: "wall cabinets: some wall cabinets in aluminium plus glass
+    // shutters, the rest in laminate"; a must-have since 15 Nov 2026)
+    const glassId=wpick(kit.glass), cornerGlass0=kit.wallCorner ? wpick(kit.wallCorner+'Glass') : null, nGlass=KR.glassWallUnits ?? 2, plainIds=kit.wall.slice(0, 2).map(wpick).filter(Boolean);
+    const cornerGlass=cornerGlass0 && cornerGlass0!==wallCorner ? cornerGlass0 : null;   // (V3 has no glass corner: its role points at the plain one)
+    // a wall unit too narrow for the two-shutter glass unit (300 to 600 mm) in the line's one-shutter aluminium glass unit, where
+    // the line has one (GOLA-W1AGS)
+    const smallGlass=(()=>{ const w1=wpick(kit.wall[1]), code=w1 && ((MODULES[w1].hl||{}).code||''), want=code.replace(/W1S$/, 'W1AGS'); if(!want || want===code) return null;
+      const id=Object.keys(MODULES).find(id=>{ const d=MODULES[id], h=d.hl; return h && h.code===want && h.group==='Wall' && !d.discontinued && !(window.SCV3_SUNSET && SCV3_SUNSET.old(id)); });   // (a wall unit of the row, never V2's display unit hung lower)
+      return id ? (window.HL_ON_LINE ? HL_ON_LINE(id, !!plan.gola) : id) : null; })();
     const hadGlass=placedWall.filter(w=>w.id===glassId).length;                      // the one at the far end of a microwave run
-    if(nGlass>hadGlass && (glassId || cornerGlass)){
+    if(nGlass>hadGlass && (glassId || smallGlass || cornerGlass)){
       const fits=(id, w)=>{ const S=(MODULES[id].hl.sizes||{}).w||{}; return w.b-w.a>=toPx(S.min||mmw(id))-0.5 && w.b-w.a<=toPx(S.max||mmw(id))+0.5; };
-      const plain=glassId ? placedWall.filter(w=>plainIds.includes(w.id) && w.g && !w.corner && fits(glassId, w)) : [];
+      const gOf=w=>glassId && fits(glassId, w) ? glassId : smallGlass && fits(smallGlass, w) ? smallGlass : null;
+      const plain=placedWall.filter(w=>plainIds.includes(w.id) && w.g && !w.corner && gOf(w));
       const corners=cornerGlass ? placedWall.filter(w=>w.corner && w.g && w.id===wallCorner && fits(cornerGlass, w)) : [];
       const want=nGlass-hadGlass, pairs=[];
       if(chim){ const l=plain.find(w=>w.side===chim.side && Math.abs(w.b-chim.a)<2), r=plain.find(w=>w.side===chim.side && Math.abs(w.a-chim.b)<2);
@@ -1162,7 +1221,7 @@
       if(chim){ const c=corners.filter(w=>w.side===chim.side || (w.ret && w.ret.side===chim.side)); if(c.length===2) pairs.push({ ws:c, why:'in the corners at either end of the hob\'s wall' }); }
       const pair=want>=2 ? pairs[0] : null, pick=pair ? pair.ws.slice() : [];
       plain.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a)).concat(corners).forEach(w=>{ if(pick.length<want && !pick.includes(w)) pick.push(w); });
-      pick.forEach(w=>{ const id=w.corner ? cornerGlass : glassId, L=w.b-w.a; w.g.destroy(); const g=placeModAt(id, K, w.side, (w.a+w.b)/2);
+      pick.forEach(w=>{ const id=w.corner ? cornerGlass : gOf(w), L=w.b-w.a; w.g.destroy(); const g=placeModAt(id, K, w.side, (w.a+w.b)/2);
         if(Math.abs(L-wpx(id))>0.5){ g.setAttr('wft', L/FT); g.offsetX(L/2); redrawModule(g); repriceModule(g); }
         w.g=g; w.id=id; w.glass=true; });
       if(pick.length) kNote(`Kitchen: ${pick.length} wall unit${pick.length>1 ? 's' : ''} in glass with aluminium frames${pair ? `, ${pair.why}` : ''}, to break the run of plain doors.`);
@@ -1377,24 +1436,48 @@
   // dressing room) and the "about as wide as homes like this one" caps left 3 ft of bare wall beside a wardrobe.
   function clearStretches(room, side){
     const L=sideLen(room, side), inset=WALL_PX+2, m=8, out=[];
-    const occ=openingSpans(room, side).concat(swingSpansOnSide(room, side, 2.3*FT)).map(([a,b])=>[a-m, b+m]).sort((p,q)=>p[0]-q[0]);
+    // an open join between two parts of one room has no door or frame: its edge is the L's corner, so a run reaches it
+    // (PD, 14 Dec 2026: the M. Bedroom's wardrobe would not pull into the L corner; it stopped 143 mm short)
+    const joins=joinSpans(room, side), isJoin=([a,b])=>joins.some(([p,q])=>Math.abs(p-a)<1 && Math.abs(q-b)<1);
+    const occ=openingSpans(room, side).concat(swingSpansOnSide(room, side, 2.3*FT)).map(sp=>isJoin(sp) ? sp : [sp[0]-m, sp[1]+m]).sort((p,q)=>p[0]-q[0]);
     let cur=inset; occ.forEach(([a,b])=>{ if(a>cur) out.push([cur, Math.min(a, L-inset)]); cur=Math.max(cur, b); });
     if(cur<L-inset) out.push([cur, L-inset]);
     return out.filter(([a,b])=>b-a>=toPx(WARDROBE_OPEN_LEAST_MM));
   }
+  const joinSpans=(room, side)=>(room.openings||[]).filter(o=>o.getAttr('side')===side && o.getAttr('open') && !o.getAttr('passage')).map(o=>[o.getAttr('off')-o.getAttr('wpx')/2, o.getAttr('off')+o.getAttr('wpx')/2]);
   function wardrobeOn(room, side, plan){ clearStretches(room, side).forEach(([a,b])=>wardrobeRun(room, side, a, b, plan)); }
+  // the design chat lays a wardrobe run the same way (js/chat.js run_wardrobe; PD, 13 Dec 2026: "run wardrobes from the
+  // space that's next to the door up to where it is right now"): a wall's clear stretches, and a run made to one (px along the wall)
+  window.HL_WARDROBE_STRETCHES = (room, side) => clearStretches(room, side);
+  window.HL_WARDROBE_RUN = (room, side, a, b, plan) => wardrobeRun(room, side, a, b, plan || {});
+  // on Catalogue V3, the inset sliders V2 closed: V3's sliding wardrobe (loop W3, live 11 Dec 2026) makes the 2-door inset
+  // from 1,500 mm and the 3-door from 2,250 (engine/v3/src/rules/sliding.mjs), so a run asked to slide may take them (PD,
+  // 15 Dec 2026: the master's 1,504 mm wall had no slider; the overlay ones start at 1,600)
+  window.HL_V3_SLIDERS = () => {
+    if(!(window.SC_CATALOGUE_PICK==='v3' && window.SCV3 && SCV3.on)) return [];
+    return Object.keys(MODULES).filter(id=>{ const d=MODULES[id], h=d.hl||{}; return d.closed && !d.discontinued && h.role==='wardrobeSliding' && /^INSW-(2|3)DR/i.test(h.code||''); });
+  };
   function wardrobeRun(room, side, a, b, plan){
-    const L=sideLen(room, side), inset=WALL_PX+2, fl=toPx(WARDROBE_FILLER_MM);
-    const wallLo=a<=inset+1, wallHi=b>=L-inset-1;
-    const lo=wallLo ? WALL_HALF+fl : a+0.15*FT, hi=wallHi ? L-WALL_HALF-fl : b-0.15*FT;
+    // plan.fillerMm: a thinner filler at the walls, by a person's call only (PD, 15 Dec 2026: the master's 1,500 mm slider on a
+    // 1,527 mm wall, about 13 mm each end, under the CID's 50)
+    const L=sideLen(room, side), inset=WALL_PX+2, fl=toPx(plan.fillerMm ?? WARDROBE_FILLER_MM);
+    const jEdge=e=>joinSpans(room, side).some(sp=>sp.some(x=>Math.abs(x-e)<=2)), atLo=a<=inset+1 && a>=-1, atHi=b>=L-inset-1 && b<=L+1;   // an end dragged past its part's end (an L into the part beyond) is not at that wall
+    const wallLo=atLo || jEdge(a), wallHi=atHi || jEdge(b), edgeLo=atLo ? WALL_HALF : a, edgeHi=atHi ? L-WALL_HALF : b;   // a wall's end, or the L's corner at an open join
+    
+    // an end at a unit, not a door or a window, is laid flush to it (PD, 13 Dec 2026: "make it flush against the other
+    // wardrobe"; js/wardrobe_extend.js sets flushLo and flushHi); else 0.15 ft short, clear of the opening's edge
+    const lo=wallLo ? edgeLo+fl : a+(plan.flushLo ? 0 : 0.15*FT), hi=wallHi ? edgeHi-fl : b-(plan.flushHi ? 0 : 0.15*FT);
     const span=hi-lo, mid=(lo+hi)/2;
     const laid=[];                                                                              // [a, b, height ft] of what is laid
     // a slider whose range takes the whole span (the 2-door to 2200, the 3-door from 2250), else the widest that fits
-    const sliders=HL_ROLE.wardrobeSliding||[], spanMm=span/MMPX;
+    // asked for sliding (the brief, or the chat's run_wardrobe kind), the live overlay sliders too (PD, 15 Dec 2026: the inset
+    // sliders are closed, so a run asked to slide found only the 4-door folding one and came back hinged)
+    const sliders=(HL_ROLE.wardrobeSliding||[]).concat(plan.sliding ? (HL_ROLE.wardrobeOverlaySliding||[]).concat(window.HL_V3_SLIDERS()) : []), spanMm=span/MMPX;
     const covers=id=>{ const s=window.HL_SIZES && HL_SIZES(MODULES[id]); return s && s.min<=spanMm+0.5 && s.max>=spanMm-0.5; };
     // sliding where the brief asks, and in a small bedroom (js/editor.js wardrobeSlides; PD, 21 Oct 2026)
-    const slide = (plan.sliding || (typeof wardrobeSlides==='function' && wardrobeSlides(room))) && (sliders.find(covers) || sliders.filter(id=>wpx(id)<=span+0.5).sort((x,y)=>wpx(y)-wpx(x))[0]);
-    if(!slide && !plan.sliding && sliders.length && typeof wardrobeSlides==='function' && wardrobeSlides(room))
+    const slide = !plan.hinged && (plan.sliding || (typeof wardrobeSlides==='function' && wardrobeSlides(room))) &&   // hinged when asked (js/chat.js run_wardrobe kind)
+      (sliders.find(covers) || sliders.filter(id=>wpx(id)<=span+0.5).sort((x,y)=>wpx(y)-wpx(x))[0]);
+    if(!slide && !plan.sliding && !plan.hinged && sliders.length && typeof wardrobeSlides==='function' && wardrobeSlides(room))
       kNote(`${room.getAttr('roomLabel')||'Bedroom'} (small): hinged wardrobes, as no wall the bed leaves free takes a sliding one (${Math.round(span/MMPX)} mm here; the narrowest slider is ${Math.min(...sliders.map(id=>{ const z=window.HL_SIZES && HL_SIZES(MODULES[id]); return z ? z.min : Math.round(wpx(id)/MMPX); }))} mm).`);
     if(slide){ const w=window.HL_SNAP_W && HL_SNAP_W(MODULES[slide], span/MMPX, 'down'), Lp=w ? w*MMPX : wpx(slide), g=placeModAt(slide, room, side, mid);   // a slider made to the span too
       if(Math.abs(Lp-wpx(slide))>1){ g.setAttr('wft', Lp/FT); g.offsetX(Lp/2); redrawModule(g); repriceModule(g); }
@@ -1419,7 +1502,7 @@
     if(!laid.length) return;
     // the fillers at its walls
     const r0=Math.min(...laid.map(x=>x[0])), r1=Math.max(...laid.map(x=>x[1])), H=Math.max(...laid.map(x=>x[2]||0));
-    const fid=pick(slide ? 'slidingFiller' : 'wardrobeFiller'), ends=[wallLo && [WALL_HALF, r0], wallHi && [r1, L-WALL_HALF]].filter(x=>x && x[1]-x[0]>=toPx(KITCHEN_RULES.fillerMinMm));
+    const fid=pick(slide ? 'slidingFiller' : 'wardrobeFiller'), ends=[wallLo && [edgeLo, r0], wallHi && [r1, edgeHi]].filter(x=>x && x[1]-x[0]>=toPx(KITCHEN_RULES.fillerMinMm));
     const gaps=ends.filter(([x0,x1])=>x1-x0<=toPx(KITCHEN_RULES.fillerMaxMm));                      // a wall the wardrobe meets
     const slivers=ends.filter(([x0,x1])=>x1-x0>toPx(KITCHEN_RULES.fillerMaxMm) && x1-x0<toPx(WARDROBE_OPEN_LEAST_MM));
     gaps.forEach(([x0, x1])=>{ if(!fid) return; const g=placeModAt(fid, room, side, (x0+x1)/2, (x1-x0)/FT); if(H) g.setAttr('hft', H); redrawModule(g); repriceModule(g); });
@@ -1520,11 +1603,12 @@
     // bed"): a premium home's king goes only in a bedroom big enough for it, the rest get the queen
     set('w_bed', 'hlf_bed_king', false); window.HL_BED_KING=!!(plan.premium && SKUS.hlf_bed_king);
     set('tv', 'hlf_tv_65', plan.premium);
-    set('w_sofa3', 'w_sectional', (plan.premium || plan.wantsSectional) && lvMin >= 12);
+    // on Catalogue V3 the big sofa (V3's Capria) goes in any living room big enough for it (PD, 15 Dec 2026: js/v3_sofas.js)
+    set('w_sofa3', 'w_sectional', (plan.premium || plan.wantsSectional || !!(window.SCV3Sofas && SCV3Sofas.on)) && lvMin >= 12);
     set('coffeeRound', 'hlf_coffee_round', plan.premium);
-    // a smaller living room's 6-seater was the 4-seater; under the standard practice (PD, 9 Nov 2026, docs/23) the planner
-    // tries the 6-seater on the whole living space's floor and steps down itself (space_rules.js)
-    set('w_dining', 'hlf_dining_4', lvArea < 300 && !window.SC_LIVING_STANDARD);
+    // the dining set stays the 6-seater in every home (PD, 13 Dec 2026: "4 should not even be an option. Should always be
+    // 6"): a living room under 300 sq ft took the 4-seater here, read from one room, so an L-shaped space's 100 sq ft leg
+    // gave its whole 568 sq ft a 4-seater; the planner tries the 6-seater on the whole space's floor (space_rules.js)
   }
 
   // a king needs a bedroom at least KING_ROOM.sideFt on its shorter side and KING_ROOM.sqft in all (assumed, PD to
@@ -1865,7 +1949,7 @@
         // the end face, in plan, and whether another loft (another run, or round the corner) meets it
         const r=x.rect, face = Hs(run.side) ? { x:run.room.x()+at-1, y:r.y, width:2, height:r.height } : { x:r.x, y:run.room.y()+at-1, width:r.width, height:2 };
         if(info.some(o=>!run.items.includes(o) && vOverlap(o, x) && touch(face, o.rect))) return;
-        const left = (end==='a') === (dir>0), id=HL_CLOSURE(left ? 'loftSideL' : 'loftSideR', x.g.getAttr('modType'));
+        const left = (end==='a') === (dir>0), id=HL_CLOSURE_AT(left ? 'loftSideL' : 'loftSideR', x.g);
         if(!id) return;
         // inside the run, flush with its end; a run that stops short of a wall over the filler below (the wardrobe's
         // or wall units' 50 mm) takes it flush with the wall, so the loft closes wall to wall as the units under it do
@@ -1883,8 +1967,10 @@
         // step down for it (a 4DSF slider is made at 1600 or 2400 only; rules_complete.js HL_LOFT_ALIGN tries first): the
         // panel made to the filler too, so it stays outside the loft and every loft joint is over a joint below (PD, 6 Dec
         // 2026: "Fix the Dress wardrobe loft joints too"; the panel stood inside the end loft, its joint over the slider)
+        // and at an open end, over the 50 mm filler that closes a wardrobe's open side (js/wardrobe_extend.js closeFloor, PD 13
+        // Dec 2026: "a loft filler over a wall filler to make it look more uniform"), the panel made to it (15 Dec 2026)
         const atWallF=([p,q])=>end==='a' ? p<=WALL_HALF+tol : q>=L-WALL_HALF-tol;
-        const fill=fills.find(([p,q])=>(q-p>=2*half-25*MM || (atWallF([p,q]) && q-p>=50*MM-2*MM)) && q-p<=2*half+60*MM && (end==='a' ? Math.abs(q-at)<=tol : Math.abs(p-at)<=tol));
+        const fill=fills.find(([p,q])=>(q-p>=2*half-25*MM || q-p>=50*MM-2*MM) && q-p<=2*half+60*MM && (end==='a' ? Math.abs(q-at)<=tol : Math.abs(p-at)<=tol));
         // a filler between two loft runs (a kitchen's, beside the chimney's) takes one panel, which closes both
         if(fill && usedFills.some(([p,q,r,s])=>r===run.room && s===run.side && Math.abs(p-fill[0])<1 && Math.abs(q-fill[1])<1)) return; if(fill) usedFills.push([fill[0], fill[1], run.room, run.side]);
         // a kitchen's open end with no filler under it (beside the open chimney, or a run ending in open wall): the panel past
@@ -1896,6 +1982,9 @@
           return !all.some(u=>{ const d=defOf(u); if(!d || u===x.g || roomOf(u)!==run.room || SIDE[((Math.round(u.rotation())%360)+360)%360]!==run.side) return false;
             const y0=d.mountFt||0, y1=y0+(u.getAttr('hft')||d.heightFt||0); if(Math.min(y1, x.y1)-Math.max(y0, x.y0)<=0.05) return false;
             const w=(u.getAttr('wft')||d.wFt)*FT, cu=Hs(run.side) ? u.x()-run.room.x() : u.y()-run.room.y(); return Math.min(cu+w/2, p1)-Math.max(cu-w/2, p0)>1*MM; }); })();
+        // a loft over the tall units (as deep as they are) ends where they end, its own side closing it, as theirs does
+        // below (PD, 12 Dec 2026: "It has to start and end where the tall unit ends ... why does it need this thick a filler")
+        if(kOut && (x.d.depthFt||0)*304.8>=450) return;
         const c = fill ? (fill[0]+fill[1])/2 : toWall ? (end==='a' ? WALL_HALF+half : L-WALL_HALF-half) : kOut ? (end==='a' ? at-half : at+half) : end==='a' ? at+half : at-half;
         const pg=placeModAt(id, run.room, run.side, c), ph=fill ? (fill[1]-fill[0])/2 : half;
         if(pg && fill && Math.abs(ph-half)>0.5*MM){ pg.setAttr('wft', 2*ph/FT); pg.offsetX(ph); redrawModule(pg); repriceModule(pg); }
@@ -1906,13 +1995,13 @@
       run.items.forEach((x, i)=>{ const y=run.items[i+1]; if(!y) return;
         const dx=x.d.depthFt, dy=y.d.depthFt; if(Math.abs(dx-dy)<50/304.8) return;
         const deep = dx>dy ? x : y, atEnd = deep===x ? 'b' : 'a', at = deep===x ? x.b : y.a;
-        const left = (atEnd==='a') === (dir>0), id=HL_CLOSURE(left ? 'loftSideL' : 'loftSideR', deep.g.getAttr('modType'));
+        const left = (atEnd==='a') === (dir>0), id=HL_CLOSURE_AT(left ? 'loftSideL' : 'loftSideR', deep.g);
         if(!id) return; const half=MODULES[id].wFt*FT/2, c = atEnd==='a' ? at+half : at-half;
         like(placeModAt(id, run.room, run.side, c), deep); panels.push([c-half, c+half]); sides++; });
       // the filler space over the shutters, up to the ceiling: a loft top filler over each stretch of lofts with one
       // shutter line (the same frame top and depth), between its side panels, in pieces of up to 2300 (LTF's longest)
       const stretches=[];
-      run.items.forEach(x=>{ const id=HL_CLOSURE('loftTopFiller', x.g.getAttr('modType')); if(!id) return;
+      run.items.forEach(x=>{ const id=HL_CLOSURE_AT('loftTopFiller', x.g); if(!id) return;
         const s=stretches[stretches.length-1], d=MODULES[id], p=s && MODULES[s.id];
         if(p && Math.abs(x.a-s.b)<=tol && Math.abs(p.mountFt-d.mountFt)<3/304.8 && Math.abs(p.depthFt-d.depthFt)<3/304.8){ s.b=x.b; s.items.push(x); }
         else stretches.push({ id, a:x.a, b:x.b, items:[x] }); });
@@ -1937,7 +2026,7 @@
       // contiguous bare lofts share a base; up to 1800 a plain one, to 2300 one with a vertical, wider in pieces of up to 1800
       const groups=[]; bare.forEach(x=>{ const g=groups[groups.length-1]; if(g && Math.abs(x.a-g.b)<=tol) { g.b=x.b; g.items.push(x); } else groups.push({ a:x.a, b:x.b, items:[x] }); });
       groups.forEach(gr=>{ const wMm=(gr.b-gr.a)/MM, n = wMm<=1800 ? 1 : wMm<=2300 ? 1 : Math.ceil(wMm/1800), step=(gr.b-gr.a)/n;
-        for(let i=0;i<n;i++){ const role = n===1 && wMm>1800 ? 'loftBaseKV' : 'loftBaseK', id=HL_CLOSURE(role, gr.items[0].g.getAttr('modType')) || HL_CLOSURE('loftBaseK', gr.items[0].g.getAttr('modType'));
+        for(let i=0;i<n;i++){ const role = n===1 && wMm>1800 ? 'loftBaseKV' : 'loftBaseK', id=HL_CLOSURE_AT(role, gr.items[0].g) || HL_CLOSURE_AT('loftBaseK', gr.items[0].g);
           if(!id) continue;
           const c=gr.a+i*step+step/2, g=placeModAt(id, run.room, run.side, c); g.setAttr('wft', step/FT); g.offsetX(step/2); like(g, under(gr.items, c)); bases++; } });
     });
@@ -1986,8 +2075,10 @@
         if(!under) out.push({ g, why:'a loft with nothing under it' }); return; }
       // a loft's panel: one made for its loft (closureOf), or a plain catalogue side panel, base or top filler, which any
       // loft beside it will do for
+      // (one made for its loft may stand over the line in the next room: the end of a nook's run against the wardrobe in the
+      // room beyond, PD 13 Dec 2026)
       const panel=d.closureOf || (d.hl && /^loftSide|^loftBase|^loftTopFiller/.test(d.hl.role||''));
-      if(panel){ const near=150*MM, mine=all.some(o=>o!==g && roomOf(o)===room && (d.closureOf ? o.getAttr('modType')===d.closureOf : isLoft(o)) && (()=>{ const r=o.getClientRect({ relativeTo:layer });
+      if(panel){ const near=150*MM, mine=all.some(o=>o!==g && (roomOf(o)===room || d.closureOf) && (d.closureOf ? o.getAttr('modType')===d.closureOf : isLoft(o)) && (()=>{ const r=o.getClientRect({ relativeTo:layer });
           return r.x<=rect.x+rect.width+near && rect.x<=r.x+r.width+near && r.y<=rect.y+rect.height+near && rect.y<=r.y+r.height+near; })());
         if(!mine) out.push({ g, why:'a loft panel with no loft beside it' }); }
     });

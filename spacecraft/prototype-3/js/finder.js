@@ -106,6 +106,7 @@
     Object.keys(META).forEach(k=>{ const s=META[k], c=String(s.c||''); if(c.startsWith('_')) return;
       const o=SKUS[k]; if(!o) return; const id=o.id||k; if(id!==k && SKUS[id]) return; if(seen.has(id)) return; seen.add(id);
       const hl=s.hl||{}, kind=c==='Props' ? 'prop' : c==='Appliances' ? 'appliance' : 'furniture';
+      if(hl.notV3) return;   // on Catalogue V3 only V3's furniture is offered (js/v3_sofas.js; PD, 15 Dec 2026: "Just V3 stays here")
       // an appliance goes where SKU Creator says it is used (a geyser the bathroom, a washing machine the utility)
       const room=kind==='prop' ? (roomOfZone[hl.zone] || 'Living') : (kind==='appliance' && hl.room) || roomOfCat[c] || 'Living';
       const live=!!(hl.live && hl.price);
@@ -186,7 +187,14 @@
   const band=d=>{ const lo=d.mountFt||d.baseFt||0; return [lo, lo+(d.heightFt||0)]; };
   // the units in a room, by wall, with the height each takes (measured once a render: roomOf is not cheap)
   const unitsIn=room=>layer.find('.modular').filter(g=>roomOf(g)===room).map(g=>{ const side=modSide(g), [a,b]=band(MODULES[g.getAttr('modType')]||{});
-    const c=(side==='T'||side==='B') ? g.x()-room.x() : g.y()-room.y(), h=g.getAttr('wft')*FT/2; return { side, a, b, s:[c-h, c+h] }; });
+    const c=(side==='T'||side==='B') ? g.x()-room.x() : g.y()-room.y(), h=g.getAttr('wft')*FT/2; return { side, a, b, s:[c-h, c+h] }; })
+    // and loose furniture within a unit's depth (2 ft) of a wall takes that stretch of it from the floor up (a bed's head on
+    // the wall: a dresser is never laid into it; PD, 14 Dec 2026)
+    .concat(layer.find('.sku').filter(n=>!n.getAttr('prop') && roomOf(n)===room).flatMap(n=>{ const b=n.getClientRect({ relativeTo:layer }), x0=room.x(), y0=room.y(), W=room.width(), H=room.height(), near=2*FT;
+      const S=SKUS[n.getAttr('skuId')]||{}, top=S.h||3, out=[];
+      if(b.y-y0<near) out.push({ side:'T', a:0, b:top, s:[b.x-x0, b.x+b.width-x0] }); if(y0+H-(b.y+b.height)<near) out.push({ side:'B', a:0, b:top, s:[b.x-x0, b.x+b.width-x0] });
+      if(b.x-x0<near) out.push({ side:'L', a:0, b:top, s:[b.y-y0, b.y+b.height-y0] }); if(x0+W-(b.x+b.width)<near) out.push({ side:'R', a:0, b:top, s:[b.y-y0, b.y+b.height-y0] });
+      return out; }));
   function wallGaps(room, id, units){
     const def=MODULES[id], [lo,hi]=band(def), out=[]; units=units || unitsIn(room);
     ['T','B','L','R'].forEach(side=>{ const [c0,c1]=longestClearOnSide(room, side, { ignoreWindows:hi<3.2 });

@@ -19,7 +19,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), SC = path.resolve(HER
 
 export async function createEngine(opts = {}) {
   const records = {}
-  const C = canvas.load({ search: '?ui=classic', homesDir: opts.homesDir || path.join(SC, 'spacecraft-homes'), plansDir: opts.plansDir || path.join(SC, 'spacecraft-plans'), records, catalogue: opts.catalogue })   // opts.catalogue: another catalogue file (SKU Creator V2's)
+  const C = canvas.load({ search: opts.search || '?ui=classic',   // opts.search: '?ui=classic&catalogue=v3' designs on V3's units
+     homesDir: opts.homesDir || path.join(SC, 'spacecraft-homes'), plansDir: opts.plansDir || path.join(SC, 'spacecraft-plans'), records, catalogue: opts.catalogue })   // opts.catalogue: another catalogue file (SKU Creator V2's)
   if (C.failed.length) throw new Error('The engine could not load: ' + C.failed.map((f) => `${f.rel}: ${f.error}`).join('; '))
   await C.run('window.SKUS_READY'); await C.run('window.HL_READY')
   const run = C.run, settle = () => C.flush(0)

@@ -1,6 +1,8 @@
 // SKU Creator V3, loop K12: the checks on the tall unit, on top of the base box's own (less its counter check: a tall unit
 // has no counter). Musts block it going live; shoulds are said.
 import { TALL, K12_ASSUMED } from './rules/kitchen-tall.mjs';
+// a size anywhere from its kind's least to its most, in 1 mm steps (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed")
+const inR = (L, v) => Number.isInteger(v) && v >= Math.min(...L) && v <= Math.max(...L);
 
 export const TALL_CHECKS = [
   { id: 'K12.height', severity: 'must', rule: 'A tall unit is made at the tall heights on the 32 mm grid (1,936, 2,032; the mid-tall pantry 1,296), on the run\'s legs.' },
@@ -12,7 +14,7 @@ export const TALL_CHECKS = [
 export function checkTall(u, heights = TALL.heights, legs = 100) {
   const out = [], put = (id, ok, what) => out.push({ id, severity: TALL_CHECKS.find((c) => c.id === id).severity, ok, what });
   const T = u.tall ?? { fixed: [], appliances: [] }, { H, W, t } = u;
-  put('K12.height', heights.includes(H) && (H - t) % 32 === 0 && u.legs.length > 0, `${H} mm on ${legs} mm legs, of the tall heights ${heights.join(', ')}`);
+  put('K12.height', inR(heights, H) && u.legs.length > 0, `${H} mm on ${legs} mm legs, of the tall heights ${heights.join(', ')}`);
   const bolts = (g) => ['L', 'R'].every((s) => u.side[s].holes.filter((h) => h.purpose === 'joint bolt' && Math.abs(h.v - g) < 0.01).length >= 2);
   if (!T.appliances.length) {
     const mid = T.fixed.find((f) => /middle/.test(f.why)), bad = [];

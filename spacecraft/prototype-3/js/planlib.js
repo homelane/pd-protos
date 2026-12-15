@@ -162,7 +162,7 @@
     else if(window.SCTemplates){ await SCTemplates.loadPlan(M.id, { design:false, confirm:false }); window.SC_PLAN_ID=M.id; }
     match=null;
     if(window.PlanStage) PlanStage.close();
-    if(window.SCAhead) setTimeout(()=>SCAhead.lay({ say:`${esc(M.name)} in place, as checked before.` }), 300);
+    if(window.SCAhead && SCAhead.nextStep) setTimeout(()=>SCAhead.nextStep(), 300);              // a plan made final waits for Design this home (PD, 13 Dec 2026)
   }
   document.addEventListener('sc:traced', ()=>setTimeout(async()=>{ try{ await matchRooms(); if(window.PlanStage && PlanStage.render) PlanStage.render(); }catch(e){ console.warn('[planlib] match', e); } }, 400));
   document.addEventListener('sc:home', ()=>{ match=null; });

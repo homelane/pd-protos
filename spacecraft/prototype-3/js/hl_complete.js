@@ -209,6 +209,15 @@
   // slab band_mm in from each wall, its cove on top; stepped, the band and an inner step step_drop_mm higher, the cove
   // at the step; round, a full ceiling with a circle open to the slab, the cove round it. Downlights in the gypsum. A side
   // with a loft or a unit up to the ceiling has the false ceiling stop at its front. (PD approved them 17 Oct 2026.)
+  // how high joinery may go in a room: the slab, or a false ceiling's underside where the room has one in the quote. A false
+  // ceiling is a service done before the joinery goes in, so the wardrobes, the kitchen and the TV unit stand under it and
+  // it runs to the walls over them, round an AC only (PD, 14 Dec 2026: "false ceiling treatment needs to happen before the
+  // wardrobes are there. It's a pre-installation service ... The false ceiling needs to be built correctly, and the
+  // wardrobe needs to be below it. Same for the kitchen as well. As well as the TV unit"; before, from 8 Nov 2026, the
+  // joinery ran to the slab and the ceiling was cut back round it, design case 14). In ft; a space's parts share it
+  window.HL_JOINERY_CEIL = room => { const H=(typeof WALL_H==='number' ? WALL_H : 9); if(!room || !room.getAttr) return H;
+    const on=HL_FC_PARTS(room).find(p=>fcState(p)==='quote'); if(!on) return H; const c=HL_CEILING_OF(on.getAttr('ceilingSku')); if(!c || c.layout==='island') return H;   // an island's raft stands clear of the walls
+    return H-(c.drop_mm||300)*MM_FT; };
   window.HL_FC_ROOM = node => { const s=node && node.getAttr && node.getAttr('services'); return !!(s && s.falseCeiling && HL_CEILING_OF(node.getAttr('ceilingSku'))); };
   let _fcMats=null;
   const fcMats = () => _fcMats || (_fcMats=(()=>{
@@ -228,8 +237,11 @@
   // the doors of a unit that rises above a false ceiling's underside: how far in front of its face the ceiling stays at
   // the slab (ft), the swing of its widest door, where the doors themselves reach above the underside; 0 where they stop
   // under it (a wardrobe's loft at 1825 mm, its shutters to 2385 under a 2443 underside) or it has none (a loft's side
-  // panel, top filler or base, a filler). Full-height joinery runs to the slab and the false ceiling is cut back clear of
-  // its doors; the joinery is never made shorter under it (PD, 8 Nov 2026, on journey 02's kitchen, its loft shutters
+  // panel, top filler or base, a filler). Since 14 Dec 2026 the false ceiling goes in first and the joinery stands under
+  // it (HL_JOINERY_CEIL, PD: "The false ceiling needs to be built correctly, and the wardrobe needs to be below it"), so
+  // this cut is left only for what still rises above its underside: a loft that can't be made down to it within its
+  // range, or an island's raft, which stands clear of the walls. Before, full-height joinery ran to the slab and the
+  // false ceiling was cut back clear of its doors (PD, 8 Nov 2026, on journey 02's kitchen, its loft shutters
   // to 2690 mm behind a band at 2443: "Why will the loft extend beyond the false ceiling? Because then the unit becomes
   // unusable", "whatever is more appropriate and true based on construction principles"; a loft fits 313 mm there, its
   // least is 400). A loft's top 100 mm is filler space over its frame (the Loft CID), so its doors stop 100 mm under it
@@ -251,7 +263,7 @@
     const wallT=(typeof WALL_T==='number' ? WALL_T : 0.42)/2; X0+=wallT; X1-=wallT; Z0+=wallT; Z1-=wallT;
     const d=(c.drop_mm||300)*MM_FT, under=H-d, inset={ T:0, B:0, L:0, R:0 };
     layer.find('.modular').forEach(g=>{ const D=defOf(g); if(!D || (typeof roomOf==='function' && roomOf(g)!==r)) return;
-      const top=(D.mountFt||0)+(g.getAttr('hft')||D.heightFt||0); if(top<under-0.05) return;
+      const top=(D.mountFt||0)+(g.getAttr('hft')||D.heightFt||0); if(top<=under+3*MM_FT) return;   // joinery under it (HL_JOINERY_CEIL): none cut
       const s={0:'T',180:'B',270:'L',90:'R'}[((Math.round(g.rotation())%360)+360)%360]; if(s) inset[s]=Math.max(inset[s], (g.getAttr('dft')||D.depthFt||0)+fcSwing(g, D, under)); });
     X0+=inset.L; X1-=inset.R; Z0+=inset.T; Z1-=inset.B; if(X1-X0<4 || Z1-Z0<4) return null;
     const W=X1-X0, Dp=Z1-Z0, b=Math.min((c.band_mm||600)*MM_FT, Math.min(W, Dp)/3), want=(c.round_d_mm||0)*MM_FT;
@@ -276,11 +288,18 @@
   // the false ceiling over a room drawn in parts: their region, less what rises to the ceiling (a loft or tall unit, where
   // it stops at its front), and the largest part's design and sizes. Depths are measured in from the outline: wt the half
   // wall, then the band, the step
+  // a beam the plan has over a part (js/structure.js) that hangs below the false ceiling's underside: the false ceiling
+  // stops at its sides and its band runs round it, the beam boxed in below it as on site (PD, 14 Dec 2026: "If it's a
+  // beam ... Wherever we place it in a 2D plan, even if it's at the ceiling and not at the floor, we should build that").
+  // A beam no deeper than the false ceiling's drop is hidden above it and cuts nothing.
+  const beamCuts=(parts, H, under)=>{ if(!window.SCStructure) return []; const F=FTPX();
+    return parts.flatMap(r=>SCStructure.list(r).filter(p=>p.kind==='beam' && H-p.drop*MM_FT<under-3*MM_FT).map(p=>{ const q=SCStructure.rect(r, p); return { x:q.x/F, y:q.y/F, w:q.w/F, h:q.h/F }; })); };
+  const deepBeam=(r, H)=>{ const c=r && HL_FC_ROOM(r) && HL_CEILING_OF(r.getAttr('ceilingSku')); return !!c && beamCuts([r], H, H-(c.drop_mm||300)*MM_FT).length>0; };
   function fcSpace(parts, H){
     const c=HL_CEILING_OF(parts[0].getAttr('ceilingSku')); if(!c) return null;
     const F=FTPX(), wt=(typeof WALL_T==='number' ? WALL_T : 0.42)/2, d=(c.drop_mm||300)*MM_FT, under=H-d, cuts=[];
     layer.find('.modular').forEach(g=>{ const D=defOf(g); if(!D || !parts.includes(typeof roomOf==='function' ? roomOf(g) : null)) return;
-      const top=(D.mountFt||0)+(g.getAttr('hft')||D.heightFt||0); if(top<under-0.05) return;
+      const top=(D.mountFt||0)+(g.getAttr('hft')||D.heightFt||0); if(top<=under+3*MM_FT) return;   // joinery under it (HL_JOINERY_CEIL): none cut
       const s={0:'T',180:'B',270:'L',90:'R'}[((Math.round(g.rotation())%360)+360)%360]; if(!s) return;
       const bb=g.getClientRect({ relativeTo:layer }), q={ x:bb.x/F, y:bb.y/F, w:bb.width/F, h:bb.height/F };
       // back past the wall behind it, the front less the half wall the outline keeps, so the ceiling stops at its face, or
@@ -288,6 +307,7 @@
       const sw=fcSwing(g, D, under);
       if(s==='T'){ q.y-=1; q.h+=1-wt+sw; } else if(s==='B'){ q.y+=wt-sw; q.h+=1-wt+sw; } else if(s==='L'){ q.x-=1; q.w+=1-wt+sw; } else { q.x+=wt-sw; q.w+=1-wt+sw; }
       cuts.push(q); });
+    cuts.push(...beamCuts(parts, H, under));
     const hr=rectFt(parts[0]), W=hr.w-2*wt, Dp=hr.h-2*wt, U=region(parts.map(rectFt), cuts);
     const b=Math.min((c.band_mm||600)*MM_FT, Math.min(W, Dp)/3), want=(c.round_d_mm||0)*MM_FT, cx=hr.x+hr.w/2, cz=hr.y+hr.h/2;
     let room=0.5; while(room<30 && U.holds(cx, cz, room+0.25)) room+=0.25;              // how far the largest part's centre is from the outline
@@ -369,7 +389,7 @@
     H=H || (typeof WALL_H==='number' ? WALL_H : 9); if(typeof layer==='undefined') return H;
     const F=(typeof FT!=='undefined' ? FT : 26), r=layer.find('.room').find(R=>x*F>=R.x() && x*F<=R.x()+R.width() && y*F>=R.y() && y*F<=R.y()+R.height());
     const parts=r ? fcDrawn(r) : [];
-    if(parts.length>1){ const S=fcSpace(parts, H); if(!S || !S.U.holds(x, y, S.wt)) return H; const k=S.wt+S.b;
+    if(parts.length>1 || (parts.length===1 && deepBeam(r, H))){ const S=fcSpace(parts, H); if(!S || !S.U.holds(x, y, S.wt)) return H; const k=S.wt+S.b;
       if(S.layout==='island') return S.U.holds(x, y, k) ? S.under : H;
       if(S.layout==='round') return Math.hypot(x-S.cx, y-S.cz)<S.R0 ? H : S.under;
       if(S.layout==='stepped') return !S.U.holds(x, y, k) ? S.under : !S.U.holds(x, y, k+S.s) ? S.under+S.up : H;
@@ -385,7 +405,8 @@
     if(typeof layer==='undefined' || !window.THREE || !grp) return 0;
     const F=(typeof FT!=='undefined' ? FT : 26), M=fcMats(), t=0.04, fascia=125*MM_FT; let n=0;
     const box=(w, h, d, x, y, z, m)=>{ const o=new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.01, w), Math.max(0.005, h), Math.max(0.01, d)), m||M.gyp); o.position.set(x, y, z); o.receiveShadow=true; grp.add(o); return o; };
-    const disc=(x, y, z)=>{ const o=new THREE.Mesh(new THREE.CircleGeometry(0.16, 20), M.down); o.rotation.x=Math.PI/2; o.position.set(x, y-0.004, z); grp.add(o); };
+    const spots=[];                                                                                       // every downlight, for its light (below)
+    const disc=(x, y, z)=>{ const o=new THREE.Mesh(new THREE.CircleGeometry(0.16, 20), M.down); o.rotation.x=Math.PI/2; o.position.set(x, y-0.004, z); grp.add(o); spots.push({ x, y, z }); };
     // a glow on the slab, from an edge (x0, z0)-(x1, z1) inward by w (nx, nz: inward), fading
     const glowAt=(x0, z0, x1, z1, nx, nz, w, y)=>{ const L=Math.hypot(x1-x0, z1-z0); if(L<0.1) return; const g=new THREE.Mesh(new THREE.PlaneGeometry(L, w), M.glow);
       g.rotation.x=-Math.PI/2; g.rotation.z=Math.atan2(nx, nz)+Math.PI; g.position.set((x0+x1)/2+nx*w/2, y, (z0+z1)/2+nz*w/2); g.renderOrder=2; grp.add(g); };
@@ -454,7 +475,7 @@
     const done=new Set();
     layer.find('.room').forEach(r=>{
       if(done.has(r)) return; const parts=fcDrawn(r); parts.forEach(p=>done.add(p));
-      if(parts.length>1){ if(drawSpace(parts)) n++; return; }
+      if(parts.length>1 || (parts.length===1 && deepBeam(r, H))){ if(drawSpace(parts)) n++; return; }
       const pl=fcPlan(r, H); if(!pl) return; const { c, X0, X1, Z0, Z1, W, Dp, cx, cz, b, d, under }=pl;
       // a band round the room at y (its inner edge b from the walls), its inner face up h
       const band=(b, y, h, inX0, inX1, inZ0, inZ1)=>{
@@ -526,8 +547,29 @@
       n++;
     });
     if(n) punchPockets(grp, acPockets(H), C, H, M);
+    if(spots.length) downlightGlow(grp, spots, C);
     return n;
   };
+  // the downlights light the room (PD, 14 Dec 2026: "we also need to do inset lighting based on wherever the false ceiling
+  // is"; his pick: make them really light): under each a warm pool on the floor (drawn, so every downlight has one at no
+  // cost), and over each room's downlights one real spot light aimed down that lights the floor, the walls and what
+  // stands there (a forward renderer pays for every light, so one a room, not one a downlight)
+  let _pool=null;
+  function downlightGlow(grp, spots, C){
+    if(!_pool){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const x=cv.getContext('2d'), g=x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(255,226,186,0.55)'); g.addColorStop(0.45, 'rgba(255,222,180,0.26)'); g.addColorStop(1, 'rgba(255,220,176,0)'); x.fillStyle=g; x.fillRect(0, 0, 128, 128);
+      const tex=new THREE.CanvasTexture(cv); tex.encoding=THREE.sRGBEncoding;
+      _pool=new THREE.MeshBasicMaterial({ map:tex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false, polygonOffset:true, polygonOffsetFactor:-2 }); }
+    const R=2.4;                                                                                           // a 36 degree beam from about 8 ft: a pool some 5 ft across
+    spots.forEach(s=>{ const p=new THREE.Mesh(new THREE.PlaneGeometry(R*2, R*2), _pool); p.rotation.x=-Math.PI/2; p.position.set(s.x, 0.015, s.z); p.renderOrder=3; p.userData.scDownPool=true; grp.add(p); });
+    // the rooms: downlights chained within 6.5 ft of one another are one room's (its lights are laid about 4 ft apart)
+    const left=spots.slice(), rooms=[];
+    while(left.length){ const g=[left.pop()]; for(let i=0;i<g.length;i++) for(let k=left.length-1;k>=0;k--) if(Math.hypot(left[k].x-g[i].x, left[k].z-g[i].z)<6.5) g.push(left.splice(k, 1)[0]); rooms.push(g); }
+    rooms.forEach(g=>{ const cx=g.reduce((a, s)=>a+s.x, 0)/g.length, cz=g.reduce((a, s)=>a+s.z, 0)/g.length, y=Math.min(...g.map(s=>s.y))-0.05;
+      const reach=Math.max(...g.map(s=>Math.hypot(s.x-cx, s.z-cz)));
+      const L=new THREE.SpotLight(0xffe0b8, Math.min(1.4, 0.55+g.length*0.08), y*2.6+reach, Math.min(1.25, Math.atan2(reach+R, y)), 0.7, 1.4);
+      L.position.set(cx, y, cz); L.target.position.set(cx, 0, cz); L.castShadow=false; L.userData.scDownlight=true; grp.add(L); grp.add(L.target); });
+  }
   // the ceiling's boards cut away over each AC's pocket (a box at the band's level split round it), and the pocket's three
   // sides up to the slab
   function punchPockets(grp, pockets, C, H, M){
@@ -568,13 +610,35 @@
   // in price to the one the catalogue had (a budget's tier holds)
   Object.keys(HL_APPLIANCE_UNIT).forEach(r=>{ const ref=+(MODULES[HL_APPLIANCE_UNIT[r]]||{}).price||0;
     const v2=(HL_APPLIANCE_UNITS[r]||[]).filter(id=>{ const a=MODULES[id].hlAppliance||{}; return a.source==='v2' && (a.glb || a.glb_url); });
-    if(v2.length) HL_APPLIANCE_UNIT[r]=v2.sort((x,y)=>Math.abs(MODULES[x].price-ref)-Math.abs(MODULES[y].price-ref) || x.localeCompare(y))[0]; });
+    // (no black hood by default, PD 11 Dec 2026: "no black frames, hoods, handles ... unless picked": a black one only where none other is)
+    const blk=id=>/^chimney/.test(r) && /\bblack\b|\bBK\b|\bBLK\b|\bBL\b|-MBL\b|\bEBK\b/i.test(MODULES[id].n||'') ? 1 : 0;
+    if(v2.length) HL_APPLIANCE_UNIT[r]=v2.sort((x,y)=>blk(x)-blk(y) || Math.abs(MODULES[x].price-ref)-Math.abs(MODULES[y].price-ref) || x.localeCompare(y))[0]; });
   // the sink a design takes: a single bowl near 800 mm wide at the middle of the store's prices (a double bowl near 1100
   // when the brief asks for one), stainless steel first
   ['sinkSingle','sinkDouble'].forEach(role=>{ const L=(HL_APPLIANCE_UNITS[role]||[]).map(id=>MODULES[id]); if(!L.length) return;
     const ps=L.map(d=>d.price).sort((x,y)=>x-y), med=ps[Math.floor(ps.length/2)], want=role==='sinkDouble' ? 1100 : 800;
     const score=d=>Math.abs(mmOf(d.wFt)-want)/want + Math.abs(d.price-med)/med + (/stainless|\bss\b|304/i.test(d.n) ? 0 : 0.3) + ((d.hlAppliance||{}).source==='v2' ? 0 : 1);   // V2's first (15 Nov 2026)
     HL_APPLIANCE_UNIT[role]=L.slice().sort((x,y)=>score(x)-score(y))[0].id; });
+  // the tambour unit (PD, 12 Dec 2026: "This tambour unit is also something that we need in the kitchens. It's used quite
+  // frequently, especially in the black colour, in the HomeLane and DesignCafe kitchens"): SKU Creator V2's Wall Tambour
+  // Units (Nucleus's WTMB-v1, WTMB, DW-WTMB-v1 and DW-WTMB: many homes last year), priced as V2 sends them (Nucleus's price
+  // at each size), stand on the counter as they are fitted, not hung at 1400 mm with the wall units (V2 sends them as the
+  // wall unit most like them): from the counter's top to the kitchen's top line (870 to 2110 mm, 1240 high, inside Nucleus's
+  // 1200 to 1300), drawn as a tambour (js/props3d.js 'tambour': aluminium-PVC slats in aluminium tracks), its sides in the
+  // unit's finish. Each comes with its shutter in black (the unit as V2 sends it) or silver (a twin: the same code and price,
+  // as Nucleus prices Tyrox's black PVC and silver shutters the same); black by default, PD's exception to no black unless
+  // picked (PD, 12 Dec 2026: "make the tambour black by default"). A designer's to add (V2 sends them offer-only): never in
+  // a fresh design
+  const TAMBOUR=/^(DW-)?WTMB(-V1)?$/i;
+  (function tambours(){ const C=MODULES.hlCounter, top=C ? (C.baseFt||0)+(C.heightFt||0) : 870/304.8;
+    const line=((((window.HL_CATALOGUE||{}).rules||{}).kitchen||{}).topLineMm||{}).handle || 2110;
+    Object.keys(MODULES).forEach(id=>{ const d=MODULES[id]; if(!d || d.d2!=='hl' || !d.hl || !TAMBOUR.test(d.hl.code||'') || d.tambour) return;
+      const hr=d.sizes && d.sizes.h, step=(hr && hr.step)||5, hMm=Math.round(Math.min(hr ? hr.max : 1300, Math.max(hr ? hr.min : 1200, line-top*304.8))/step)*step;
+      Object.assign(d, { tambour:{ fin:'black' }, n:d.n+', black shutter', mountFt:top, heightFt:hMm/304.8, hl:Object.assign({}, d.hl, { glb:null, glb_url:null }),
+        mat:d.mat+` · on the counter, ${hMm} mm high${Math.abs(hMm-(line-top*304.8))<step ? " to the kitchen's top line" : ''} · drawn as a tambour unit, black shutter (aluminium-PVC slats in aluminium tracks, as Tyrox makes them)` });
+      const b=id+'_silver'; MODULES[b]=Object.assign({}, d, { id:b, tambour:{ fin:'silver' }, n:d.n.replace(/black shutter$/, 'silver shutter'), mat:d.mat.replace('black shutter', 'silver shutter') });
+      if(window.SKU_IMG && SKU_IMG[id]) SKU_IMG[b]=SKU_IMG[id]; if(window.SKU_META && SKU_META[id]) SKU_META[b]=SKU_META[id];
+      if(typeof MOD_ORDER!=='undefined'){ const i=MOD_ORDER.indexOf(id); if(i>=0 && MOD_ORDER.indexOf(b)<0) MOD_ORDER.splice(i+1, 0, b); } }); })();
   const APPL_PROTO = {};
   // a V2 appliance unit's model is a file beside the catalogue (glb_url), loaded when the unit is placed, as V2's units
   // are (js/hl_catalogue.js HL_UNITS), and an open 3D view drawn again with it
@@ -784,13 +848,27 @@
   }
   function buildModule3DOwn(def, L, D, H, fk, grade, rec){
     if(def && def.d2==='hlcurtain') return buildCurtain(def, L||def.wFt, H||def.heightFt, rec, fk);
-    if(def && def.hlAppliance && !APPL_PROTO[def.id] && def.hlAppliance.glb_url) needAppl([def.id]);   // drawn when it comes
-    if(def && def.hlAppliance && APPL_PROTO[def.id]){
+    // a tambour unit (above): drawn as one, at its size, on the counter as the counter is drawn (HL_TOP_UNDER), its sides in
+    // the unit's finish
+    if(def && def.tambour && window.SCProps3D){ const f=FINISHES[fk], hex=String((f && f.col) || (def.hl && def.hl.shutter_hex) || '#b9ab97').replace('#', '');
+      const C=MODULES.hlCounter, u=window.HL_TOP_UNDER && rec ? HL_TOP_UNDER(rec) : null, y0=u!=null && C ? u+(C.heightFt||0) : (def.mountFt||0), mm=v=>Math.round(v*304.8);
+      const obj=SCProps3D.make('tambour', { variant:def.tambour.fin, w:mm(L||def.wFt), h:mm(H||def.heightFt), d:mm(D||def.depthFt), shade:/^[0-9a-f]{6}$/i.test(hex) ? hex : 'b9ab97' });
+      obj.position.y=y0; obj.userData.drawnAs='Tambour unit, '+def.tambour.fin+' shutter'; const G=new THREE.Group(); G.add(obj);
+      G.traverse(o=>{ if(o.isMesh && !o.userData.contactShadow) o.castShadow=o.receiveShadow=true; }); return G; }
+    // a chimney, oven, OTG, microwave or fridge drawn with SpaceCraft's own detailed model, in the look its store name says and
+    // at its size (PD, 12 Dec 2026: "the most high-resolution, most detailed one is what should go in as default"; js/props3d.js
+    // SCProps3D.forAppliance); its name, price and place in the quote stay the store item's. Anything else keeps its store model
+    let own=null; try{ own=def && def.hlAppliance && window.SCProps3D && SCProps3D.forAppliance ? SCProps3D.forAppliance(def.hlAppliance) : null; }catch(e){ own=null; }
+    if(own && own.kind==='chimney'){ const hm=+def.hlAppliance.h_mm||0; own.opts.h=hm>=480 && hm<=900 ? hm : 700; }
+    if(own && def.mat && !/drawn as/.test(def.mat)) def.mat+=' · drawn as '+own.label.toLowerCase();
+    if(def && def.hlAppliance && !own && !APPL_PROTO[def.id] && def.hlAppliance.glb_url) needAppl([def.id]);   // drawn when it comes
+    if(def && def.hlAppliance && (own || APPL_PROTO[def.id])){
       const base=_build3D(def, L, D, H, fk, grade, rec), bb=new THREE.Box3().setFromObject(base);   // where the generic one stands
       // its points made plain numbers once (a compact model's clicks went through it in 3D: js/editor.js plainPoints)
-      if(!APPL_PROTO[def.id].__plain && typeof plainPoints==='function'){ plainPoints(APPL_PROTO[def.id]); APPL_PROTO[def.id].__plain=true; }
-      const obj=APPL_PROTO[def.id].clone(true); obj.scale.setScalar(3.28084);
-      const b=new THREE.Box3().setFromObject(obj), c=b.getCenter(new THREE.Vector3());
+      if(!own && !APPL_PROTO[def.id].__plain && typeof plainPoints==='function'){ plainPoints(APPL_PROTO[def.id]); APPL_PROTO[def.id].__plain=true; }
+      let obj; if(own){ obj=SCProps3D.make(own.kind, Object.assign({ variant:own.variant }, own.opts)); obj.userData.drawnAs=own.label; } else { obj=APPL_PROTO[def.id].clone(true); obj.scale.setScalar(3.28084); }
+      // its box without the soft shades it lays round itself (a built-in's frame reaches 50 mm under it)
+      const b=new THREE.Box3(); obj.updateMatrixWorld(true); obj.traverse(o=>{ if(o.isMesh && !o.userData.contactShadow) b.union(new THREE.Box3().setFromObject(o)); }); const c=b.getCenter(new THREE.Vector3());
       let top=isFinite(bb.min.y) ? bb.min.y : (def.baseFt||def.mountFt||0);
       // a hob or sink on the counter as it is drawn: on the units under it (HL_TOP_UNDER), not the counter height the kitchen
       // was first planned at (870 mm), which a saved home opened again keeps: on V2's 800 mm units the counter stood at 820
@@ -798,6 +876,7 @@
       // completely set in the quartz or the granite")
       if((def.d2==='sink' || def.d2==='hob') && window.HL_TOP_UNDER && MODULES.hlCounter){ const u=HL_TOP_UNDER(rec); if(u!=null) top=u+(MODULES.hlCounter.heightFt||0); }
       obj.position.x-=c.x; obj.position.z-=c.z; obj.position.y+=top-b.min.y;
+      if(own && own.kind==='chimney' && isFinite(bb.min.z)) obj.position.z+=bb.min.z-(b.min.z-c.z);   // a slim hood's back on the wall, where its place's back is
       // a built-in hob is set into the counter: its glass on the counter's top, its body below it (PD, 12 Nov 2026: "we need to
       // find ways to have the hob recessed or inserted into the countertop"; it stood on the counter, its glass 83 mm up). The
       // glass is the model's widest thin plate; with none found, the model drops to show 8 mm. A cooktop stands on the counter

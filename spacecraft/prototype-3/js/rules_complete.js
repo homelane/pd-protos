@@ -354,17 +354,22 @@
   // any room (PD, 8 Nov 2026: "The fillers are tall, but then the panels are all up and down ... We can't have differential
   // height of wardrobe shutters and loft shutters anywhere in any room": on SKU Creator V2 a 650 mm loft on an 1825 mm
   // wardrobe left 268 mm over its frame, and lofts at their SKUs' own 600, 650 and 660 left top fillers of 43 to 143 mm).
-  // The joinery runs to the slab whether the room has a false ceiling or not; the false ceiling is planned round it
-  // (js/hl_complete.js fcSwing, design case 14). Within the loft's own range of heights; returns true when it was made.
-  const LOFT_CEIL = () => Math.round((typeof WALL_H==='number' ? WALL_H : 9)*304.8);
+  // The ceiling is the false ceiling's underside where the room has one: it goes in first and the joinery under it (PD,
+  // 14 Dec 2026; js/hl_complete.js HL_JOINERY_CEIL; from 8 Nov it ran to the slab, the ceiling cut back round it). Within
+  // the loft's own range of heights; returns true when it was made.
+  // (a loft that can't be made down to the underside from where it sits goes to the slab, the ceiling cut round it:
+  // js/hl_catalogue.js HL_LOFT_CEIL)
+  const LOFT_CEIL = room => Math.round((window.HL_JOINERY_CEIL ? HL_JOINERY_CEIL(room) : (typeof WALL_H==='number' ? WALL_H : 9))*304.8);
+  const LOFT_TOP = g => Math.round((window.HL_LOFT_CEIL ? HL_LOFT_CEIL(g) : (typeof WALL_H==='number' ? WALL_H : 9))*304.8);
   function loftToCeiling(g){
-    const d=defOf(g); if(!d) return false; const m=Math.round((d.mountFt||0)*304.8), h=LOFT_CEIL()-m, sh=((d.sizes||{}).h)||null;
+    const d=defOf(g); if(!d) return false; const m=Math.round((d.mountFt||0)*304.8), h=LOFT_TOP(g)-m, sh=((d.sizes||{}).h)||null;
     if(Math.abs(Math.round((g.getAttr('hft')||d.heightFt||0)*304.8)-h)<=1) return false;
     if(sh && (h<sh.min-0.5 || h>sh.max+0.5)) return false;
     const id=window.HL_LOFT_MADE && HL_LOFT_MADE(d.src || g.getAttr('modType'), Math.round((g.getAttr('dft')||d.depthFt)*304.8), m, h);
     if(id && MODULES[id]) g.setAttr('modType', id);
     g.setAttr('hft', h/304.8); redrawModule(g); repriceModule(g); return true;
   }
+  window.HL_LOFT_TO_CEILING = loftToCeiling;   // (js/wardrobe_extend.js closeFloor lays a run's lofts again)
 
   /* ---------------- a wardrobe run's lofts, end to end ---------------- */
   // PD, 21 Oct 2026: "If fillers are being plugged in, it must be end-to-end" (the release gate's loft-joint, loft-edge and
@@ -424,13 +429,28 @@
         g.setAttr('hft', H/304.8); if(window.HL_MARK) HL_MARK(g); redrawModule(g); repriceModule(g); made++; });
       if(made || left.length) note(`${label(room)}: every wardrobe ${H} mm high, so its lofts sit on one line${made ? ` (${made} made to it)` : ''}${left.length ? `; not made at that height: ${left.join(', ')}` : ''}.`);
       return made; };
+    // under a false ceiling the wardrobes stand low enough for a loft over them to have its least height up to the
+    // ceiling's underside (PD, 14 Dec 2026: "the wardrobe needs to be below it"; a 2100 mm wardrobe under a 300 mm drop
+    // on a 2743 mm wall left 343 mm, under the lofts' least of 400 to 410), on their own steps and within their range; a
+    // wardrobe made with its loft in one piece goes up to the underside itself. Returns how many it made
+    const LOFT_LEAST_MM=410;
+    const underFc=room=>{ const C=LOFT_CEIL(room); if(C>=Math.round((typeof WALL_H==='number' ? WALL_H : 9)*304.8)-1) return 0; let made=0;
+      // the units first, on their steps; the fillers beside them then to the units' height
+      let top=null; const lower=(g, want)=>{ const d=defOf(g), sh=((d.sizes||{}).h)||null; if(hOf(g)<=want) return;
+        let h=want; if(sh){ const st=sh.step||1; h=sh.min+Math.floor((want-sh.min)/st+1e-6)*st; if(h<sh.min-0.5 || h>sh.max+0.5) return; }
+        g.setAttr('hft', h/304.8); if(window.HL_MARK) HL_MARK(g); redrawModule(g); repriceModule(g); made++; return h; };
+      layer.find('.modular').filter(g=>roomOf(g)===room && isUnit(g) && !isFill(g)).forEach(g=>{ const oneLoft=/Lofted/.test(roleOf_(g)), h=lower(g, oneLoft ? C : C-LOFT_LEAST_MM);
+        if(!oneLoft) top=Math.min(top==null ? 9e9 : top, h || hOf(g)); });
+      layer.find('.modular').filter(g=>roomOf(g)===room && isFill(g) && ((defOf(g).mountFt||0)<1)).forEach(g=>lower(g, top==null ? C-LOFT_LEAST_MM : top));
+      if(made) note(`${label(room)}: ${made} wardrobe unit${made>1?'s':''} made lower to stand under the false ceiling, with ${C} mm to its underside for the loft.`);
+      return made; };
     let squared=0;
     rooms().filter(r=>!onlyRoom || r===onlyRoom).forEach(room=>{
       const sides=[...new Set(layer.find('.modular').filter(g=>roomOf(g)===room && isUnit(g)).map(sideOf).filter(Boolean))];
-      let touched=!openEnds && oneHeight(room)>0;
+      let touched=!openEnds && (underFc(room)+oneHeight(room))>0;
       sides.forEach(side=>{
         const lofts=layer.find('.modular').filter(g=>roomOf(g)===room && sideOf(g)===side && isLoftG(g)); if(!lofts.length) return;
-        const lsp=HL_CLOSURE('loftSideL', lofts[0].getAttr('modType')); if(!lsp || !MODULES[lsp]) return;
+        const lsp=HL_CLOSURE_AT('loftSideL', lofts[0]); if(!lsp || !MODULES[lsp]) return;
         const P=Math.round(MODULES[lsp].wFt*304.8), L=sideLen(room, side);
         runsOf(room, side).forEach(run=>{
           // a wall end first (it may move the run), then an open end
@@ -499,7 +519,7 @@
       });
       // lofts at more than one height on a wall, or short of the ceiling: laid again too
       const loftTop=g=>Math.round(((defOf(g).mountFt||0)+(g.getAttr('hft')||defOf(g).heightFt))*304.8);
-      const uneven=!openEnds && sides.some(side=>{ const l=layer.find('.modular').filter(g=>roomOf(g)===room && sideOf(g)===side && isLoftG(g)); return new Set(l.map(loftTop)).size>1 || l.some(g=>Math.abs(loftTop(g)-LOFT_CEIL())>1); });
+      const uneven=!openEnds && sides.some(side=>{ const l=layer.find('.modular').filter(g=>roomOf(g)===room && sideOf(g)===side && isLoftG(g)); return new Set(l.map(loftTop)).size>1 || l.some(g=>Math.abs(loftTop(g)-LOFT_TOP(g))>1); });
       if(!touched && !uneven) return;
       // the lofts again, made to the wardrobes as they are now, each up to the ceiling (loftToCeiling, above); a loft its
       // range keeps short of it, a wall's at one height (its most common, else the taller); closed with their panels over the
@@ -920,8 +940,11 @@
       const lv=room===living, put=[];
       // 1. the fan, at the middle of the ceiling (a long living and dining: one over each zone)
       if(!has(room, 'ceilingFan')){ const id=fanFor(room);
-        if(id){ const din=lv && layer.find('.sku').find(n=>roomOf(n)===room && isDin(n)), sofa=lv && layer.find('.sku').find(n=>roomOf(n)===room && isSofaN(n));
-          if(din && sofa && areaFt(room)>220){ const ct=layer.find('.sku').find(n=>roomOf(n)===room && /coffee/.test(n.getAttr('skuId')||'')) || sofa;
+        // the living's whole open space (an L's leg is a part of its own: 13 Dec 2026, the dining set in the leg had no fan),
+        // and the centre table by its name as well as its code (V2's are coded hls_fur_0103_..., so the fan hung over the sofa)
+        if(id){ const sp=lv && window.SCSpace ? SCSpace.of(room) : [room], inSp=n=>sp.includes(roomOf(n)), spFt=sp.reduce((t,r)=>t+areaFt(r), 0);
+          const din=lv && layer.find('.sku').find(n=>inSp(n) && isDin(n)), sofa=lv && layer.find('.sku').find(n=>inSp(n) && isSofaN(n));
+          if(din && sofa && spFt>220){ const ct=layer.find('.sku').find(n=>inSp(n) && !n.getAttr('prop') && /coffee|centre table|center table|nesting/i.test((n.getAttr('skuId')||'')+' '+((SKUS[n.getAttr('skuId')]||{}).name||''))) || sofa;
             atCeiling(id, ct.x(), ct.y()); atCeiling(id, din.x(), din.y()); put.push('two fans, over the sofa and the dining table'); }
           else { atCeiling(id, room.x()+room.width()/2, room.y()+room.height()/2); put.push(`a ${HL_FIXTURE(id).w_mm} mm fan`); } } }
       // 2. wall lights, a pair: over the bedsides, else either side of the TV, else of the sofa
@@ -988,7 +1011,8 @@
       if(!L.length) return null;
       const c={ x:g.x(), y:g.y() }, hobU=layer.find('.modular').find(b=>/Hob$/.test(((defOf(b)||{}).hl||{}).role||'') && (r=>c.x>=r.x-2 && c.x<=r.x+r.w+2 && c.y>=r.y-2 && c.y<=r.y+r.h+2)(boxOfN(b)));
       const want=hobU ? Math.round((hobU.getAttr('wft')||defOf(hobU).wFt)*304.8) : 900, ref=+(MODULES[U[chim]]||{}).price||0, w=id=>Math.round(MODULES[id].wFt*304.8);
-      return L.slice().sort((x,y)=>(w(x)>want+5)-(w(y)>want+5) || Math.abs(w(x)-want)-Math.abs(w(y)-want) || Math.abs(MODULES[x].price-ref)-Math.abs(MODULES[y].price-ref) || x.localeCompare(y))[0]; };
+      const blk=id=>/\bblack\b|\bBK\b|\bBLK\b|\bBL\b|-MBL\b|\bEBK\b/i.test(MODULES[id].n||'') ? 1 : 0;   // no black hood by default (PD, 11 Dec 2026)
+      return L.slice().sort((x,y)=>blk(x)-blk(y) || (w(x)>want+5)-(w(y)>want+5) || Math.abs(w(x)-want)-Math.abs(w(y)-want) || Math.abs(MODULES[x].price-ref)-Math.abs(MODULES[y].price-ref) || x.localeCompare(y))[0]; };
     layer.find('.modular').filter(g=>g.getAttr('modType')==='chimney').forEach(g=>{ const id=slanted(g) || (chim && U[chim]); if(id && swapUnit(g, id)) done.push(MODULES[id].n); });
     // the sink from the store too: a double bowl where the brief asks for one, else a single (21 Oct 2026)
     const sinkR=((s.appliances||[]).map(String).includes('sinkDouble') || /double bowl|two bowl|2 bowl|double sink/.test(words(s))) && U.sinkDouble ? 'sinkDouble' : U.sinkSingle ? 'sinkSingle' : null;
@@ -1887,6 +1911,14 @@
     if(top!=null) decor.forEach(n=>{ if(!n.getLayer()) return; const a=along(room, side, n), out=wh+mm(depth);
       n.position(side==='T' ? { x:room.x()+a, y:room.y()+out } : side==='B' ? { x:room.x()+a, y:room.y()+room.height()-out } : side==='L' ? { x:room.x()+out, y:room.y()+a } : { x:room.x()+room.width()-out, y:room.y()+a });
       n.setAttr('mountFt', top/304.8); });
+    // one tall glass unit a space (js/rules.js living.one-glass, PD 8 Nov 2026): a preset with its own (a statement wall's
+    // tall crockery unit) takes the place of one already there (13 Dec 2026, the release gate: Rao on Lakeside, a display
+    // unit and the preset's crockery unit in one living space)
+    { const GT=window.HL_GLASS_TALL || /^(crockery|crockeryTall1|display)$/, roleG=g=>((defOf(g)||{}).hl||{}).role||'';
+      const ps=window.SCSpace ? SCSpace.of(room) : [room], own=laid.filter(g=>g.hasName && g.hasName('modular') && GT.test(roleG(g)));
+      if(own.length){ const gone=layer.find('.modular').filter(g=>!laid.includes(g) && ps.includes(roomOf(g)) && GT.test(roleG(g)));
+        if(gone.length){ const names=gone.map(g=>(defOf(g)||{}).n||'a glass unit'); gone.forEach(g=>g.destroy());
+          note(`${label(room)}: ${names.join(', ')} taken out: the TV wall brings its own tall glass unit, and one is enough in a living space.`); } } }
     note(`${label(room)}: ${P.name.replace(/^TV wall: /, 'the TV wall they said yes to, ')}, laid part by part on wall ${side}.`);
     return { side, parts:laid.length, codes:(P.parts||[]).map(p=>p.code) };
   };
@@ -2217,7 +2249,8 @@
     const fits=(f, m, slack)=>(f.w_mm||0)<=(m.w_mm||0)+slack && (f.d_mm||0)<=(m.d_mm||0)+Math.min(slack, 50);
     const did=[]; let sofa=null;
     // the sofa: a design in the size laid, in one of the theme's fabrics
-    nodes.filter(n=>kindOf(metaOf(n))==='sofa' && !own(metaOf(n).code)).slice(0, 1).forEach(n=>{ const m=metaOf(n), k=seats(m) || 3;
+    // on Catalogue V3 the sofa and the easy chair are V3's, as the rules laid them (PD, 15 Dec 2026: js/v3_sofas.js)
+    if(!(window.SCV3Sofas && SCV3Sofas.on)) nodes.filter(n=>kindOf(metaOf(n))==='sofa' && !own(metaOf(n).code)).slice(0, 1).forEach(n=>{ const m=metaOf(n), k=seats(m) || 3;
       const c=F.filter(f=>kindOf(f)==='sofa' && f.line && f.fabric && f.line.config===k+'s' && L.fabrics.includes(f.fabric.id) && fits(f, m, 100)); if(!c.length) return;
       const designs=[...new Set(c.map(f=>f.line.design))].sort(), d=designs[hash('sofa')%designs.length], fs=c.filter(f=>f.line.design===d).sort((a,b)=>a.code.localeCompare(b.code));
       const pick=fs[hash('fabric')%fs.length]; if(swap(n, pick)){ sofa=pick; did.push(`a ${(pick.line.name||d).replace(/_/g, ' ')} ${k}-seater sofa in ${pick.fabric.name}`); } });
@@ -2266,6 +2299,12 @@
     codes.filter(c=>(presetOf(c)||{}).role==='tvWall').slice(0, 1).forEach(c=>{ const r=HL_TV_WALL_PRESET(c, null, true); if(r) codes=codes.filter(x=>x!==c && !r.codes.includes(x)); });
     // a foyer unit they said yes to: fitted to the foyer, in place of its shoe rack
     codes.filter(c=>(presetOf(c)||{}).role==='foyer').slice(0, 1).forEach(c=>{ HL_FOYER_PRESET(c, null); codes=codes.filter(x=>x!==c); });
+    // on Catalogue V3 the theme's own sofa and easy chair (filled in by the theme, not said yes to) give way to V3's (PD, 15 Dec
+    // 2026: js/v3_sofas.js): a sofa or a chair the customer said yes to themselves still takes its place
+    if(window.SCV3Sofas && SCV3Sofas.on){ const fill=new Set(((s.themeFill||{}).liked)||[]), fc=new Map((cat.furniture||[]).map(f=>[f.code, f]));
+      const seat=c=>{ const f=fc.get(c); return /sofa|chair/i.test(String((f||{}).category||'')+' '+c) && !/office|study|desk|bar|dining/i.test(String((f||{}).name||'')); };
+      const v3=new Set(SCV3Sofas.list().map(x=>x.code));
+      codes=codes.filter(c=>!(fill.has(c) && seat(c) && !v3.has(c))); }
     const byCode=new Map((cat.furniture||[]).map(f=>[f.code, f])), ROLE=window.HL_FURNITURE_IDS||{}, done=[];
     // a V1 HomeLane sofa they said yes to (HL-SOFA-*), closed on SKU Creator V2's catalogue, as V2 has it: the same line and
     // size (v2_line), in the fabric nearest the brief's living colour (its rug, else its living curtains), never a near-white

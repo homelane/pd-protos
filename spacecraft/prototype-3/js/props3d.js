@@ -64,6 +64,10 @@
     for(let i=0;i<70;i++){ const r=30+R()*90, cx=R()*W, cy=R()*H, lt=R()<0.5; wrapped(W, H, cx, cy, r, (X, Y)=>{ const g=x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, lt ? 'rgba(255,255,255,0.18)' : 'rgba(150,135,120,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(X-r, Y-r, 2*r, 2*r); }); }
     for(let i=0;i<1100;i++){ const r=0.35+R()*R()*2.2; x.fillStyle=`rgba(${70+R()*30|0},${46+R()*20|0},${30},${0.3+R()*0.55})`; x.beginPath(); x.arc(R()*W, R()*H, r, 0, TAU); x.fill(); } }, true);
   // the soft dark under a thing standing on a counter
+  // the shade round a built-in's fascia on the unit it is fitted in: darkest at its edge, deeper under it (the light is
+  // from above); the plane runs 35 mm past its sides, 20 over it and 50 under, its middle hidden behind the fascia
+  const AO={ side:35, top:20, bottom:50 };
+  const aoFrame=()=>one('ao-frame', 256, 256, (x, W, H)=>{ x.clearRect(0, 0, W, H); x.filter='blur(9px)'; x.fillStyle='#fff'; x.fillRect(W*0.1, H*0.06, W*0.8, H*0.78); x.filter='none'; });
   const blob=()=>one('blob', 128, 128, (x, W)=>{ const g=x.createRadialGradient(W/2, W/2, 0, W/2, W/2, W/2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,0.65)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0, 0, W, W); }, false);
 
   // wood, the grain along v: one board, or strips glued edge to edge (acacia, bamboo); a tile is 160 mm square
@@ -219,8 +223,10 @@
       case 'print': return mat(k, { color:'#ffffff', map:printTex(), roughness:0.85, side:THREE.DoubleSide, envMapIntensity:0.6 });
       case 'silicone': return mat(k, { color:'#b9b2a6', roughness:0.55, envMapIntensity:0.8 });
       case 'plain': return mat(k, { color:'#'+a, roughness:b!=null ? +b : 0.6 });
+      case 'ao-frame': { const m=new THREE.MeshBasicMaterial({ color:0x000000, map:aoFrame(), transparent:true, opacity:0.6, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2 }); m.name='prop:'+k; m.userData.lin=true; m.userData.look='prop'; MATS.set(k, m); return m; }
       case 'contact': { const m=new THREE.MeshBasicMaterial({ color:0x000000, map:blob(), transparent:true, opacity:a==='far' ? 0.22 : 0.5, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2 }); m.name='prop:'+k; m.userData.lin=true; m.userData.look='prop'; MATS.set(k, m); return m; }
     }
+    { const am=applMat(kind, a, k); if(am) return am; }
     return mat(k, { color:'#b0a090', roughness:0.6 });
   }
   const NOCAST=new Set(['glass', 'glass-amber', 'label:kraft', 'label:black', 'label:print']);
@@ -868,6 +874,398 @@
     ['glaze:8e9c86', 'glaze:c9b69a', 'glaze:6c7f93', 'glaze:c88a5a'].forEach((g, i)=>plate(kit, g, 130, M(-W/2+85+i*60, 18, -60, Math.PI/2, Math.PI/2-0.1+i*0.05))); });
 
 
+  /* ================= appliances: chimneys, built-in ovens, microwaves, fridges ================= */
+  // (PD, 12 Dec 2026: "the straight and the inclined one, in black and in chrome ... the integrated oven with the glass,
+  // such that it's visible inside ... two microwaves, one black and one white ... one two-door and one four-door
+  // refrigerator in black or grey ... as photoreal as possible") Drawn at a maker's usual sizes; o.w, o.h and o.d (mm)
+  // draw one at a catalogue SKU's own. Front to +z, as every prop. kit.meta.mount says where it goes: 'wall' (a chimney,
+  // its hood's underside at y 0 and its stack whole up to o.h), 'built-in' (an oven or microwave in a housing: its fascia
+  // at the front, its body behind), 'counter' or 'floor' (it stands, with its contact shadow)
+
+  // a brushed finish with its streaks up and down (a fridge door), a smudged gloss (black glass: roughness a little up
+  // where a hand has been), a baffle filter's louvres
+  const brushedV=()=>one('brushed-v', 512, 512, (x, W, H)=>{ const R=rng(17); x.fillStyle='rgb(222,222,222)'; x.fillRect(0, 0, W, H);
+    for(let i=0;i<2400;i++){ const X=R()*W, g=185+R()*60|0, y0=R()*H, L=40+R()*460, t=0.5+R()*1.2; x.fillStyle=`rgba(${g},${g},${g},${0.15+R()*0.35})`; x.fillRect(X, y0, t, L); if(y0+L>H) x.fillRect(X, y0-H, t, L); } });
+  const smudge=()=>one('smudge', 512, 512, (x, W, H)=>{ const R=rng(23); x.fillStyle='rgb(58,58,58)'; x.fillRect(0, 0, W, H);
+    for(let i=0;i<40;i++){ const r=24+R()*80, cx=R()*W, cy=R()*H, a=0.1+R()*0.16; wrapped(W, H, cx, cy, r, (X, Y)=>{ const g=x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(160,160,160,${a})`); g.addColorStop(1, 'rgba(160,160,160,0)'); x.fillStyle=g; x.fillRect(X-r, Y-r, 2*r, 2*r); }); }
+    for(let i=0;i<300;i++){ const X=R()*W, Y=R()*H, a=R()*TAU, L=6+R()*34; x.strokeStyle=`rgba(130,130,130,${0.04+R()*0.08})`; x.lineWidth=0.6+R()*1.4; x.beginPath(); x.moveTo(X, Y); x.lineTo(X+Math.cos(a)*L, Y+Math.sin(a)*L); x.stroke(); } });
+  const baffleTex=()=>one('baffle', 256, 64, (x, W, H)=>{ x.fillStyle='#c4c4c4'; x.fillRect(0, 0, W, H); const n=8, s=W/n;
+    for(let i=0;i<n;i++){ const g=x.createLinearGradient(i*s, 0, (i+1)*s, 0); g.addColorStop(0, '#f4f4f4'); g.addColorStop(0.42, '#cfcfcf'); g.addColorStop(0.5, '#6e6e6e'); g.addColorStop(0.58, '#9a9a9a'); g.addColorStop(1, '#e2e2e2'); x.fillStyle=g; x.fillRect(i*s, 0, s, H); } }, true);
+
+  // the controls, drawn: a colour map and a glow map (only what lights up), each panel its own
+  function uiPair(key, W, H, draw){ if(TEX.has(key+':c')) return { map:TEX.get(key+':c'), glow:TEX.get(key+':g') }; if(!DOC){ TEX.set(key+':c', null); TEX.set(key+':g', null); return { map:null, glow:null }; }
+    const a=canvasOf(W, H), b=canvasOf(W, H); draw(a.getContext('2d'), W, H, false); draw(b.getContext('2d'), W, H, true);
+    const m=texOf(key+':c', a, true), g=texOf(key+':g', b, true); [m, g].forEach(t=>{ t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping; }); return { map:m, glow:g }; }
+  const FONT='-apple-system, "Helvetica Neue", Arial, sans-serif';
+  // a touch key's mark: power, fan, light, clock, plus, minus, start, stop, a wave (microwave), a grill, snowflake
+  function icon(x, k, cx, cy, r, col, lw){ x.save(); x.strokeStyle=col; x.fillStyle=col; x.lineWidth=lw||Math.max(1.5, r*0.16); x.lineCap='round'; x.beginPath();
+    if(k==='power'){ x.arc(cx, cy, r*0.8, -Math.PI/2+0.7, -Math.PI/2-0.7+TAU); x.moveTo(cx, cy-r); x.lineTo(cx, cy-r*0.15); x.stroke(); }
+    else if(k==='fan'){ for(let i=0;i<3;i++){ const a=i*TAU/3; x.ellipse(cx+Math.cos(a)*r*0.45, cy+Math.sin(a)*r*0.45, r*0.5, r*0.22, a, 0, TAU); } x.stroke(); }
+    else if(k==='light'){ x.arc(cx, cy-r*0.2, r*0.55, Math.PI*0.8, Math.PI*2.2); x.lineTo(cx+r*0.25, cy+r*0.6); x.lineTo(cx-r*0.25, cy+r*0.6); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(cx-r*0.25, cy+r*0.85); x.lineTo(cx+r*0.25, cy+r*0.85); x.stroke(); }
+    else if(k==='clock'){ x.arc(cx, cy, r*0.8, 0, TAU); x.moveTo(cx, cy); x.lineTo(cx, cy-r*0.5); x.moveTo(cx, cy); x.lineTo(cx+r*0.38, cy); x.stroke(); }
+    else if(k==='plus' || k==='minus'){ x.moveTo(cx-r*0.6, cy); x.lineTo(cx+r*0.6, cy); if(k==='plus'){ x.moveTo(cx, cy-r*0.6); x.lineTo(cx, cy+r*0.6); } x.stroke(); }
+    else if(k==='start'){ x.moveTo(cx-r*0.4, cy-r*0.6); x.lineTo(cx+r*0.6, cy); x.lineTo(cx-r*0.4, cy+r*0.6); x.closePath(); x.fill(); }
+    else if(k==='stop'){ x.rect(cx-r*0.5, cy-r*0.5, r, r); x.fill(); }
+    else if(k==='wave'){ for(let j=-1;j<=1;j++){ x.moveTo(cx-r*0.7, cy+j*r*0.45); x.bezierCurveTo(cx-r*0.3, cy+j*r*0.45-r*0.3, cx+r*0.1, cy+j*r*0.45+r*0.3, cx+r*0.7, cy+j*r*0.45); } x.stroke(); }
+    else if(k==='grill'){ x.moveTo(cx-r*0.7, cy-r*0.55); x.lineTo(cx+r*0.7, cy-r*0.55); for(let i=0;i<3;i++){ const X=cx-r*0.45+i*r*0.45; x.moveTo(X, cy-r*0.3); x.lineTo(X-r*0.15, cy); x.lineTo(X+r*0.1, cy+r*0.25); x.lineTo(X-r*0.05, cy+r*0.6); } x.stroke(); }
+    else if(k==='snow'){ for(let i=0;i<3;i++){ const a=i*Math.PI/3; x.moveTo(cx-Math.cos(a)*r*0.8, cy-Math.sin(a)*r*0.8); x.lineTo(cx+Math.cos(a)*r*0.8, cy+Math.sin(a)*r*0.8); } x.stroke(); }
+    x.restore(); }
+  // digits as a display shows them, with a faint halo in the glow
+  function digits(x, s, cx, cy, size, col, lit){ x.save(); x.font=`300 ${size}px ${FONT}`; x.textAlign='center'; x.textBaseline='middle'; if(lit){ x.shadowColor=col; x.shadowBlur=size*0.25; } x.fillStyle=col; x.fillText(s, cx, cy); x.restore(); }
+  const UI={
+    // an oven's panel between its knobs: the clock in amber, the touch keys round it
+    oven:(x, W, H, lit)=>{ x.fillStyle='#000'; x.fillRect(0, 0, W, H); const keys=['fan', 'light', 'clock', 'minus', 'plus', 'power'], dim=lit ? '#2a1a08' : '#8a8f96';
+      digits(x, '12:30', W/2, H*0.52, H*0.52, lit ? '#ffb347' : '#ff9a2a', lit);
+      keys.forEach((k, i)=>{ const cx=i<3 ? W*0.08+i*W*0.105 : W*0.71+(i-3)*W*0.105; icon(x, k, cx, H*0.52, H*0.2, k==='power' && lit ? '#ffb347' : dim); });
+},
+    // a microwave's strip: the display in a dark window, then its keys in pairs
+    mw:(x, W, H, lit, white, open)=>{ x.fillStyle=lit ? '#000' : white ? '#dcdcd8' : '#060607'; x.fillRect(0, 0, W, H);
+      if(!lit){ x.fillStyle='#0b0c0e'; x.beginPath(); x.roundRect ? x.roundRect(W*0.1, H*0.05, W*0.8, H*0.13, 10) : x.rect(W*0.1, H*0.05, W*0.8, H*0.13); x.fill(); }
+      digits(x, '10:45', W/2, H*0.115, H*0.07, lit ? '#d8ecff' : '#a9d4ff', lit);
+      const keys=['wave', 'grill', 'fan', 'clock', 'minus', 'plus', 'stop', 'start'], ink=white ? '#4a4a4a' : '#9aa0a8';
+      keys.forEach((k, i)=>{ const cx=W*(i%2 ? 0.7 : 0.3), cy=H*(0.29+Math.floor(i/2)*0.15); if(lit){ if(k==='start') icon(x, k, cx, cy, W*0.11, '#3a6a2a'); return; }
+        x.strokeStyle=white ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.1)'; x.lineWidth=2; x.beginPath(); x.arc(cx, cy, W*0.19, 0, TAU); x.stroke(); icon(x, k, cx, cy, W*0.1, k==='start' ? (white ? '#3d7a2a' : '#6fbf4e') : ink); });
+      // a counter one opens by its key (a built-in one by its handle)
+      if(open && !lit){ x.strokeStyle=white ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.18)'; x.lineWidth=2; x.beginPath(); x.roundRect ? x.roundRect(W*0.16, H*0.86, W*0.68, H*0.08, 8) : x.rect(W*0.16, H*0.86, W*0.68, H*0.08); x.stroke();
+        x.font=`600 ${W*0.07}px ${FONT}`; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=ink; x.fillText('OPEN', W/2, H*0.902); } },
+    // a chimney's touch strip
+    hood:(x, W, H, lit)=>{ x.fillStyle='#000'; x.fillRect(0, 0, W, H); const keys=['power', 'minus', 'fan', 'plus', 'light', 'clock'];
+      keys.forEach((k, i)=>{ const cx=W*(0.08+i*0.168); icon(x, k, cx, H/2, H*0.26, lit ? (k==='power' ? '#7fc4ff' : '#1a1f26') : '#c9ced4'); });
+      if(!lit) { x.fillStyle='rgba(255,255,255,0.5)'; for(let i=0;i<3;i++) x.fillRect(W*0.5-W*0.03+i*W*0.025, H*0.75, W*0.012, H*0.08); } },
+    // a fridge's display: the fridge and the freezer's temperatures
+    fridge:(x, W, H, lit)=>{ x.fillStyle='#000'; x.fillRect(0, 0, W, H); const c=lit ? '#e8f4ff' : '#cfe4ff';
+      digits(x, '3°', W*0.3, H*0.44, H*0.36, c, lit); digits(x, '-18°', W*0.72, H*0.44, H*0.36, c, lit);
+      if(!lit){ x.font=`600 ${H*0.09}px ${FONT}`; x.textAlign='center'; x.fillStyle='#7d8590'; x.fillText('FRIDGE', W*0.3, H*0.78); x.fillText('FREEZER', W*0.72, H*0.78); }
+      icon(x, 'snow', W*0.92, H*0.15, H*0.08, lit ? '#2b3540' : '#7d8590'); },
+  };
+  const uiTex=k=>{ const [id, v, o]=k.split('-'); const S={ oven:[1024, 200], mw:[256, 768], hood:[512, 72], fridge:[384, 256] }[id]||[256, 256]; return uiPair('ui:'+k, S[0], S[1], (x, W, H, lit)=>UI[id](x, W, H, lit, v==='white', o==='open')); };
+
+  // the appliances' own reflection (PD: "add a little bit more shine to the space"): a bright room round them, windows
+  // each way and panels over, in half floats so a window is far brighter than a wall. Black glass and steel then catch a
+  // highlight whichever wall they stand on (the canvas's room reflection lights a front only by its dim back wall). The
+  // canvas's light still scales it, as every surface's (SCLight's env). r137 turns it into its blurred mips itself
+  const studio=()=>{ if(TEX.has('studio')) return TEX.get('studio'); if(!DOC || !THREE.DataUtils){ TEX.set('studio', null); return null; }
+    const W=512, H=256, c=canvasOf(W, H), x=c.getContext('2d'), m=canvasOf(W, H), y=m.getContext('2d');
+    const g=x.createLinearGradient(0, 0, 0, H); [[0, '#efebe4'], [0.3, '#ddd6cb'], [0.5, '#c9c0b3'], [0.53, '#b8ab98'], [0.58, '#d9cdb9'], [0.66, '#c7b9a3'], [0.75, '#8a7f71'], [1, '#6e665c']].forEach(([s, k])=>g.addColorStop(s, k)); x.fillStyle=g; x.fillRect(0, 0, W, H);
+    y.fillStyle='#000'; y.fillRect(0, 0, W, H);
+    // u 0.75 looks to +z (what a front faces), 0.25 to -z, 0.5 to +x, 0 and 1 to -x; v from the top, the horizon at half
+    const win=(u, w, v0, v1, k)=>[0, -W, W].forEach(o=>{ const X=u*W+o-w/2, Y=v0*H, h=(v1-v0)*H; x.fillStyle='#29292b'; x.fillRect(X-3, Y-3, w+6, h+6);
+      x.fillStyle='#fdfcf9'; x.fillRect(X, Y, w, h); y.fillStyle=`rgb(${k},${k},${k})`; y.fillRect(X, Y, w, h); });
+    // tall narrow lights, as a photographer's strips: a flat front then carries a band of shine across part of it, never
+    // a whole window over its glass, and the band slides as the eye moves; none straight ahead of a front
+    [[0.705, 12, 255], [0.6, 8, 180], [0.9, 10, 170], [0.5, 12, 150], [0.25, 12, 150], [0, 12, 150]].forEach(([u, w, k])=>win(u, w, 0.18, 0.62, k));
+    win(0.835, 40, 0.25, 0.39, 255);                                                   // a softbox, front right and up
+    x.fillStyle='#fffdf8'; x.fillRect(0, 0.44*H, W, 3); y.fillStyle='rgb(110,110,110)'; y.fillRect(0, 0.44*H, W, 3);   // a line of light, 10 degrees up
+    for(let i=0;i<6;i++){ const X=i*W/6+18; x.fillStyle='#ffffff'; x.fillRect(X, 6, W/6-36, 14); y.fillStyle='rgb(140,140,140)'; y.fillRect(X, 6, W/6-36, 14); }
+    const A=x.getImageData(0, 0, W, H).data, B=y.getImageData(0, 0, W, H).data, d=new Uint16Array(W*H*4), half=THREE.DataUtils.toHalfFloat, lin=v=>{ v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+    for(let j=0;j<H;j++) for(let i=0;i<W;i++){ const s=(j*W+i)*4, q=((H-1-j)*W+i)*4, k=1+4.5*B[s]/255; for(let n=0;n<3;n++) d[q+n]=half(lin(A[s+n])*k); d[q+3]=half(1); }
+    const t=new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.HalfFloatType); t.mapping=THREE.EquirectangularReflectionMapping; t.magFilter=t.minFilter=THREE.LinearFilter; t.generateMipmaps=false; t.needsUpdate=true; t.name='prop:studio'; TEX.set('studio', t); return t; };
+  // the appliances' materials (matFor asks here before its fallback), each with the studio's reflection
+  function applMat(kind, a, k){ const am=(key, o)=>mat(key, Object.assign({ envMap:studio() }, o));
+    switch(kind){
+      case 'chrome': return am(k, { color:'#e6e8eb', metalness:1, roughness:0.12, roughnessMap:brushed(), envMapIntensity:1 });
+      case 'dark-chrome': return am(k, { color:'#5c5e62', metalness:1, roughness:0.15, envMapIntensity:1.1 });
+      // brushed stainless, its grain across (a hood, an oven's panel) or up and down (a chimney's stack)
+      case 'inox': return am(k, { color:'#b9bbbd', metalness:1, roughness:a==='hip' ? 0.5 : 0.36, roughnessMap:a==='v' || a==='hip' ? brushedV() : brushed(), envMapIntensity:a==='hip' ? 0.6 : 0.95 });
+      case 'alu': return am(k, { color:'#cfd1d3', metalness:1, roughness:0.3, roughnessMap:brushed(), envMapIntensity:1 });
+      // black steel: a coated metal, its grain under a clear coat (a chimney's body, a fridge's door)
+      case 'black-steel': return am(k, { color:'#1e1f21', metalness:0.9, roughness:0.36, roughnessMap:a==='v' ? brushedV() : brushed(), clearcoat:1, clearcoatRoughness:0.12, envMapIntensity:1 });
+      case 'black-paint': return am(k, { color:'#18191b', metalness:0.3, roughness:0.38, clearcoat:0.8, clearcoatRoughness:0.15, envMapIntensity:1 });
+      // a black hood's body: painted steel, softer than its glass so the two part
+      case 'hood-black': return am(k, { color:'#1c1c1c', metalness:0.5, roughness:a==='hip' ? 0.5 : 0.42, roughnessMap:a==='v' || a==='hip' ? brushedV() : brushed(), clearcoat:0.3, clearcoatRoughness:0.2, envMapIntensity:1 });
+      case 'black-glass': return am(k, { color:'#050505', roughness:0.3, roughnessMap:smudge(), clearcoat:1, clearcoatRoughness:0.03, specularIntensity:1, envMapIntensity:1.3 });
+      case 'white-glass': return am(k, { color:'#dededa', roughness:0.22, roughnessMap:smudge(), clearcoat:1, clearcoatRoughness:0.04, envMapIntensity:1 });
+      case 'gloss-white': return am(k, { color:'#d9d9d5', roughness:0.5, clearcoat:0.2, clearcoatRoughness:0.3, envMapIntensity:0.8 });
+      // a window's glass: a dark tint over what is behind, and its reflection laid on by adding (so a dark glass keeps a
+      // bright window in it, where a see-through material would fade it with its opacity)
+      case 'smoke': return am(k, { color:'#120e0b', roughness:0.05, transparent:true, opacity:a==='in' ? 0.14 : 0.42, depthWrite:false, envMapIntensity:0.6 });
+      case 'sheen': return am(k, { color:'#000000', roughness:0.03, metalness:0, clearcoat:1, clearcoatRoughness:0.02, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, envMapIntensity:a==='in' ? 0.2 : 0.5 });
+      case 'enamel': return am(k, { color:'#ffffff', map:enamelTex(), roughness:0.3, clearcoat:0.6, clearcoatRoughness:0.18, emissive:a==='lit' ? '#ffb060' : '#000000', emissiveIntensity:a==='lit' ? 0.1 : 0, envMapIntensity:0.7 });
+      // a bake's crust: browned in patches, darker where it caught
+      case 'crust': return mat(k, { color:'#ffffff', map:crustTex(), roughness:0.7, emissive:'#ff9a40', emissiveIntensity:0.05, envMapIntensity:0.6 });
+      case 'cavity': return am(k, { color:'#8c9094', metalness:0.3, roughness:0.4, emissive:a==='lit' ? '#5a4428' : '#000000', emissiveIntensity:a==='lit' ? 0.3 : 0, envMapIntensity:0.7 });
+      case 'element': return am(k, { color:'#2a2a2a', metalness:0.6, roughness:0.5, envMapIntensity:0.6 });
+      case 'lamp': return mat(k, { color:'#ffffff', emissive:'#fff0d2', emissiveIntensity:1.6, roughness:0.3 });
+      case 'led': return mat(k, { color:'#ffffff', emissive:'#fff3df', emissiveIntensity:1.8, roughness:0.3 });
+      case 'rubber': return mat(k, { color:'#0a0a0a', roughness:0.9, envMapIntensity:0.3 });
+      case 'plastic-dark': return am(k, { color:'#1b1c1e', roughness:0.5, envMapIntensity:0.6 });
+      case 'baffle': return am(k, { color:'#ffffff', map:baffleTex(), metalness:1, roughness:0.32, envMapIntensity:1 });
+      // a door's perforated screen as it reads at a kitchen's distance: an even dark veil (its holes drawn alias into bands)
+      case 'screen': return mat(k, { color:'#151515', transparent:true, opacity:0.55, depthWrite:false, roughness:0.5, metalness:0.2, side:THREE.DoubleSide });
+      case 'pane': return am(k, { color:'#1a1d1d', transparent:true, opacity:0.4, depthWrite:false, roughness:0.05, clearcoat:1, envMapIntensity:0.8 });
+      case 'fridge': return a==='grey' ? am(k, { color:'#575a5e', metalness:1, roughness:0.36, roughnessMap:brushedV(), envMapIntensity:1 })
+        : am(k, { color:'#1e1e1e', metalness:0.85, roughness:0.42, roughnessMap:brushedV(), clearcoat:1, clearcoatRoughness:0.06, envMapIntensity:1 });
+      // its sides painted, matte against the doors
+      case 'fridge-side': return a==='grey' ? am(k, { color:'#3a3c3f', metalness:0.3, roughness:0.6, envMapIntensity:0.8 }) : am(k, { color:'#1e1e1e', metalness:0.2, roughness:0.6, envMapIntensity:0.8 });
+      // a tambour's aluminium (anodised, its grain across) and its slats (aluminium-PVC), black or silver
+      case 'tb-alu': return a==='silver' ? am(k, { color:'#c3c6c9', metalness:1, roughness:0.32, roughnessMap:brushed(), envMapIntensity:0.9 })
+        : am(k, { color:'#18191c', metalness:0.7, roughness:0.38, roughnessMap:brushed(), envMapIntensity:0.9 });
+      case 'tb-slat': return a==='silver' ? am(k, { color:'#b6b9bd', metalness:0.9, roughness:0.34, roughnessMap:brushed(), envMapIntensity:0.85 })
+        : am(k, { color:'#151619', metalness:0.55, roughness:0.4, roughnessMap:brushed(), clearcoat:0.25, clearcoatRoughness:0.3, envMapIntensity:0.85 });
+      // a cabinet's board: its inside (pre-laminated, a warm off-white, never a pure white) and its outside in a shade
+      case 'tb-in': return mat(k, { color:'#e4dfd5', roughness:0.62, envMapIntensity:0.6 });
+      case 'tb-board': return mat(k, { color:'#'+(a||'b9ab97'), roughness:0.52, envMapIntensity:0.7 });
+      case 'ui': { const t=uiTex(a); return am(k, { color:'#ffffff', map:t.map, emissiveMap:t.glow, emissive:'#ffffff', emissiveIntensity:1.5, roughness:0.28, roughnessMap:smudge(), clearcoat:1, clearcoatRoughness:0.03, envMapIntensity:1.2 }); }
+    }
+    return null; }
+  const crustTex=()=>one('crust', 256, 256, (x, W)=>{ const R=rng(31); x.fillStyle='#c98f4e'; x.fillRect(0, 0, W, W);
+    for(let i=0;i<220;i++){ const r=6+R()*26, cx=R()*W, cy=R()*W, dk=R()<0.6; wrapped(W, W, cx, cy, r, (X, Y)=>{ const g=x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, dk ? `rgba(110,58,22,${0.25+R()*0.35})` : `rgba(236,190,120,${0.2+R()*0.3})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(X-r, Y-r, 2*r, 2*r); }); }
+    for(let i=0;i<900;i++){ x.fillStyle=`rgba(${R()<0.5 ? '70,35,12' : '245,215,160'},${0.2+R()*0.3})`; x.fillRect(R()*W, R()*W, 1+R()*2, 1+R()*2); } }, true);
+  // an oven's enamel: a deep blue-grey with its fine fleck
+  const enamelTex=()=>one('enamel', 256, 256, (x, W)=>{ const R=rng(29); x.fillStyle='#23272e'; x.fillRect(0, 0, W, W); for(let i=0;i<2600;i++){ const g=R()<0.5; x.fillStyle=g ? `rgba(120,130,150,${0.2+R()*0.3})` : `rgba(5,6,8,${0.3+R()*0.4})`; x.fillRect(R()*W, R()*W, 1, 1); } }, true);
+  ['smoke', 'smoke:in', 'sheen', 'sheen:in', 'screen', 'pane', 'lamp', 'led'].forEach(k=>NOCAST.add(k));
+
+  // the parts: a rounded box (its base at y), a flat panel facing +z (its UVs 0 to 1, or a window on them), a board with
+  // a window cut in it (a door), a knob turned to face +z, a bar handle on two stand-offs
+  const bx=(kit, w, h, d, e, mk, x, y, z, o)=>{ o=o||{}; const seg=o.seg||2, tile=o.tile||300; kit.add(shape(`rb|${w}|${h}|${d}|${e}|${seg}|${tile}`, ()=>rbox(w, h, d, e, { seg, tile })), mk, M(x, y, z, o.ry, o.rx, o.rz)); };
+  // a box open at its front: top, bottom, sides and back, t thick (the body round an oven's or a microwave's cavity)
+  function shell(kit, mk, W, H, y0, zb, zf, t, e){ const d=zf-zb, zc=(zb+zf)/2; bx(kit, W, t, d, e, mk, 0, y0+H-t, zc); bx(kit, W, t, d, e, mk, 0, y0, zc);
+    [-1, 1].forEach(sx=>bx(kit, t, H-2*t, d, e, mk, sx*(W/2-t/2), y0+t, zc)); bx(kit, W-2*t, H-2*t, t, e, mk, 0, y0+t, zb+t/2); }
+  const qd=(kit, w, h, mk, m, uvT)=>kit.add(shape(`q|${w}|${h}`, ()=>new THREE.PlaneGeometry(w, h)), mk, m, uvT ? { uvT } : null);
+  const doorSlab=(w, h, t, e, hx, hy, hw, hh, hr)=>shape(`ds|${[w, h, t, e, hx, hy, hw, hh, hr].join('|')}`, ()=>{ const s=rrect(new THREE.Shape(), -w/2, 0, w, h, Math.max(3, e*2)); s.holes.push(rrect(new THREE.Path(), hx, hy, hw, hh, hr));
+    // a narrow chamfer, its faces kept flat (a rounder bevel bent the big glass face's normals into streaks)
+    const g=new THREE.ExtrudeGeometry(s, { depth:Math.max(0.1, t-2*e), bevelEnabled:true, bevelThickness:e, bevelSize:e*0.9, bevelSegments:1, curveSegments:6 }); g.translate(0, 0, -(t-2*e)/2); return boxUV(smooth(g, 20), 600); });
+  const KNOB=[[0, 0], [24, 0], [24.5, 2, true], [23.5, 5], [22, 21], [20.5, 24.5, true], [17, 26], [0, 26.5]], KNOB_RING=[[21, 0], [28, 0], [28.5, 1.2, true], [28, 3.4], [21, 3.4]];
+  function knob(kit, mk, x, y, z){ const m=M(x, y, z, 0, Math.PI/2); kit.add(P('knob', KNOB, { n:32 }), mk, m); kit.add(P('knob-ring', KNOB_RING, { n:32 }), 'chrome', m);
+    bx(kit, 3, 13, 1.2, 0.4, 'plastic-dark', x, y+5, z+26.4); }
+  function barHandle(kit, mk, a, b, out, r, z0){ const dir=new THREE.Vector3(b[0]-a[0], b[1]-a[1], 0).normalize(), pts=[[a[0], a[1], z0], [a[0], a[1], z0+out], [b[0], b[1], z0+out], [b[0], b[1], z0]];
+    kit.add(tube(roundPath(pts, Math.min(18, out*0.45), 4), r, { n:16, caps:true }), mk, null); [a, b].forEach(p=>kit.add(P('rose-a', [[0, 0], [r*1.5, 0], [r*1.5, 3, true], [r*1.2, 5], [0, 5]], { n:16 }), mk, M(p[0], p[1], z0, 0, Math.PI/2))); return dir; }
+
+  /* ---------------- a chimney: straight (a T-shaped box), inclined (a glass face leaning back), pyramid (a hood sloping in
+     to its stack) or curved glass (a bent glass canopy over a slim base) ---------------- */
+  // two baffle filters under a hood W wide and D deep, their lamps in front
+  function baffles(kit, W, D){ [-1, 1].forEach(sx=>{ const fw=W/2-70, fd=D-130, fx=sx*(W/4-5); qd(kit, fw, fd, 'baffle', M(fx, -1.3, -14, 0, Math.PI/2), [0, 0, 2.2, 1]);
+      [[0, fd/2+4, fw+16, 8], [0, -fd/2-4, fw+16, 8]].forEach(([dx, dz, w, d])=>bx(kit, w, 3, d, 1, 'inox', fx+dx, -2.6, -14-dz)); [-1, 1].forEach(s=>bx(kit, 8, 3, fd, 1, 'inox', fx+s*(fw/2+4), -2.6, -14));
+      bx(kit, 22, 3, 9, 1, 'inox', fx, -5, -14+fd/2+10);
+      kit.add(P('hood-lamp', [[0, -1.6], [26, -1.6], [27, 0, true], [0, 0]], { n:24 }), 'led', M(sx*(W/2-95), 0, D/2-48)); });
+    bx(kit, W-30, 4, D-90, 1, 'plastic-dark', 0, -0.2, -10); }
+  // a pyramid hood's sloping sides: from the band's top (w0 wide, d0 deep) to the stack's foot (w1, d1), its back on the wall
+  function hipped(w0, d0, w1, d1, h){ const P3=(x, y, z)=>new THREE.Vector3(x, y, z), b=[P3(-w0/2, 0, d0), P3(w0/2, 0, d0), P3(w0/2, 0, 0), P3(-w0/2, 0, 0)], t=[P3(-w1/2, h, d1), P3(w1/2, h, d1), P3(w1/2, h, 0), P3(-w1/2, h, 0)];
+    const faces=[[b[0], b[1], t[1], t[0], P3(0, 0, 1)], [b[1], b[2], t[2], t[1], P3(1, 0, 0)], [b[3], b[0], t[0], t[3], P3(-1, 0, 0)]], pos=[];
+    faces.forEach(([a, b2, c, d, out])=>[[a, b2, c], [a, c, d]].forEach(tri=>{ const n=new THREE.Vector3().subVectors(tri[1], tri[0]).cross(new THREE.Vector3().subVectors(tri[2], tri[0]));
+      (n.dot(out)<0 ? [tri[0], tri[2], tri[1]] : tri).forEach(v=>pos.push(v.x, v.y, v.z)); }));
+    const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return boxUV(g, 500); }
+  function chimney(kit, o){ const W=o.w||900, Ht=o.h||1500, black=o.fin==='black', body=black ? 'hood-black' : 'inox', stack=body+':v'; let top, zw;
+    // (PD: "chimneys have gotten sleeker and sleeker over time") a slim body and stack, flat against the wall at the back
+    if(o.style==='inclined'){ const Dt=o.d||360, Db=Math.round(Dt*0.47), Hh=400, phi=Math.atan2(Dt-Db, Hh), L=Math.hypot(Dt-Db, Hh); zw=-Dt/2;
+      const s=new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Db, 0); s.lineTo(Dt, Hh); s.lineTo(0, Hh); s.lineTo(0, 0);
+      kit.add(shape(`hood-side|${W}|${Db}|${Dt}|${Hh}`, ()=>slab(s, W, 3, { seg:2, tile:400 })), body, M(0, 0, zw, -Math.PI/2));
+      // the face: black glass edge to edge on the black one; on the chrome, glass between chrome bands, a chrome trim over it
+      const gw=W-16;
+      kit.within(M(0, 0, zw+Db, 0, phi), ()=>{ bx(kit, gw, L-46, 5, 2, 'black-glass', 0, 34, 3);
+        bx(kit, W-30, 18, 2, 0.6, 'rubber', 0, 8, 1.2);                             // the slot it draws the air in by
+        qd(kit, 236, 34, 'ui:hood', M(gw/2-150, L-58, 5.85));
+        if(!black) bx(kit, W-6, 10, 4, 1.5, 'chrome', 0, L-12, 2.5); });
+      qd(kit, W-40, Db-40, 'plastic-dark', M(0, -0.2, zw+Db/2, 0, Math.PI/2));   // underneath
+      [-1, 1].forEach(sx=>kit.add(P('hood-lamp', [[0, -1.6], [26, -1.6], [27, 0, true], [0, 0]], { n:24 }), 'led', M(sx*W*0.22, -0.4, zw+Db*0.55))); top=Hh; }
+    else if(o.style==='pyramid'){ const D=o.d||500, hb=64, Hp=Math.round(Math.min(500, Math.max(400, W*0.5))), sw=W>750 ? 250 : 220, sd=250; zw=-D/2;
+      // the band the filters sit in, its controls on the front; the hood sloping in from it to the stack
+      bx(kit, W, hb, D, 5, body, 0, 0, 0, { seg:3, tile:500 });
+      kit.add(shape(`hood-hip|${W}|${D}|${sw}|${sd}|${Hp}`, ()=>hipped(W-6, D-5, sw, sd, Hp)), body+':hip', M(0, hb-1, zw));
+      if(black){ bx(kit, W-4, hb-18, 3, 1.2, 'black-glass', 0, 9, D/2+1); qd(kit, 236, 30, 'ui:hood', M(W/2-190, hb/2, D/2+2.7)); }
+      else { bx(kit, 280, 38, 3, 1.2, 'black-glass', W/2-190, 13, D/2+1.1); qd(kit, 236, 28, 'ui:hood', M(W/2-190, hb/2, D/2+2.7)); }
+      baffles(kit, W, D); top=hb+Hp-2; }
+    else if(o.style==='curved'){ const D=o.d||480, hb=42, Hc=Math.round(Math.min(330, Math.max(260, W*0.34))), sd=190, gw=W-24; zw=-D/2;
+      // a slim base with the filters, a sheet of glass bent up from its front edge and back to the stack
+      bx(kit, W, hb, D, 5, body, 0, 0, 0, { seg:3, tile:500 }); qd(kit, 236, 26, 'ui:hood', M(W/2-190, hb/2, D/2+0.6));
+      const g=new THREE.Shape(), u0=D-10, u1=sd+4, t=6; g.moveTo(u0, 0); g.quadraticCurveTo(u0, Hc, u1, Hc); g.lineTo(u1, Hc-t); g.quadraticCurveTo(u0-t, Hc-t, u0-t, 0); g.lineTo(u0, 0);
+      kit.add(shape(`hood-curve|${gw}|${D}|${Hc}`, ()=>slab(g, gw, 1, { curve:28, tile:600 })), black ? 'black-glass' : 'smoke', M(0, hb, zw, -Math.PI/2));
+      if(!black) [-1, 1].forEach(s=>bx(kit, 8, 14, 60, 2, 'chrome', s*(gw/2-30), hb, zw+u0-40));   // the glass's two clamps
+      baffles(kit, W, D); top=hb; }
+    else { const D=o.d||480, h=50; zw=-D/2; bx(kit, W, h, D, 6, body, 0, 0, 0, { seg:3, tile:500 });
+      if(black){ bx(kit, W-4, 44, 4, 1.5, 'black-glass', 0, 13, D/2+1.4); qd(kit, 236, 32, 'ui:hood', M(W/2-190, 35, D/2+3.5)); }
+      else { bx(kit, 280, 40, 3, 1.2, 'black-glass', W/2-190, 15, D/2+1.1); qd(kit, 236, 30, 'ui:hood', M(W/2-190, 35, D/2+2.7)); }
+      // two baffle filters underneath, the lamps in front of them
+      [-1, 1].forEach(sx=>{ const fw=W/2-70, fd=D-130, fx=sx*(W/4-5); qd(kit, fw, fd, 'baffle', M(fx, -1.3, -14, 0, Math.PI/2), [0, 0, 2.2, 1]);
+        // its frame round it, its pull tab at the front
+        [[0, fd/2+4, fw+16, 8], [0, -fd/2-4, fw+16, 8]].forEach(([dx, dz, w, d])=>bx(kit, w, 3, d, 1, 'inox', fx+dx, -2.6, -14-dz)); [-1, 1].forEach(s=>bx(kit, 8, 3, fd, 1, 'inox', fx+s*(fw/2+4), -2.6, -14));
+        bx(kit, 22, 3, 9, 1, 'inox', fx, -5, -14+fd/2+10);
+        kit.add(P('hood-lamp', [[0, -1.6], [26, -1.6], [27, 0, true], [0, 0]], { n:24 }), 'led', M(sx*(W/2-95), 0, D/2-48)); });
+      bx(kit, W-30, 4, D-90, 1, 'plastic-dark', 0, -0.2, -10); top=h; }
+    // the stack whole to o.h, in two lengths, the upper 4 mm inside the lower as it slides; vents at its top
+    const sw=W>750 ? 240 : 210, sd=190, sh=Ht-top;
+    if(sh>60){ const lo=Math.min(620, sh/2); bx(kit, sw, lo, sd, 3, stack, 0, top, zw+sd/2, { tile:500 }); bx(kit, sw-6, sh-lo, sd-3, 3, stack, 0, top+lo, zw+(sd-3)/2, { tile:500 });
+      for(let i=0;i<5;i++){ const y=Ht-80-i*16; if(y<top+lo+40) break; bx(kit, 150, 5, 1.4, 0.5, 'plastic-dark', 0, y, zw+sd-6+0.4); } }
+    kit.meta={ hang:'wall', mount:'wall' }; }
+
+  /* ---------------- a built-in oven: the glass door you see in through, the cavity lit ---------------- */
+  function oven(kit, o){ const W=o.w||595, H=o.h||595, D=o.d||560, steel=o.fin==='steel', T=22, ph=Math.round(H*0.19), dh=H-ph-5, en=o.lit===false ? 'enamel' : 'enamel:lit';
+    shell(kit, 'plastic-dark', W-36, H-20, 10, -(D-T), 0, 6, 1);                    // its body, into the housing
+    // the panel: the clock between two knobs
+    bx(kit, W, ph, T, 3, steel ? 'inox' : 'black-glass', 0, H-ph, T/2, { tile:600 });
+    if(steel) bx(kit, 310, 58, 2, 1, 'black-glass', 0, H-ph/2-29, T+0.6);
+    qd(kit, 296, 56, 'ui:oven', M(0, H-ph/2, T+(steel ? 1.75 : 0.35)));
+    [-1, 1].forEach(sx=>knob(kit, steel ? 'inox' : 'dark-chrome', sx*(W/2-78), H-ph/2, T));
+    // the door: black glass with its window, two panes of smoked glass in it, the bar handle over it
+    const hw=W-150, hh=Math.round(dh*0.5), hy=Math.round(dh*0.2);
+    kit.add(doorSlab(W, dh, T, 2.5, -hw/2, hy, hw, hh, 14), 'black-glass', M(0, 0, T/2));
+    bx(kit, hw+24, hh+24, 3, 1, 'smoke', 0, hy-12, T-4); bx(kit, hw+24, hh+24, 3, 1, 'smoke:in', 0, hy-12, 3);
+    qd(kit, hw, hh, 'sheen', M(0, hy+hh/2, T-2.2)); qd(kit, hw, hh, 'sheen:in', M(0, hy+hh/2, 5));
+    // the window's tunnel through the door, dark, so its edge reads as depth and not as a bright frame
+    bx(kit, hw, 3, T-5, 1, 'rubber', 0, hy, T/2-1); bx(kit, hw, 3, T-5, 1, 'rubber', 0, hy+hh-3, T/2-1); [-1, 1].forEach(s=>bx(kit, 3, hh, T-5, 1, 'rubber', s*(hw/2-1.5), hy, T/2-1));
+    bx(kit, W-40, 5, 3, 1, 'rubber', 0, dh, T-10);                                     // the cooling slot under the panel
+    if(steel) bx(kit, W-4, 26, 3, 1, 'inox', 0, dh-34, T+1.5);
+    barHandle(kit, steel ? 'inox' : 'chrome', [-W/2+44, dh-48], [W/2-44, dh-48], 34, 8.5, T+(steel ? 3 : 0));
+    // the cavity: enamel, the rails each side, two racks, the fan's cover at the back, its lamp, a dish on the rack
+    const cw=hw+70, ch=hh+80, cy=hy-40, cd=Math.min(430, D-T-90);
+    bx(kit, cw, ch, 4, 1, en, 0, cy, -cd+2); bx(kit, cw, 4, cd, 1, en, 0, cy, -cd/2); bx(kit, cw, 4, cd, 1, en, 0, cy+ch-4, -cd/2);
+    [-1, 1].forEach(sx=>{ bx(kit, 4, ch, cd, 1, en, sx*(cw/2-2), cy, -cd/2); for(let i=0;i<4;i++){ const y=cy+ch*(0.18+0.2*i); kit.add(tube([[sx*(cw/2-11), y, -cd+30], [sx*(cw/2-11), y, -16]], 3, { n:8, caps:true }), 'inox', null); } });
+    const rw=cw-34; [0, 2].forEach(i=>{ const y=cy+ch*(0.18+0.2*i)+4, z0=-cd+34, z1=-24;
+      kit.add(tube(roundPath([[-rw/2, y, z0], [rw/2, y, z0], [rw/2, y, z1], [-rw/2, y, z1], [-rw/2, y, z0+0.1]], 12, 3), 3.2, { n:8 }), 'chrome', null);
+      for(let k=1;k<14;k++){ const x=-rw/2+k*rw/14; kit.add(tube([[x, y, z0], [x, y, z1]], 2, { n:6 }), 'chrome', null); } });
+    // the grill element under its roof, in a zig-zag
+    { const ey=cy+ch-20, ex=cw/2-50, pts=[]; for(let i=0;i<=5;i++){ const z=-cd+40+i*(cd-80)/5; pts.push([i%2 ? ex : -ex, ey, z]); if(i<5) pts.push([i%2 ? ex : -ex, ey, z+(cd-80)/10]); }
+      kit.add(tube(roundPath(pts, 18, 4), 4, { n:8, caps:true }), 'element', null); }
+    const fy=cy+ch/2; kit.add(P('oven-fan', [[0, 0], [104, 0], [107, 2, true], [107, 6], [100, 8], [0, 9]], { n:40 }), en, M(0, fy, -cd+4, 0, Math.PI/2));
+    for(let i=0;i<24;i++){ const a=i/24*TAU; bx(kit, 4, 28, 1.6, 0.6, 'plastic-dark', Math.cos(a)*60, fy+Math.sin(a)*60, -cd+13.2, { rz:a-Math.PI/2 }); }
+    kit.add(P('oven-lamp', [[0, 0], [17, 0], [17, 3, true], [12, 5], [0, 5.5]], { n:20 }), 'lamp', M(cw/2-6, cy+ch-46, -cd+60, -Math.PI/2, Math.PI/2));
+    kit.add(P('oven-dish', [[0, 0], [92, 0], [95, 2, true], [104, 38], [108, 41], [106, 43], [100, 40, true], [92, 6], [0, 5]], { n:40 }), 'glaze:b65a36', M(0, cy+ch*0.18+7, -cd/2-10));
+    kit.add(P('oven-bake', [[94, 30], [96, 36], [80, 44], [40, 48], [0, 49]], { n:40 }), 'crust', M(0, cy+ch*0.18+7, -cd/2-10));
+    kit.meta={ hang:'built-in', mount:'built-in', face:0 }; }
+
+  /* ---------------- a microwave: built in (its door and a key strip) or on the counter ---------------- */
+  function microwave(kit, o){ const white=o.fin==='white', steel=o.fin==='steel', face=white ? 'white-glass' : steel ? 'inox' : 'black-glass', cav=o.lit===false ? 'cavity' : 'cavity:lit';
+    const counter=!!o.counter, W=o.w||(counter ? 485 : 595), H=o.h||(counter ? 290 : 388), D=o.d||(counter ? 380 : 400), T=counter ? 16 : 20, pw=counter ? 112 : 120, base=counter ? 10 : 0, fh=H-base-(counter ? 14 : 0);
+    let zf;
+    if(counter){ zf=D/2-T; shell(kit, white ? 'gloss-white' : steel ? 'inox' : 'black-paint', W, H-base, base, -D/2, zf, 12, 4);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz])=>kit.add(P('mw-foot', [[0, 0], [13, 0], [14, 2, true], [14, base+1], [0, base+1]], { n:16 }), 'rubber', M(sx*(W/2-40), 0, sz*(D/2-60)))); }
+    else { shell(kit, 'plastic-dark', W-36, H-20, 10, -(D-T), 0, 6, 1); zf=0; }
+    const y0=counter ? base+7 : 0, dw=W-pw-3, dx=-W/2+dw/2;
+    // the key strip
+    bx(kit, pw-3, fh, T, 2.5, face, W/2-pw/2+1.5, y0, zf+T/2, { tile:500 });
+    if(steel) bx(kit, pw-18, Math.min(fh-30, (pw-22)*3+14), 1.5, 0.5, 'black-glass', W/2-pw/2+1.5, y0+fh/2-Math.min(fh-30, (pw-22)*3+14)/2, zf+T+0.4);
+    qd(kit, pw-22, Math.min(fh-40, (pw-22)*3), 'ui:mw-'+(white ? 'white' : 'black')+(counter ? '-open' : ''), M(W/2-pw/2+1.5, y0+fh/2, zf+T+(steel ? 1.55 : 0.35)));
+    // the door: its window, the screen behind the glass, the handle
+    const ml=44, mr=counter ? 70 : 100, hw=dw-ml-mr, hh=fh-50-58, hx=-dw/2+ml, hy=58;
+    kit.add(doorSlab(dw, fh, T, 2.5, hx, hy, hw, hh, 10), face, M(dx, y0, zf+T/2));
+    bx(kit, hw+20, hh+20, 2.5, 1, 'smoke:in', dx+hx+hw/2, y0+hy-10, zf+T-3.5);
+    qd(kit, hw+16, hh+16, 'screen', M(dx+hx+hw/2, y0+hy+hh/2, zf+5));
+    qd(kit, hw, hh, 'sheen', M(dx+hx+hw/2, y0+hy+hh/2, zf+T-1.8));
+    bx(kit, hw, 3, T-6, 1, 'rubber', dx+hx+hw/2, y0+hy, zf+T/2); bx(kit, hw, 3, T-6, 1, 'rubber', dx+hx+hw/2, y0+hy+hh-3, zf+T/2); [0, 1].forEach(s=>bx(kit, 3, hh, T-6, 1, 'rubber', dx+hx+1.5+s*(hw-3), y0+hy, zf+T/2));
+    // a counter one breathes out of its side, by its keys
+    if(counter) for(let r=0;r<2;r++) for(let i=0;i<10;i++) bx(kit, 3, 6, 40, 1, 'rubber', W/2+0.3, base+50+i*14, -D/2+70+r*52);
+    if(!counter) barHandle(kit, 'inox', [dx+dw/2-46, y0+64], [dx+dw/2-46, y0+fh-64], 30, 7.5, zf+T);
+    // inside: its walls, the glass turntable on its ring, the lamp
+    const cx0=dx+hx-10, cx1=dx+hx+hw+30, cw=cx1-cx0, cxc=(cx0+cx1)/2, cy0=y0+hy-24, ch=hh+50, cd=Math.min(D-T-60, 300), zc=zf-2-cd/2;
+    bx(kit, cw, ch, 3, 1, cav, cxc, cy0, zf-2-cd+1.5); bx(kit, cw, 3, cd, 1, cav, cxc, cy0, zc); bx(kit, cw, 3, cd, 1, cav, cxc, cy0+ch-3, zc);
+    [cx0+1.5, cx1-1.5].forEach(x=>bx(kit, 3, ch, cd, 1, cav, x, cy0, zc));
+    const tr=Math.min(cw, cd)/2-12; kit.add(P('mw-ring:'+tr, [[tr*0.55, 3], [tr*0.6, 3], [tr*0.6, 9], [tr*0.55, 9]], { n:28 }), 'plastic-dark', M(cxc, cy0, zc));
+    kit.add(P('mw-plate:'+tr, [[0, 9], [tr-8, 9], [tr-2, 12], [tr, 17, true], [tr-1.5, 18], [tr-5, 14], [0, 12]], { n:40 }), 'pane', M(cxc, cy0, zc));
+    kit.add(P('mw-lamp', [[0, 0], [11, 0], [11, 2, true], [0, 3.5]], { n:16 }), 'lamp', M(cx1-3, cy0+ch-30, zc-cd*0.25, -Math.PI/2, Math.PI/2));
+    kit.meta={ hang:counter ? null : 'built-in', mount:counter ? 'counter' : 'built-in', face:counter ? null : 0 }; }
+
+  /* ---------------- a fridge: two doors (freezer over) or four (French doors over two) ---------------- */
+  function fridge(kit, o){ const four=o.doors===4, W=o.w||(four ? 910 : 700), H=o.h||(four ? 1780 : 1750), D=o.d||700, fin=o.fin==='grey' ? 'grey' : 'black';
+    const dm='fridge:'+fin, hm=fin==='grey' ? 'alu' : 'dark-chrome', T=62, G=11, B=D-T-G, zd=G+T/2, g=2.5;
+    bx(kit, W-6, H-14, B, 6, 'fridge-side:'+fin, 0, 12, -B/2, { tile:600 });
+    bx(kit, W-14, H-84, G, 1, 'rubber', 0, 70, G/2);                                    // the gaskets, dark between the doors
+    bx(kit, W-30, 62, 20, 2, 'rubber', 0, 6, -24);                                     // the toe grille, set back under the doors
+    for(let i=0;i<3;i++) bx(kit, W-50, 8, 4, 1.5, 'plastic-dark', 0, 16+i*16, -12);
+    const door=(x0, x1, y0, y1)=>bx(kit, x1-x0, y1-y0, T, 9, dm, (x0+x1)/2, y0, zd, { seg:3, tile:600 });
+    // (PD, 12 Dec 2026: "What refrigerator has a handle like this?") a French-door fridge's slim flat bar on two short feet;
+    // a two-door's grip channel down its door's edge (below), as the fridges sold in India have them
+    const bar=(x, ya, yb)=>{ const z0=G+T; [ya+30, yb-30].forEach(y=>bx(kit, 16, 26, 22, 3, hm, x, y-13, z0+11)); bx(kit, 14, yb-ya, 10, 4, hm, x, ya, z0+27, { seg:2 }); };
+    const panel=(x, y)=>{ bx(kit, 84, 54, 1.2, 0.5, 'black-glass', x, y-27, G+T+0.8); qd(kit, 78, 50, 'ui:fridge', M(x, y, G+T+1.45)); };
+    if(four){ const ys=Math.round(70+(H-70)*0.4);
+      [[-W/2+3, -g], [g, W/2-3]].forEach(([a, b])=>{ door(a, b, 70, ys-g); door(a, b, ys+g, H-6); });
+      [-1, 1].forEach(sx=>{ bar(sx*40, ys+120, H-160); bar(sx*40, ys-300, ys-60); });
+      panel(-W/4-20, ys+(H-ys)*0.6); }
+    else { const ys=Math.round(H*0.7), cw=28, x0=-W/2+3+cw; door(x0, W/2-3, 70, ys-g); door(x0, W/2-3, ys+g, H-6);
+      // the grip: a dark channel the depth of the door, a slim lip at its front edge to pull by
+      bx(kit, cw-2, H-6-70, T-14, 2, 'plastic-dark', -W/2+3+cw/2, 70, zd-7); [[70, ys-g], [ys+g, H-6]].forEach(([a, b])=>bx(kit, 10, b-a, T-2, 2.5, 'alu', -W/2+8, a, zd-1));
+      panel(x0+130, ys-150); }
+    [-1, 1].forEach(sx=>bx(kit, 70, 10, 46, 3, 'plastic-dark', sx*(W/2-45), H-6, zd-8));   // the hinge caps
+    kit.meta={ mount:'floor' }; }
+
+  /* ---------------- an OTG (oven toaster grill) on the counter: a wrapped box, a glass door with its handle along the top,
+     three knobs down its right side, its racks and the elements inside ---------------- */
+  function otg(kit, o){ const black=o.fin==='black', W=o.w||525, H=o.h||335, D=o.d||380, base=12, pw=Math.round(W*0.22), T=14, zf=D/2-T, wrap=black ? 'black-paint' : 'inox', en=o.lit===false ? 'cavity' : 'cavity:lit';
+    shell(kit, wrap, W, H-base, base, -D/2, zf, 10, 4);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz])=>kit.add(P('mw-foot', [[0, 0], [13, 0], [14, 2, true], [14, base+1], [0, base+1]], { n:16 }), 'rubber', M(sx*(W/2-36), 0, sz*(D/2-50))));
+    // its control side: a panel, three knobs (heat, function, timer), its lamp
+    bx(kit, pw, H-base-8, T, 2, black ? 'black-glass' : 'inox', W/2-pw/2-4, base+4, zf+T/2, { tile:500 });
+    [0.25, 0.5, 0.75].forEach(f=>knob(kit, black ? 'dark-chrome' : 'inox', W/2-pw/2-4, base+4+(H-base-8)*(1-f), zf+T));
+    qd(kit, 8, 8, 'led', M(W/2-pw/2-4, base+18, zf+T+0.4));
+    // the door: glass in a frame, the handle along its top
+    const dw=W-pw-12, dh=H-base-14, dx=-W/2+6+dw/2, hw=dw-48, hh=dh-72, hx=-dw/2+24, hy=26;
+    kit.add(doorSlab(dw, dh, T, 2, hx, hy, hw, hh, 6), black ? 'black-glass' : 'inox', M(dx, base+7, zf+T/2));
+    bx(kit, hw+14, hh+14, 2.5, 1, 'smoke:in', dx+hx+hw/2, base+7+hy-7, zf+T-3); qd(kit, hw, hh, 'sheen', M(dx+hx+hw/2, base+7+hy+hh/2, zf+T-1.5));
+    barHandle(kit, black ? 'chrome' : 'inox', [dx-dw/2+40, base+7+dh-22], [dx+dw/2-40, base+7+dh-22], 26, 6.5, zf+T);
+    // inside: its walls, two racks, the heating rods top and bottom, a tray
+    const cw=hw+16, ch=hh+10, cy=base+7+hy-6, cd=D-T-50, cx=dx+hx+hw/2;
+    bx(kit, cw, ch, 3, 1, en, cx, cy, zf-cd); bx(kit, cw, 3, cd, 1, en, cx, cy, zf-cd/2); bx(kit, cw, 3, cd, 1, en, cx, cy+ch-3, zf-cd/2); [-1, 1].forEach(s=>bx(kit, 3, ch, cd, 1, en, cx+s*(cw/2-1.5), cy, zf-cd/2));
+    [0.12, ch-0.12*ch].forEach((y, i)=>{ for(let k=0;k<2;k++){ const z=zf-cd*(0.3+0.4*k); kit.add(tube([[cx-cw/2+6, cy+(i ? y-10 : 14), z], [cx+cw/2-6, cy+(i ? y-10 : 14), z]], 3.5, { n:8, caps:true }), 'element', null); } });
+    const rw=cw-24, ry=cy+ch*0.42; kit.add(tube(roundPath([[cx-rw/2, ry, zf-cd+16], [cx+rw/2, ry, zf-cd+16], [cx+rw/2, ry, zf-20], [cx-rw/2, ry, zf-20], [cx-rw/2, ry, zf-cd+16.1]], 8, 3), 2.5, { n:8 }), 'chrome', null);
+    for(let k=1;k<10;k++){ const x=cx-rw/2+k*rw/10; kit.add(tube([[x, ry, zf-cd+16], [x, ry, zf-20]], 1.8, { n:6 }), 'chrome', null); }
+    bx(kit, rw-10, 8, cd-50, 1, 'dark-chrome', cx, cy+14, zf-cd/2);
+    kit.meta={ mount:'counter' }; }
+
+  /* ---------------- a tambour unit: a cabinet on the counter with a rolling aluminium shutter ----------------
+     PD, 12 Dec 2026: "This tambour unit is also something that we need in the kitchens. It's used quite frequently,
+     especially in the black colour, in the HomeLane and DesignCafe kitchens." Nucleus's Wall Tambour Unit (WTMB-v1,
+     WTMB-v1-DC, DW-WTMB-v1: many homes last year): 450, 600 or 900 wide, 1200 to 1300 high, 330 to 560 deep. Tyrox's
+     (tyrox.in, the maker HomeLane's page names): slats of aluminium-PVC in aluminium tracks, anodised black or silver,
+     rolled by hand. The slat pitch (25 mm), the tracks and the head are drawn by eye from Tyrox's photo. opts: w, h, d,
+     fin ('black' or 'silver'), open (0 shut to 1 rolled away), shade (the cabinet's outside, a hex), shelf */
+  // the shutter's face: slats p apart, each a shallow crown with a groove between, len high and w wide, its face to +z
+  const slats=(w, len, p)=>shape(`tb-slats|${w}|${Math.round(len)}|${p}`, ()=>{ const pos=[], nor=[], uv=[], idx=[];
+    const prof=[[0, -2.2], [0.8, -0.6], [2, 0.4], [p*0.3, 1.5], [p*0.5, 1.8], [p*0.7, 1.5], [p-2, 0.4], [p-0.8, -0.6], [p, -2.2]];
+    for(let y0=0; y0<len-0.5; y0+=p){ const pts=prof.map(([y, z])=>[Math.min(y0+y, len), z]).filter((q, i, a)=>i===0 || q[0]>a[i-1][0]+0.01), n=pts.length, base=pos.length/3;
+      pts.forEach(([y, z], i)=>{ const a=pts[Math.max(0, i-1)], b=pts[Math.min(n-1, i+1)], dy=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dy, dz)||1;
+        [-w/2, w/2].forEach((x, s)=>{ pos.push(x, y, z); nor.push(0, -dz/l, dy/l); uv.push(s, y/300); }); });
+      for(let i=0;i<n-1;i++){ const a=base+2*i; idx.push(a, a+1, a+3, a, a+3, a+2); } }
+    const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g; });
+  function tambour(kit, o){ const W=o.w||600, H=o.h||1250, D=o.d||330, T=16, fin=o.fin==='silver' ? 'silver' : 'black', al='tb-alu:'+fin, sl='tb-slat:'+fin;
+    const sh='tb-board:'+String(o.shade||'b9ab97').replace('#', '').toLowerCase(), inn='tb-in', open=clamp(o.open==null ? 0 : +o.open, 0, 1);
+    const iw=W-2*T, ph=64, yp=H-T-ph, span=yp-T;                      // the opening, and the pelmet over it where the shutter rolls in
+    // the cabinet: its sides in its shade outside and laminate inside, a top, a bottom, a 6 mm back
+    [-1, 1].forEach(sx=>{ bx(kit, T, H, D, 1, sh, sx*(W/2-T/2), 0, D/2); qd(kit, D-8, H-2*T, inn, M(sx*(W/2-T-0.3), H/2, D/2+4, -sx*Math.PI/2)); });
+    bx(kit, iw, T, D, 1, sh, 0, H-T, D/2); bx(kit, iw, T, D, 1, inn, 0, 0, D/2); bx(kit, iw, H-2*T, 6, 0.5, inn, 0, T, 8);
+    // the tracks: a U of aluminium up each side, its front flange showing, the shutter's ends running in it
+    const tl=yp-T, zf=D-2;
+    [-1, 1].forEach(sx=>{ const x=sx*(iw/2); bx(kit, 3, tl, 22, 0.8, al, x-sx*1.5, T, zf-11); bx(kit, 13, tl, 3, 0.8, al, x-sx*6.5, T, zf-1.5); bx(kit, 10, tl, 3, 0.8, al, x-sx*5, T, zf-20.5); });
+    // the head: the pelmet across the top of the opening, its brush underneath, the shutter rolled up behind it on its drum
+    bx(kit, iw, ph, 3, 1, al, 0, yp, zf-1.5, { tile:600 }); bx(kit, iw, 3, 24, 0.8, al, 0, yp, zf-12); bx(kit, iw-6, 4, 6, 1, 'rubber', 0, yp-3, zf-12);
+    const rc=Math.round(16+open*16), sw=iw-26;                        // the coil thickens as more of the shutter rolls on, under the top
+    kit.add(shape(`tb-coil|${rc}|${sw}`, ()=>{ const g=new THREE.CylinderGeometry(rc, rc, sw, 40, 1); g.rotateZ(Math.PI/2); return g; }), sl, M(0, H-T-4-rc, zf-26-rc));
+    // the shutter: slats from its handle rail up to the pelmet; open, the rail rises and the slats go up behind the pelmet
+    const rh=38, yb=T+2+open*(span-rh-6), sx0=iw-10, zs=zf-12;
+    if(yp-(yb+rh)>2) kit.add(slats(sx0, yp-(yb+rh)+3, 25), sl, M(0, yb+rh, zs));
+    // the handle rail: a deeper aluminium profile with a lip to pull it by and a dark groove along it
+    bx(kit, sx0, rh, 12, 1.5, al, 0, yb, zs-4, { tile:600 }); bx(kit, sx0-30, 5, 16, 1.5, al, 0, yb, zs+2); bx(kit, sx0-60, 5, 1.2, 0.4, 'plastic-dark', 0, yb+24, zs+2.4);
+    // inside: a shelf, a twin socket on the back for the appliances it keeps, a light under the head
+    if(o.shelf!==false){ const ys=T+Math.round(span*0.46/10)*10; bx(kit, iw-2, T, D-40, 1, inn, 0, ys, (D-40)/2+10); bx(kit, iw-2, 1.2, 1, 0.3, inn, 0, ys+T-1.2, D-30.5); }
+    const sxp=iw/2-110, syp=T+170; bx(kit, 150, 86, 8, 2, 'gloss-white', sxp, syp, 15);
+    [-38, 38].forEach(dx=>{ bx(kit, 46, 46, 1.2, 1, 'gloss-white', sxp+dx-6, syp+20, 19.4); [[-8, 8], [8, 8], [0, -9]].forEach(([hx, hy])=>kit.add(shape('tb-hole', ()=>new THREE.CircleGeometry(2.6, 10)), 'plastic-dark', M(sxp+dx-6+hx, syp+43+hy, 20.2))); bx(kit, 12, 22, 4, 1.5, 'gloss-white', sxp+dx+24, syp+32, 20); });
+    bx(kit, sw, 5, 10, 1, al, 0, yp-9, zf-50); qd(kit, sw-10, 6, 'led', M(0, yp-9.2, zf-50, 0, Math.PI/2));
+    kit.meta={ mount:'counter' }; }
+  kind('tambour', 'Tambour unit', 'Kitchen units', 14000, [
+    { id:'black', name:'Black, shut', opts:{ fin:'black', open:0 } }, { id:'silver', name:'Silver, shut', opts:{ fin:'silver', open:0 } },
+    { id:'black-open', name:'Black, rolled up', opts:{ fin:'black', open:0.78 } }, { id:'silver-open', name:'Silver, rolled up', opts:{ fin:'silver', open:0.78 } },
+  ], (kit, o)=>tambour(kit, o));
+
+  kind('chimney', 'Chimney', 'Appliances', 9000, [
+    { id:'straight-black', name:'Straight, black', opts:{ style:'straight', fin:'black' } }, { id:'straight-chrome', name:'Straight, chrome', opts:{ style:'straight', fin:'chrome' } },
+    { id:'inclined-black', name:'Inclined glass, black', opts:{ style:'inclined', fin:'black' } }, { id:'inclined-chrome', name:'Inclined glass, chrome', opts:{ style:'inclined', fin:'chrome' } },
+    { id:'pyramid-black', name:'Pyramid, black', opts:{ style:'pyramid', fin:'black' } }, { id:'pyramid-chrome', name:'Pyramid, chrome', opts:{ style:'pyramid', fin:'chrome' } },
+    { id:'curved-black', name:'Curved glass, black', opts:{ style:'curved', fin:'black' } }, { id:'curved-chrome', name:'Curved glass, chrome', opts:{ style:'curved', fin:'chrome' } },
+  ], (kit, o)=>chimney(kit, o));
+  kind('oven', 'Built-in oven', 'Appliances', 20000, [
+    { id:'black', name:'Black glass', opts:{ fin:'black' } }, { id:'steel', name:'Steel and black glass', opts:{ fin:'steel' } },
+  ], (kit, o)=>oven(kit, o));
+  kind('microwave', 'Microwave', 'Appliances', 12000, [
+    { id:'black', name:'Built in, black', opts:{ fin:'black' } }, { id:'white', name:'Built in, white', opts:{ fin:'white' } },
+    { id:'counter-black', name:'On the counter, black', opts:{ fin:'black', counter:true } }, { id:'counter-white', name:'On the counter, white', opts:{ fin:'white', counter:true } },
+    { id:'steel', name:'Built in, steel', opts:{ fin:'steel' } }, { id:'counter-steel', name:'On the counter, steel', opts:{ fin:'steel', counter:true } },
+  ], (kit, o)=>microwave(kit, o));
+  kind('otg', 'Oven toaster grill', 'Appliances', 9000, [
+    { id:'steel', name:'Steel', opts:{ fin:'steel' } }, { id:'black', name:'Black', opts:{ fin:'black' } },
+  ], (kit, o)=>otg(kit, o));
+  kind('fridge', 'Refrigerator', 'Appliances', 9000, [
+    { id:'two-door-black', name:'Two door, black steel', opts:{ doors:2, fin:'black' } }, { id:'two-door-grey', name:'Two door, graphite grey', opts:{ doors:2, fin:'grey' } },
+    { id:'four-door-black', name:'Four door, black steel', opts:{ doors:4, fin:'black' } }, { id:'four-door-grey', name:'Four door, graphite grey', opts:{ doors:4, fin:'grey' } },
+  ], (kit, o)=>fridge(kit, o));
+
   /* ================= make, list, measure ================= */
   const BUILT=new Map();
   const stable=o=>JSON.stringify(Object.keys(o).sort().reduce((a, k)=>{ a[k]=o[k]; return a; }, {}));
@@ -889,14 +1287,51 @@
     if(opts.contact!==false && !hang){ if(!plane){ plane=new THREE.PlaneGeometry(1, 1); plane.rotateX(-Math.PI/2); }
       const f=F.isEmpty() ? B : F, fw=f.max.x-f.min.x, fd=f.max.z-f.min.z, fc=f.getCenter(new THREE.Vector3());
       [['near', 1.18, 14], ['far', 1.6, 40]].forEach(([k, s, add])=>{ const q=new THREE.Mesh(plane, matFor('contact:'+k)); q.scale.set(fw*s+add, 1, fd*s+add); q.position.set(fc.x, B.min.y+0.35, fc.z); q.castShadow=q.receiveShadow=false; q.renderOrder=1; q.userData.contactShadow=true; inner.add(q); }); }
+    // a built-in: its shade on the housing's face round the fascia (outside its box, so it moves nothing)
+    if(opts.contact!==false && meta && meta.mount==='built-in' && meta.face!=null){ const w=B.max.x-B.min.x+2*AO.side, h=B.max.y-B.min.y+AO.top+AO.bottom;
+      const q=new THREE.Mesh(new THREE.PlaneGeometry(w, h), matFor('ao-frame')); q.position.set((B.min.x+B.max.x)/2, (B.min.y+B.max.y)/2+(AO.top-AO.bottom)/2, meta.face+0.4); q.castShadow=q.receiveShadow=false; q.renderOrder=1; q.userData.contactShadow=true; inner.add(q); }
     outer.name='prop:'+id+':'+V.id; outer.userData.prop={ kind:id, variant:V.id, mm:{ w:Math.round(B.max.x-B.min.x), h:Math.round(B.max.y-B.min.y), d:Math.round(B.max.z-B.min.z) } };
-    if(hang) outer.userData.prop.hang=hang;
+    if(hang) outer.userData.prop.hang=hang; if(meta && meta.mount) outer.userData.prop.mount=meta.mount; if(meta && meta.face!=null) outer.userData.prop.face=Math.round((meta.face-c.z)*10)/10;   // where a built-in's fascia meets the housing's front, mm from its centre
     return outer; }
   function stats(g){ let tris=0, meshes=0; const ms=new Set(); g.traverse(o=>{ if(!o.isMesh || o.userData.contactShadow) return; meshes++; ms.add(o.material); const gg=o.geometry; tris+=(gg.index ? gg.index.count : gg.attributes.position.count)/3; });
     _B.makeEmpty(); g.updateMatrixWorld(true); g.traverse(o=>{ if(o.isMesh && !o.userData.contactShadow){ if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); _B.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } });
     const s=_B.getSize(new THREE.Vector3()).multiplyScalar(FT); return { tris:Math.round(tris), meshes, materials:ms.size, w:Math.round(s.x), h:Math.round(s.y), d:Math.round(s.z) }; }
+  // a catalogue appliance (HL_CATALOGUE.appliances: a store item with its name, price and size) drawn with these models
+  // (PD, 12 Dec 2026: "the most high-resolution, most detailed one is what should go in as default ... if I select the
+  // chimney, I need to be able to know that this is the version I've selected"): its kind by its role, its look by its
+  // name (black where it says black, else steel; an inclined or glass hood inclined; a quad, French or side-by-side door
+  // fridge four door), at its own width and height. A chimney keeps these slim depths (PD: "chimneys have gotten
+  // sleeker"). Null for what these don't draw (an island hood, a sink, a hob, a TV): its store model stays
+  function forAppliance(a){ a=a||{}; const role=String(a.role||''), n=String(a.name||''), black=/\bblack\b|\bBK\b|\bBLK\b|\bEBK\b|\bBL\)|-B\)|-MBL\b|\bBL\b/i.test(n), white=/\bwhite\b/i.test(n);
+    const mm=v=>+v>0 ? Math.round(+v) : undefined, w=mm(a.w_mm), h=mm(a.h_mm), d=mm(a.d_mm);
+    let kind=null, variant=null, opts={};
+    if(/^chimney/.test(role) && role!=='chimneyIsland' && !/\bisland\b|\bhob\b|burner/i.test(n)){ const inc=/inclin|\bincl\b|vertical|slant|angled|tilt|curv|glass|filterless|auto ?clean/i.test(n) || role==='chimneyFilterless';
+      const cm=n.match(/\b(60|75|90)\s*cm\b|\b(60|75|90)\b(?=\D*(?:wall|hood|chimney|ducted|ductless|bldc|m3))/i), wn=cm ? 10*+(cm[1]||cm[2]) : w;   // its width as its name says (the store's stated width is often its box's)
+      kind='chimney'; variant=(inc ? 'inclined-' : 'straight-')+(black ? 'black' : 'chrome'); opts={ w:wn>=860 ? 900 : wn>=700 ? 750 : 600 }; }
+    else if(/^otg/.test(role) || /oven toaster|\bOTG\b/i.test(n)){ kind='otg'; variant=black ? 'black' : 'steel'; opts={ w, h, d }; }
+    else if(/^oven/.test(role) && !/free ?standing|place setting|\d+ place/i.test(n)){ kind='oven'; variant=black ? 'black' : 'steel'; opts={ w:Math.min(w||595, 600), h:h && h>=440 && h<=620 ? h : 595 }; }
+    else if(/^microwave/.test(role)){ const counter=role==='microwaveConvection' || /countertop|free ?standing/i.test(n); kind='microwave';
+      variant=(counter ? 'counter-' : '')+(black ? 'black' : white ? 'white' : 'steel'); opts=counter ? { w, h, d } : { w:Math.min(w||595, 600), h:h && h>=360 && h<=460 ? h : 388 }; }
+    else if(/^fridge/.test(role) && !/^fridge1D$/.test(role)){ const four=/^fridge(4D|SxS)/.test(role) || /quad|french|side.?by.?side|four door|4 door|almirah/i.test(n);
+      kind='fridge'; variant=(four ? 'four-door-' : 'two-door-')+(black ? 'black' : 'grey'); opts={ w, h, d }; }
+    if(!kind) return null;
+    const K=KIND[kind], V=K && K.variants.find(v=>v.id===variant); if(!V) return null;
+    Object.keys(opts).forEach(k=>{ if(opts[k]==null) delete opts[k]; });
+    return { kind, variant, opts, label:K.name+', '+V.name.charAt(0).toLowerCase()+V.name.slice(1) }; }
+  // the store's appliances placed as pieces (SKU_META 'Appliances': ovens, microwaves, OTGs, fridges) take these models once
+  // the store's pieces are read (js/editor.js loadSKUs), in place of the store's simpler ones; their names, prices and photos
+  // stay the store's. A built-in is drawn without its shade frame (the piece is placed by its box)
+  function storeAppliances(){ if(typeof SKUS==='undefined' || typeof SKU_META==='undefined') return 0; let n=0;
+    Object.keys(SKU_META).forEach(id=>{ const def=SKU_META[id], S=SKUS[id]; if(!S || !def || !def.hl || def.c!=='Appliances') return;
+      let own=null; try{ own=forAppliance(def.hl); }catch(e){ own=null; } if(!own || own.kind==='chimney') return;
+      const builtIn=own.kind==='oven' || (own.kind==='microwave' && !/^counter/.test(own.variant));
+      const g=make(own.kind, Object.assign({ variant:own.variant }, own.opts, builtIn ? { contact:false } : {})), mm=g.userData.prop.mm;
+      Object.assign(S, { proto:g, unit:1, unitX:1, unitY:1, unitZ:1, lazy:null, w:+(mm.w/FT).toFixed(2), d:+(mm.d/FT).toFixed(2), h:+(mm.h/FT).toFixed(2), drawnAs:own.label }); def.drawnAs=own.label; n++; });
+    if(n && typeof refresh3DIfActive==='function') setTimeout(refresh3DIfActive, 50);
+    return n; }
+  if(window.SKUS_READY && SKUS_READY.then) SKUS_READY.then(()=>{ try{ storeAppliances(); }catch(e){ console.warn('[props3d] store appliances', e); } });
   window.SCProps3D={
-    make, stats,
+    make, stats, forAppliance, storeAppliances,
     kinds:()=>KINDS.map(K=>({ id:K.id, name:K.name, group:K.group, budget:K.budget, variants:K.variants.map(v=>({ id:v.id, name:v.name })) })),
     glass:mode=>{ if(mode===undefined) return S.glass; S.glass=mode==='clear' ? 'clear' : 'transmission'; return S.glass; },
     // what is held, for the preview and the check: every material, texture and shape made so far

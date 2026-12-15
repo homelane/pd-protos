@@ -4,6 +4,8 @@ import { SLIDE, W3_ASSUMED } from './rules/sliding.mjs';
 import { WARD, WARD_RULES } from './rules/wardrobe.mjs';
 import { checkUnit } from './checks.mjs';
 import { checkWardrobe } from './checks-wardrobe.mjs';
+// a size anywhere from its kind's least to its most, in 1 mm steps (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed")
+const inR = (L, v) => Number.isInteger(v) && v >= Math.min(...L) && v <= Math.max(...L);
 
 export const SLIDE_CHECKS = [
   { id: 'W3.width', severity: 'must', rule: 'Two doors 1,500 to 2,200 wide, three 2,250 to 3,000 (what homes bought); the carcass on the 32 mm grid.' },
@@ -17,7 +19,7 @@ export const SLIDE_CHECKS = [
 export function checkSliding(s) {
   const out = [], put = (id, ok, what) => out.push({ id, severity: SLIDE_CHECKS.find((c) => c.id === id).severity, ok, what });
   const [lo, hi] = SLIDE.widths[s.doors] ?? [0, 0];
-  put('W3.width', s.W >= lo && s.W <= hi && WARD.heights.includes(s.H), `${s.doors} doors, ${s.W} mm wide (${lo} to ${hi}), ${s.H} carcass${WARD.heights.includes(s.H) ? '' : ' off the grid'}`);
+  put('W3.width', s.W >= lo && s.W <= hi && inR(WARD.heights, s.H), `${s.doors} doors, ${s.W} mm wide (${lo} to ${hi}), ${s.H} carcass${inR(WARD.heights, s.H) ? '' : ' off the grid'}`);
   {
     const why = [], sum = s.boxes.reduce((a, b) => a + b.w, 0);
     if (s.boxes.length !== s.doors) why.push(`${s.boxes.length} boxes for ${s.doors} doors`);
