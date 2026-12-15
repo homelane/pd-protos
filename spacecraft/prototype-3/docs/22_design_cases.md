@@ -9,6 +9,26 @@ What PD saw on a design, why it happened, what should happen instead, and what h
 3. **A room drawn in parts is one room for what covers it.** See case 2.
 4. **To add a case:** write it up here (seen, why, should), add it to `engine/design-cases.json` with its expectations, and run `engine/cases.mjs`. A new kind of expectation goes in its `CHECKS`.
 
+## 30. What every kitchen has (12 Dec 2026)
+
+**Seen.** PD, 12 Dec 2026: "One thing that every kitchen should have by default is: an oil pullout, a hob, a chimney, a refrigerator, a sink, a cylinder unit, tandem drawers under the hob or an integrated oven under the hob, whichever the customer wants, wall cabinets: some wall cabinets in aluminium plus glass shutters, the rest in laminate, the baseline countertop as granite, which can be replaced with quartz." Five first designs on V3 had the hob, chimney, sink, fridge, oil pull-out and drawers under the hob, but no cylinder unit; 0 or 1 glass wall units where the rule is two; and a black granite counter in two of them.
+
+**Why.** Nothing laid a cylinder unit. The real homes' model took the glass pair away where most homes at that budget had none; V3 has no glass corner (its role pointed at the plain corner), and the kitchen kit's merge made two single doors a plain two-door box after the pair was laid. Half the kitchen styles carry a black granite counter, and four a quartz or marble one.
+
+**Should.** A cylinder unit of the run's own line beside the hob, on the side the oil pull-out doesn't take, else the shutter unit nearest the hob becomes one at its width (one shutter 400 to 600 mm, two 600 to 900), never under the sink (`js/hl_reveal.js`). Two glass wall units in every kitchen, a narrow one in the line's one-shutter aluminium glass unit, topped up after the kit's merges in a fresh design (`js/kitchen_kit.js` glassPair). A granite counter that isn't black, a person's choice of quartz kept (`js/kitchen_styles.js` stoneKey, setStone: Granite or Quartz on the selected counter, same price). An oven under the hob when the brief asks, once the catalogue has the unit (V3 hasn't built it yet).
+
+**Holds it.** Case 30 (`type-b3` for kapoor and sheikh, `lakeside-3bhk` for rao and menon, on V3 with V2's whole catalogue): `kitchenEssentials`. The headless engine's own V2 catalogue has no cylinder unit, so the case asks for V3 (`"catalogue": "v3"`, a second engine in `engine/cases.mjs`).
+
+## 29. No filler in the loft row over the wall filler (12 Dec 2026)
+
+**Seen.** TEST-12DEC-081122 in v3. The wall row closed against the corner unit with a 50 mm wall filler, but the loft row above it stopped short, so the wall and the ceiling showed through the gap (PD: "in the loft, there is no filler, while it is there in the wall unit. Need to correct this rule").
+
+**Why.** Since 6 Dec 2026 each kitchen loft is the wall unit's own box, up to the ceiling. A box needs no side panels, so the kitchen kit took them away. But one of those side panels used to stand over the wall filler, and nothing replaced it.
+
+**Should.** The loft row follows the wall row, filler for filler. Any wall filler with a loft beside it gets a filler over it in the loft row, as wide as it and as tall as that loft (`js/kitchen_kit.js` loftFillers, run with the kitchen's lines). A filler at a loft's height is a filler, not a loft (`HL_KITCHEN_LOFT_BOX`).
+
+**Holds it.** Case 29 (`compact-2bhk`, no brief): `loftFillers` (each kitchen wall filler with a loft beside it has a filler over it in the loft row, within 3 mm).
+
 ## 28. The hob under the window, the wardrobes scattered (11 Dec 2026)
 
 **Seen.** Meridian Park D2 in v3 (simple mode, Indian Classic at ₹18L). The hob and chimney stood under the kitchen's window, the sink on the opposite run (PD: "the kitchen is completely off because the sink should be in front of the window generally. That is what we do, and the hob is to the other side"). The wardrobes were scattered: in the M. Bedroom (2) an 8 ft run on an 11.6 ft wall with 3 ft bare beside it, in Bedroom 2 nothing on the 3.6 ft past the door (PD: "on a given wall, we should either have a wardrobe or not ... place wardrobes, like the top wall units, across the wall wherever space is available. If placing a loft, we should do that also across. There's no point leaving patches empty unless there is a window").

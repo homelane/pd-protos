@@ -31,7 +31,9 @@
   // the scripts the canvas runs, with their versions (both editors bump a script's ?v= with each change), and the
   // catalogue's rule set. Not its release: a design made ahead keeps the prices it was made with (PD, 22 Oct 2026). The
   // catalogue file's own version and the deploy switches are left out
-  const SCRIPT=/^(js|data)\//, NOT=/^data\/(hl_catalogue|ahead)/;
+  // scripts that only draw the screen or talk (the chat, the plan agent, the plan check panel, the 3D finish) never change what a
+  // design holds, so a new version of one leaves the designs made ahead as they are (13 Dec 2026: each bump made them all stale)
+  const SCRIPT=/^(js|data)\//, NOT=/^(data\/(hl_catalogue|ahead)|js\/(chat|plan_agent|planstage|real3d|wardrobe_props3d|agent_learnings)\.js)/;
   function stampOf(srcs){
     const C=typeof HL_CATALOGUE!=='undefined' ? HL_CATALOGUE : {};
     return fnv([(C.rules||{}).version||'', (srcs||[]).filter(x=>SCRIPT.test(x) && !NOT.test(x)).join('|')].join('#'));
@@ -92,7 +94,7 @@
     if(window.PLAN_STATE && PLAN_STATE.status && PLAN_STATE.status!=='final') return false;            // a plan still drawn or traced
     if(window.SCLock && SCLock.locked && SCLock.locked()) return false;
     const src=(window.SC_PROJECT||{}).source || '';
-    return !/^(practice|check|planedit|none)$/.test(src) && typeof currentCustomer!=='undefined' && !!currentCustomer;   // practice and checks design themselves; a plan edited on its own is never designed (js/plan_edit.js)
+    return !/^(practice|check|planedit|playground|none)$/.test(src) && typeof currentCustomer!=='undefined' && !!currentCustomer;   // practice and checks design themselves; a plan edited on its own is never designed (js/plan_edit.js)
   };
   // o: { say } what to say first (the home just opened). Resolves { from, ahead } or null (nothing to lay)
   async function lay(o){
@@ -100,7 +102,11 @@
     if(laying || window.SC_HEADLESS || !ready()) return null;
     laying=true;
     try{
-      const c=currentCustomer, from=fromOf(c), hit=await find();
+      // on Catalogue V3 a design made ahead is not laid (PD, 15 Dec 2026: "The system just ignored everything that I had
+      // done"): they were made on V2, with V2's furniture and the looks' own kitchen colours; V3's first design is made then
+      // and there, in the house kitchen scheme (js/kitchen_build.js), the bedrooms' wardrobe fronts (js/v3_bedrooms.js)
+      const v3=window.SC_CATALOGUE_PICK==='v3';
+      const c=currentCustomer, from=fromOf(c), hit=v3 ? null : await find();
       if(!ready()) return null;                                                                     // something else laid it meanwhile
       if(hit && window.SCHomes && SCHomes.rebuildDesign){ SCHomes.rebuildDesign({ design:hit.design, notes:hit.notes||[] }); }   // at the prices it was made with (js/kept_prices.js)
       else { if(typeof clearDesign==='function') clearDesign(); buildDesign(); }                      // the budget fit and the first fixes follow on their own
@@ -147,7 +153,7 @@
   // scripts (26 Oct 2026) counts as older too
   const older=()=>{
     if(typeof layer==='undefined' || !layer.find('.modular').length || (window.SCLock && SCLock.locked && SCLock.locked())) return false;
-    const P=window.SC_PROJECT||{}; if(/^(practice|check|planedit|none)$/.test(P.source||'')) return false;
+    const P=window.SC_PROJECT||{}; if(/^(practice|check|planedit|playground|none)$/.test(P.source||'')) return false;
     const m=P.made, now=stamp(); return !m || (m.stamp!==now && m.kept!==now); };
   const dayOf=at=>{ const d=new Date(/(Z|[+-]\d\d:?\d\d)$/.test(at||'') ? at : at+'Z'); return isNaN(d) ? null : d.toLocaleDateString('en-IN', { day:'numeric', month:'short' }); };   // kept in UTC
   function olderOffer(){
@@ -178,7 +184,22 @@
   if(typeof window.buildDesign==='function'){ const _b=window.buildDesign;
     window.buildDesign=function(){ const out=_b.apply(this, arguments); try{ if(window.SC_PROJECT) SC_PROJECT.made={ stamp:stamp(), at:new Date().toISOString().slice(0,19) }; }catch(e){} return out; }; }
   // a traced or drawn plan made final (js/planstage.js), with a customer and no design yet
-  document.addEventListener('sc:plan-final', ()=>setTimeout(()=>lay({ say:'Plan final.' }), 300));
+  // and it waits (PD, 13 Dec 2026: "as soon as I finalised the plan, it just laid the furniture on top of it ... the system should
+  // wait"): finalizing locks the plan only; the design starts when the person asks, from a bar that says so
+  function nextStep(){ if(window.SCChat && SCChat.isOpen && SCChat.isOpen() && window.SCPlanAgent) return;   // the chat offers it (js/plan_agent.js); this bar is the manual way when the chat is closed
+
+    let b=document.getElementById('scNextStep'); if(b) b.remove();
+    if(!(window.PlanStage && PlanStage.status()==='final') || layer.find('.modular').length || layer.find('.sku').length) return;
+    b=document.createElement('div'); b.id='scNextStep'; document.body.appendChild(b);
+    b.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:66;background:#fff;border:1px solid #cfdcf0;border-radius:100px;box-shadow:var(--sh-md);padding:7px 8px 7px 18px;display:flex;gap:10px;align-items:center;font:600 12.5px var(--font);color:#1b2230';
+    b.innerHTML=`<span><b>Plan final.</b> Next, when you are ready: its first design.</span><button data-a="go" style="font:700 12.5px var(--font);border:none;background:#E71C24;color:#fff;border-radius:100px;padding:8px 16px;cursor:pointer">Design this home</button><button data-a="x" title="Not now" style="border:none;background:none;font-size:18px;color:#8a93a3;cursor:pointer;padding:0 6px">&times;</button>`;
+    b.querySelector('[data-a="go"]').onclick=async()=>{ b.remove(); const r=await lay({ say:'' }); if(!r && typeof buildDesign==='function'){ clearDesign(); buildDesign(); if(window.SCHomes && SCHomes.changed) SCHomes.changed(); } };
+    b.querySelector('[data-a="x"]').onclick=()=>b.remove();
+  }
+  window.SCAhead.nextStep=nextStep;
+  document.addEventListener('sc:plan-final', ()=>setTimeout(nextStep, 300));
+  document.addEventListener('sc:home', ()=>setTimeout(nextStep, 1500));                     // a final plan opened with nothing on it: the same next step
+  document.addEventListener('sc:plan', e=>{ if(!(e.detail && e.detail.status==='final')){ const b=document.getElementById('scNextStep'); if(b) b.remove(); } });
   // the brief may come in while the home is open (the Brief, Homebook's meetings): the offer follows it
   document.addEventListener('sc:home', ()=>{ setTimeout(offer, 500); setTimeout(olderOffer, 900); });
   setInterval(offer, 4000);

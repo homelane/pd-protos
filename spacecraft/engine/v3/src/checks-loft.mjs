@@ -1,5 +1,7 @@
 // SKU Creator V3, loop W1: the loft's own checks, on top of the base box's (src/checks.mjs). Musts block it going live.
 import { LOFT, W1_ASSUMED } from './rules/loft.mjs';
+// a size anywhere from its kind's least to its most, in 1 mm steps (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed")
+const inR = (L, v) => Number.isInteger(v) && v >= Math.min(...L) && v <= Math.max(...L);
 
 export const LOFT_CHECKS = [
   { id: 'W1.height', severity: 'must', rule: "On the 32 mm grid, 400 to 1,300 (Nucleus's), no legs." },
@@ -11,13 +13,13 @@ export const LOFT_CHECKS = [
 ];
 export function checkLoft(u) {
   const out = [], put = (id, ok, what) => out.push({ id, severity: LOFT_CHECKS.find((c) => c.id === id).severity, ok, what });
-  put('W1.height', LOFT.heights.includes(u.H) && !u.parts.some((p) => p.role === 'leg'), `${u.H} mm${LOFT.heights.includes(u.H) ? '' : ', off the grid'}`);
+  put('W1.height', inR(LOFT.heights, u.H) && !u.parts.some((p) => p.role === 'leg'), `${u.H} mm${inR(LOFT.heights, u.H) ? '' : ', outside its heights'}`);
   const ids = new Set(u.parts.map((p) => p.id)), roles = u.parts.map((p) => p.role);
   put('W1.box', ids.has('top') && ids.has('bottom') && !roles.includes('back') && ids.has('backRailT') && ids.has('backRailB'), `top ${ids.has('top') ? 'yes' : 'no'}, bottom ${ids.has('bottom') ? 'yes' : 'no'}, back ${roles.includes('back') ? 'yes' : 'none'}, rear rails ${ids.has('backRailT') && ids.has('backRailB') ? 'top and bottom' : 'missing'}`);
   {
     const on = u.loft?.on, seats = u.holes.filter((h) => h.purpose === 'seat screw').length, bad = [];
-    if (on === 'wardrobe') { if (u.hangers.length) bad.push('hangers on a loft that sits on a wardrobe'); if (seats !== 4) bad.push(`${seats} seat screws`); if (!LOFT.depths.wardrobe.includes(u.D)) bad.push(`${u.D} deep`); }
-    else { if (u.hangers.length !== 2) bad.push(`${u.hangers.length} hangers`); if (seats) bad.push('seat screws on a hung loft'); if (!LOFT.depths.wall.includes(u.D)) bad.push(`${u.D} deep`); }
+    if (on === 'wardrobe') { if (u.hangers.length) bad.push('hangers on a loft that sits on a wardrobe'); if (seats !== 4) bad.push(`${seats} seat screws`); if (!(u.D >= Math.min(...LOFT.depths.wardrobe) && u.D <= Math.max(...LOFT.depths.wardrobe))) bad.push(`${u.D} deep`); }
+    else { if (u.hangers.length !== 2) bad.push(`${u.hangers.length} hangers`); if (seats) bad.push('seat screws on a hung loft'); if (!(u.D >= Math.min(...LOFT.depths.wall) && u.D <= Math.max(...LOFT.depths.wall))) bad.push(`${u.D} deep`); }
     put('W1.seat', !bad.length, bad.length ? bad.join('; ') : on === 'wardrobe' ? `on the wardrobe, ${u.D} deep, 4 screws down through its bottom` : `hung over the kitchen, ${u.D} deep, on 2 hangers`);
   }
   {

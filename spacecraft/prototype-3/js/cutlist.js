@@ -111,7 +111,10 @@
       if(def.d2==='hlcurtain'){ const hl=def.hl||{}; curtains.push({ room, code:hl.code||null, name:def.n, w:wMm, h:Math.round((m.hft||def.heightFt)*MM) }); return; }
       if(siteWork(def.hl)){ site.push({ room, code:def.hl.code||null, name:window.HL_NAME ? HL_NAME(def, m.wft) : def.n, w:wMm, h:Math.round((m.hft||def.heightFt)*MM) }); return; }
       const S=def.d2==='hlslab' && typeof FINISHES!=='undefined' && FINISHES[m.finish], stone=S && S.stone && !S.gone ? `, ${S.n}${S.ballpark ? ` (ballpark, market sources: ₹${S.ballpark.counter_per_rft.typical.toLocaleString('en-IN')} a running ft${S.splashMarble ? `; marble backsplash 580 mm high along it, ₹${S.ballpark.wall_per_sqft.typical.toLocaleString('en-IN')}/sq ft` : ''})` : ''}` : '';   // a kitchen style's stone
-      if(def.d2==='hlslab' || def.d2==='hlvtop'){ counters.push({ room, kind:def.d2==='hlvtop' ? 'Vanity counter top with basin' : 'Kitchen counter top'+stone, L:wMm, D:Math.round(def.depthFt*MM), t:Math.round(def.heightFt*MM), code:(S && S.code) || (def.hl||{}).code || null }); return; }
+      // a V3 kitchen's counter in V3's slabs (its run loop K13: js/v3_units.js SCV3.counterPlan)
+      const v3c=def.d2==='hlslab' && window.SCV3 && SCV3.counterPlan ? SCV3.counterPlan(m, mods) : null;
+      if(def.d2==='hlslab' || def.d2==='hlvtop'){ counters.push({ room, kind:def.d2==='hlvtop' ? 'Vanity counter top with basin' : 'Kitchen counter top'+stone+(v3c ? `, as SKU Creator V3's ${v3c.loop} lays it (${v3c.rules})` : ''), L:wMm, D:Math.round(def.depthFt*MM), t:Math.round(def.heightFt*MM), code:(S && S.code) || (def.hl||{}).code || null,
+        ...(v3c ? { pieces:v3c.pieces, joints:v3c.joints, cutouts:v3c.cutouts, notes:v3c.notes } : {}) }); return; }
       if(!def.hl && def.d2!=='hlboard') return;
       const code=ROOM_CODE(room); seq[code]=(seq[code]||0)+1;
       const hl=def.hl || {}, bom=hl.bom && hl.bom.length ? hl.bom : null;
@@ -127,7 +130,7 @@
         bom, builtW:hl.w_mm || null, alu:!!(bom && bom.some(l=>l[0]==='Profile' && /^Aluminium/i.test(l[1]))), glassName:glassLine ? glassLine[1] : null,
         stretched:!!((def.toWidth || (window.HL_SIZES && HL_SIZES(def))) && Math.abs(wMm-(def.wFt*MM))>2) || !!(window.HL_SIZES && HL_SIZES(def) && (Math.abs((m.hft||def.heightFt)-def.heightFt)*MM>2 || Math.abs((m.dft||def.depthFt)-def.depthFt)*MM>2)), d2:def.d2, ownTop:hl.own_top || null, basin:hl.basin || null,
         ends:openEndsOf(m, def, mods, rooms, snap.plan && snap.plan.openings), skirting:!!(bom && bom.some(l=>l[4]==='hardware.skirting_m')),
-        sk:hl.skirting || null, skSent:'skirting' in hl, inserts:m.inserts || null, v3:def.v3 || null });   // the skirting its module stands on (release 59); its priced inserts   // its open ends; whether the catalogue prices it on a skirting
+        sk:hl.skirting || null, skSent:'skirting' in hl, inserts:m.inserts || null, v3:def.v3 || null, inside:m.inside || null });   // the skirting its module stands on (release 59); its priced inserts   // its open ends; whether the catalogue prices it on a skirting
       // a vanity closes with its own granite top (SKU Creator's own-top versions): bought out, like the kitchen counter
       if(hl.own_top==='vanity') counters.push({ room, kind:`Vanity top, 20 mm granite${hl.basin ? ', cut out for a counter-mount basin' : ''}`, L:wMm, D:Math.round(def.depthFt*MM), t:20, code:hl.code || null });   // its depth: 40 mm past the shutters, as the unit is stated
       // a wardrobe's internals: the catalogue's fittings in its bays, as kept on it or as the brief plans them (js/hl_complete.js);
@@ -209,7 +212,9 @@
     const role=u.role, grp=u.group, name=u.name;
     const extra=(item, qty, unit)=>hw.push({ item, qty, unit:unit||'no', derived:true });
     // a unit made as SKU Creator V3's (js/v3_units.js): V3's own parts, fronts and hardware at its width
-    if(u.v3 && window.SCV3 && (SCV3.on || SCV3.made)){ const v3hw=SCV3.panels(u, { add, eFront, eOne, BACK }); if(v3hw) return { P, hw:v3hw, f }; }
+    if(u.v3 && window.SCV3 && (SCV3.on || SCV3.made)){ const v3hw=SCV3.panels(u, { add, eFront, eOne, BACK }); if(v3hw) return { P, hw:v3hw, f };
+      // an L corner keeps SpaceCraft's own parts; the fitting picked inside it (the Cargo ¾ carousel) is V3's
+      if(u.inside && SCV3.fittings) SCV3.fittings(u).forEach(h=>hw.push(h)); }
     // a glass shutter, made in-house. Aluminium: four lengths of 45 mm profile, mitred, each the door's full width or
     // height (the hinge stile drilled for the hinges), and its pane 7 mm under the door each way. Wooden: a frame of the
     // shutter board, its pane in a 10 mm groove (SKU Creator's generator: 70 mm frame [ASSUMED there: no CID states it]).
@@ -499,7 +504,7 @@
       profile:prof.length ? { item:prof[0].material, code:prof[0].stockCode, pieces:prof.reduce((t,p)=>t+p.qty,0), m:r1(prof.reduce((t,p)=>t+p.L*p.qty,0)/1000) } : null,
       glass:Object.values(glassBy), units:[...new Set(panes.map(p=>p.unit))].map(id=>{ const u=units.find(x=>x.id===id); return { unit:id, room:u.room, code:u.code, name:u.name, alu:u.alu, panes:panes.filter(p=>p.unit===id).reduce((t,p)=>t+p.qty,0) }; }) };
     const bought=[
-      ...counters.map(c=>({ item:c.kind, code:c.code || null, room:c.room, qty:r1(sqft(c.L*c.D)), unit:'sq ft', note:`${c.L} x ${c.D} mm, ${c.t} mm` })),
+      ...counters.map(c=>({ item:c.kind, code:c.code || null, room:c.room, qty:r1(sqft(c.L*c.D)), unit:'sq ft', note:`${c.L} x ${c.D} mm, ${c.t} mm`+(c.pieces ? `; ${c.pieces.length} ${c.pieces.length>1 ? 'slabs' : 'slab'} ${c.pieces.join(' + ')} mm${c.joints.length ? `, joints at ${c.joints.join(', ')} mm` : ''}${c.cutouts.length ? `; cut-outs: ${c.cutouts.map(k=>`${k.kind} ${k.x0} to ${k.x1}`).join(', ')}` : ''}${c.notes && c.notes.length ? `; ${c.notes.join('; ')}` : ''}` : '') })),
     ];
     // the PVC skirting over the legs, room by room: under every unit on legs (the kitchen's base and tall units, and any unit
     // the catalogue prices on a skirting: a puja unit, a shoe rack) and the floor fillers between them, one height to a room
@@ -508,8 +513,12 @@
     // sides don't have fillers at the bottom"; the 3D draws it: js/hl_catalogue.js plinthReturns)
     const onLegs=units.filter(u=>/^(Base|Tall)$/.test(u.group) || u.skirting), floorFill=units.filter(u=>/^(k|gola)\w*Filler$/.test(u.role) && !/Wall/.test(u.role) && u.mount<300 && onLegs.some(o=>o.room===u.room)), skirt={}, rets={};
     onLegs.concat(floorFill).forEach(u=>{ const r=PLINTH_RETURN(u) ? (u.ends||0) : 0; skirt[u.room]=(skirt[u.room]||0)+u.w+r*u.d; if(r) rets[u.room]=(rets[u.room]||0)+r; });
-    Object.entries(skirt).forEach(([room, mm])=>{ const on=onLegs.filter(u=>u.room===room), fl=floorFill.filter(u=>u.room===room);
-      bought.push({ item:`Skirting (PVC), ${Math.max(...on.map(u=>u.legs || u.plinth || C.legs))} mm, over the legs`, code:'hardware.skirting_m', room, qty:r1(mm/1000), unit:'m', note:`${on.length} unit${on.length>1 ? 's' : ''} on legs${fl.length ? ` and ${fl.length} filler${fl.length>1 ? 's' : ''}` : ''}${rets[room] ? `, returned at ${rets[room]} open end${rets[room]>1 ? 's' : ''}` : ''}` }); });
+    // a cylinder unit's length of it is removable (PD, 12 Dec 2026: "It's supposed to have a skirting, but with a removable
+    // skirting"): clipped on, not fixed, so the gas cylinder can be got at; the catalogue has no line for the clips yet, so
+    // they are said on the line, never priced
+    const CYL=u=>/cylinder/i.test(u.name||'');
+    Object.entries(skirt).forEach(([room, mm])=>{ const on=onLegs.filter(u=>u.room===room), fl=floorFill.filter(u=>u.room===room), cyl=on.filter(CYL);
+      bought.push({ item:`Skirting (PVC), ${Math.max(...on.map(u=>u.legs || u.plinth || C.legs))} mm, over the legs`, code:'hardware.skirting_m', room, qty:r1(mm/1000), unit:'m', note:`${on.length} unit${on.length>1 ? 's' : ''} on legs${fl.length ? ` and ${fl.length} filler${fl.length>1 ? 's' : ''}` : ''}${rets[room] ? `, returned at ${rets[room]} open end${rets[room]>1 ? 's' : ''}` : ''}${cyl.length ? `; removable (clipped on, not fixed) in front of ${cyl.map(u=>u.id).join(', ')}, the cylinder unit${cyl.length>1 ? 's' : ''}: clips not in the catalogue yet, not priced` : ''}` }); });
     const order=orderOf(snap, { appliances, curtains, site, internals, glass });
     const hw=Object.values(hardware).sort((a,b)=>a.item.localeCompare(b.item));
     const sheets=boards.reduce((t,b)=>t+b.sheets,0);

@@ -11,7 +11,7 @@
 // Coordinates, mm: x from the left wall to the right (0 to W), y up (0 to H), z from the back wall forward (0 to W). The
 // walls meet at x = 0, z = 0; the first arm runs along the back wall (x 0 to W, z 0 to D), the second along the left wall
 // (x 0 to D, z 0 to W); the open corner is x and z beyond D.
-export const K6_RULES_VERSION = 'K6.2026-12-10.2'; // the L corner, bare or with the carousel (PD, 10 Dec 2026)
+export const K6_RULES_VERSION = 'K6.2026-12-14.3'; // the L corner, bare or with the carousel (PD, 10 Dec 2026)
 
 export const LRULES = {
   // the widths homes bought (Atom, BLC2S family, 12 months to 28 Nov 2026): 900 and 950 carry most of the pieces; 800 to

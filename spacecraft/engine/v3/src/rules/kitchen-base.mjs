@@ -16,7 +16,7 @@ export const SOURCES = {
   maker: "the maker's own published figure", standard: 'a published standard', v2: "SKU Creator V2's drilling rules (typical, not a CID)",
   assumed: 'assumed until the factory or the maker gives theirs',
 };
-export const RULES_VERSION = 'K1.2026-12-11.8'; export const K2_RULES_VERSION = 'K2.2026-12-11.2'; // K1 .8 and K2 .2: carcass heights 550 to 750 in 10 mm steps, 700 standard (PD, 11 Dec 2026); K1 .7: what goes in the drawers (src/rules/drawer-fitout.mjs); K2: the box with a full top (PD, 10 Dec 2026: "Start K2", "go, keep the fitting with a longer blind panel")
+export const RULES_VERSION = 'K1.2026-12-14.9'; export const K2_RULES_VERSION = 'K2.2026-12-14.3'; // K1 .8 and K2 .2: carcass heights 550 to 750 in 10 mm steps, 700 standard (PD, 11 Dec 2026); K1 .7: what goes in the drawers (src/rules/drawer-fitout.mjs); K2: the box with a full top (PD, 10 Dec 2026: "Start K2", "go, keep the fitting with a longer blind panel")
 // // .6: every K1 module in 1 mm widths; shelf pins one position above and below (PD, 10 Dec 2026) // .5: 0 to 3 shelves in shutter units, a centre partition by width (PD, 10 Dec 2026) // .4: undermount and telescopic drawer systems (PD, 10 Dec 2026) // .3: each panel drilled only for what is fixed to it; a fixed shelf under a drawer over open (PD, 10 Dec 2026) // .2: Tyrox added as a third maker (PD, 10 Dec 2026)
 
 export const RULES = {
@@ -28,7 +28,7 @@ export const RULES = {
     // needs no grid: the holes are placed on the 32 mm grid counted up from the bottom joint, the top joint at the top
     // board's centre. heights: the ones each loop builds and checks (the range's ends, the standard, an odd step);
     // every 10 mm between is made as well (heightRange, heightStep). Was 752 to 848 on the 32 mm grid (PD, 9 Dec 2026).
-    heights: [550, 610, 650, 700, 750], H: 700, heightRange: [550, 750], heightStep: 10, src: 'pd',
+    heights: [550, 610, 650, 700, 750], H: 700, heightRange: [550, 750], heightStep: 1, src: 'pd', // 1 mm steps (PD, 14 Dec 2026: "all the units that we build here should have a min/max and a 1 mm step jump allowed because that is critical to making a really compatible unit"; was 10 mm, 11 Dec)
     D: 560, Dsrc: 'sold', // nearly all of the standard box's pieces
     legs: 100, legInset: 50, legRange: [100, 150], counter: 20, // what it stands on (Nucleus's legs: 100 or 150 mm, fixed), and the counter top over it
     counterBand: [850, 950], // the floor to the counter's top: EN 1116's 850, 900 and 950 (standard)
@@ -124,8 +124,10 @@ export function hingesFor(h, w, R = RULES) {
 /** the counter's height over the floor for a carcass this tall, on legs this tall */
 /** a carcass height the base box is made at: in its range, on its step */
 export const heightAllowed = (H, R = RULES) => {
-  // the base box's range and step; a unit with heights of its own (wall, tall, loft, storage) keeps them on the 32 mm grid
-  if (R.box.heights !== RULES.box.heights || !R.box.heightRange) return ((H - R.board.carcass) % R.system32.pitch) === 0;
+  // the base box's range and step; a unit with heights of its own (wall, tall, loft, storage, wardrobe) any height in 1 mm
+  // steps from the least to the most its kind is made at (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed"); it was
+  // the 32 mm grid only. The holes are counted up from the bottom joint, so the box needs no grid (the base box's way)
+  if (R.box.heights !== RULES.box.heights || !R.box.heightRange) { const L = R.box.heights || []; return L.length ? Number.isInteger(H) && H >= Math.min(...L) && H <= Math.max(...L) : false; }
   const [lo, hi] = R.box.heightRange, st = R.box.heightStep;
   return H >= lo && H <= hi && (H - lo) % st === 0;
 };

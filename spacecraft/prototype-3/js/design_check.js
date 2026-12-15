@@ -51,7 +51,9 @@
   const roleOf=n=>((MODULES[n.getAttr('modType')]||{}).hl||{}).role||'';
   const nameOf=n=>(n.hasName('modular') ? (MODULES[n.getAttr('modType')]||{}).n : (SKUS[n.getAttr('skuId')]||{}).name || n.getAttr('skuName')) || 'piece';
   const short=n=>nameOf(n).replace(/,.*$/, '').replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase();
-  const big=n=>!n.hasName('modular') && (/^(w_sofa|w_bed|w_dining)/.test(n.getAttr('skuId')||'') || /sofa|sectional|\bbed\b|dining set|dining table/i.test(nameOf(n)));
+  // (a bed by the catalogue's own test too: V2's beds are named by their line, "Bruno - Fully Upholstered ...", with no "bed",
+  // and were moved off their head wall into the room, 13 Dec 2026, the release gate on Lakeside's Bedroom 2)
+  const big=n=>!n.hasName('modular') && ((typeof isBedSku==='function' && isBedSku(n.getAttr('skuId'))) || /^(w_sofa|w_bed|w_dining)/.test(n.getAttr('skuId')||'') || /sofa|sectional|\bbed\b|dining set|dining table/i.test(nameOf(n)));
   // (a bedside too: the bedroom rules take one out where it is in the way, js/space_rules.js bedroomRules)
   const optional=n=>n.hasName('modular') ? /^(crockery|display|shelfOpen|partition|bar|bookshelf|bedside)/.test(roleOf(n))
     : !big(n) && /plant|accent|lounge|arm ?chair|office|chair|side ?table|coffee|ottoman|pouf|bench|stool|console|sideboard|lamp|bean|rug/i.test(String(n.getAttr('skuId'))+' '+nameOf(n));
@@ -183,6 +185,8 @@
   /* ---------------- the fixes, one click each ---------------- */
   const FIX={
     // a loft with nothing under it, a loft panel with no loft (js/hl_reveal.js)
+    // a piece standing outside every room (a stray copy, 13 Dec 2026), taken out by its id alone
+    takeOut:{ label:'Take it out', go:i=>{ const ns=(i.ids||[]).map(byId).filter(n=>n && n.getLayer() && typeof roomOf==='function' && !roomOf(n)); ns.forEach(n=>{ if(typeof selected!=='undefined' && selected===n) selectNode(null); n.destroy(); }); return ns.length>0; } },
     tidy:{ label:'Take it out', go:i=>!!(window.HL_TIDY && HL_TIDY(roomBy(i.room) || undefined)) },
     // lofts over the whole wardrobe run, closed and trimmed to their side panels (js/rules_complete.js, js/hl_reveal.js)
     lofts:{ label:'Lay the lofts', go:i=>{ const r=roomBy(i.room); if(!r || !window.HL_LOFTS_OVER) return false; const n=HL_LOFTS_OVER(r);
@@ -259,6 +263,8 @@
       const onWall=tv && Math.abs((H ? tv.y()-u.y() : tv.x()-u.x()))<3*FT;
       return !!HL_TV_PANEL_LAY(room, sd, onWall ? at(tv) : at(u), wide, tv ? ((SKUS[tv.getAttr('skuId')]||{}).w||3.6)*304.8 : 0); } },
     // a small bedroom's hinged wardrobes made sliding, wall by wall, with their lofts (js/space_rules.js toSliding)
+    // a wardrobe's or loft's open side closed: its filler and the loft's side panel over it (js/wardrobe_extend.js closeEnds)
+    closeSides:{ label:'Close the side', go:i=>{ if(!(window.SCWardrobeExtend && SCWardrobeExtend.closeSide)) return false; return (i.ids||[]).map(byId).filter(Boolean).reduce((t, g)=>t+SCWardrobeExtend.closeSide(g).length, 0)>0; } },
     toSliding:{ label:'Make the wardrobes sliding', go:i=>{ if(!(window.SpaceRules && SpaceRules._toSliding)) return false; const ns=(i.ids||[]).map(byId).filter(Boolean); if(!ns.length) return false;
       const room=roomOf(ns[0]), by={}; ns.forEach(g=>{ (by[modSide(g)]=by[modSide(g)]||[]).push(g); });
       return Object.values(by).filter(ws=>SpaceRules._toSliding(room, ws)).length>0; } },
@@ -299,7 +305,7 @@
     }
     // a fix that takes out or moves a unit can open another's end: its side panels priced again, as a designer's own edit
     // does (js/rules_complete.js sidesAfterEdit; 8 Nov 2026: journey 02's TV console kept no side panel at an end a fix
-    // had opened, so the design priced ₹3,801 under what it comes to when opened again, and AICore's price check failed)
+    // had opened, so the design priced ₹… under what it comes to when opened again, and AICore's price check failed)
     if(done.length && window.HL_SIDES) HL_SIDES('edit');
     if(!opts.quiet){ after(); run(); say(done, left); }
     return { done, left };
@@ -381,7 +387,8 @@
         ${fixable && !lk ? `<button class="fx" data-ck="all">Fix ${fixable>1 ? `all ${fixable}` : 'it'}</button>` : ''}${window.SCQuality && SCQuality.available() ? `<button data-ck="qc" title="The quality checker: every rule and DQC check, where each miss is, why, and how to correct it">Quality checker</button>` : ''}<button class="ck-x" data-ck="close" title="Close">&times;</button></div>
       ${r.error ? `<div class="ck-ok">The check could not run: ${esc(r.error)}</div>` : !shown.length ? `<div class="ck-ok">Nothing to fix: the design passes the ${n} rules checked.</div>` : ''}
       ${lk && shown.length ? `<div class="ck-ok">The quotation is locked: unlock it to fix these.</div>` : ''}
-      ${must.length ? `<div class="ck-g">Must fix</div>${must.map(row).join('')}` : ''}${good.length ? `<div class="ck-g">To look at</div>${good.map(row).join('')}` : ''}`;
+      ${must.length ? `<div class="ck-g">Must fix</div>${must.map(row).join('')}` : ''}${good.length ? `<div class="ck-g">To look at</div>${good.map(row).join('')}` : ''}
+      ${(window.SPACE_NOTES||[]).length ? `<details style="margin-top:10px"><summary class="ck-g" style="cursor:pointer">How the first design was planned · ${SPACE_NOTES.length} notes</summary>${SPACE_NOTES.map(t=>`<div class="ck-w" style="padding:3px 0;border-top:1px solid #eef0f4">${esc(t)}</div>`).join('')}</details>` : ''}`;   // the Space plan notes, moved here from the right panel (PD, 14 Dec 2026)
   }
   function onClick(e){
     const b=e.target.closest('[data-ck]'); if(!b) return; const what=b.getAttribute('data-ck'), i=shown[+b.getAttribute('data-k')];

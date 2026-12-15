@@ -32,6 +32,9 @@
                                         params as kitchenBuild (the 3D look and the panel read the design from there)
    SCKitchenBuild.current()             the design's kitchen build, or null
    SCKitchenBuild.clear()               forget it (the units stay as they are)
+   SCKitchenBuild.shades(sp, opts)      the kitchen in picked shades { base, wall, tall, counter, name } (finish keys): fronts and
+                                        counter only (js/kitchen_photo.js), kept as kitchenBuild { look:'photo', shades }
+   SCKitchenBuild.counter(id)           a look's counter as a finish key
    Loaded after js/room_styles.js and before js/budget_fit.js: a design rebuilt keeps its kitchen style, then fits its budget. */
 (function(){
   const MM=1/304.8;
@@ -64,8 +67,24 @@
       uppers:'budget', glass:{ at:'row', kind:'frosted', metal:'silver' }, chimney:{ kind:'pyramid', fin:'chrome' }, sink:'steel',
       pulls:'steel', led:false, toe:false, niche:false, shelves:true },
   };
-  // the looks a design can pick today (PD, 11 Dec 2026: Japandi Indian first; the other four wait for his look at it)
-  const READY=new Set(['japandi-in']);
+  // on Catalogue V3 every kitchen starts in one house scheme, whichever look it takes (PD, 15 Dec 2026: "keep Ivory Frost for
+  // the wall cabinets in the kitchen, Cappuccino or Peanut. The wall in the base cabinets: the dado has to be something that's
+  // a little darker, like a brown, but with larger tiles, not small tiles. The countertop has to be quartz, no whitish colour.
+  // Make these changes as default"; his picks: every new V3 kitchen, Cappuccino). Merino's Ivory Frost (49916 HGL) on the wall
+  // units and lofts, Merino's Cappuccino (22137 HGL) on the base and tall units, a mid-brown quartz counter and a brown dado in
+  // 600 x 1200 tiles (js/kitchen_styles.js SPLASH_LOOK). The look's glass, chimney, sink and the rest stay the look's.
+  // ?kitchen=looks gives each look its own colours again
+  const V3_HOUSE={ base:'fl:cfs-ls-hg-m-22137-hgl', wall:'fl:cfs-ls-hg-m-49916-hgl-sh-v', tall:'fl:cfs-ls-hg-m-22137-hgl',
+    counter:{ name:'Mocha Quartz', stone:'quartz', hex:'#7d6a58', code:'stone-mocha-quartz' }, splash:'Brown large-format tiles, 600 x 1200' };
+  const v3House=()=>window.SC_CATALOGUE_PICK==='v3' && !(typeof location!=='undefined' && /[?&]kitchen=looks\b/.test(location.search));
+  // and its glass wall units in a black aluminium frame (PD, 15 Dec 2026: "ivory frost for the top, with some on the black
+  // aluminium frame, and the bottom was cappuccino"): the look's glass, framed black, at the ends where the look has none
+  const houseGlass=g=>Object.assign({}, g, { metal:'black', at:!g || g.at==='none' ? 'ends' : g.at });
+  const lookOf=id=>LOOKS[id] && v3House() ? Object.assign({}, LOOKS[id], V3_HOUSE, { name:LOOKS[id].name, glass:houseGlass(LOOKS[id].glass) }) : LOOKS[id];
+  // the looks a design can pick today (PD, 11 Dec 2026: Japandi Indian first; the other four wait for his look at it). All
+  // five since 12 Dec 2026 (PD: "whenever we apply any of these tiles, nothing changes in the laminate colour or the combination
+  // of colours ... we want the kitchens to adhere to that instead of just being this very standard turquoise plus wooden colour")
+  const READY=new Set(['japandi-in', 'classic-in', 'modern-in', 'minimal-in', 'simple-in']);
   // the catalogue's glass finish for each kind (SKU Creator's finish library; one rate for every kind, so no kind changes a price)
   const GLASS_FIN={ clear:'cfs-glass-clear-glass', tinted:'cfs-glass-bronze-tinted-glass', fluted:'cfs-glass-normal-fluted-glass', frosted:'cfs-glass-frosted-glass' };
   const HOODRE={ inclined:/inclin|angul|filterless|auto ?clean/i, box:/straight|\bbox\b|t[- ]?shape|\bT-\d{2}\b/i, pyramid:/pyramid/i, curved:/curv/i };
@@ -151,19 +170,24 @@
 
   /* ---------------- make the design's kitchen this style ---------------- */
   function apply(id, opts){
-    opts=opts||{}; const L=LOOKS[id], full=!!opts.full; if(!L || typeof layer==='undefined' || (!READY.has(id) && !full)) return null;
+    opts=opts||{}; const L=lookOf(id), full=!!opts.full, house=v3House(); if(!L || typeof layer==='undefined' || (!READY.has(id) && !full)) return null;
     if(locked()){ if(!opts.quiet && window.SCHomes && SCHomes.toast) SCHomes.toast('The quotation is locked: unlock it to change the kitchen style.', 4500); return null; }
     const K=kitchens()[0]; if(!K) return null;
     const did={ look:id, name:L.name, catalogue:null, fronts:0, counter:null, splash:L.splash, uppers:L.uppers, removed:[], glass:{ at:L.glass.at, kind:L.glass.kind, metal:L.glass.metal, finish:GLASS_FIN[L.glass.kind], units:[], none:[] },
       chimney:null, sink:null, pulls:L.pulls, led:L.led, toe:L.toe, niche:L.niche, shelves:L.shelves, unpriced:[] };
     // the fronts and the counter: the catalogue's style when it has it, else the look's shades and stone
-    const cat=window.SCStyles && SCStyles.get ? SCStyles.get(L.ks) : null;
+    const cat=!house && window.SCStyles && SCStyles.get ? SCStyles.get(L.ks) : null;
     if(cat && !cat.closed){ const r=SCStyles.apply(cat.id, { quiet:true }); did.catalogue=cat.id; did.fronts=r ? Object.values(r.count||{}).reduce((a, b)=>a+b, 0) : 0; did.counter=(cat.counter||{}).name || null; }
-    else { const ck=counterKey(id, L);
+    else { const ck=counterKey(house ? 'v3house' : id, L);
       layer.find('.modular').filter(g=>inK(g, K)).forEach(g=>{ const r=role(g), k=r==='counter' ? ck : r==='base' ? L.base : r==='wall' || r==='loft' || r==='accent' ? L.wall : r==='tall' ? L.tall : null;
         if(!k || !finishOk(k) || g.getAttr('finish')===k) return; g.setAttr('finish', k); touch(g); if(r!=='counter') did.fronts++; });
       did.counter=L.counter.name;
       const P=params(); if(P) P.kitchenStyle=null; }   // the kitchen is the build's now: no catalogue style laid over it at the next build
+    // on V3 the house scheme's glass goes on the kitchen's aluminium glass units in every build, not only a full one (PD, 15 Dec
+    // 2026: "with some on the black aluminium frame"): the look's glass in a black frame
+    if(house && L.glass.at!=='none') layer.find('.modular').filter(g=>inK(g, K) && /AGS/.test(hlOf(g).code||'')).forEach(g=>{
+      if(g.getAttr('frame')===L.glass.metal && g.getAttr('glass')===GLASS_FIN[L.glass.kind]) return;
+      g.setAttr('glass', GLASS_FIN[L.glass.kind]); g.setAttr('frame', L.glass.metal); touch(g); did.glass.units.push({ was:hlOf(g).code, as:hlOf(g).code, w:mmW(g), framed:L.glass.metal }); });
     // (11 Dec 2026, PD through the parent session: one slice first) a build lays the two tones, the counter and the backsplash;
     // the glass, chimney, sink and upper tier below run only with { full:true }, next steps until PD has seen the slice
     if(full){
@@ -212,10 +236,34 @@
     return did;
   }
 
+  // a kitchen in shades a person picked (js/kitchen_photo.js: the nearest the catalogue sells to a kitchen photo's, PD 12 Dec
+  // 2026: "apply them to the finish and colour style of the kitchen (not change anything else based on it)"): the base, wall
+  // and tall units' fronts and the counter's stone only; the units, glass, chimney, sink and backsplash stay the design's.
+  // A shade null keeps what is there; the tall units left out go with the base (a photo with none)
+  function shades(sp, opts){
+    opts=opts||{}; sp=sp||{}; if(typeof layer==='undefined') return null;
+    if(locked()){ if(!opts.quiet && window.SCHomes && SCHomes.toast) SCHomes.toast('The quotation is locked: unlock it to change the kitchen\'s colours.', 4500); return null; }
+    const K=kitchens()[0]; if(!K) return null;
+    const price=()=>layer.find('.modular').filter(g=>inK(g, K)).reduce((a, g)=>a+(+g.getAttr('price')||0), 0), was=price();
+    const pick={ base:sp.base||null, wall:sp.wall||null, tall:sp.tall!==undefined ? sp.tall : (sp.base||null), counter:sp.counter||null };   // (tall given as null: kept)
+    const did={ look:'photo', name:sp.name||'From a photo', shades:pick, fronts:0, counter:null };
+    layer.find('.modular').filter(g=>inK(g, K)).forEach(g=>{ const r=role(g), k=r==='counter' ? pick.counter : r==='base' ? pick.base : r==='wall' || r==='loft' || r==='accent' ? pick.wall : r==='tall' ? pick.tall : null;
+      if(!k || !finishOk(k) || g.getAttr('finish')===k) return;
+      if(r==='counter') g.setAttr('stonePick', FINISHES[k].stone==='quartz' ? 'quartz' : 'granite');
+      g.setAttr('finish', k); touch(g); if(r!=='counter') did.fronts++; });
+    did.counter=pick.counter && FINISHES[pick.counter] ? FINISHES[pick.counter].n : null; did.change=Math.round(price()-was);
+    const P=params(); if(P){ P.kitchenStyle=null; P.kitchenBuild=JSON.parse(JSON.stringify(did)); }
+    if(typeof updateSummary==='function') updateSummary(); layer.batchDraw();
+    if(typeof refresh3DIfActive==='function') refresh3DIfActive();
+    if(window.SCHomes && SCHomes.changed) SCHomes.changed();
+    return did;
+  }
+
   // a design rebuilt (the reveal, a redesign) keeps its kitchen style: the build made again on the new units, before the budget fit
   const _build=window.buildDesign;
   if(typeof _build==='function') window.buildDesign=function(){ const r=_build.apply(this, arguments);
-    try{ const P=params(), b=P && P.kitchenBuild; if(b && LOOKS[b.look] && !window.SC_KB_SKIP) apply(b.look, { quiet:true }); }catch(e){ console.warn('[kitchen build]', e); }
+    try{ const P=params(), b=P && P.kitchenBuild; if(b && LOOKS[b.look] && !window.SC_KB_SKIP) apply(b.look, { quiet:true });
+      else if(b && b.look==='photo' && b.shades && !window.SC_KB_SKIP) shades(Object.assign({ name:b.name }, b.shades), { quiet:true }); }catch(e){ console.warn('[kitchen build]', e); }
     return r; };
 
   /* ---------------- the 3D: what the core draws of it ---------------- */
@@ -286,7 +334,7 @@
   window.SCKitchenBuild={
     ready:id=>READY.has(id), list:()=>Object.keys(LOOKS).filter(id=>READY.has(id)).map(id=>Object.assign({ id }, JSON.parse(JSON.stringify(LOOKS[id])))),
     look:id=>LOOKS[id] ? JSON.parse(JSON.stringify(LOOKS[id])) : null,
-    apply, current:()=>{ const P=params(); return (P && P.kitchenBuild) || null; },
+    apply, shades, counter:id=>LOOKS[id] ? counterKey(id, LOOKS[id]) : null, current:()=>{ const P=params(); return (P && P.kitchenBuild) || null; },
     clear:()=>{ const P=params(); if(P) delete P.kitchenBuild; },
     glassTwin, chimneyOf, sinkOf, GLASS_FIN, _picks:(at)=>{ const K=kitchens()[0]; return K ? glassPicks(K, at).map(g=>hlOf(g).code) : []; }, _upper:()=>{ const K=kitchens()[0]; return K ? upperTier(K).length : 0; },
   };

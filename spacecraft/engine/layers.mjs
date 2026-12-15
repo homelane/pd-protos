@@ -195,6 +195,20 @@ export function compose(s = {}) {
       fronts: (u.fronts ?? []).map((f) => (f.finish?.kind === 'frame' ? 'frame' : 'board')) },
     checks: b.checks.map((r) => ({ id: r.id, severity: r.severity, ok: r.ok, what: r.what ?? null })),
     notes: u.notes ?? [],
+    drill: drillOf(u),
+  };
+}
+// the unit's drilling as V3's builder placed it, for the module playground's drilling panel (PD, 13 Dec 2026: "One side of
+// the canvas should just show the drill patterns coming up"): each side panel's holes (u from its front edge, v up from
+// its bottom), groove and notches, every other part's holes, and the parts. Typical positions, not a CID or machine file.
+export function drillOf(u) {
+  const side = (s) => (s ? { holes: s.holes ?? [], groove: s.groove ?? null, notches: s.notches ?? [], symmetric: !!s.symmetric } : null);
+  const box = (b) => (Array.isArray(b) ? b.map((x) => Math.round(x * 10) / 10) : null);
+  return {
+    H: u.H, D: u.D ?? u.depth, W: u.W, t: u.t ?? null, drilling: u.drilling ?? null,
+    side: u.side ? { L: side(u.side.L), R: side(u.side.R) } : null,
+    holes: (u.holes ?? []).map((h) => ({ part: h.part, purpose: h.purpose, dia: h.dia, depth: h.depth })),
+    parts: (u.parts ?? []).map((p) => ({ id: p.id, role: p.role ?? null, name: p.name ?? p.id, board: p.board ?? null, box: box(p.box) })),
   };
 }
 const pickKeys = (st) => Object.fromEntries([...CARCASS_KEYS, ...FACADE_KEYS, ...ACCESSORY_KEYS, ...MATERIAL_KEYS].filter((k) => st[k] !== undefined && st[k] !== null).map((k) => [k, st[k]]));

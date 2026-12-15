@@ -1,6 +1,8 @@
 // SKU Creator V3, loop W2: the hinged wardrobe's own checks, on top of the base box's (src/checks.mjs). Musts block it going live.
 import { WARD, W2_ASSUMED } from './rules/wardrobe.mjs';
 import { TALL } from './rules/kitchen-tall.mjs';
+// a size anywhere from its kind's least to its most, in 1 mm steps (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed")
+const inR = (L, v) => Number.isInteger(v) && v >= Math.min(...L) && v <= Math.max(...L);
 
 export const WARD_CHECKS = [
   { id: 'W2.height', severity: 'must', rule: "The carcass on the 32 mm grid over Nucleus's 1,800 to 2,250 overall, on its 100 mm plinth." },
@@ -10,7 +12,7 @@ export const WARD_CHECKS = [
 ];
 export function checkWardrobe(u) {
   const out = [], put = (id, ok, what) => out.push({ id, severity: WARD_CHECKS.find((c) => c.id === id).severity, ok, what });
-  put('W2.height', WARD.heights.includes(u.H), `${u.H} mm carcass, ${u.H + WARD.plinth.h} mm overall${WARD.heights.includes(u.H) ? '' : ', off the grid'}`);
+  put('W2.height', inR(WARD.heights, u.H), `${u.H} mm carcass, ${u.H + WARD.plinth.h} mm overall${inR(WARD.heights, u.H) ? '' : ', outside its heights'}`);
   {
     const bad = [], pl = u.parts.find((p) => p.role === 'plinth');
     for (const s of ['sideL', 'sideR']) { const p = u.parts.find((x) => x.id === s); if (p.box[1] > -WARD.plinth.h + 0.5) bad.push(`${p.name} stops ${p.box[1]} mm`); }

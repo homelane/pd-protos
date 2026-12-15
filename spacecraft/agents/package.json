@@ -1,0 +1,14 @@
+{
+  "name": "spacecraft-agents",
+  "private": true,
+  "type": "module",
+  "description": "SpaceCraft's agents on one harness: the design review agent first (PD, 12 Dec 2026)",
+  "scripts": {
+    "start": "node server.mjs",
+    "review": "node cli.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

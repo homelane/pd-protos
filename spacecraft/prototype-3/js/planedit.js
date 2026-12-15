@@ -21,7 +21,14 @@
   const rooms = () => layer.find('.room');
   const isOpen = o => !!(o && o.getAttr && o.getAttr('open') && !o.getAttr('passage'));   // an open edge; an opening placed by hand moves like a door
   const tolW = px => px/stage.scaleX();
-  const fine = v => Math.round(v/INCH)*INCH;
+  // free by default (PD, 13 Dec 2026: "when I'm altering an existing floor plan, I need complete free rein to even make the
+  // smallest edit"): an edge goes where it is dragged, in quarter inches; holding Shift snaps it to walls, the drawing's
+  // lines and the printed sizes, as it always did (10 screen px reached a foot at 35%, so walls moved in jumps)
+  const fine = v => Math.round(v/(INCH/4))*(INCH/4);
+  let shiftHeld=false;
+  ['keydown','keyup'].forEach(t=>window.addEventListener(t, e=>{ shiftHeld=!!e.shiftKey; }, true));
+  ['pointerdown','pointermove'].forEach(t=>window.addEventListener(t, e=>{ shiftHeld=!!e.shiftKey; }, true));
+  const snapping = () => shiftHeld;
   const ftIn = ft => { let w=Math.floor(ft+1e-6), i=Math.round((ft-w)*12); if(i===12){ w++; i=0; } return i ? `${w}'${i}"` : `${w}'`; };
 
   /* ---------------- what a room edge snaps to ---------------- */
@@ -35,6 +42,7 @@
   // the line an edge snaps to (vertical edge at v spanning lo..hi), or null: walls running alongside win,
   // then any wall line it lines up with, then the wall lines of the drawing
   function snapEdge(vertical, v, lo, hi, except, extra){
+    if(!snapping()) return null;
     const tol=tolW(10), L=lines(except), list=(vertical?L.xs:L.ys).concat(extra||[]); let best=null;
     list.forEach(l=>{ const d=Math.abs(l.v-v); if(d>tol) return; const along=Math.min(hi,l.hi)-Math.max(lo,l.lo);
       if(l.kind!=='room' && l.kind!=='printed' && along<=0) return;
@@ -180,6 +188,13 @@
   function printedFit(r){ const p=r && r.getAttr('printed'); if(!p || !(p.w>0) || !(p.d>0)) return null; const [iw,ih]=insideFt(r);
     return Math.abs(iw-p.w)+Math.abs(ih-p.d) <= Math.abs(iw-p.d)+Math.abs(ih-p.w) ? [p.w, p.d] : [p.d, p.w]; }
   // (twice over: moving one side can change which walls are outside walls, and so the inside size of the other)
+  // one edge of a room to a line (px): the plan check's Line them up (PD, 13 Dec 2026: walls that don't fully overlap draw a
+  // thicker wall); the room keeps its other three edges and its doors and windows where they were on the wall
+  window.PlanEdit.setEdge=function(r, side, v){ if(!r) return;
+    if(side==='L'){ const d=v-r.x(); shiftOrigin(r, d, 0); r.x(v); r.width(r.width()-d); }
+    else if(side==='T'){ const d=v-r.y(); shiftOrigin(r, 0, d); r.y(v); r.height(r.height()-d); }
+    else if(side==='R') r.width(v-r.x()); else r.height(v-r.y());
+    refresh(r); reopen(r.getAttr('group')); };
   window.PlanEdit.usePrinted=function(){ const r=selected, want=printedFit(r); if(!want) return;
     for(let pass=0; pass<2 && selected===r; pass++){ const [iw,ih]=insideFt(r);
       if(Math.abs(iw-want[0])>1/24) applyRoomDim('w', ftIn(want[0]));
@@ -348,7 +363,7 @@
     d.after.forEach(r=>{ const o=d.orig.get(r), cur=vertical?r.x():r.y(), end=vertical?o.x+o.w:o.y+o.h;
       shiftOrigin(r, vertical?v-cur:0, vertical?0:v-cur); if(vertical){ r.x(v); r.width(end-v); } else { r.y(v); r.height(end-v); } refresh(r); });
     if(vertical) guides(v, null); else guides(null, v);
-    showHint(all.map(r=>say(r, vertical)).join(' · ')+(t&&t.kind==='printed'?' · printed size':t&&t.kind!=='room'?' · on the drawing':''));
+    showHint(all.map(r=>say(r, vertical)).join(' · ')+(t&&t.kind==='printed'?' · printed size':t&&t.kind!=='room'?' · on the drawing':'')+(snapping()?'':' · hold Shift to snap'));
     if(selected && selected.hasName && selected.hasName('room')) tr.forceUpdate();
     updateSelLabel(); layer.batchDraw();
   }

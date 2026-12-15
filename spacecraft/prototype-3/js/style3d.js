@@ -39,7 +39,11 @@
 (function(){
   if(typeof THREE==='undefined') return;
   const MM=1/304.8, KEY='sc.style';
-  const S={ pick:'auto' }; try{ S.pick=localStorage.getItem(KEY)||'auto'; }catch(e){}
+  // the styling picked is the home's own (PD, 13 Dec 2026: a look picked for one home showed its red rug in every other): kept
+  // per home in this browser; a home with none picked takes its own look ('auto')
+  const S={ pick:'auto', homes:{} }; try{ S.homes=JSON.parse(localStorage.getItem(KEY+'.homes')||'{}')||{}; }catch(e){}
+  const homeKey=()=>(window.SC_PROJECT && (SC_PROJECT.key || SC_PROJECT.tempId)) || '';
+  const pickNow=()=>(S.pick=S.homes[homeKey()] || 'auto');
   const c=(hex, cloth, print)=>({ hex, cloth:cloth||'linen', print:print||null });
 
   /* ---------------- the five looks (PD's boards, 10 Dec 2026) ---------------- */
@@ -78,7 +82,7 @@
   // the home's own look: its living theme's nearest (js/living_themes.js), else the Simple look most flats are in
   const FROM_THEME={ japandi:'japandi-in', 'sage-cane':'modern-in', heritage:'classic-in', luxe:'modern-in', terracotta:'modern-in', retro:'modern-in', coastal:'minimal-in', industrial:'minimal-in' };
   function themeId(){ try{ return (currentCustomer && currentCustomer.signals && currentCustomer.signals.theme) || null; }catch(e){ return null; } }
-  function lookId(){ if(S.pick==='off') return null; if(LOOKS[S.pick]) return S.pick; return FROM_THEME[themeId()] || 'simple-in'; }
+  function lookId(){ pickNow(); if(S.pick==='off') return null; if(LOOKS[S.pick]) return S.pick; return FROM_THEME[themeId()] || 'simple-in'; }
 
   /* ---------------- what a look makes of a living room (PD, 10 Dec 2026) ----------------
      PD on the first try: "None of the designs are looking like any style that we were discussing ... Let's see the elegance
@@ -607,6 +611,9 @@
     const RM=ROOM[id]; S.lit=RM && RM.pendant ? { n:0 } : null; scene.userData.lookRooms=[]; scene.userData.lookTv=[]; scene.userData.lookTvWhy=[]; scene.userData.lookKitchen=[];
     if(RM) Rs.filter(isLiving).forEach(R=>{ try{ roomLook(scene, R, RM); scene.userData.lookRooms.push({ R, RM }); }catch(e){ console.warn('[style3d] room', e); } });
     const KM=KIT[id]; if(KM) Rs.filter(R=>R.kind==='kitchen').forEach(R=>{ try{ kitchenLook(scene, R, KM, RM); }catch(e){ console.warn('[style3d] kitchen', e); } });
+    // each bedroom's wardrobes and the lofts over them in the look's wardrobe style (PD, 13 Dec 2026: "The Japandi style
+    // scheme did not change the wardrobe colours much"): shutters and lofts in its shades, the carcass and the design kept
+    const WS=WARD[id]; if(WS) Rs.filter(R=>R.kind==='bed').forEach(R=>{ try{ wardrobeLook(scene, R, WS); }catch(e){ console.warn('[style3d] wardrobe', e); } });
     const pieces=[]; scene.children.forEach(g=>{ if(!g.isGroup || !g.userData.node || !g.userData.node.getAttr) return; const k=kindOf(g.userData.node); if(!k) return; const F=frameOf(g); if(!F) return; F.kind=k;
       F.room=Rs.find(R=>F.c.x>=R.x-0.1 && F.c.x<=R.x+R.w+0.1 && F.c.z>=R.z-0.1 && F.c.z<=R.z+R.h+0.1) || null; pieces.push(F); });
     // the design's own things out (a kettle, books, a vase, a lamp, art: js/hl_reveal.js placeProps, never priced) give way to
@@ -819,6 +826,31 @@
     F.g.children.forEach(ch=>{ if(!(ch.userData && ch.userData.styling)) ch.visible=false; }); F.g.add(obj); return true; }
   // a warm light where a lamp or a lantern glows (a few: every light costs the whole frame)
   function bulb(p, x, y, z, i, reach){ if(!S.lit || S.lit.n>=4) return; S.lit.n++; const L=new THREE.PointLight(0xffc98c, i, reach||16, 2); L.position.set(x, y, z); L.userData.styling='look'; p.add(L); }
+  // the wardrobe style each look puts on the bedrooms (catalogue wardrobe styles; the Simple look keeps the design's own)
+  const WARD={ 'japandi-in':'ws_w_tinge_of_earth', 'classic-in':'ws_w_cream_wood_grain', 'modern-in':'ws_w_floral_escape', 'minimal-in':'ws_w_grand_millennial_ash' };
+  function wardrobeLook(scene, R, ws){
+    const st=window.SCStyles && SCStyles.get && SCStyles.get(ws); if(!st || typeof FINISHES==='undefined' || !window.HL_shutterMat) return;
+    if(SCStyles.register) try{ SCStyles.register(st); }catch(e){}
+    const matFor=role=>{ const k=`ks:${ws}:${role}`; return FINISHES[k] ? HL_shutterMat(k, FINISHES[k]) : null; };
+    const shut=matFor('shutter'), loft=matFor('loft') || shut, second=matFor('second'); if(!shut) return;
+    const inside=(x, z)=>x>R.x && x<R.x+R.w && z>R.z && z<R.z+R.h;
+    scene.children.forEach(g=>{ const n=g.userData.node; if(!g.isGroup || !n || !n.hasName || !n.hasName('modular') || g.visible===false) return;
+      const d=(typeof MODULES!=='undefined' && MODULES[n.getAttr('modType')])||{}, role=((d.hl||{}).role||'')+' '+(d.n||'');
+      if(!/wardrobe|loft|sliding/i.test(role) || /table|tv|dresser|study/i.test(role)) return;
+      // a finish a person picked stays as picked (PD, 14 Dec 2026, Irish Cream put on a whole wardrobe wall from its schedule:
+      // "I'm trying to apply the finish ... to all of the wardrobe ... but it's not applying"): the look paints only the design's own
+      if(n.getAttr('finishBy')==='hand') return;
+      const c=new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); if(!inside(c.x, c.z)) return;
+      // a filler beside the doors in the doors' shade, a loft's side panel or top filler in the loft's: one even face to the
+      // ceiling (PD, 13 Dec 2026: "completely uniform in surface"; the look's second shade on a 50 mm filler read as a wood
+      // stripe between white doors)
+      const m=/loft/i.test(role) ? loft : shut;
+      // a front shows its finish (fin), or is a door leaf a unit builder tagged (userData.front) with a shade of its own
+      g.traverse(o=>{ if(!o.isMesh || !o.material || Array.isArray(o.material) || o.material.userData.back || o.material.transparent || o.material.metalness>0.5) return;
+        if(o.material.userData.fin || (o.userData.front && o.material.map)) o.material=m; }); });
+    // the strip the 3D draws over a loft to the ceiling (js/view3d.js) in the loft's shade too
+    scene.children.forEach(o=>{ if(o.isMesh && o.userData.loftFiller){ const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); if(inside(c.x, c.z)) o.material=loft; } });
+  }
   function roomLook(scene, R, RM){
     const inside=(x, z)=>x>R.x && x<R.x+R.w && z>R.z && z<R.z+R.h, H=(typeof WALL_H==='number' ? WALL_H : 9);
     const centre=o=>new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
@@ -828,9 +860,16 @@
     if(RM.floor && LOOK_FLOORS) scene.children.forEach(o=>{ if(o.isMesh && o.userData.room===R.node && o.geometry.parameters && o.geometry.parameters.height===0.1){
       const m=mat(`floor:${RM.floor.kind}:${RM.floor.hex}:${R.w.toFixed(1)}x${R.h.toFixed(1)}`, { map:rep(floorTex(RM.floor), R.w/6, R.h/6), roughness:FLOOR_R[RM.floor.kind]||0.5 }); m.envMapIntensity=RM.floor.kind==='marble' ? 0.5 : 0.3;
       if(RM.floor.kind==='marble'){ m.envMapIntensity=0.35; m.roughness=0.3; } m.userData.look='floor'; o.material=m; } });   // the look's own (js/look3d.js's polish turned a warm marble white)
-    const panels=(scene.userData.walls||[]).filter(o=>o.isMesh && o.userData.room===R.node && inside(o.position.x, o.position.z) && o.geometry.parameters);
+    // every piece of the room's walls, the strips over its doors and windows and the corners' faces too (js/view3d.js faces),
+    // found by the room the 3D gave it when it made it, never by where it stands: a corner's face runs half a wall past the
+    // room's outline, so a test of its centre left it in neither room and in the bare paint under the look (PD, 14 Dec 2026,
+    // a green strip down the corner of the living room's wall by the passage: "I think our layout foundations themselves
+    // are broken. That's why it keeps breaking every time"). The look's own panels (styling) are left as the look made them
+    const panels=(scene.userData.faces||scene.userData.walls||[]).filter(o=>o.isMesh && o.userData.room===R.node && !o.userData.styling && o.geometry.parameters);
     let featured=false; panels.forEach(o=>{ const p=o.geometry.parameters, f=RM.feature && o.userData.paint==='accent'; if(f) featured=true;
       o.material=plaster(f ? RM.feature : RM.walls, Math.max(p.width, p.depth), p.height); });
+    // a beam the plan has over this room (js/structure.js): the look's ceiling, as the walk's ceilings are below
+    if(RM.ceiling) scene.traverse(o=>{ if(o.isMesh && o.userData.beam && o.userData.room===R.node) o.material=mat('ceil:'+RM.ceiling, { color:RM.ceiling, emissive:shade(RM.ceiling, 0.42), emissiveIntensity:1, roughness:0.96 }); });
     scene.traverse(o=>{ if(!o.isMesh || !o.material || Array.isArray(o.material) || o.userData.styling) return; const m=o.material, hx=m.color && m.color.getHex();
       if(hx===0xc4b394 && m.roughness===0.34 && RM.skirting){ if(inside(...(c=>[c.x, c.z])(centre(o)))) o.material=plainC(RM.skirting, 0.5); return; }   // js/real3d.js's skirting
       if(hx===0x8c8172 && m.roughness===0.97 && RM.curtain){ if(inside(...(c=>[c.x, c.z])(centre(o)))) o.material=mat('curtain:'+RM.curtain, { color:RM.curtain, roughness:0.96, side:THREE.DoubleSide }); return; }
@@ -842,7 +881,8 @@
     if(fin) mine.filter(g=>g.userData.node.hasName && g.userData.node.hasName('modular') && g.visible!==false).forEach(g=>g.traverse(o=>{ if(o.isMesh && o.material && !Array.isArray(o.material) && o.material.userData.fin && !o.material.userData.back) o.material=fin; }));
     // the pieces: the sofa (the widest), the lounge chairs and the centre tables as the look's, then every piece in its colours
     const frames=mine.map(g=>{ const k=kindOf(g.userData.node); if(!k) return null; const F=frameOf(g); if(F) F.kind=k; return F; }).filter(Boolean);
-    const sofa=frames.filter(F=>F.kind==='sofa').sort((a, b)=>b.hw-a.hw)[0], sid=pieceFor(RM.sofa), cid=pieceFor(RM.chair), tid=pieceFor(RM.coffee);
+    const sofa=frames.filter(F=>F.kind==='sofa').sort((a, b)=>b.hw-a.hw)[0], v3s=!!(window.SCV3Sofas && SCV3Sofas.on), sid=v3s ? null : pieceFor(RM.sofa), cid=v3s ? null : pieceFor(RM.chair),   // V3's sofas stay as placed (PD, 15 Dec 2026)
+      tid=pieceFor(RM.coffee);
     if(sofa && sid) swapPiece(sofa, sid, R, true);
     if(cid) frames.filter(F=>F.kind==='chair').forEach(F=>swapPiece(F, cid, R, true));
     if(tid) frames.filter(F=>F.kind==='coffee').forEach(F=>swapPiece(F, tid, R, false));
@@ -1117,7 +1157,7 @@
     units.forEach(u=>{ if(!['base', 'wall', 'tall'].includes(u.place) || u.g.userData.node.getAttr('glass') || /AGS/.test(u.g.userData.node.getAttr('modType')||'')) return; const fk=u.g.userData.node.getAttr('finish'), f=FN[fk], gb=boxOf(u);
       const c=new THREE.Color((f||{}).col||'#8a8178').multiplyScalar(0.42), rv=plainC('#'+c.getHexString(), 0.85), sh=f && window.HL_shutterMat ? HL_shutterMat(fk, f) : null;
       u.g.traverse(o=>{ const mm=o.isMesh && o.material; if(!mm || Array.isArray(mm) || o.userData.styling || o.userData.skirting || mm.userData.style) return;
-        if(mm.userData.fin || mm.transparent || /metal|glass|mirror|anodised|chrome|steel/i.test(mm.name||'')) return;
+        if(mm.userData.fin || mm.transparent || /metal|glass|mirror|anodised|chrome|steel|wicker|fitting/i.test(mm.name||'')) return;   // a basket's wicker and a corner fitting's trays stay as made
         const b=new THREE.Box3().setFromObject(o), th=b.max.y-b.min.y;
         if(u.place==='wall' && th<0.1 && b.min.y-gb.min.y<0.1){ if(sh) o.material=sh; return; }
         o.material=rv; }); });
@@ -1434,6 +1474,10 @@
     const wallAt=(a, y)=>hz ? new THREE.Vector3(R.x+a, y||0, face) : new THREE.Vector3(face, y||0, R.z+a);
     const c0=at(C.c);
     const tvs=mine.filter(g=>/^(tv|hlf_tv)/.test(String(g.userData.node.getAttr('skuId')||'')) && g.visible!==false);
+    // a TV wall composed for this room (js/space_composer.js, PD 13 Dec 2026: from the space, not a stock wall) stays as laid
+    const composed=mine.filter(g=>{ const n=g.userData.node; return n.hasName && n.hasName('modular') && n.getAttr('composed') && TV_ANY.test(roleOf(g)); }).map(frameOf).filter(Boolean);
+    if(composed.length){ const lo=Math.min(...composed.map(F=>at(F.c)-F.hw)), hi=Math.max(...composed.map(F=>at(F.c)+F.hw));   // framed whole for its photo
+      return { code:'', name:'the TV wall composed for this room', unit:'', panel:'', price:0, mid:wallAt((lo+hi)/2), N, A:U, W:(hi-lo)/2, side, room:R, own:true }; }
     // a look that keeps the design's TV wall: only where it is, for its photo
     if(!T) return { code:'', name:'the design\'s own TV unit', unit:'', panel:'', price:0, mid:wallAt(c0), N, A:U, W:C.hw, side, room:R, own:true };
     // the wall's clear stretch round the TV unit: the room's corners, its doors and windows, and what stands near the wall
@@ -1637,7 +1681,7 @@
       #v3Style .st-kr b, #v3Style .st-kx{ font-weight:700; font-size:11px; border:1px solid #e3e6ec; border-radius:7px; padding:3px 7px; cursor:pointer; color:#1b2230; background:#fff; }
       #v3Style .st-kr b.on{ background:#EAF4FB; border-color:#8CC0E5; color:#284180; } #v3Style .st-kx{ display:inline-block; margin:4px 8px 2px; color:#284180; }`;
       document.head.appendChild(st);
-      el.addEventListener('click', e=>{ const kb=e.target.closest('[data-k]'); if(kb){ const [k, v]=kb.dataset.k.split(':'); kitSet(k, v||'look'); return; } const o=e.target.closest('[data-s]'); if(o){ if(o.dataset.s==='build-kitchen'){ const B=KBUILD(), id=lookId(); if(B && id) B.apply(id); el.classList.remove('open'); return; } if(o.dataset.s==='photo') photo(); else if(o.dataset.s==='photo-tv') photoTv(); else if(o.dataset.s==='photo-kitchen') photoKitchen(); else { set(o.dataset.s); lookKitchen(o.dataset.s); } el.classList.remove('open'); return; } if(e.target.closest('.st-b')) el.classList.toggle('open'); });
+      el.addEventListener('click', e=>{ const kb=e.target.closest('[data-k]'); if(kb){ const [k, v]=kb.dataset.k.split(':'); kitSet(k, v||'look'); return; } const o=e.target.closest('[data-s]'); if(o){ if(o.dataset.s==='photo-match'){ el.classList.remove('open'); if(window.SCKitchenPhoto) SCKitchenPhoto.open(); return; } if(o.dataset.s==='build-kitchen'){ const B=KBUILD(), id=lookId(); if(B && id) B.apply(id); el.classList.remove('open'); return; } if(o.dataset.s==='photo') photo(); else if(o.dataset.s==='photo-tv') photoTv(); else if(o.dataset.s==='photo-kitchen') photoKitchen(); else { set(o.dataset.s); lookKitchen(o.dataset.s); } el.classList.remove('open'); return; } if(e.target.closest('.st-b')) el.classList.toggle('open'); });
       // a photo lasts until you look round or walk: the walk's own eye and lens back
       ['pointerdown', 'wheel'].forEach(t=>box.addEventListener(t, ()=>endPhoto())); document.addEventListener('keydown', ()=>endPhoto());
       ['pointerdown', 'wheel', 'keydown'].forEach(t=>el.addEventListener(t, e=>e.stopPropagation()));
@@ -1654,7 +1698,7 @@
       ${id ? `<button class="st-o${tvNow() ? '' : ' st-p'}" data-s="photo">Photo of the seating<small>At eye height across the room, its lamps lit</small></button>` : ''}
       ${id && KIT[id] && kitchenNow() ? `<button class="st-o" data-s="photo-kitchen">Photo of the kitchen<small>${esc(kitchenNow())}</small></button>${kitMenu(id)}` : ''}</div>`;
     el.classList.toggle('open', open); place(el); requestAnimationFrame(()=>place(el)); }
-  function set(id){ if(id!=='auto' && id!=='off' && !LOOKS[id]) return; S.pick=id; try{ localStorage.setItem(KEY, id); }catch(e){}
+  function set(id){ if(id!=='auto' && id!=='off' && !LOOKS[id]) return; S.pick=id; const h=homeKey(); if(id==='auto') delete S.homes[h]; else S.homes[h]=id; try{ localStorage.setItem(KEY+'.homes', JSON.stringify(S.homes)); }catch(e){}
     if(window.SC3DEdit && SC3DEdit.refresh) SC3DEdit.refresh(); else if(typeof window.refresh3DIfActive==='function') window.refresh3DIfActive(); ui(); }
 
   /* ---------------- the hook ---------------- */
@@ -1688,7 +1732,7 @@
     if(!rooms().some(R=>R.kind==='kitchen')) return; B.apply(id); }catch(e){ console.warn('[style3d] look kitchen', e); } }
   function kitMenu(id){ const sc=typeof v3_scene!=='undefined' ? v3_scene : null, K=((sc && sc.userData.lookKitchen)||[])[0]||null, B=KBUILD(), L=B && B.ready && B.ready(id) && B.look(id), cur=B && B.current(), built=!!(cur && cur.look===id);
     return `<div class="st-k"><div class="st-kh">The kitchen${K ? `<small>${esc(kitLine(K))}</small>` : ''}</div>
-      ${L ? `<button class="st-o${built ? ' on' : ''}" data-s="build-kitchen">${built ? `The design's kitchen is ${esc(L.name)}` : `Build the kitchen in ${esc(L.name)}`}<small>${built ? 'Built: its fronts, counter, backsplash, glass, chimney and sink are in the quote. Press again to lay it again' : 'Into the design and its quote: the two tones, the counter and backsplash, glass wall units, the chimney and the sink, priced as the catalogue sells them. Ctrl+Z undoes it'}</small></button>` : ''}</div>`; }
+      ${L ? `<button class="st-o${built ? ' on' : ''}" data-s="build-kitchen">${built ? `The design's kitchen is ${esc(L.name)}` : `Build the kitchen in ${esc(L.name)}`}<small>${built ? 'Built: its fronts in the two tones, the counter and the backsplash are in the quote. Press again to lay it again' : 'Into the design and its quote: the two tones, the counter and the backsplash, priced as the catalogue sells them. Ctrl+Z undoes it'}</small></button>` : ''}${window.SCKitchenPhoto ? '<button class="st-o" data-s="photo-match">Match a kitchen photo<small>The fronts and counter in the nearest shades we sell to a photo\'s; nothing else changes</small></button>' : ''}</div>`; }
   const money=v=>Math.abs(v)>=1e5 ? lakh(Math.abs(v)) : '₹'+Math.round(Math.abs(v)).toLocaleString('en-IN');
   function kitLine(K){ const p=[];
     p.push(K.name ? `The design's kitchen is ${K.name}` : K.style ? 'The design\'s kitchen is in its own catalogue style' : 'The design\'s kitchen as designed');

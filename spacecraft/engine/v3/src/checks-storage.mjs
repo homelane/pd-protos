@@ -1,6 +1,8 @@
 // SKU Creator V3, loop W4: the storage unit's own checks, on top of the base box's (src/checks.mjs). Musts block it going live.
 import { STORE, W4_ASSUMED } from './rules/storage.mjs';
 import { MAKERS, runnerFor } from './makers.mjs';
+// a size anywhere from its kind's least to its most, in 1 mm steps (PD, 14 Dec 2026: "a min/max and a 1 mm step jump allowed")
+const inR = (L, v) => Number.isInteger(v) && v >= Math.min(...L) && v <= Math.max(...L);
 
 export const STORE_CHECKS = [
   { id: 'W4.height', severity: 'must', rule: "The carcass on the 32 mm grid, 208 to 1,104 (Nucleus's 300 to 1,200 overall less its 100 mm base), on its 100 mm plinth." },
@@ -14,7 +16,7 @@ export const STORE_CHECKS = [
 export function checkStorage(u, L) {
   const out = [], put = (id, ok, what) => out.push({ id, severity: STORE_CHECKS.find((c) => c.id === id).severity, ok, what });
   const P = STORE.plinth.h;
-  put('W4.height', STORE.heights.includes(u.H), `${u.H} mm carcass, ${u.H + P} mm overall${STORE.heights.includes(u.H) ? '' : ', off the grid'}`);
+  put('W4.height', inR(STORE.heights, u.H), `${u.H} mm carcass, ${u.H + P} mm overall${inR(STORE.heights, u.H) ? '' : ', outside its heights'}`);
   {
     const bad = [], pl = u.parts.find((p) => p.role === 'plinth');
     for (const s of ['sideL', 'sideR']) { const p = u.parts.find((x) => x.id === s); if (p.box[1] > -P + 0.5) bad.push(`${p.name} stops ${p.box[1]} mm`); }
@@ -34,7 +36,7 @@ export function checkStorage(u, L) {
   }
   {
     const bad = [], run = runnerFor(u.maker, STORE.inside(u.D));
-    if (!STORE.depths.includes(u.D)) bad.push(`${u.D} mm is not a depth homes bought`);
+    if (!(u.D >= Math.min(...STORE.depths) && u.D <= Math.max(...STORE.depths))) bad.push(`${u.D} mm is outside the depths made (${Math.min(...STORE.depths)} to ${Math.max(...STORE.depths)})`);
     if (u.drawers.length && !run) bad.push(`no ${MAKERS[u.maker].name} runner fits ${STORE.inside(u.D)} mm inside`);
     if (u.drawers.length && run && u.runnerLength !== run.length) bad.push(`a ${u.runnerLength} mm runner for the ${run.length} that fits`);
     put('W4.depth', !bad.length, bad.length ? bad.join('; ') : `${u.D} deep${u.drawers.length ? `, ${MAKERS[u.maker].name}'s ${run.length} mm runner in ${STORE.inside(u.D)} mm inside` : ''}`);

@@ -42,6 +42,8 @@ This is a public copy. It leaves out:
   out, its rules keep the sizes homes bought without the counts), sales trends and the SKU Creator V2 catalogue export;
 - SKU prices and quote totals in the design notes (shown as ₹…); budgets and the budget rule stay;
 - makers' and vendors' photos, third-party 3D Warehouse models, and the 35 V2 models textured from store photos, which may not be republished;
+- V3's assumed material rates and the code that prices with them (`engine/v3/src/rules/pricing.mjs`, `js/v3_price.js`), and
+  V3's sofa, bed and dining models (`data/v3/sofas/`, `data/v3/pieces/`);
 - customer homes, keys and the deployed build.
 
 So the canvas does not run as it is: it needs the pricing code and a catalogue release. The docs describe how pricing

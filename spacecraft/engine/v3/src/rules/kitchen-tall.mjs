@@ -6,7 +6,7 @@
 // back in two pieces, one under the appliances and one over them.
 import { RULES } from './kitchen-base.mjs';
 
-export const K12_RULES_VERSION = 'K12.2026-12-11.1'; // the tall unit (PD, 10 Dec 2026: "... till all the loops are completed")
+export const K12_RULES_VERSION = 'K12.2026-12-14.2'; // the tall unit (PD, 10 Dec 2026: "... till all the loops are completed")
 
 export const TALL = {
   // on the 32 mm grid: 1,936 for the 1,920 and 1,940 homes bought, 2,032 for 2,040; the mid-tall pantry (MT1S) 1,296 for 1,300

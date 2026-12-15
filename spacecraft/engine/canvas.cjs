@@ -72,6 +72,8 @@ function load(opts = {}) {
   ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx; ctx.top = ctx; ctx.parent = ctx
   vm.createContext(ctx)
   vm.runInContext(`window.SKU_GLB=new Proxy({}, { get:(t,k)=> (k in t ? t[k] : '') }); window.SKU_IMG={}; window.MODEL_GLB={}; window.SC_HEADLESS=true;`, ctx)   // a model not in the bundle decodes to nothing
+  // the catalogue picked as editor.html's first script picks it from the address (?catalogue=v3: V3's units in fresh designs)
+  { const c=new URLSearchParams(opts.search || '').get('catalogue'); if(c==='v3' || c==='v2') vm.runInContext(`window.SC_CATALOGUE_PICK=${JSON.stringify(c)};`, ctx) }
   ctx.__MODEL_SIZES = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'model-sizes.json'), 'utf8')).sizes } catch (e) { return {} } })()
   // the HomeLane logo, embedded, so a quotation or drawing made here carries it wherever it goes (18 Oct 2026)
   try { ctx.HL_LOGO_URI = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(P3, 'assets', 'hl_logo.svg')).toString('base64') } catch (e) {}

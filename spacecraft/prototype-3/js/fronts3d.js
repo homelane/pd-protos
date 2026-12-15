@@ -42,7 +42,12 @@
   // what a unit can take: the finishes SKU Creator offers it in, not switched off
   const defOf=g=>(typeof MODULES!=='undefined' && MODULES[g.getAttr('modType')]) || {};
   function offered(g){
-    const h=defOf(g).hl; if(!h || !h.finishes || !h.finishes.cost) return [];
+    const h=defOf(g).hl;
+    // on Catalogue V3 a hinged or sliding wardrobe takes V3's glass and mirror fronts (SKU Creator V3 loop WF, live 11 Dec
+    // 2026), priced or not: V3's placement before its pricing (PD, 11 Dec 2026); PD, 15 Dec 2026: "a fluted glass wardrobe
+    // in the master bedroom"
+    if(h && window.SC_CATALOGUE_PICK==='v3' && h.group==='Wardrobe' && /^(wardrobe|sliding)/i.test(h.role||'') && !/Filler|Loft|Panel/i.test(h.role||'')) return ORDER.slice();
+    if(!h || !h.finishes || !h.finishes.cost) return [];
     const off=new Set(h.closed_finishes || []);
     return ORDER.filter(k=>h.finishes.cost[KINDS[k].fam] && !off.has(KINDS[k].fam));
   }

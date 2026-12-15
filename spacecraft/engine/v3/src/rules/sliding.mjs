@@ -2,7 +2,7 @@
 // open, no fronts) side by side, bolted together, with the sliding system's tracks across them and the doors in the
 // tracks' lanes; its internals are loop WI's, per box. Every number with its source: 'nucleus' (Nucleus's own front
 // formulas: INSW-2DR, INSW-3DR, OLSW-2DR-LSE-DC, OLSW-3DR-DC), 'sold' (Atom's sizes), or 'assumed'.
-export const W3_RULES_VERSION = 'W3.2026-12-11.1';
+export const W3_RULES_VERSION = 'W3.2026-12-14.2';
 export const SLIDE = {
   // what homes bought (Atom): 2 doors 1,500 to 2,200 wide, 3 doors 2,250 to 3,000; 600 deep (450 to 600 sold)
   widths: { 2: [1500, 2200], 3: [2250, 3000] }, usual: { 2: [1500, 1800, 2100], 3: [2250, 2400, 3000] }, src: 'sold',

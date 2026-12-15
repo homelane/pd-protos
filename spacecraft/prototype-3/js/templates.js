@@ -46,6 +46,18 @@
         const twin=(B.openings||[]).find(q=>q.getAttr('openType')==='door' && Math.abs((((q.getAttr('side')==='T'||q.getAttr('side')==='B')?B.x():B.y())+q.getAttr('off'))-c)<3);
         [[A,o],[B,twin]].forEach(([R,op])=>{ if(!op) return; op.destroy(); R.openings=(R.openings||[]).filter(x=>x!==op); renderWalls(R); }); }); }); }); });
   }
+  // a solid wall where the drawing has one (PD, 13 Dec 2026: "the south wall, where the main door is, will be just a
+  // wall, and you will place a TV unit there"): the windows autoOpenings put on that side of the room come off
+  function removeWindows(a, side){
+    nodesNamed(a).forEach(A=>{ (A.openings||[]).filter(o=>o.getAttr('openType')==='window' && o.getAttr('side')===side).forEach(o=>{
+      o.destroy(); A.openings=(A.openings||[]).filter(x=>x!==o); }); renderWalls(A); });
+  }
+  // the main door on a room's own outside wall, where a home has no foyer (PD, 13 Dec 2026: "A lot of homes don't have
+  // foyers ... The door opens to the living room"); at: feet along the wall from its start to the door's middle, else the middle
+  function mainDoor(a, side, at){
+    nodesNamed(a).slice(0, 1).forEach(A=>{ const len=(side==='T'||side==='B') ? A.width() : A.height();
+      const og=createOpening(A, side, at!=null ? at*FT : len/2, 'door'); og.setAttr('wpx', DOOR_MAIN*FT); buildOpeningVisual(og); renderWalls(A); });
+  }
   function addDoor(a, b, widthFt, end){
     let best=null;
     nodesNamed(a).forEach(A=>neighborsAll(A).forEach(n=>{ if(n.node.getAttr('roomLabel')!==b) return; if(!best || n.b-n.a>best.n.b-best.n.a) best={A,n}; }));
@@ -68,6 +80,8 @@
       PlanTrace.replacePlan({ id:t.id, rooms:roomsOf(t) });
       ((t.doors||{}).remove||[]).forEach(([a,b])=>removeDoors(a,b));
       ((t.doors||{}).add||[]).forEach(([a,b,w,end])=>addDoor(a,b,w,end));
+      ((t.windows||{}).remove||[]).forEach(([a,side])=>removeWindows(a,side));
+      if((t.doors||{}).main) mainDoor(...t.doors.main);
     }
     window.SC_PLAN_ID = t.id;
     if(!opts.keepHome) window.SC_HOME = { id:t.id, name:t.name, line:t.line };
