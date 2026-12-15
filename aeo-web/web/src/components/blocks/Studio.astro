@@ -1,0 +1,33 @@
+---
+import Rich from '../Rich.astro';
+import Fact from '../Fact.astro';
+import Icon from '../Icon.astro';
+import { getEntry } from 'astro:content';
+import { fact } from '../../lib/facts';
+const { b } = Astro.props;
+const s = (await getEntry('studios', b.studio))!;
+const phone = await fact(s.data.phoneFact);
+const d = s.data;
+const map = `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}`;
+---
+<section class="section" id="visit">
+  <div class="wrap studio-grid">
+    <div>
+      {b.heading && <h2><Rich text={b.heading} /></h2>}
+      <dl class="studio-facts">
+        <dt>Address</dt><dd>{d.street}, {d.city} {d.postalCode}, {d.region}</dd>
+        <dt>Open</dt><dd>{d.hours.days}, {d.hours.opens} to {d.hours.closes}</dd>
+        <dt>Call</dt><dd><a href={`tel:${phone.value}`}><Fact f={phone} /></a></dd>
+        <dt>Close to</dt><dd>{d.nearby.join(', ')}</dd>
+      </dl>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-primary" href="/studio-visit" data-assistant="visit">Book a visit</a>
+        <a class="btn btn-secondary" href={map} rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="card emph">
+      <h3>What happens in a visit</h3>
+      <ul>{d.visit.map((v) => <li>{v}</li>)}</ul>
+    </div>
+  </div>
+</section>

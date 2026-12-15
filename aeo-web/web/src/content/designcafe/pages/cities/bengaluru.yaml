@@ -1,0 +1,61 @@
+path: /cities/bengaluru
+title: Home interiors in Bengaluru | DesignCafe
+description: "DesignCafe plans home interiors across Bengaluru, from studios on MG Road, in Whitefield, HSR Layout, Hebbal and on Kanakapura Road. A 2BHK typically costs {fact:price_home_2bhk_blr}."
+kind: city
+city: bengaluru
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Bengaluru, href: /cities/bengaluru }
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: pageHead
+    eyebrow: Bengaluru
+    heading: Home interiors in Bengaluru
+    lede: "Our designers plan apartments in gated communities, independent villas, row houses and duplex homes across Bengaluru. A 2BHK typically costs {fact:price_home_2bhk_blr}, and a 3BHK {fact:price_home_3bhk_blr}."
+    image: experience-centre-bengaluru
+    imageAlt: "Kitchens and a dining table on display at DesignCafe's MG Road Experience Centre in Bengaluru"
+  - type: glance
+    studiosIn: [bengaluru]
+    studiosLabel: Studios in Bengaluru
+    facts: [price_home_2bhk_blr, delivery_days, warranty_years]
+  - type: cityStudios
+    heading: Our studios in Bengaluru
+    sub: Our Bengaluru studios have full-scale kitchen, bedroom, wardrobe and living room setups to walk through, and designers who create a personalised 3D design with an instant cost estimate.
+    cities: [bengaluru]
+  - type: answer
+    question: What do home interiors cost in Bengaluru?
+    answer: "A 1BHK typically costs {fact:price_home_1bhk_blr}, a 2BHK {fact:price_home_2bhk_blr} and a 3BHK {fact:price_home_3bhk_blr}. Interiors start from {fact:price_start}."
+    table:
+      caption: DesignCafe's published ranges for Bengaluru
+      head: [Home, Published range]
+      rows:
+        - [1BHK, "{fact:price_home_1bhk_blr}"]
+        - [2BHK, "{fact:price_home_2bhk_blr}"]
+        - [3BHK, "{fact:price_home_3bhk_blr}"]
+    points:
+      - The size of your home, the materials and finishes, and how custom the design is decide where you land.
+      - "Your designer's proposal is {fact:itemised_quote}."
+  - type: estimator
+    heading: What would your Bengaluru home cost?
+    sub: Tell us its size and how you will use it. You see what homes like it cost here, and your designer turns the brief into an itemised proposal.
+    scope: home
+  - type: answer
+    question: Do you work on newly handed-over apartments?
+    answer: Yes. A large share of our Bengaluru projects are newly handed-over apartments, and our designers work with bare-shell and semi-finished flats from all major builders. Book a consultation right after possession, and we take it from there.
+  - type: dollhouse
+    heading: Have your builder's floor plan?
+    sub: See your home in 3D with every door and window in place, then shape it with your designer.
+  - type: areas
+    heading: Where we work in Bengaluru
+    intro: Our designers work across the city, including these areas.
+    cities: [bengaluru]
+  - type: faq
+    heading: More Bengaluru questions
+    items:
+      - q: Which studio should I visit?
+        a: The one nearest your home. MG Road is central, Whitefield serves the east, HSR Layout the south-east, Hebbal the north and Kanakapura Road the south.
+      - q: How long will it take?
+        a: "Delivery turnarounds start at {fact:delivery_days}, counted from the design you sign off."
+      - q: Can I spread the payments?
+        a: "Yes. DesignCafe offers {fact:emi}."

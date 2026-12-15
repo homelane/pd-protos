@@ -1,0 +1,139 @@
+{
+ "name": "HomeLane styling props",
+ "note": "Styling props for staging rooms on the design canvas; never quoted. Staircases (zone stair, PD 2 Nov 2026) carry their layout at every floor-to-floor height (stair), so the canvas draws one to its home's floors and cuts the floor above.",
+ "items": [
+  {
+   "sku_id": "dbed1c24-5522-41b7-9b32-78257b47ac21",
+   "sku_code": "PROP-KETTLE",
+   "prop": "kettle",
+   "zone": "kitchen",
+   "name": "Electric kettle"
+  },
+  {
+   "sku_id": "7c45c470-42ed-4dc9-aafd-069848fc54ef",
+   "sku_code": "PROP-FRUIT-BOWL",
+   "prop": "fruit_bowl",
+   "zone": "kitchen",
+   "name": "Fruit bowl"
+  },
+  {
+   "sku_id": "91da78c5-4c88-4365-b92f-0bda2302dc43",
+   "sku_code": "PROP-UTENSIL-HOLDER",
+   "prop": "utensil_holder",
+   "zone": "kitchen",
+   "name": "Utensil holder"
+  },
+  {
+   "sku_id": "ea311d6c-6dce-4756-8154-a7454516033a",
+   "sku_code": "PROP-CANISTERS",
+   "prop": "canisters",
+   "zone": "kitchen",
+   "name": "Canister set"
+  },
+  {
+   "sku_id": "984e4d06-8c13-436d-bff8-d8e8599a2d34",
+   "sku_code": "PROP-CHOPPING-BOARD",
+   "prop": "chopping_board",
+   "zone": "kitchen",
+   "name": "Chopping board with vegetables"
+  },
+  {
+   "sku_id": "15cd078a-6a38-4cf5-8230-5323164bfacf",
+   "sku_code": "PROP-HERB-POT",
+   "prop": "herb_pot",
+   "zone": "kitchen",
+   "name": "Herb pot"
+  },
+  {
+   "sku_id": "1e5e814c-1b74-43c3-90d1-2f99a669345e",
+   "sku_code": "PROP-BOOKS",
+   "prop": "books",
+   "zone": "living",
+   "name": "Stack of books"
+  },
+  {
+   "sku_id": "54f1d8bc-3fb0-4f64-8c75-b10e2915fb75",
+   "sku_code": "PROP-VASE-TALL",
+   "prop": "vase_tall",
+   "zone": "living",
+   "name": "Tall vase with dried stems"
+  },
+  {
+   "sku_id": "64b66057-50b6-43f5-ab96-844b0534f8b3",
+   "sku_code": "PROP-VASE-ROUND",
+   "prop": "vase_round",
+   "zone": "living",
+   "name": "Round ceramic vase"
+  },
+  {
+   "sku_id": "66a09d5e-3cb2-4a2e-9860-53437ae08cc7",
+   "sku_code": "PROP-TABLE-PLANT",
+   "prop": "table_plant",
+   "zone": "living",
+   "name": "Table plant"
+  },
+  {
+   "sku_id": "633c7e87-f2a9-46f7-accc-c0e8a8740150",
+   "sku_code": "PROP-TRAY-CANDLES",
+   "prop": "tray_candles",
+   "zone": "living",
+   "name": "Tray with candles"
+  },
+  {
+   "sku_id": "3dcaad12-9513-4ab7-a5be-17318f506502",
+   "sku_code": "PROP-WALL-ART",
+   "prop": "wall_art",
+   "zone": "wall",
+   "name": "Framed wall art"
+  },
+  {
+   "sku_id": "ff6be818-2312-4a7e-91e7-95fcf6558f75",
+   "sku_code": "PROP-TABLE-LAMP",
+   "prop": "table_lamp",
+   "zone": "bedroom",
+   "name": "Table lamp"
+  },
+  {
+   "sku_id": "14072b25-3f6a-45fe-a552-56b421f60d0e",
+   "sku_code": "PROP-PHOTO-FRAME",
+   "prop": "photo_frame",
+   "zone": "bedroom",
+   "name": "Photo frame"
+  },
+  {
+   "sku_id": "bb055de4-14dc-4f28-aac8-58cebcb5c057",
+   "sku_code": "PROP-SOAP-SET",
+   "prop": "soap_set",
+   "zone": "bath",
+   "name": "Soap dispenser and tumbler"
+  },
+  {
+   "sku_id": "46301ae9-01b9-4415-86de-ba211a96a8e7",
+   "sku_code": "PROP-TOWEL-ROLLS",
+   "prop": "towel_rolls",
+   "zone": "bath",
+   "name": "Rolled towels in a basket"
+  },
+  {
+   "sku_id": "199908d4-9a3d-43f5-8f8b-b3a9e69162fd",
+   "sku_code": "PROP-STAIR-STRAIGHT",
+   "prop": "stair_straight",
+   "zone": "stair",
+   "name": "Staircase, straight"
+  },
+  {
+   "sku_id": "c3555bed-ff3f-4e53-a30b-73f8edc47f13",
+   "sku_code": "PROP-STAIR-L",
+   "prop": "stair_l",
+   "zone": "stair",
+   "name": "Staircase, L-shaped"
+  },
+  {
+   "sku_id": "e42cb167-375a-4cbb-a5dd-b27f722c0969",
+   "sku_code": "PROP-STAIR-U",
+   "prop": "stair_u",
+   "zone": "stair",
+   "name": "Staircase, U-shaped (dog-leg)"
+  }
+ ]
+}

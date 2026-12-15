@@ -1,0 +1,18 @@
+---
+import { fact } from '../../lib/facts';
+import { BRAND } from '../../brand';
+const { b } = Astro.props;
+const facts = await Promise.all((b.facts as string[]).map(fact));
+---
+<section class="section subtle" aria-label={`${BRAND.name} in numbers`}>
+  <div class="wrap">
+    <div class="proof">
+      {facts.map((f) => (
+        <div>
+          <div class="num">{f.display}</div>
+          <div class="lbl">{f.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

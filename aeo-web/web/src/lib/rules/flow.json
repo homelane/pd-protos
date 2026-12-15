@@ -1,0 +1,191 @@
+{
+  "levels": {
+    "0": "Reading",
+    "1": "Told us about the home",
+    "2": "Has dates",
+    "3": "Told us how they live",
+    "4": "Shared their number",
+    "5": "Shared a floor plan",
+    "6": "Booked a visit"
+  },
+  "rungs": [
+    {
+      "id": "tier",
+      "level": 1,
+      "widget": "tier",
+      "href": "/estimate",
+      "anchor": "estimate",
+      "available": true,
+      "base": 0.5,
+      "label": "Find the tier that fits your home",
+      "sub": "Two taps, no number needed.",
+      "affinity": {
+        "saver": 0.6,
+        "analyst": 0.5,
+        "visionary": 0.2,
+        "sprinter": 0.3
+      }
+    },
+    {
+      "id": "looks",
+      "level": 1,
+      "widget": "looks",
+      "href": "/option-c",
+      "anchor": "looks",
+      "available": true,
+      "base": 0.3,
+      "label": "Say yes to homes you like",
+      "sub": "Real designs, matched to a tier for you.",
+      "affinity": {
+        "visionary": 0.9,
+        "analyst": 0.2,
+        "saver": 0.1,
+        "sprinter": 0.1
+      }
+    },
+    {
+      "id": "plan",
+      "level": 2,
+      "widget": "plan",
+      "href": "/plan-your-move-in",
+      "anchor": "plan",
+      "available": true,
+      "base": 0.45,
+      "label": "Plan your dates",
+      "sub": "See when to visit a studio and when to book.",
+      "affinity": {
+        "sprinter": 1.0,
+        "analyst": 0.4,
+        "saver": 0.3,
+        "visionary": 0.2
+      }
+    },
+    {
+      "id": "ready",
+      "level": 2,
+      "widget": "ready",
+      "href": "/is-my-home-ready",
+      "anchor": "ready",
+      "available": true,
+      "base": 0.35,
+      "label": "Check your home is ready",
+      "sub": "What to finish before we measure.",
+      "affinity": {
+        "sprinter": 0.7,
+        "analyst": 0.5
+      }
+    },
+    {
+      "id": "storage",
+      "level": 3,
+      "widget": "storage",
+      "href": "/how-much-storage",
+      "anchor": "storage",
+      "available": false,
+      "base": 0.35,
+      "label": "Work out the storage you need",
+      "sub": "From how you live, not from a catalogue.",
+      "affinity": {
+        "analyst": 0.7,
+        "saver": 0.4
+      }
+    },
+    {
+      "id": "layout",
+      "level": 3,
+      "widget": "layout",
+      "href": "/kitchen-layouts",
+      "anchor": "layout",
+      "available": false,
+      "base": 0.3,
+      "label": "See which kitchen layouts fit",
+      "sub": "From your kitchen's shape and walls.",
+      "affinity": {
+        "analyst": 0.8,
+        "visionary": 0.3
+      }
+    },
+    {
+      "id": "estimate",
+      "level": 4,
+      "widget": "estimate",
+      "href": "/estimate",
+      "anchor": "estimate",
+      "available": true,
+      "base": 0.45,
+      "label": "See real numbers for a home like yours",
+      "sub": "Share your number and the estimate shows straight away.",
+      "affinity": {
+        "saver": 0.8,
+        "analyst": 0.7,
+        "sprinter": 0.5,
+        "visionary": 0.3
+      }
+    },
+    {
+      "id": "reminders",
+      "level": 4,
+      "widget": "plan",
+      "href": "/plan-your-move-in",
+      "anchor": "plan",
+      "available": true,
+      "base": 0.2,
+      "needs": [
+        "plan"
+      ],
+      "label": "Get your dates on WhatsApp",
+      "sub": "And a reminder a week before your studio visit.",
+      "affinity": {
+        "sprinter": 0.8,
+        "saver": 0.2
+      }
+    },
+    {
+      "id": "payments",
+      "level": 4,
+      "widget": "payments",
+      "href": "/what-do-i-pay-and-when",
+      "anchor": "payments",
+      "available": true,
+      "base": 0.3,
+      "label": "See what you pay, and when",
+      "sub": "Your payment dates on your plan.",
+      "affinity": {
+        "saver": 0.8,
+        "analyst": 0.5
+      }
+    },
+    {
+      "id": "floorplan",
+      "level": 5,
+      "widget": "floorplan",
+      "href": "/see-your-home-in-3d",
+      "anchor": "floorplan",
+      "available": true,
+      "base": 0.35,
+      "label": "See your home in 3D",
+      "sub": "Your floor plan as a dollhouse, every door and window in place.",
+      "affinity": {
+        "visionary": 1.0,
+        "analyst": 0.4
+      }
+    },
+    {
+      "id": "visit",
+      "level": 6,
+      "widget": "visit",
+      "href": "/studio-visit",
+      "anchor": "visit",
+      "available": true,
+      "base": 0.4,
+      "label": "Plan your studio visit",
+      "sub": "Touch the finishes. Your designer will already know your home.",
+      "affinity": {
+        "visionary": 0.9,
+        "sprinter": 0.5,
+        "analyst": 0.3,
+        "saver": 0.3
+      }
+    }
+  ]
+}

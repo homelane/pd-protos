@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SKU Creator V3 · CAD studio</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{margin:0;display:grid;grid-template-columns:300px 1fr 380px;height:100vh;font-family:Lato,Arial,sans-serif;font-size:13px}
+#left,#right{padding:14px;overflow:auto;border-right:1px solid #ddd}#right{border-left:1px solid #ddd;border-right:0}
+#view{position:relative}canvas{display:block}
+h2{margin:0 0 6px;font-size:18px}h3{margin:14px 0 6px;font-size:13px;color:#284180}
+.small{font-size:12px;color:#646363}.job{display:block;width:100%;text-align:left;margin:4px 0;padding:7px;border:1px solid #ccc;background:#fff;cursor:pointer}.job.on{border-color:#284180;background:#eaf4fb}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:5px;margin:3px 0}button{font:inherit;padding:5px 10px;margin:3px 3px 3px 0;cursor:pointer}
+.state{display:inline-block;padding:1px 7px;border-radius:9px;background:#eee;font-size:11px}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid #eee;padding:3px 4px;vertical-align:top}.bad{color:#b3261e}.ok{color:#284180}
+#axes{position:absolute;left:10px;bottom:10px;background:#fffc;padding:4px 8px;font-size:12px}
+</style></head><body>
+<div id="left">
+  <h2>CAD studio</h2>
+  <p class="small">Drop in a maker's part: its CAD (a zip, Hettich's DXF, STEP, IGES or BREP) or, when it publishes none, a drawing or photo. The studio meshes it, Claude reads what it is, how it fits and moves, code checks it, and a person approves it into the parts library.</p>
+  <h3>A new part</h3>
+  <input type="file" id="files" multiple accept=".zip,.dxf,.stp,.step,.igs,.iges,.brep,.png,.jpg,.jpeg,.webp,.pdf">
+  <input id="url" placeholder="The maker's page for it (optional)">
+  <textarea id="note" rows="2" placeholder="Anything to know (optional)"></textarea>
+  <input id="by" placeholder="Your name">
+  <button id="upload">Upload and mesh</button> <span id="upmsg" class="small"></span>
+  <h3>Parts in the studio</h3><div id="jobs"></div>
+  <p class="small"><a href="/hardware.html">The parts library</a> · <a href="/">V3</a></p>
+</div>
+<div id="view"><div id="axes"></div></div>
+<div id="right"><p class="small">Pick a part, or upload one.</p></div>
+<script type="module" src="/studio.js"></script></body></html>

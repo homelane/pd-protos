@@ -1,0 +1,1576 @@
+{
+ "made": "2026-12-10",
+ "source": "Nucleus's front formulas, read with SKU Creator V2's reader from the Nucleus dump of 6 Nov 2026 (the most sold plain HomeLane module of each family, layout, opening and hand), read at H + P and set down by P",
+ "later": [
+  "BTVB",
+  "BTHB",
+  "BTSB",
+  "BBOHM",
+  "GP-B1DR1GT-NBB",
+  "DW-BTSB",
+  "B1DR1GT-NBB-v1",
+  "BTSB-DC"
+ ],
+ "families": {
+  "nbb": [
+   {
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      300,
+      450,
+      600
+     ]
+    },
+    "key": "S",
+    "label": "1 shutter",
+    "openings": {
+     "Handle": {
+      "code": "B1S-NBB",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B1S-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-B1S-NBB - v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-25",
+        "x": "1",
+        "z": "(1)-P"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      700,
+      800,
+      900
+     ]
+    },
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "openings": {
+     "Handle": {
+      "code": "B2S-NBB",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-2",
+        "x": "(W/2)+1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B2S-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter Left",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       },
+       {
+        "name": "G Profile Semi Modular Plain Shutter Right",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-36-2",
+        "x": "(W/2)+1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-B2S-NBB - v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-25",
+        "x": "1",
+        "z": "(1)-P"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-25",
+        "x": "(W/2)+1",
+        "z": "(1)-P"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 400,
+     "max": 1200,
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "key": "[D/D]e",
+    "label": "2 drawers, equal",
+    "openings": {
+     "Handle": {
+      "code": "B2DR-NBB",
+      "fronts": [
+       {
+        "name": "Semi Modular Drawer Facia 1",
+        "type": "SMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-2",
+        "x": "1",
+        "z": "((H+P)-(((H+P)-10)/2)-2+1)-P"
+       },
+       {
+        "name": "Semi Modular Drawer Facia 2",
+        "type": "SMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H+P)-10)/2-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B2DR-NBB",
+      "fronts": [
+       {
+        "name": "1st G Profile Semi Modular Drawer Fascia",
+        "type": "GPRSMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-36-2",
+        "x": "1",
+        "z": "((((H+P)-10)/2)+1+10)-P"
+       },
+       {
+        "name": "2nd G Profile Semi Modular Drawer Fascia",
+        "type": "GPRSMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-B2DR-NBB - v1",
+      "fronts": [
+       {
+        "name": "1st Gola Drawer Facia",
+        "type": "GDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-38",
+        "x": "1",
+        "z": "((H+P)-24-((((H+P)-10)/2)-38)-10)-P"
+       },
+       {
+        "name": "2nd Gola Drawer Facia",
+        "type": "GDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-13",
+        "x": "1",
+        "z": "(10+1-10)-P"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      600,
+      700,
+      900
+     ]
+    },
+    "key": "[D/D/D]g",
+    "label": "3 drawers, graduated",
+    "openings": {
+     "Handle": {
+      "code": "B3DR-NBB",
+      "fronts": [
+       {
+        "name": "Semi Modular Drawer Facia 1",
+        "type": "SMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((((H+P)-10)/2)/2)-2",
+        "x": "1",
+        "z": "(10+(((H+P)-10)/2)+((((H+P)-10)/2)/2)+1)-P"
+       },
+       {
+        "name": "Semi Modular Drawer Facia 2",
+        "type": "SMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((((H+P)-10)/2)/2)-2",
+        "x": "1",
+        "z": "(10+1+(((H+P)-10)/2))-P"
+       },
+       {
+        "name": "Semi Modular Drawer Facia 3",
+        "type": "SMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B3DR-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Drawer Facia 1",
+        "type": "GPRSMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((((H+P)-10)/2)/2)-36-2",
+        "x": "1",
+        "z": "(10+(((H+P)-10)/2)+((((H+P)-10)/2)/2)+1)-P"
+       },
+       {
+        "name": "G Profile Semi Modular Drawer Facia 2",
+        "type": "GPRSMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((((H+P)-10)/2)/2)-36-2",
+        "x": "1",
+        "z": "(10+1+(((H+P)-10)/2))-P"
+       },
+       {
+        "name": "G Profile Semi Modular Drawer Facia 3",
+        "type": "GPRSMDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-B3DR-NBB - v1",
+      "fronts": [
+       {
+        "name": "1st Gola Drawer Facia",
+        "type": "GDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H+P)/4)-32",
+        "x": "1",
+        "z": "((H+P)-24-(((H+P)/4)-32))-P"
+       },
+       {
+        "name": "2nd Gola Drawer Facia",
+        "type": "GDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H+P)/4)-32",
+        "x": "1",
+        "z": "(((H+P)/2)+14)-P"
+       },
+       {
+        "name": "3rd Gola Drawer Facia",
+        "type": "GDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(((H+P)-10)/2)-13",
+        "x": "1",
+        "z": "(10+1-10)-P"
+       }
+      ],
+      "changed": "a C channel under the top drawer (Nucleus: 2 mm), the top two fronts (H/4)-32 for Nucleus's (H/4)-20 (PD, 10 Dec 2026, loop K3)"
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 150,
+     "max": 400,
+     "usual": [
+      150,
+      200,
+      300
+     ]
+    },
+    "key": "P",
+    "label": "Bottle pull-out",
+    "openings": {
+     "Handle": {
+      "code": "B1SPO-NBB",
+      "fronts": [
+       {
+        "name": "Semi Modular Plane Pullout Shutter",
+        "type": "SMPPS",
+        "kind": "pullout",
+        "w": "W-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B1SPO-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Pullout Plain Shutter",
+        "type": "GPRSMPPS",
+        "kind": "pullout",
+        "w": "W-2",
+        "h": "(H+P)-36-10-2",
+        "x": "1",
+        "z": "(1+10)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-B1SPO-NBB - v1",
+      "fronts": [
+       {
+        "name": "Gola Pull Out Plain Shutter",
+        "type": "GPPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-25",
+        "x": "1",
+        "z": "(1)-P"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 950,
+     "max": 1250,
+     "usual": [
+      1000,
+      1050,
+      1100
+     ]
+    },
+    "key": "B:S",
+    "label": "Blind corner, 1 shutter",
+    "openings": {
+     "Handle": {
+      "hands": {
+       "L": {
+        "code": "BBC1S-Left-NBB",
+        "fronts": [
+         {
+          "name": "Semi Modular Filler 1",
+          "type": "SMFL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-92",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Filler 2",
+          "type": "SMFL",
+          "kind": "filler",
+          "w": "50",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-92+T",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Plain Shutter",
+          "type": "SMPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-1",
+          "z": "(10+1)-P"
+         }
+        ]
+       },
+       "R": {
+        "code": "BBC1S-Left-NBB",
+        "fronts": [
+         {
+          "name": "Semi Modular Filler 1",
+          "type": "SMFL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-92",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Filler 2",
+          "type": "SMFL",
+          "kind": "filler",
+          "w": "50",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-92+T",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Plain Shutter",
+          "type": "SMPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-1",
+          "z": "(10+1)-P"
+         }
+        ]
+       }
+      },
+      "oneHand": true
+     },
+     "G-profile": {
+      "hands": {
+       "L": {
+        "code": "GP-BBC1S-Left-NBB",
+        "fronts": [
+         {
+          "name": "G profile Semi Modular Plain Shutter Left",
+          "type": "GPRSMPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-10-2-36",
+          "x": "W-(W-D-92)-1",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Filler 1",
+          "type": "GPRSMFL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-92",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Filler 2",
+          "type": "GPRSMFL",
+          "kind": "filler",
+          "w": "70",
+          "h": "(H+P)-10-2",
+          "x": "W-(W-D-92)-92+18",
+          "z": "(10+1)-P"
+         }
+        ]
+       },
+       "R": {
+        "code": "GP-BBC1S-Right-NBB",
+        "fronts": [
+         {
+          "name": "G profile Semi Modular Plain Shutter Right",
+          "type": "GPRSMPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-10-2-36",
+          "x": "1",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Filler 1",
+          "type": "GPRSMFL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-10-2",
+          "x": "(W-D-90)",
+          "z": "(10+1)-P"
+         },
+         {
+          "name": "Semi Modular Filler 2",
+          "type": "GPRSMFL",
+          "kind": "filler",
+          "w": "70",
+          "h": "(H+P)-10-2",
+          "x": "(W-D-90)+90",
+          "z": "(10+1)-P"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  ],
+  "cylinder": [
+   {
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "key": "S",
+    "label": "1 shutter",
+    "openings": {
+     "Handle": {
+      "code": "G1S",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-100-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-G1S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-100-36-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-G1S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-25-100",
+        "x": "1",
+        "z": "((100+1-10)-P)+10"
+       }
+      ],
+      "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      700,
+      800,
+      900
+     ]
+    },
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "openings": {
+     "Handle": {
+      "code": "G2S",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-2",
+        "x": "(W/2)+1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-G2S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-36-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       },
+       {
+        "name": "G Profile Plain Shutter Right",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-36-2",
+        "x": "(W/2)+1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-G2S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25-100",
+        "x": "1",
+        "z": "((100+1-10)-P)+10"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25-100",
+        "x": "(W/2)+1",
+        "z": "((100+1-10)-P)+10"
+       }
+      ],
+      "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 1050,
+     "max": 1250,
+     "usual": [
+      1050,
+      1100,
+      1150
+     ]
+    },
+    "key": "B:S",
+    "label": "Blind corner, 1 shutter",
+    "openings": {
+     "Handle": {
+      "hands": {
+       "L": {
+        "code": "BBCG1S-Left",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "70",
+          "h": "(H+P)-100-2",
+          "x": "W-(W-D-92)-92+T",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "90",
+          "h": "(H+P)-100-2",
+          "x": "W-(W-D-92)-92",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Plain Shutter Left",
+          "type": "PS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-2",
+          "x": "W-(W-D-92)-1",
+          "z": "(100+1)-P"
+         }
+        ]
+       },
+       "R": {
+        "code": "BBCG1S-Right",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "70",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)+90",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "90",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Plain Shutter Right",
+          "type": "PS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-2",
+          "x": "1",
+          "z": "(100+1)-P"
+         }
+        ]
+       }
+      }
+     },
+     "G-profile": {
+      "hands": {
+       "L": {
+        "code": "GP-BBCG1S-Left",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-100-2",
+          "x": "W-(W-D-92)-92",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "70",
+          "h": "(H+P)-100-2",
+          "x": "W-(W-D-92)-92+18",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "G Profile Plain Shutter Left",
+          "type": "GPRPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-36-2",
+          "x": "W-(W-D-92)-1",
+          "z": "(100+1)-P"
+         }
+        ]
+       },
+       "R": {
+        "code": "GP-BBCG1S-Right",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "70",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)+90",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "G Profile Plain Shutter Right",
+          "type": "GPRPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-36-2",
+          "x": "1",
+          "z": "(100+1)-P"
+         }
+        ]
+       }
+      }
+     },
+     "Gola": {
+      "hands": {
+       "L": {
+        "code": "Gola-BBCG1S-Left",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "70",
+          "h": "(H+P)-100-25",
+          "x": "W-(W-D-92)-92+T",
+          "z": "((100+1-10)-P)+10"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "90",
+          "h": "(H+P)-100-25",
+          "x": "W-(W-D-92)-92",
+          "z": "((100+1-10)-P)+10"
+         },
+         {
+          "name": "Gola Plain Shutter Left",
+          "type": "GPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-25",
+          "x": "W-(W-D-92)-1",
+          "z": "((100+1-10)-P)+10"
+         }
+        ],
+        "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+       },
+       "R": {
+        "code": "Gola-BBCG1S-Right",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "70",
+          "h": "(H+P)-100-25",
+          "x": "(W-D-90)+90",
+          "z": "((100+1-10)-P)+10"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "90",
+          "h": "(H+P)-100-25",
+          "x": "(W-D-90)",
+          "z": "((100+1-10)-P)+10"
+         },
+         {
+          "name": "Gola Plain Shutter Right",
+          "type": "GPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-25",
+          "x": "1",
+          "z": "((100+1-10)-P)+10"
+         }
+        ],
+        "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "sink": [
+   {
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      700,
+      800,
+      900
+     ]
+    },
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "openings": {
+     "Handle": {
+      "code": "S2S-v1",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-2",
+        "x": "(W/2)+1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-S2S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-36-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       },
+       {
+        "name": "G Profile Plain Shutter Right",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-36-2",
+        "x": "(W/2)+1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-S2S-v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25-100",
+        "x": "1",
+        "z": "((100+1-10)-P)+10"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25-100",
+        "x": "(W/2)+1",
+        "z": "((100+1-10)-P)+10"
+       }
+      ],
+      "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 500,
+     "max": 600,
+     "usual": [
+      500,
+      550,
+      600
+     ]
+    },
+    "key": "S",
+    "label": "1 shutter",
+    "openings": {
+     "Handle": {
+      "code": "S1S-v1",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-100-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-S1S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-100-36-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-S1S-v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-25-100",
+        "x": "1",
+        "z": "((100+1-10)-P)+10"
+       }
+      ],
+      "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 1050,
+     "max": 1200,
+     "usual": [
+      1050,
+      1100,
+      1200
+     ]
+    },
+    "key": "B:S",
+    "label": "Blind corner, 1 shutter",
+    "openings": {
+     "G-profile": {
+      "hands": {
+       "L": {
+        "code": "GP-SBBC1SWB- Right",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "70",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)+90",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "G Profile Plain Shutter Right",
+          "type": "GPRPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-36-2",
+          "x": "1",
+          "z": "(100+1)-P"
+         }
+        ]
+       },
+       "R": {
+        "code": "GP-SBBC1SWB- Right",
+        "fronts": [
+         {
+          "name": "Filler 1",
+          "type": "FL",
+          "kind": "return",
+          "w": "90",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "Filler 2",
+          "type": "FL",
+          "kind": "filler",
+          "w": "70",
+          "h": "(H+P)-100-2",
+          "x": "(W-D-90)+90",
+          "z": "(100+1)-P"
+         },
+         {
+          "name": "G Profile Plain Shutter Right",
+          "type": "GPRPS",
+          "kind": "door",
+          "w": "W-D-92",
+          "h": "(H+P)-100-36-2",
+          "x": "1",
+          "z": "(100+1)-P"
+         }
+        ]
+       }
+      },
+      "oneHand": true
+     }
+    }
+   }
+  ],
+  "sinkNbb": [
+   {
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      700,
+      750,
+      800
+     ]
+    },
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "openings": {
+     "Handle": {
+      "code": "S2S-NBB-v1",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-2",
+        "x": "(W/2)+1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-S2S-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter Left",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       },
+       {
+        "name": "G Profile Semi Modular Plain Shutter Right",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-36-2",
+        "x": "(W/2)+1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-S2S-NBB-v2",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-25",
+        "x": "1",
+        "z": "(1)-P"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-25",
+        "x": "(W/2)+1",
+        "z": "(1)-P"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 500,
+     "max": 600,
+     "usual": [
+      500,
+      550,
+      600
+     ]
+    },
+    "key": "S",
+    "label": "1 shutter",
+    "openings": {
+     "Handle": {
+      "code": "S1S-NBB-v1",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-S1S-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "frame": [
+   {
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "key": "S",
+    "label": "1 shutter",
+    "openings": {
+     "Handle": {
+      "code": "BF&S-NBB",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-BF&S-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-BF&S-NBB - v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-10-25",
+        "x": "1",
+        "z": "(1)-P"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      650,
+      700,
+      800
+     ]
+    },
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "openings": {
+     "Handle": {
+      "code": "BF&2S-NBB",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-2",
+        "x": "(W/2)+1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-BF&2S-NBB",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter Left",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-36-2",
+        "x": "1",
+        "z": "(10+1)-P"
+       },
+       {
+        "name": "G Profile Semi Modular Plain Shutter Right",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-10-36-2",
+        "x": "(W/2)+1",
+        "z": "(10+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-BF&2S-Regular - v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25",
+        "x": "1",
+        "z": "(1)-P"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25",
+        "x": "(W/2)+1",
+        "z": "(1)-P"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "frameSkirt": [
+   {
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "key": "S",
+    "label": "1 shutter",
+    "openings": {
+     "Handle": {
+      "code": "BF&S-100",
+      "fronts": [
+       {
+        "name": "Semi Modular Plain Shutter",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-100-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-BF&S-100",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-100-36-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-BF&S-100 - v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "(H+P)-25-100",
+        "x": "1",
+        "z": "((100+1-10)-P)+10"
+       }
+      ],
+      "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+     }
+    }
+   },
+   {
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      700,
+      800,
+      900
+     ]
+    },
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "openings": {
+     "Handle": {
+      "code": "BF&2S-100",
+      "fronts": [
+       {
+        "name": "Semi Modular Plain Shutter Left",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       },
+       {
+        "name": "Semi Modular Plain Shutter Right",
+        "type": "SMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-2",
+        "x": "(W/2)+1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-BF&2S-100",
+      "fronts": [
+       {
+        "name": "G Profile Semi Modular Plain Shutter Left",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-36-2",
+        "x": "1",
+        "z": "(100+1)-P"
+       },
+       {
+        "name": "G Profile Semi Modular Plain Shutter Right",
+        "type": "GPRSMPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-100-36-2",
+        "x": "(W/2)+1",
+        "z": "(100+1)-P"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-BF&2S-100 - v1",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25-100",
+        "x": "1",
+        "z": "((100+1-10)-P)+10"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "(H+P)-25-100",
+        "x": "(W/2)+1",
+        "z": "((100+1-10)-P)+10"
+       }
+      ],
+      "changed": "the fronts 10 mm higher than Nucleus's skirting Gola unit, in line with the run's Gola units (K3)"
+     }
+    }
+   }
+  ]
+ }
+}

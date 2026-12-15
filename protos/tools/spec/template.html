@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  PROTOS PRODUCT SPEC TEMPLATE. Copy to <project folder>/SPEC.html and fill every section.
+
+  Machine-readable parts (npm run specs reads them to build SPECS.html and to flag stale specs; keep them exact):
+    <meta name="spec-project">   the folder name, e.g. "SpaceCraft Alterego"
+    <meta name="spec-state">     active | frozen | finished | dormant
+    <meta name="spec-updated">   YYYY-MM-DD: the day this spec was last checked against the code
+    <meta name="description">    one sentence: what it is, for whom
+    table.tracker rows           <tr data-status="built|partial|planned|dropped" data-since="YYYY-MM-DD">
+                                   built   = in the code and working (you read it, or a test covers it)
+                                   partial = in the code but incomplete, stubbed or behind a placeholder
+                                   planned = in a plan or doc only, not in the code
+                                   dropped = abandoned or superseded (say by what in Notes)
+                                 data-since = the day it was built (planned: the day it was planned)
+    ul.log items                 <li data-date="YYYY-MM-DD">  newest first
+  Leave <style id="spec-css"> and <script id="spec-js"> empty: npm run specs fills them from tools/spec/.
+
+  Writing: plain words, short sentences, bullets first; say what a thing does for the person using it, then how.
+  No em or en dashes; use commas, colons or "to". Dates as "11 Oct 2026". File paths in <code>, relative to the
+  project folder. Never print keys, phone numbers or real customer names; test homes are Ben-T-30200000NN.
+  Don't invent: if the code and the docs disagree, the code wins and Notes says so.
+-->
+<title>PROJECT NAME · Product spec</title>
+<meta name="description" content="ONE SENTENCE: what it is, for whom.">
+<meta name="spec-project" content="FOLDER NAME">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="YYYY-MM-DD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css"></style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>PROJECT NAME</h1>
+  <p class="lede">TWO SENTENCES: the problem it solves and what it does about it.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>DD Mon YYYY</b></span>
+    <span class="chip">Run <code>COMMAND</code></span>
+    <span class="chip">Opens at <b>URL</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <!-- 3 to 6 numbers that show how far it has come (SKUs live, tests passing, screens, journeys...) -->
+  <div class="cards">
+    <div class="card"><div class="n">0</div><div class="l">LABEL</div></div>
+  </div>
+  <!-- 4 to 6 bullets: what it does today, in the user's words -->
+  <ul><li>WHAT IT DOES TODAY</li></ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>WHY IT EXISTS: the problem in today's HomeLane process.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody><tr><td>ROLE</td><td>JOB</td></tr></tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <!-- PD's rules this product follows (customer choices not specs, customer pages clean, margin floor, evidence for every number...) -->
+  <ul><li>PRINCIPLE, with who decided and when if known</li></ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul><li>IN SCOPE</li></ul></div>
+    <div class="box"><h3>Out, for now</h3><ul><li>OUT OF SCOPE</li></ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="YYYY-MM-DD"><td>AREA</td><td>FEATURE: what it does for the user</td><td><span class="status">Built</span></td><td class="when">DD Mon</td><td><code>path/file</code></td><td>NOTES</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+  <!-- One h3 per workflow. A flow strip first, then the steps. Mark steps that are not built yet with a status pill. -->
+  <h3>WORKFLOW NAME</h3>
+  <p>WHEN IT HAPPENS AND WHO STARTS IT.</p>
+  <div class="flow">
+    <div class="node"><small>ACTOR</small>STEP</div><span class="arrow">→</span>
+    <div class="node"><small>ACTOR</small>STEP</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody><tr><td>1</td><td>ACTOR</td><td>SCREEN OR APP</td><td>WHAT HAPPENS</td><td>EVENT, FILE OR NOTHING</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody><tr><td>PART</td><td>JOB</td><td><code>path</code></td></tr></tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody><tr><td>DATA</td><td><code>path</code></td><td>source | generated | runtime</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody><tr><td>APP</td><td>IN / OUT</td><td>WHAT</td><td>ENDPOINT OR FILE</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>COMMANDS</code></pre>
+  <ul><li>PORTS, SETTINGS, CHECKS, GOTCHAS</li></ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody><tr><td class="when">DD Mon</td><td>DECISION</td><td>PD</td></tr></tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul><li>OPEN QUESTION, and whose call it is</li></ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="YYYY-MM-DD"><span class="d">DD Mon YYYY</span><span>WHAT WAS BUILT THAT DAY</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul><li>NEXT STEP OR ISSUE</li></ul>
+</section>
+
+<footer class="spec">Checked against the code on DD Mon YYYY. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js"></script>
+</body>
+</html>

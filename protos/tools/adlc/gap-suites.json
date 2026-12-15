@@ -1,0 +1,38 @@
+[
+  {
+    "key": "recorder",
+    "name": "Conversation Recorder (flow, OTP, Salesforce mock, recording; headless Chrome)",
+    "dir": "Conversation Recorder",
+    "cmd": "npm test"
+  },
+  {
+    "key": "cro",
+    "name": "CRO Experiments (estimator maths, reordering, no network, links)",
+    "dir": "CRO Experiments",
+    "cmd": "npm test"
+  },
+  {
+    "key": "website-unit",
+    "name": "AEO website unit tests (engine, estimate, gate, facts, brand parity, vercel build refusals)",
+    "dir": "AEO Web Alterego/web",
+    "cmd": "npm test"
+  },
+  {
+    "key": "spacecraft-rules",
+    "name": "SpaceCraft v3 rules (budget fit, kept prices, living themes, no white)",
+    "dir": "SpaceCraft Alterego/engine",
+    "cmd": "node --test test/rules.test.mjs"
+  },
+  {
+    "key": "nucleus-config-dump",
+    "name": "Nucleus config dump integrity (headers only, credentials unopened)",
+    "dir": "Nucleus Config Database Dump",
+    "cmd": "node --test test/dump.test.mjs"
+  },
+  {
+    "key": "nucleus-pricing-dump",
+    "name": "Nucleus pricing dump integrity (headers only)",
+    "dir": "Nucleus Pricing Database Dump",
+    "cmd": "node --test test/dump.test.mjs"
+  }
+]

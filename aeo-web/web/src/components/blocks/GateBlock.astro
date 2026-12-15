@@ -1,0 +1,18 @@
+---
+// "See real numbers for a home like yours": the gate, on any content page.
+import Rich from '../Rich.astro';
+import Estimator from '../islands/Estimator';
+import { shared } from '../../lib/shared';
+const { b } = Astro.props;
+const s = await shared();
+---
+<section class="section subtle" id="estimate">
+  <div class="wrap grid-2" style="align-items:start;gap:32px">
+    <div>
+      <p class="eyebrow">Real numbers</p>
+      <h2><Rich text={b.heading} /></h2>
+      <p class="lede"><Rich text={b.body} /></p>
+    </div>
+    <Estimator client:visible variant="compact" scope={b.scope} presetBhk={b.bhk} tl={s.tl} tiers={s.tiers} notIncluded={s.notIncluded.detail ?? []} studio={s.studioRef} />
+  </div>
+</section>

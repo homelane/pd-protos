@@ -1,0 +1,38 @@
+path: /cost/2bhk
+title: What does it take to do up a 2BHK? | HomeLane
+description: "A typical 2BHK scope, how long it takes and what decides the cost. Design in {fact:design_days}, install in {fact:delivery_days} for most items. Quotes include {fact:gst}."
+kind: cost
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: What it costs, href: /cost/home-interiors }
+  - { label: 2BHK interiors, href: /cost/2bhk }
+reviewedBy: estimation-lead
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Cost guide
+    heading: What does it take to do up a 2BHK?
+    lede: "A typical 2BHK scope is a kitchen, wardrobes in both bedrooms, living and dining storage, and two bathroom vanities. What it costs depends on the tier and the layout of each room. Quotes include {fact:gst}."
+    image: Bedroom_TropicalEclectic
+    imageAlt: A HomeLane bedroom with patterned wallpaper and a mustard accent
+  - type: answer
+    question: How much does a 2BHK interior cost?
+    answer: "In Bengaluru, HomeLane's published range for a whole 2BHK is {fact:price_home_2bhk_blr}. If you do only the kitchen, wardrobes and storage, it is {fact:price_modular_2bhk_blr}. The tier, the kitchen layout and how many rooms you do decide where you land."
+  - type: answer
+    question: What is usually included in a 2BHK?
+    answer: "Most people start with a kitchen, wardrobes in both bedrooms, living and dining storage, and two bathroom vanities. Painting, false ceilings, lights and appliances can be added as separate lines."
+    points:
+      - Do the rooms you need before you move in first. Wardrobes and the kitchen matter most on day one.
+      - Your designer can mix tiers, for example a Comfort kitchen with Essential wardrobes in a guest room.
+  - type: answer
+    question: How long does a 2BHK take?
+    answer: "Design and sign-off take {fact:design_days}, then it is {fact:delivery_days} to make and install most items, then {fact:handover_days} for checks and handover."
+  - type: tiers
+    heading: The three tiers
+  - type: notIncluded
+    heading: What is not in a 2BHK estimate
+  - type: gate
+    heading: See real numbers for a 2BHK like yours
+    body: "We have set this up for a 2BHK. Change the rooms if you need to, share your number, and see your range next to 2BHK homes we have designed."
+    scope: home
+    bhk: 2

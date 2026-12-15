@@ -1,0 +1,689 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aicore.design.v1",
+  "title": "Design record, v1",
+  "description": "One version of one design option for a home, as every app and the single design engine exchange it. Lengths in mm (to a hundredth), positions are a unit's centre in plan coordinates (mm from the plan's top-left corner), money in whole rupees. Produced from AICore by `npm run record -- design <design_version id>`.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "home",
+    "option",
+    "version",
+    "rooms",
+    "totals",
+    "source"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aicore.design.v1"
+    },
+    "id": {
+      "type": "string",
+      "description": "AICore design_version id"
+    },
+    "home": {
+      "type": "object",
+      "required": [
+        "id",
+        "code"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string",
+          "description": "Homebook customer id (Ben-T-\u2026) or SpaceCraft project key"
+        },
+        "customer_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bhk": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A, B\u2026"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "working",
+            "locked",
+            "sent"
+          ],
+          "description": "working: last saved; locked: a quotation version (never changes); sent: as Homebook received it"
+        },
+        "no": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "homebook_version": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "saved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "catalogue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The catalogue release it was priced on, as text ('release 25'; Homebook's catalogueVersion)"
+    },
+    "release_no": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The catalogue release number it was priced on (SpaceCraft saves and locks from 16 Oct 2026); null when the app did not say"
+    },
+    "brief_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "AICore brief id this design answers"
+    },
+    "plan": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/planRoom"
+          }
+        },
+        "openings": {
+          "type": "array",
+          "description": "The design's own doors and windows: { room_idx, side, offset_mm, width_mm, type, sill_mm, head_mm, dh_mm, flags }"
+        }
+      }
+    },
+    "levers": {
+      "type": "object",
+      "description": "What the design was made with: deriveParams and the styles",
+      "properties": {
+        "grade": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "economy",
+            "standard",
+            "premium",
+            "luxe",
+            null
+          ]
+        },
+        "finish": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The finish units no style paints take. Never white (PD, 15 Oct 2026)"
+        },
+        "kitchen_style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "styles": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "budget_inr": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "budget_strictness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "How hard the budget was held when the design was made (0 to 1, the canvas's budgetStrictness); the loose and services discounts follow it."
+        },
+        "brief_styles": {
+          "description": "The brief's styles the design was styled to (the canvas restyles a design only when its brief has changed since).",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room"
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "list_inr": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "payable_inr": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "What the customer pays, incl GST"
+        },
+        "units": {
+          "type": "integer"
+        },
+        "pieces": {
+          "type": "integer"
+        }
+      }
+    },
+    "quote_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "system"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "held": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The quotation lock holding this working design, if one is locked and not unlocked: { version, at, budget }. The engine then opens it as the locked home opens (nothing re-laid).",
+      "properties": {
+        "version": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budget": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "planRoom": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "idx": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Its place in the design's own plan (two rooms can share a label)"
+        },
+        "rid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SpaceCraft's own id for the room, kept through saves (from 16 Oct 2026)"
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Rooms drawn in parts share a group"
+        },
+        "label": {
+          "type": "string"
+        },
+        "rtype": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "x_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "y_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "w_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "h_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "services": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "accent": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "hl_paint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "glass_panel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Lacquered glass panelling in the room: { sqft, side }; priced as a service by its area at the catalogue rate."
+        },
+        "ceiling_sku": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The false ceiling SKU (SpaceCraft canvas id) the room is priced at, when not the catalogue's first."
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "required": [
+        "label",
+        "units",
+        "pieces"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "rtype": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "services": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "falseCeiling, lighting, electrical, painting, wallpaper"
+        },
+        "accent": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "hl_paint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The catalogue paint shade on its walls; painting is priced at its rate"
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        },
+        "pieces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/piece"
+          }
+        },
+        "glass_panel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Lacquered glass panelling in the room: { sqft, side }; priced as a service by its area at the catalogue rate."
+        },
+        "ceiling_sku": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The false ceiling SKU (SpaceCraft canvas id) the room is priced at, when not the catalogue's first."
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "seq",
+        "kind"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer"
+        },
+        "uid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SpaceCraft's own id for the unit, the same in every version and option of the design (from 16 Oct 2026)"
+        },
+        "kind": {
+          "enum": [
+            "cabinet",
+            "loft",
+            "closure",
+            "run",
+            "appliance",
+            "other"
+          ]
+        },
+        "sku_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Catalogue code (a loft or closure: the SKU it is made from)"
+        },
+        "module_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SpaceCraft's module id, incl. made-to-measure suffixes"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "x_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "y_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rot_deg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "w_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "d_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "h_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "qty": {
+          "type": "integer"
+        },
+        "grade": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finish": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "place": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "shade": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "hex": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "surface": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "is_white": {
+              "type": "boolean"
+            }
+          }
+        },
+        "made_to_measure": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "{w, h, d}: which sizes are made to measure"
+        },
+        "price_inr": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mount_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Its own fitting height above the floor, where it has one (a curtain from its rod, a blind at its sill)."
+        },
+        "internals": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "A wardrobe's internals, bay by bay: [{ role: hanging | longHang | shelves | drawers, w: bay width mm }], priced inside the wardrobe's price.",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "piece": {
+      "type": "object",
+      "required": [
+        "seq"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer"
+        },
+        "item_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sku_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accepted": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "In the quote, or a suggestion outside it"
+        },
+        "is_prop": {
+          "type": "boolean"
+        },
+        "x_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "y_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rot_deg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

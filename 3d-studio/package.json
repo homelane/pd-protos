@@ -1,0 +1,17 @@
+{
+  "name": "3d-studio-alterego",
+  "private": true,
+  "description": "The 3D Studio: HomeLane items in 3D, made more real. Forked from SKU Creator V2's 3D platform on 18 Nov 2026 (V2 untouched): reads V2's live items over its API, draws them with its own copy of the geometry, dresses them for a real look, draws bought items to their photos on Claude (V2's key), and proposes models back to V2 as change sets a person approves there. Modular units are always V2's own model.",
+  "type": "module",
+  "scripts": {
+    "start": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/server.ts",
+    "test": "node --import \"../SKU Creator V2/node_modules/tsx/dist/loader.mjs\" --test test/*.test.ts test/geometry/*.test.ts",
+    "real:beds": "\"../SKU Creator V2/node_modules/.bin/tsx\" real/beds/build.ts",
+    "setup": "test -e node_modules || ln -s \"../SKU Creator V2/node_modules\" node_modules",
+    "real:fetch": "\"../SKU Creator V2/node_modules/.bin/tsx\" real/fetch-assets.ts",
+    "real:check": "\"../SKU Creator V2/node_modules/.bin/tsx\" real/beds/check.ts",
+    "rules:doc": "\"../SKU Creator V2/node_modules/.bin/tsx\" real/beds/doc.ts",
+    "real:levels": "\"../SKU Creator V2/node_modules/.bin/tsx\" real/beds/levels.ts",
+    "real:push": "\"../SKU Creator V2/node_modules/.bin/tsx\" real/beds/push.ts"
+  }
+}

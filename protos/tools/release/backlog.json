@@ -1,0 +1,594 @@
+{
+ "note": "The fix loop backlog (tools/fixloop.mjs). Gate issues come from release runs; hand items are added with add.",
+ "items": {
+  "designs:loft-joint": {
+   "id": "designs:loft-joint",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "loft-joint",
+   "status": "fixed",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-06T10:05:53.832Z",
+     "what": "started from 2026-12-06T09-52-18-938Z-tools+docs+catalogue+deploy+spacecraft+v4ext.json"
+    },
+    {
+     "at": "2026-12-06T10:44:08.062Z",
+     "what": "gone (was 3)"
+    },
+    {
+     "at": "2026-12-06T10:44:08.062Z",
+     "what": "gone (was 0)"
+    },
+    {
+     "at": "2026-12-06T10:44:26.287Z",
+     "what": "done: 3 → 0, no regressions; red without a problem only the checks red in its baseline too"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T09:52:18.938Z",
+   "sample": [
+    "reddy on test-1bhk-640, Kitchen, wall R: loft-joint: the wall units meet at 2653 mm under the middle of LF-S-2S (1743..2838)",
+    "rahul on test-1bhk-640 (Ben-T-3020000004), Kitchen, wall R: loft-joint: the wall units meet at 2653 mm under the middle of LF-S-2S (1743..2838)",
+    "rahul on test-1bhk-640, Kitchen, wall R: loft-joint: the wall units meet at 2653 mm under the middle of LF-S-2S (1743..2838)"
+   ],
+   "priority": 12,
+   "notes": "kitchen first (PD, 6 Dec 2026: \"solve for kitchen first\"): npm run fixloop -- show designs:loft-joint --room Kitchen",
+   "parked": null,
+   "baseline": "~/Downloads/Protos/tools/.release/runs/2026-12-06T09-52-18-938Z-tools+docs+catalogue+deploy+spacecraft+v4ext.json",
+   "start_count": 3,
+   "fixed_at": "2026-12-06T10:44:26.287Z"
+  },
+  "designs:loft-line": {
+   "id": "designs:loft-line",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "loft-line",
+   "status": "fixed",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-06T10:44:08.062Z",
+     "what": "gone (was 3)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T09:52:18.938Z",
+   "sample": [
+    "reddy on test-1bhk-640, Kitchen, wall R: loft-line: the wall units on this wall are not in one line: tops at 2000, 1850 mm",
+    "rahul on test-1bhk-640 (Ben-T-3020000004), Kitchen, wall R: loft-line: the wall units on this wall are not in one line: tops at 2000, 1850 mm",
+    "rahul on test-1bhk-640, Kitchen, wall R: loft-line: the wall units on this wall are not in one line: tops at 2000, 1850 mm"
+   ],
+   "priority": 14,
+   "notes": "kitchen first (PD, 6 Dec 2026: \"solve for kitchen first\"): npm run fixloop -- show designs:loft-line --room Kitchen"
+  },
+  "designs:sc:walk.min": {
+   "id": "designs:sc:walk.min",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "sc:walk.min",
+   "status": "open",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [],
+   "count": 1,
+   "new": 0,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "mehta on lakeside-3bhk, Living cum dining: sc:walk.min: Walkways at least 2.5 ft: The Regal Sofa - Diamond - Camel PU Sectional 3 Seater + Lounger LHS narrows the way to Sit out below 2.5 ft."
+   ],
+   "priority": 70
+  },
+  "designs:homebook-catalogue": {
+   "id": "designs:homebook-catalogue",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "homebook-catalogue",
+   "status": "fixed",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-06T08:49:39.785Z",
+     "what": "started from 2026-12-06T08-49-24-651Z-tools+docs+catalogue+deploy+spacecraft+v4ext.json"
+    },
+    {
+     "at": "2026-12-06T09:52:18.938Z",
+     "what": "gone (was 52)"
+    },
+    {
+     "at": "2026-12-06T09:52:59.432Z",
+     "what": "done: 52 → 0, no regressions; red without a problem only the checks red in its baseline too (rules, engine, deploy-build, v4ext, aicore-ingest: each its own item)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T08:49:24.651Z",
+   "sample": [
+    "mehta on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+    "menon on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+    "sheikh on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter"
+   ],
+   "parked": null,
+   "baseline": "~/Downloads/Protos/tools/.release/runs/2026-12-06T08-49-24-651Z-tools+docs+catalogue+deploy+spacecraft+v4ext.json",
+   "start_count": 52,
+   "priority": 10,
+   "fixed_at": "2026-12-06T09:52:59.432Z"
+  },
+  "designs:sc:living.tv-unit": {
+   "id": "designs:sc:living.tv-unit",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "sc:living.tv-unit",
+   "status": "open",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-13T04:16:37.540Z",
+     "what": "started from 2026-12-13T04-12-42-809Z-tools+docs+spacecraft.json"
+    },
+    {
+     "at": "2026-12-13T12:49:38.809Z",
+     "what": "gone (was 8)"
+    },
+    {
+     "at": "2026-12-13T14:25:12.872Z",
+     "what": "gone (was 0)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-13T04:12:42.809Z",
+   "sample": [
+    "mehta on compact-2bhk, Dining: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+    "menon on compact-2bhk, Dining: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+    "kapoor on compact-2bhk, Dining: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit."
+   ],
+   "priority": 70,
+   "parked": null,
+   "baseline": "~/Downloads/Protos/tools/.release/runs/2026-12-13T04-12-42-809Z-tools+docs+spacecraft.json",
+   "start_count": 8
+  },
+  "designs:sc:bed.around": {
+   "id": "designs:sc:bed.around",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "sc:bed.around",
+   "status": "fixed",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-13T14:25:12.872Z",
+     "what": "gone (was 2)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-13T12:49:38.809Z",
+   "sample": [
+    "rahul on lakeside-3bhk, Bedroom 2: sc:bed.around: Walking room all round the bed: The Stella - Fully Upholstered with Hydraulic Storage,Queen- 1560(W) X 2065(L) X 350(H) with 1010 (H) Headboard Sarom Savannah 917 has under 2 ft of floor along a side, to the wall.",
+    "rao on lakeside-3bhk, Bedroom 2: sc:bed.around: Walking room all round the bed: The Gemma - Fully Upholstered with Hydraulic Storage,Queen- 1560(W) X 2065(L) X 350(H) with 1010 (H) Headboard Sarom Savannah 917 has under 2 ft of floor along a side, to the wall."
+   ],
+   "priority": 70
+  },
+  "designs:sc:plan.bedroom-size": {
+   "id": "designs:sc:plan.bedroom-size",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "sc:plan.bedroom-size",
+   "status": "open",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [],
+   "count": 1,
+   "new": 0,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Bedroom 2: sc:plan.bedroom-size: A bedroom fits a bed: Bedroom 2 is 5.5 x 4.1 ft: too small for a bed (it needs 8.7 x 7.3 ft). It is probably a strip the plan trace misnamed."
+   ],
+   "priority": 70
+  },
+  "cases:10-dqc-lakeside": {
+   "id": "cases:10-dqc-lakeside",
+   "kind": "gate",
+   "check": "cases",
+   "rule": "10-dqc-lakeside",
+   "status": "fixed",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-13T04:12:42.809Z",
+     "what": "gone (was 3)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T10:44:08.062Z",
+   "sample": [
+    "case 10 dqc-lakeside / mehta: a kitchen's base filler stands on the plinth of the units beside it, its top not over theirs; found nothing to check here",
+    "case 10 dqc-lakeside / kapoor: one plinth along a kitchen's units (the skirting zone height check); found nothing to check here",
+    "case 10 dqc-lakeside / kapoor: a kitchen's base filler stands on the plinth of the units beside it, its top not over theirs; found nothing to check here"
+   ],
+   "priority": 15,
+   "notes": "Cause found 6 Dec: V2's export sends plinth_mm from each module's skirt_mm, which Nucleus modules lack (1 of 34 kitchen floor units has one), so DQC 17 has no plinth to read and fillers are not settled on the line's plinth. Rule 5 finds no base fillers (runs fill end to end): right. Fix: V2 export falls back to its PLINTH_MM (110 handle, 130 Gola) for kitchen floor units, then a V2 catalogue export (a release: PD to see its price changes first)."
+  },
+  "cases:12-wardrobe-open-end-aston": {
+   "id": "cases:12-wardrobe-open-end-aston",
+   "kind": "gate",
+   "check": "cases",
+   "rule": "12-wardrobe-open-end-aston",
+   "status": "fixed",
+   "first_seen": "2026-12-06T07:38:24.183Z",
+   "history": [
+    {
+     "at": "2026-12-13T04:12:42.809Z",
+     "what": "gone (was 4)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T10:44:08.062Z",
+   "sample": [
+    "case 12 wardrobe-open-end-aston / baseline: the open end under lofts ends in a filler as wide as the loft's side panel, the panel over it, its side closed and priced; found the side panel not priced, Bedroom 2 wall T at 893 mm",
+    "case 12 wardrobe-open-end-aston / baseline: every side panel cut at an open end priced on its unit (a bedside's and a vanity's apart), and none that isn't cut; found INSWF in Bedroom 2: 1 cut, 0 priced",
+    "case 12 wardrobe-open-end-aston / mehta: the open end under lofts ends in a filler as wide as the loft's side panel, the panel over it, its side closed and priced; found the side panel not priced, Bedroom 2 wall T at 893 mm"
+   ],
+   "priority": 70
+  },
+  "kit-1-usage": {
+   "history": [],
+   "id": "kit-1-usage",
+   "kind": "hand",
+   "title": "Kitchen kit 1: what homes chose, by persona: kitchen modules, fronts, handles and laminates from Atom's delivered homes, mapped to SpaceCraft's personas",
+   "status": "open",
+   "priority": 20,
+   "added": "2026-12-06"
+  },
+  "kit-2-box-fronts": {
+   "history": [],
+   "id": "kit-2-box-fronts",
+   "kind": "hand",
+   "title": "Kitchen kit 2: one box per section (base, wall, tall) at standard widths, every front set on it (drawers, shutters, drawer+shutter, glass, appliance); each current kitchen module mapped to box + front, priced by Nucleus's front formulas",
+   "status": "open",
+   "priority": 21,
+   "added": "2026-12-06"
+  },
+  "kit-3-palette": {
+   "history": [],
+   "id": "kit-3-palette",
+   "kind": "hand",
+   "title": "Kitchen kit 3: a short finish palette per persona (laminates and colours) from the homes' choices, no white by default",
+   "status": "open",
+   "priority": 22,
+   "added": "2026-12-06"
+  },
+  "kit-4-design-from-kit": {
+   "history": [],
+   "id": "kit-4-design-from-kit",
+   "kind": "hand",
+   "title": "Kitchen kit 4: SpaceCraft designs kitchens from the kit only (a switch, nothing discontinued; anything to retire goes to the Category team as a proposal)",
+   "status": "open",
+   "priority": 23,
+   "added": "2026-12-06"
+  },
+  "kit-5-simulate": {
+   "history": [],
+   "id": "kit-5-simulate",
+   "kind": "hand",
+   "title": "Kitchen kit 5: simulate every brief on every plan at real budgets with the kit: release gate, budget fit, quotes against today",
+   "status": "open",
+   "priority": 24,
+   "added": "2026-12-06"
+  },
+  "future-webhook-requirements": {
+   "history": [
+    {
+     "at": "2026-12-06T08:44:47.735Z",
+     "what": "parked: PD, 6 Dec 2026: for the future; fix the issues first"
+    }
+   ],
+   "id": "future-webhook-requirements",
+   "kind": "hand",
+   "title": "Future: an organisation passes its own details (custom requirements) through a webhook, held as requirements of the system",
+   "status": "parked",
+   "priority": 90,
+   "added": "2026-12-06",
+   "parked": "PD, 6 Dec 2026: for the future; fix the issues first"
+  },
+  "deploy-tests": {
+   "history": [],
+   "id": "deploy-tests",
+   "kind": "hand",
+   "title": "Deployed build: 19 of its 20 tests fail in the release gate (a test with fixed unit prices among them); find which are stale after today's changes and which are real",
+   "status": "open",
+   "priority": 70,
+   "added": "2026-12-06"
+  },
+  "v4ext-villa-budget": {
+   "history": [],
+   "id": "v4ext-villa-budget",
+   "kind": "hand",
+   "title": "v4 for visitors: the villa with a budget no longer comes in within it (test/external.test.mjs 788)",
+   "status": "open",
+   "priority": 70,
+   "added": "2026-12-06"
+  },
+  "engine-tests": {
+   "history": [],
+   "id": "engine-tests",
+   "kind": "hand",
+   "title": "Design engine test (engine/test) exits 1 in the release gate: find the failing tests",
+   "status": "open",
+   "priority": 70,
+   "added": "2026-12-06"
+  },
+  "aicore-rebuild": {
+   "history": [],
+   "id": "aicore-rebuild",
+   "kind": "hand",
+   "title": "AICore's rebuild fails in the release gate (AICore reads what was handed off)",
+   "status": "open",
+   "priority": 70,
+   "added": "2026-12-06"
+  },
+  "sku-rules-baseline": {
+   "history": [
+    {
+     "at": "2026-12-06T08:49:35.061Z",
+     "what": "parked: needs SKU Creator v1 running (npm run up); re-run then"
+    }
+   ],
+   "id": "sku-rules-baseline",
+   "kind": "hand",
+   "title": "SKU Creator rules against their baseline: not run, its API (127.0.0.1:4100) was not up during the gate",
+   "status": "parked",
+   "priority": 44,
+   "added": "2026-12-06",
+   "parked": "needs SKU Creator v1 running (npm run up); re-run then"
+  },
+  "designs:loft-edge": {
+   "id": "designs:loft-edge",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "loft-edge",
+   "status": "fixed",
+   "first_seen": "2026-12-06T08:49:24.651Z",
+   "history": [
+    {
+     "at": "2026-12-06T09:52:18.938Z",
+     "what": "gone (was 6)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T08:49:24.651Z",
+   "sample": [
+    "rahul on compact-2bhk, Kitchen, wall L: loft-edge: the lofts run 27..2132 mm, past the wall units under them (26..2104 mm)",
+    "reddy on compact-2bhk, Kitchen, wall L: loft-edge: the lofts run 27..2132 mm, past the wall units under them (26..2104 mm)",
+    "kapoor on type-b3, Bedroom 2, wall B: loft-edge: the lofts run 1253..3465 mm, past the wardrobes under them (1256..3439 mm)"
+   ],
+   "priority": 13,
+   "notes": "kitchen first (PD, 6 Dec 2026: \"solve for kitchen first\"): npm run fixloop -- show designs:loft-edge --room Kitchen"
+  },
+  "v4rooms:other": {
+   "id": "v4rooms:other",
+   "kind": "gate",
+   "check": "v4rooms",
+   "rule": "other",
+   "status": "open",
+   "first_seen": "2026-12-06T08:49:24.651Z",
+   "history": [],
+   "count": 19,
+   "new": 9,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "eden-park/a1, Living / dining: no dining table",
+    "eden-park/a2, Living / dining: no dining table",
+    "eden-park/a5, Living / dining: no dining table"
+   ],
+   "priority": 70
+  },
+  "handoff:module code(s) \"not in the catalogue\": h": {
+   "id": "handoff:module code(s) \"not in the catalogue\": h",
+   "kind": "gate",
+   "check": "handoff",
+   "rule": "module code(s) \"not in the catalogue\": h",
+   "status": "fixed",
+   "first_seen": "2026-12-06T08:49:24.651Z",
+   "history": [
+    {
+     "at": "2026-12-06T09:52:18.938Z",
+     "what": "gone (was 4)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T08:49:24.651Z",
+   "sample": [
+    "01 (menon): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter",
+    "02 (mehta): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter",
+    "03 (kapoor): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter"
+   ],
+   "priority": 11
+  },
+  "browser:lofts short of their top filler: LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #; LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #; LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #": {
+   "id": "browser:lofts short of their top filler: LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #; LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #; LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #",
+   "kind": "gate",
+   "check": "browser",
+   "rule": "lofts short of their top filler: LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #; LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #; LF-SPO-#S in Kitchen: its front up to # mm, its top filler from #",
+   "status": "fixed",
+   "first_seen": "2026-12-06T08:49:24.651Z",
+   "history": [
+    {
+     "at": "2026-12-13T04:12:42.809Z",
+     "what": "gone (was 1)"
+    }
+   ],
+   "count": 0,
+   "new": 0,
+   "seen": "2026-12-06T10:44:08.062Z",
+   "sample": [
+    "the 3D joinery: fillers and loft panels level with their units and as wide as the plan, fillers plain, wardrobes on a full skirting, a run of wardrobes in one line of colour, lofts up to their top filler, sliding doors up to their top, kitchen run ends on a returned plinth, blind corners flush, no wallpaper the design does not put up, one standard floor mirroring a little, no open corner in a wall: lofts short of their top filler: LF-SPO-2S in Kitchen: its front up to 2744 mm, its top filler from 2643; LF-SPO-1S in Kitchen: its front up to 2743 mm, its top filler from 2643; LF-SPO-1S in Kitchen: its front up to 2743 mm, its top filler from 2643"
+   ],
+   "priority": 16,
+   "title": "Kitchen lofts short of their top filler (browser run)"
+  },
+  "fit-upgrade": {
+   "history": [],
+   "id": "fit-upgrade",
+   "kind": "hand",
+   "title": "Budget fit upgrades too: a kitchen well under its budget (a kitchen budget got far less woodwork than its share) is raised towards it (grades, then units homes at that budget have), never over min(₹50,000, 5%); today the fit only cuts",
+   "status": "open",
+   "priority": 17,
+   "added": "2026-12-06"
+  },
+  "ideas-by-room": {
+   "history": [],
+   "id": "ideas-by-room",
+   "kind": "hand",
+   "title": "Ideas for this home only for rooms the home has (a kitchen-only home is offered a sofa and a lounge chair)",
+   "status": "open",
+   "priority": 18,
+   "added": "2026-12-06"
+  },
+  "designs:counter-gap": {
+   "id": "designs:counter-gap",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "counter-gap",
+   "status": "doing",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [
+    {
+     "at": "2026-12-13T15:26:33.060Z",
+     "what": "started from 2026-12-13T14-25-12-872Z-tools+docs+catalogue+spacecraft.json"
+    }
+   ],
+   "count": 4,
+   "new": 4,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "menon on lakeside-3bhk, Kitchen, wall T: counter-gap: the counter runs 29..1568 mm with no unit under it at 1193..1568 mm (375 mm, past the last unit)",
+    "mehta on type-b3, Kitchen, wall L: counter-gap: the counter runs 29..2674 mm with no unit under it at 243..1985 mm (1742 mm)",
+    "menon on type-b3, Kitchen, wall L: counter-gap: the counter runs 29..2674 mm with no unit under it at 243..1985 mm (1742 mm)"
+   ],
+   "parked": null,
+   "baseline": "~/Downloads/Protos/tools/.release/runs/2026-12-13T14-25-12-872Z-tools+docs+catalogue+spacecraft.json",
+   "start_count": 4
+  },
+  "designs:sc:living.one-glass": {
+   "id": "designs:sc:living.one-glass",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "sc:living.one-glass",
+   "status": "open",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [],
+   "count": 1,
+   "new": 1,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "rao on lakeside-3bhk, Living cum dining: sc:living.one-glass: One tall glass unit in a living space: Living cum dining has 2 tall glass units: the Tall Cabinet 2 Aluminium Glass Shutter-S, the Crockery Tall 2 Glass Shutter 2 Shutter."
+   ]
+  },
+  "cases:10-dqc-kitchen-filler": {
+   "id": "cases:10-dqc-kitchen-filler",
+   "kind": "gate",
+   "check": "cases",
+   "rule": "10-dqc-kitchen-filler",
+   "status": "open",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [],
+   "count": 1,
+   "new": 1,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "case 10 dqc-kitchen-filler / kapoor: a kitchen's base filler stands on the plinth of the units beside it, its top not over theirs; found nothing to check here"
+   ]
+  },
+  "cases:15-one-line-every-room-aston": {
+   "id": "cases:15-one-line-every-room-aston",
+   "kind": "gate",
+   "check": "cases",
+   "rule": "15-one-line-every-room-aston",
+   "status": "open",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [],
+   "count": 1,
+   "new": 1,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "case 15 one-line-every-room-aston / mehta: in every room the wardrobes and fillers at one height, the lofts at one height on one line up to the ceiling, every top filler 100 mm; found Kitchen: lofts topping out at 2740, not the 2743 mm ceiling"
+   ]
+  },
+  "cases:26-aston-e7-wall-row": {
+   "id": "cases:26-aston-e7-wall-row",
+   "kind": "gate",
+   "check": "cases",
+   "rule": "26-aston-e7-wall-row",
+   "status": "open",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [],
+   "count": 1,
+   "new": 1,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "case 26 aston-e7-wall-row / own-look: the kitchen fitted as it is made: units and fillers end to end, on the line, drawn at their widths; found Kitchen base run: a 24 mm gap between GOLA-B3DR and GOLA-B2S; Kitchen: a wall filler hung at 2130 mm beside GOLA-WLC2AGS at 1530; Kitchen: a wall filler hung at 2130 mm beside GOLA-WLC2AGS at 1530"
+   ]
+  },
+  "cases:29-loft-row-fillers": {
+   "id": "cases:29-loft-row-fillers",
+   "kind": "gate",
+   "check": "cases",
+   "rule": "29-loft-row-fillers",
+   "status": "open",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [],
+   "count": 1,
+   "new": 1,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "case 29 loft-row-fillers / baseline: each kitchen wall filler with a loft beside it has a filler over it in the loft row, as wide as it; found no wall filler beside a loft"
+   ]
+  },
+  "browser:hlm_hls_app_#_#_# not drawn in #D (# missing from the scene, # with no model loaded)": {
+   "id": "browser:hlm_hls_app_#_#_# not drawn in #D (# missing from the scene, # with no model loaded)",
+   "kind": "gate",
+   "check": "browser",
+   "rule": "hlm_hls_app_#_#_# not drawn in #D (# missing from the scene, # with no model loaded)",
+   "status": "open",
+   "first_seen": "2026-12-13T04:12:42.809Z",
+   "history": [],
+   "count": 1,
+   "new": 1,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "the 3D view draws every piece and unit: hlm_hls_app_0000_001046_000 not drawn in 3D (0 missing from the scene, 1 with no model loaded)"
+   ]
+  },
+  "designs:sc:bed.wardrobe-front": {
+   "id": "designs:sc:bed.wardrobe-front",
+   "kind": "gate",
+   "check": "designs",
+   "rule": "sc:bed.wardrobe-front",
+   "status": "open",
+   "first_seen": "2026-12-13T14:25:12.872Z",
+   "history": [],
+   "count": 2,
+   "new": 2,
+   "seen": "2026-12-13T14:25:12.872Z",
+   "sample": [
+    "kapoor on lakeside-3bhk, Bedroom 2: sc:bed.wardrobe-front: Room to open the wardrobe: The Bruno - Fully Upholstered with Hydraulic Storage,Queen- 1560(W) X 2065(L) X 350(H) with 1010 (H) Headboard Sarom Savannah 901 is in front of the sliding wardrobe, 1.3 ft from it: sliding shutters need 2.0 ft to open.",
+    "kapoor on lakeside-3bhk (Ben-T-3020000003), Bedroom 2: sc:bed.wardrobe-front: Room to open the wardrobe: The Bruno - Fully Upholstered with Hydraulic Storage,Queen- 1560(W) X 2065(L) X 350(H) with 1010 (H) Headboard Sarom Savannah 901 is in front of the sliding wardrobe, 1.3 ft from it: sliding shutters need 2.0 ft to open."
+   ]
+  }
+ },
+ "last_run": {
+  "file": "~/Downloads/Protos/tools/.release/last.json",
+  "at": "2026-12-13T14:25:12.872Z",
+  "ok": false,
+  "problems": 33
+ },
+ "saved_at": "2026-12-13T15:26:33.060Z",
+ "focus": "kitchen (PD, 6 Dec 2026: \"Lets just solve for kitchen first?\")"
+}

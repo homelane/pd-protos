@@ -1,0 +1,4 @@
+# keys never live in this folder: the key file is ~/.protos/claude.env (see README)
+.env
+node_modules/
+data/

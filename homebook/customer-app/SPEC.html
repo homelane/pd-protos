@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster customer app · Product spec</title>
+<meta name="description" content="The customer app: a HomeLane customer's home on their phone, from the first question to the keys and after, read from Roster's one record, with an assistant and the team in one chat, for PD.">
+<meta name="spec-project" content="Roster · Customer app">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-10-18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../../SPECS.html">← All Protos specs</a><a class="back" href="../SPEC.html">← Roster</a><ol></ol></nav>
+<main>
+<header class="spec">
+  <div class="kicker">Protos · Roster · Product spec</div>
+  <h1>Customer app</h1>
+  <p class="lede">A HomeLane home takes about three months and a dozen people, and today the customer chases them for dates, money and answers. The customer app puts the home in their pocket, from the first question to the keys and after: where it stands, what is next, what is needed from them, and a team that answers.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>14 Oct 2026</b></span>
+    <span class="chip">Run <code>npm run up</code> in Protos</span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5280/customer</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">6</div><div class="l">Screens: Home, Journey, Chat, Design, Payments, Files</div></div>
+    <div class="card"><div class="n">16</div><div class="l">Journey steps, each with a date: planned or estimated</div></div>
+    <div class="card"><div class="n">15</div><div class="l">Kinds of question the assistant answers from the record; calls, changes and problems go to a person</div></div>
+    <div class="card"><div class="n">7</div><div class="l">3D views of journey 02's booked design, from SpaceCraft</div></div>
+    <div class="card"><div class="n">9</div><div class="l">Real site photos on journey 04, from InsitePro and a vendor</div></div>
+    <div class="card"><div class="n">210</div><div class="l">Model checks passing, the customer's view among them</div></div>
+  </div>
+  <ul>
+    <li><b>Where my home stands:</b> the handover date, on schedule, slightly delayed or delayed, and the next three steps with dates.</li>
+    <li><b>The whole journey, ahead too:</b> every step has a date. Before the plan is published, Timeline's planner estimates each one and works it back from the customer's move-in date.</li>
+    <li><b>One chat:</b> the assistant answers from the home's record at once; anything else goes to the community manager by name, who replies in the same thread from Roster.</li>
+    <li><b>What I bought:</b> the booked design in 3D, the presentation, quote and plan inside the app, and the quote room by room at what they pay.</li>
+    <li><b>My home, being built:</b> site photos under the step they belong to, with who took them.</li>
+    <li><b>Money and papers:</b> what is paid and next, paying in test mode, every receipt and document opened in the app.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>Today a customer learns about their home by calling people. Dates move without a word, the quote is a nine-page PDF, site photos sit in a WhatsApp group, and nobody can say plainly whether the home is on schedule. The anxiety is highest exactly when the customer can do the least: while the home is being made and fitted.</p>
+  <h3>The promise</h3>
+  <p><b>Relief: the customer never has to chase.</b> They always know where the home stands, what happens next and what is needed from them, and every question gets an answer the same day, from the record or from a named person. This is HomeLane's brand promise ("your dream home delivered on time") made visible.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>The customer</td><td>Follows the home, asks questions, sets the move-in date until booking (then asks the team to move it), pays, opens every document, sees the work. Later: approves, signs, raises snags.</td></tr>
+      <tr><td>The family</td><td>Planned: sees the same truth, and says yes with the customer on the decisions that need both.</td></tr>
+      <tr><td>Community manager</td><td>Answers the questions the assistant passes on, from Roster's Communication tab.</td></tr>
+      <tr><td>Designer</td><td>Sends designs, quotes and 3D views from SpaceCraft; brought in by name for design questions.</td></tr>
+      <tr><td>Project manager</td><td>Visits the site with InsitePro; the photos and dates reach the customer from there.</td></tr>
+      <tr><td>Vendors</td><td>Do site work (electrical, ceiling, painting); their dates and finished-work photos reach the customer. Their app is a mock today.</td></tr>
+      <tr><td>The assistant</td><td>Answers from the customer's own record, never guesses, and passes the rest to a person.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li><b>Customers never pick materials, finishes or hardware by name.</b> They describe how they live and say yes or no to photos (PD).</li>
+    <li><b>Customer pages show only what a live customer would see.</b> No sources, approval states, prototype notes, stand-ins or placeholders (PD).</li>
+    <li><b>The truth, plainly, and no red.</b> On schedule, slightly delayed, delayed: told in Royal Blue, Meadow Yellow and Orange Sky, never as an alarm. The handover is judged against the date the customer was told.</li>
+    <li><b>Never an assumed number as fact.</b> Every estimate is labelled; the plan of record replaces it (PD).</li>
+    <li><b>The move-in date drives the plan, and holds.</b> Every step is worked back from it. The customer sets it until they book; from booking it is agreed, and from All-Set-Go the programme is committed to it. After booking only the team moves it, when the customer asks. Nobody can set it earlier than the plan can deliver (PD, 15 Oct).</li>
+    <li><b>One record.</b> Every app writes to Roster's ledger; the app reads only the customer's view of it (<code>customerView</code>), and writes through the same edit layer as every other app.</li>
+    <li><b>Answers from the record, people by name.</b> The assistant says only what the record holds; anything else goes to a named person, and Roster keeps it open until they reply.</li>
+  </ul>
+  <h3>Structure</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Screen</th><th>The question it answers</th><th>What is on it</th></tr></thead>
+    <tbody>
+      <tr><td>Home</td><td>Where is my home today, and what do you need from me?</td><td>The handover date and how it stands, the step it is on, what is needed from them, the move-in date, the next three steps, the latest message, the next call, the design in 3D, the latest site photos, the documents.</td></tr>
+      <tr><td>Journey</td><td>What has happened, and what will happen when?</td><td>Nine chapters, sixteen steps, each dated and toned against the plan or the move-in date; a Today marker; site photos under the step they belong to.</td></tr>
+      <tr><td>Chat</td><td>Can I ask anything, and will someone answer?</td><td>One thread with the assistant and the team; suggested questions; answers that carry the step, payment, file, photos, team or move-in date they talk about.</td></tr>
+      <tr><td>Design</td><td>What exactly am I getting, and for how much?</td><td>The booked design in 3D to swipe; presentation, quote and plan opened here; the quote room by room, each room with its 3D view, what is in it and its price all in; what we heard; every version.</td></tr>
+      <tr><td>Payments</td><td>What have I paid, and what is next?</td><td>Paid so far, the next payment, paying in test mode, the schedule in plain words, the contract and receipts.</td></tr>
+      <tr><td>Files</td><td>Where is everything you have given me?</td><td>Every document by kind, the 3D views, the photos by visit; each opens in the app.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The flow: the home's whole life, as the customer lives it</h3>
+  <div class="flow">
+    <div class="node"><small>1</small>First question</div><span class="arrow">→</span>
+    <div class="node"><small>2</small>Visit</div><span class="arrow">→</span>
+    <div class="node"><small>3</small>Design and quote</div><span class="arrow">→</span>
+    <div class="node"><small>4</small>Booking</div><span class="arrow">→</span>
+    <div class="node"><small>5</small>Final design</div><span class="arrow">→</span>
+    <div class="node"><small>6</small>Made in our factory</div><span class="arrow">→</span>
+    <div class="node"><small>7</small>Delivery</div><span class="arrow">→</span>
+    <div class="node"><small>8</small>Installation</div><span class="arrow">→</span>
+    <div class="node"><small>9</small>Handover</div><span class="arrow">→</span>
+    <div class="node"><small>10</small>Living in it</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Stage</th><th>The customer's worry</th><th>What the app does</th><th>Comes from</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>1. First question</td><td>What will it cost, and when could I move in?</td><td>The website estimate; the visit booked; the move-in date asked; a date for every step if they book at the visit, and the latest day to book for their move-in.</td><td>Website, Timeline's planner</td><td><span class="status built">Built</span></td></tr>
+      <tr><td>2. Visit</td><td>Will they understand what we want?</td><td>The visit's date; what we heard, written down after it; "tell us if we heard wrong".</td><td>Recorder, Roster</td><td><span class="status built">Built</span></td></tr>
+      <tr><td>3. Design and quote</td><td>Is this what I asked for? What am I paying for?</td><td>Each design in 3D, the quote room by room, every version. Next: each thing they asked for, ticked against the room that has it.</td><td>SpaceCraft</td><td><span class="status partial">Partial</span></td></tr>
+      <tr><td>4. Booking</td><td>Is it safe to pay? Who looks after us now?</td><td>The booking payment in test mode, the receipt, the team named; dates estimated until the plan is published.</td><td>Roster, Timeline</td><td><span class="status built">Built</span></td></tr>
+      <tr><td>5. Final design</td><td>Will the final design match? What do I sign?</td><td>Measurement and masking dated, with photos. Next: approve the design and sign the works contract with a one-time password.</td><td>InsitePro, SpaceCraft</td><td><span class="status partial">Partial</span></td></tr>
+      <tr><td>6. Made in our factory</td><td>Is anything actually happening?</td><td>The plan's dates and how they stand; site work by vendors with their photos. Next: the furniture being made, from the cut list and factory photos.</td><td>Roster, vendor app</td><td><span class="status partial">Partial</span></td></tr>
+      <tr><td>6b. My jobs</td><td>What must I get done before delivery?</td><td>Their asks with a due date and what each unlocks. Next: a checklist with photos, each dated back from delivery, confirmed by the PM.</td><td>Roster, Timeline</td><td><span class="status partial">Partial</span></td></tr>
+      <tr><td>7. Delivery</td><td>Will it all arrive, undamaged?</td><td>The delivery date and its standing; parts that came damaged or short as their own step, with the day the new ones are fitted. Next: a tracker and what to keep ready.</td><td>Roster, InsitePro, Timeline</td><td><span class="status partial">Partial</span></td></tr>
+      <tr><td>8. Installation</td><td>Who is in my home, and is it going well?</td><td>Site photos under Installation, with who took them. Next: who comes when, their arrival, daily photos.</td><td>InsitePro, vendor app</td><td><span class="status partial">Partial</span></td></tr>
+      <tr><td>9. Handover</td><td>Is everything right before I take the keys?</td><td>The quality check and handover dated. Next: raise a snag from a photo, approve the fixes, sign the handover.</td><td>InsitePro</td><td><span class="status planned">Planned</span></td></tr>
+      <tr><td>10. Living in it</td><td>Who do I call when a hinge loosens?</td><td>Next: a manual for the home, the warranty clock, one-tap service, a yearly check.</td><td>Roster</td><td><span class="status planned">Planned</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul><li>One test home at a time, opened from the link we send (a test-home picker beside the phone on a laptop).</li><li>Everything the customer's view of the record holds, from every app.</li><li>Writing back through the edit layer: messages, the move-in date, a time for a call, payments in test mode.</li></ul></div>
+    <div class="box"><h3>Out, for now</h3><ul><li>Login and real customers: the sandbox's test homes only.</li><li>Real money: payments are in test mode, no provider.</li><li>A model behind the assistant: rules only, no key.</li><li>WhatsApp, SMS and push: the app updates live while open, nothing reaches the phone.</li></ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only, with the phase it belongs to. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="dropped" data-since="2026-09-12"><td>App</td><td>The customer page: one sentence, one date, one ask, four folds</td><td><span class="status">Dropped</span></td><td class="when">12 Sep</td><td><code>oms-console/src/customer/</code></td><td>Replaced by the customer app on 12 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>App</td><td>The app on a phone, in a frame on a laptop with a test-home picker; live from the ledger</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>oms-console/src/customer/CustomerApp.jsx</code></td><td>Rebuilt 13 Oct. Served by the sandbox at <code>/customer</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Home</td><td>Where the home stands: the handover date, on schedule, slightly delayed or delayed, the step it is on</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>src/model/customer.js</code></td><td>Judged against the date the customer was told.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Home</td><td>What is needed from them, the next three steps, the latest message, the next call, the design in 3D, the latest photos</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>CustomerApp.jsx</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Journey</td><td>Every step in nine chapters, done and to come, toned against the plan of record, with a Today marker</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>customer.js</code>, <code>CustomerApp.jsx</code></td><td>Done chapters fold away.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Journey</td><td>A date for every step before the plan is published: Timeline's planner on the home's quote, worked back from the move-in date, each step with the day it is needed by</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>src/model/outlook.js</code>, <code>scripts/timeline-planner.mjs</code></td><td>Before any quote, a typical home of the estimate's size. Every such date says Estimated.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Journey</td><td>The customer sets or changes their move-in date until they book, never earlier than the earliest we could have the home ready, and every date re-plans from it</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>set_date_driver</code> in <code>src/model/edits.js</code></td><td>Timeline plans from the same date. The earliest day held from 15 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Journey</td><td>Installation as it really runs: installed within a week of delivery, services alongside, then QC and handover a day each, from Timeline's plan</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td>Timeline <code>network.js</code>, <code>plan.js</code>; journeys 03 and 04 re-published</td><td>Journey 04 had its QC 26 days after installation; now the next working days.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Journey</td><td>Replacement parts: when parts came damaged or short, a step under Installed with the day the new ones are fitted (7 days at most), said plainly; done when the shortfall closes</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>customer.js</code>; <code>replacementDue</code> from Timeline's plan of record</td><td>No delivery notes or vendor detail reach the customer.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Chat</td><td>Journey 04's conversation for the video: 51 messages from the first design session to today, the customer, the assistant and four people (designer, community manager, project manager, installation manager), with payment, team, file, photo, step and move-in cards and two hand-offs a person answers</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>server/scripts/chat-04.js</code></td><td>Each message is pinned to the home's own record, so dates follow the story. Fixed ids: running it again adds nothing. Save point <code>video-04</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>App</td><td>The test journeys stand on the real day: the sandbox moved to 15 Oct with every date in the stories, so past steps read done and coming steps read ahead</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td>Save point <code>today-15-oct</code></td><td>Older save points (and <code>baseline</code>) are still on 12 Sep: restoring one moves the clock back.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Journey</td><td>The move-in date holds once agreed: agreed at booking, committed at All-Set-Go; the card says so, and the customer asks the team to move it, with a date and why</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>CaMoveIn</code>, <code>CaMoveRequest</code>; <code>moveInRule</code> in <code>customer.js</code></td><td>The request goes to the person who answers them, with the project manager, and waits on the card until a person replies.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Journey</td><td>Never earlier than the plan allows: the handover plus Timeline's 3 days, and never today or before, whoever sets it</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>moveInProblem</code> in <code>edits.js</code>; <code>s.moveIn</code> in <code>derive.js</code></td><td>The sandbox server holds to it after its next restart.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Journey</td><td>Timeline publishes the plan of record against the agreed move-in date only; any other date on its plan screen is a what-if</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td>Timeline <code>api/planning.js</code>, <code>PlanView.jsx</code></td><td>The plan of record carries the move-in date it was built for.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Journey</td><td>Site photos under the step they belong to, with who took them and a caption; the photo viewer swipes and zooms</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>CustomerApp.jsx</code>, <code>customer.js</code></td><td>Work under way shows under its step. Stand-ins and placeholders never reach the customer.</td></tr>
+      <tr data-status="partial" data-since="2026-10-14"><td>Site photos</td><td>Real work photos from InsitePro and the vendor app</td><td><span class="status">Partial</span></td><td class="when">14 Oct</td><td><code>server/scripts/site-photos.js</code>, <code>fixtures/site-photos/manifest.json</code></td><td>Nine real HomeLane site photos filed on journey 04 as InsitePro and a vendor would. The apps don't upload photo bytes yet: InsitePro keeps them on the phone.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Chat</td><td>One thread with the assistant and the team; suggested questions; unread count; answers that carry their step, payment, file, photos, team or move-in date</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>CustomerApp.jsx</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Chat</td><td>The assistant answers from the record and passes anything else to the community manager by name, with the PM or designer alongside; Roster keeps it open until a person replies</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>src/model/assistant.js</code>, <code>src/model/predict.js</code></td><td>Rules only. The sandbox service needs a restart to count a hand-off as unanswered in its own lists.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Chat</td><td>The team replies from Roster's Communication tab; on a laptop a side panel stands in for it</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>post_message</code>, <code>src/views/Profile.jsx</code></td><td>Only the community manager may write to the customer, by Roster's permissions.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Design</td><td>The booked design in 3D to swipe: the whole home and each room SpaceCraft shows in its quotation</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>CustomerApp.jsx</code>; SpaceCraft <code>js/lock.js</code> files them</td><td>Journey 02's v7 views filed from its saved lock on 13 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Design</td><td>The quote room by room as the customer reads it: each thing as one line with its size, each room's price all in, alike rooms as one card, the total with GST and the saving</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>src/model/quoteview.js</code></td><td>Rooms and the design fee add up to the quote's total.</td></tr>
+      <tr data-status="built" data-since="2026-10-18"><td>Design</td><td>The quote leads with SpaceCraft's own summary, "What you are paying for": each room in SpaceCraft's lines (the kitchen's base units with the counter top, its size), at what the customer pays; the decor services (false ceilings, paint, lights, wiring) one card, service by service with its rooms; "Delve into more details" opens what each line is made of and the full quotation; "Ask about your quote" starts the question in the chat</td><td><span class="status">Built</span></td><td class="when">18 Oct</td><td><code>src/model/quoteview.js</code>, <code>CustomerApp.jsx</code> <code>CaQuoteRooms</code>; the summary comes with the quote version (<code>overview</code>, from SpaceCraft's <code>SCQuote.rooms()</code> and its services) by <code>tools/design-sync.mjs</code></td><td>When a budget fit sets the total above the categories' savings, the rooms share the difference, so the cards add up to the total to the rupee. A quote with no summary reads as before.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Design</td><td>Presentation as slides, quote as pages, plan to zoom, all inside the app</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>CustomerApp.jsx</code> (PDF.js)</td><td>PDF.js loads from cdnjs.</td></tr>
+      <tr data-status="built" data-since="2026-10-18"><td>Design</td><td>Before booking, the options side by side: a switch between each option's newest design, its 3D views and its quote room by room, with its price all in; a tile never opens another version's quote, and another version's slides say whose they are</td><td><span class="status">Built</span></td><td class="when">18 Oct</td><td><code>cvOptionsOf</code> in <code>customer.js</code>, <code>CaDesign</code></td><td>Options are named from SpaceCraft's files ("Option A", "Option B").</td></tr>
+      <tr data-status="built" data-since="2026-10-18"><td>Design</td><td>For a demo, an option can be kept from the customer: journey 02's customer sees only Option B. Its designs, quotes, papers and 3D views are left out of the app, and so are the conversation's sentences about it; Homebook and SpaceCraft keep everything</td><td><span class="status">Built</span></td><td class="when">18 Oct</td><td><code>src/model/customer.js</code> <code>CV_HIDDEN_OPTIONS</code>, <code>customerEventsOf</code>; <code>src/lib/api.js</code> <code>customerOrderOf</code></td><td>The customer's copy of the home is derived again without them, so the Design tab, the quote, documents, suggested questions and the assistant all see one design. To show Option A again, take 02 out of <code>CV_HIDDEN_OPTIONS</code> and rebuild the bundles.</td></tr>
+      <tr data-status="built" data-since="2026-10-18"><td>Design</td><td>Kept in step with SpaceCraft, journey 02: when its design settles after a save, each changed option reaches the app as a new design and quote version, with SpaceCraft's presentation (read slide under slide) and quotation; an unchanged version missing its papers gets them</td><td><span class="status">Built</span></td><td class="when">18 Oct</td><td>Protos <code>tools/design-sync.mjs</code> (<code>npm run design-sync</code>)</td><td>Runs SpaceCraft's own code headless, so the papers say what SpaceCraft's do (its customer's purpose, its logo); the designer is named from Homebook when SpaceCraft has none. They use the option's newest 3D views; fresh views and the plan come with SpaceCraft's Send.</td></tr>
+      <tr data-status="built" data-since="2026-10-18"><td>Chat</td><td>Journey 02's conversation before booking: website estimate, first call, studio visit, each design, the re-brief to the whole home, why there is no island, the move-in date moved honestly when the whole home takes longer, and a price question the designer answers</td><td><span class="status">Built</span></td><td class="when">18 Oct</td><td><code>server/scripts/chat-02.js</code></td><td>Pinned to the home's own record; prices all in and dates from Timeline's planner. Save point <code>showcase-02</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Payments</td><td>Paid so far, the next payment, the schedule in plain words, paying in test mode, receipts and the contract in the app</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>customer_pay</code>, <code>CustomerApp.jsx</code></td><td>No provider and no card number asked.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Files</td><td>Every document by kind, the 3D views and the photos by visit, each opened in the app</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>CustomerApp.jsx</code></td><td>Receipts and the contract in a script-free frame.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 1, Trust</td><td>What you asked for, and where it is: each request from the conversations, ticked against the room that has it, with its 3D view, or why it is not in</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>customerView</code> (<code>heard</code>, <code>brief</code>), <code>quoteview.js</code></td><td>The record holds the requests and whether the design reflects them.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 1, Trust</td><td>What we told you, kept: every date anyone said aloud, kept, at risk or moved, and why; the app says it first</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>customerView</code> (<code>saidToYou</code>)</td><td>Roster already tracks spoken commitments against the plan.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 1, Trust</td><td>InsitePro and the vendor app upload each photo to the ledger as it is taken, with its room and a caption; the PM can hold back a photo</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>src/insitepro/</code>, <code>server/src/files.js</code></td><td>Replaces <code>site-photos.js</code> and the stand-ins.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 1, Trust</td><td>Your jobs before delivery: a checklist with photos, each dated back from delivery, confirmed by the PM</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>customerTasks</code>, <code>readiness</code>, Timeline's to-dos</td><td>Customer-side delays are the most preventable.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 1, Trust</td><td>Updates before they ask: a short note when something changes ("delivery moved a day; nothing to do; handover holds")</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td>The ledger's live stream</td><td>The channel (push, WhatsApp, SMS) is PD's call.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 2, Control</td><td>Change something and see it first: describe a change or say yes or no to photos; the app shows about how much and how many days, as an estimate, before the designer is asked</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td>Timeline's planner, <code>quoteview.js</code>, <code>s.changes</code></td><td>How firm an estimate may be before the designer confirms is open.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 2, Control</td><td>Pay when you can see it: each payment shows the proof first (production photos before the production payment, delivery before the balance)</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>milestones</code>, site photos</td><td></td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 2, Control</td><td>Who is in my home today: who comes, when, why and for how long; their arrival, checked against the site; their photos</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>s.visits</code> (location checked), <code>s.services</code></td><td></td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 2, Control</td><td>Delivery day as a tracker: on its way, what to keep ready</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>deliveryLegs</code>, <code>shortfalls</code>, <code>itemRequests</code></td><td></td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 2, Control</td><td>Snags: raise one from a photo or a 3D view, follow the fix, approve it</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>s.snags</code>, <code>customer_approve_snags</code></td><td>The approval action exists.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Phase 2, Control</td><td>Accept a quote, approve the design, sign the works contract and the handover with a one-time password</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Sandbox phases 1 and 2.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 3, Delight</td><td>Walk through the home before it is built (SpaceCraft's walk-through and photoreal renders); love it or not sure, to the designer</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td>SpaceCraft <code>js/walk3d.js</code>, <code>js/photoreal.js</code></td><td></td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 3, Delight</td><td>Watch the furniture being made: pieces cut, edged and packed, from the cut list and factory photos</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td>The cut plan, the factory's actions</td><td>The factory's own actions are Roster's sandbox phase 3.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 3, Delight</td><td>Family mode: the family sees the same truth; a decision can ask both for a yes</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td></td><td></td></tr>
+      <tr data-status="partial" data-since="2026-10-12"><td>Phase 3, Delight</td><td>The assistant on Claude, with the record as a fallback, in the customer's language and by voice</td><td><span class="status">Partial</span></td><td class="when">12 Oct</td><td><code>sandbox-plan/Booking-to-Production.md</code>; quote questions: <code>CustomerApp.jsx</code> <code>caAskQuote</code> through Homebook's Ask proxy (:8770)</td><td>Since 18 Oct a question about the quote goes to Claude with the options room by room, the brief's must-haves and what to avoid, and nothing else; it answers only from them, alternatives only among the options given. With no proxy, or a key Claude refuses, the record answers: where most of it goes, and how much less the leaner option is and in which rooms. The proxy's key was refused on 18 Oct (HTTP 401), so the record answers for now. Language and voice not started.</td></tr>
+      <tr data-status="planned" data-since="2026-10-14"><td>Phase 3, After</td><td>A manual for the home: care for each room, the warranty clock, one-tap service, a yearly check, referrals</td><td><span class="status">Planned</span></td><td class="when">14 Oct</td><td><code>s.after</code>, <code>quoteview.js</code></td><td>Keeps HomeLane in the home after the keys.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+
+  <h3>A question in Chat</h3>
+  <p>Any time the customer asks something.</p>
+  <div class="flow">
+    <div class="node"><small>Customer</small>Asks in Chat</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Answers from the record, or passes it on by name</div><span class="arrow">→</span>
+    <div class="node"><small>Community manager</small>Replies in Roster</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Sees it in the thread</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Customer</td><td>Chat</td><td>Types a question or taps a suggested one.</td><td><code>message</code> from the customer</td></tr>
+      <tr><td>2</td><td>Assistant</td><td>Chat</td><td>Answers from the record with the step, payment, file or photos it is about; or, for a change, a problem, a call or anything off the record, names who has it.</td><td><code>message</code> from <code>assistant</code>, with its cards and any hand-off</td></tr>
+      <tr><td>3</td><td>Community manager</td><td>Roster, Communication tab</td><td>Sees the question and the hand-off; replies. Until then Roster counts it unanswered.</td><td><code>message</code> from the community manager</td></tr>
+      <tr><td>4</td><td>Customer</td><td>Chat, Home</td><td>The reply arrives live; an unread count shows on Chat.</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The move-in date moves the plan</h3>
+  <p>When the customer gives or changes the date they need to move in.</p>
+  <div class="flow">
+    <div class="node"><small>Customer</small>Sets the date, before booking</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline's planner</small>Works every step back from it</div><span class="arrow">→</span>
+    <div class="node"><small>Booking</small>The date is agreed</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Plans the plan of record against it</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Asks the team to move it</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Customer</td><td>Home or Journey, the move-in card</td><td>Before booking: picks what the date is for and the date, no earlier than the earliest we could have the home ready.</td><td><code>order.date_driver_set</code></td></tr>
+      <tr><td>2</td><td>The app</td><td>Journey</td><td>Before the plan of record: every step's estimate, the day it is needed by, the book-by day; on track, slightly behind or behind the date.</td><td>Nothing (worked out in the app)</td></tr>
+      <tr><td>3</td><td>Assistant</td><td>Chat</td><td>A date it cannot meet goes to the community manager too.</td><td><code>message</code> with a hand-off</td></tr>
+      <tr><td>4</td><td>Planner</td><td>Timeline</td><td>From booking: plans against the agreed date and publishes the plan of record; the estimates give way to it. Any other date is a what-if and can't be published.</td><td><code>plan.set</code> with its move-in date</td></tr>
+      <tr><td>5</td><td>Customer</td><td>The move-in card, Ask to change it</td><td>After booking: asks for a new date, no earlier than the handover plus 3 days, and says why. The card shows it waiting.</td><td><code>message</code> with the request and a hand-off</td></tr>
+      <tr><td>6</td><td>Community manager, with the PM</td><td>Roster</td><td>Checks the new date against the plan, moves it in Roster if it holds, and replies in Chat.</td><td><code>order.date_driver_set</code>, <code>message</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Site photos reach the customer</h3>
+  <p>Whenever the project manager or a vendor is at the home.</p>
+  <div class="flow">
+    <div class="node"><small>PM or vendor</small>Takes photos at the site</div><span class="arrow">→</span>
+    <div class="node"><small>InsitePro or vendor app</small>Files each one with its room and caption</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Sees them under the step, with who took them</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Project manager</td><td>InsitePro</td><td>Records the visit (location checked against the site) and takes photos.</td><td><code>site.visit</code></td></tr>
+      <tr><td>2</td><td>InsitePro</td><td>The ledger's file store</td><td><span class="status planned">Planned</span> Uploads each photo with its room and caption. Today the photos stay on the phone, and <code>site-photos.js</code> files sample ones.</td><td><code>file.stored</code>, kind <code>photo</code>, about the visit</td></tr>
+      <tr><td>3</td><td>Vendor</td><td>Vendor app</td><td><span class="status planned">Planned</span> Marks the job done with photos. Today <code>site-photos.js</code> files them as the vendor would.</td><td><code>file.stored</code>, about the job</td></tr>
+      <tr><td>4</td><td>Customer</td><td>Journey, Home, Files</td><td>Photos sit under the step they belong to (work under way under its step), credited to who took them.</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>A design reaches the customer</h3>
+  <p>When the designer sends a design and quote from SpaceCraft.</p>
+  <div class="flow">
+    <div class="node"><small>Designer</small>Sends to Roster</div><span class="arrow">→</span>
+    <div class="node"><small>SpaceCraft</small>Files design, quote, plan, 3D views</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Sees it in 3D, room by room</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Designer</td><td>SpaceCraft</td><td>Sends a design, or the locked quotation.</td><td><code>design.version</code>, <code>quote.version</code>, for a locked one <code>quote.used</code> and <code>bom.version</code></td></tr>
+      <tr><td>2</td><td>SpaceCraft</td><td>The ledger's file store</td><td>Files the 2D plan and the 3D views: the whole home and each room.</td><td><code>file.stored</code>, kinds <code>drawing</code> and <code>render</code></td></tr>
+      <tr><td>3</td><td>Customer</td><td>Design, Home</td><td>The booked design (else the newest) in 3D, the quote room by room at what they pay.</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>The app</td><td>The six screens, the sheets, the viewer and the side panel</td><td><code>oms-console/src/customer/CustomerApp.jsx</code>, <code>src/styles/customer-app.css</code></td></tr>
+      <tr><td>The customer's view</td><td>Everything the customer may see of the record, and nothing else; its fields are the customer's permission set</td><td><code>oms-console/src/model/customer.js</code></td></tr>
+      <tr><td>The assistant</td><td>Answers from the customer's view, passes the rest to a named person</td><td><code>oms-console/src/model/assistant.js</code></td></tr>
+      <tr><td>The outlook</td><td>Timeline's planner on a home with no plan of record, back from the move-in date</td><td><code>oms-console/src/model/outlook.js</code>, <code>scripts/timeline-planner.mjs</code></td></tr>
+      <tr><td>The quote view</td><td>The quote room by room at what the customer pays</td><td><code>oms-console/src/model/quoteview.js</code></td></tr>
+      <tr><td>Site photos</td><td>Files real sample photos as InsitePro and a vendor would, until they upload their own</td><td><code>oms-console/server/scripts/site-photos.js</code></td></tr>
+      <tr><td>The build</td><td>One file with React, the model and Timeline's planner; sandbox copy served at <code>/customer</code></td><td><code>oms-console/scripts/make-customer.sh</code>, <code>make-sandbox.sh</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>The home: events from every app</td><td>Roster's sandbox ledger</td><td>runtime</td></tr>
+      <tr><td>Files: designs, quotes, 3D views, photos, receipts</td><td>The sandbox's file store (<code>server/data/sandbox/files/</code>)</td><td>runtime</td></tr>
+      <tr><td>Sample site photos</td><td><code>oms-console/server/scripts/fixtures/site-photos/</code></td><td>source; the photos are real customers' homes, so git keeps only the manifest</td></tr>
+      <tr><td>What this browser has read in Chat</td><td>The browser's local storage</td><td>runtime, per viewer</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Roster ledger</td><td>In and out</td><td>Every event of the home in; messages, the move-in date, a time for a call, payments out</td><td><code>/api/events/live</code>, <code>/api/stream</code>, <code>POST /api/events</code></td></tr>
+      <tr><td>SpaceCraft</td><td>In</td><td>Designs, quotes (normalised, room by room), the 2D plan, 3D views</td><td>Through the ledger; files by <code>/api/files/:sha</code></td></tr>
+      <tr><td>Timeline</td><td>In</td><td>The plan of record; its planner, bundled in at build time</td><td><code>plan.set</code>; <code>scripts/timeline-planner.mjs</code></td></tr>
+      <tr><td>InsitePro</td><td>In</td><td>Visits, dates, items raised, photos</td><td>Through the ledger</td></tr>
+      <tr><td>Vendor app</td><td>In</td><td>Job dates; finished-work photos (planned)</td><td>Through the ledger</td></tr>
+      <tr><td>Website</td><td>In</td><td>The first question, the estimate, the visit</td><td>Through the ledger</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>npm run up                                        # in Protos: the sandbox and the apps
+open http://127.0.0.1:5280/customer#/Ben-T-3020000004
+cd "OMS Alterego/oms-console" &amp;&amp; npm run bundles   # after a change to the app or the model
+npm test                                          # the model checks, the customer's view among them
+node server/scripts/site-photos.js                # the sample site photos, on the homes the manifest names</code></pre>
+  <ul>
+    <li>Test homes: 01 a lead, 02 booked with its design in 3D, 03 in the factory, 04 being installed with site photos.</li>
+    <li>Take a journey save point before writing to a home (<code>npm run journey -- save &lt;name&gt;</code>), and reset it after.</li>
+    <li>PDF.js loads from cdnjs: presentations and quotes need the internet to open in the app.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">13 Oct</td><td>Every future step needs a date: before the plan, estimated and worked back from the move-in date.</td><td>PD</td></tr>
+      <tr><td class="when">13 Oct</td><td>The quote room by room at its overarching level, not the detailed lines; the design comes alive with SpaceCraft's 3D views.</td><td>PD</td></tr>
+      <tr><td class="when">13 Oct</td><td>Journey 02 shows its booked design: restored from the save point, and its 3D views filed from it.</td><td>PD</td></tr>
+      <tr><td class="when">15 Oct</td><td>Installation takes a week at most; services can be done alongside it; a replacement part adds up to 7 days, never more.</td><td>PD</td></tr>
+      <tr><td class="when">15 Oct</td><td>Dates must read right against today: past steps in the past, coming steps ahead.</td><td>PD</td></tr>
+      <tr><td class="when">15 Oct</td><td>The move-in date holds once the customer has confirmed it, and can't move to just any date: the plan is worked against it.</td><td>PD</td></tr>
+      <tr><td class="when">15 Oct</td><td>Open: built with booking as the moment it is confirmed, and the handover plus 3 days as the earliest. Is booking the right moment, or the first visit?</td><td>For PD</td></tr>
+      <tr><td class="when">14 Oct</td><td>Show real work photos from InsitePro and the vendor app; sample photos from real HomeLane sites until the apps upload their own.</td><td>PD</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>How firm may an estimate of a change's cost and days be before the designer confirms it? PD's call.</li>
+    <li>Does every site photo reach the customer, or does the PM choose (a kitchen mid clean-up, a damp wall)? PD's call.</li>
+    <li>Which channel carries updates when the app is closed: push, WhatsApp or SMS? PD's call.</li>
+    <li>A booked price below today's margin floor (journey 02: booked at ₹… priced at ₹… today): the customer sees the booked price; how Roster treats it is PD's call.</li>
+    <li>Family mode: who may see money, and which decisions need both partners. PD's call.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>Journey 02's story follows its locked design (PD: the Jet Black and Envy Lime kitchen, Option B v15 at ₹…). Six chat lines, the brief and the 18 Oct message describe it, patched in the sandbox's record for 02 (<code>chat-02.js</code> says the same). The locked quotation came from SpaceCraft without its summary, so SpaceCraft's summary, computed for the same design and equal to it room by room, was attached to it. The room cards now always add up to the total to the rupee.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>For the demo, journey 02's customer sees only Option B (PD): no option switch, Design v9 at ₹… and no Option A in any tab. The 4 Oct message presenting Option A and the 18 Oct sentence about it are left out of the customer's chat; Homebook keeps them.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>Curtains and blinds are furnishings now (SpaceCraft's Send, Max v3), with their own section and saving, so a quote's categories add up to its total. Journey 02 sent again as Option A v8 and Option B v9 (<code>npm run design-sync -- --resend</code>), each with its own presentation. Homebook files a paper by its bytes, so the sync now names each paper by its version. Saved as <code>showcase-02</code>.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>The quote now leads with SpaceCraft's summary, "What you are paying for", with "Delve into more details" below and "Ask about your quote" in the chat. Journey 02's designs carry it: Option A v5 (₹…), Option B v6, and v7 after SpaceCraft's 12:54 fix (₹…). The decor services are one card instead of a "Living room", and option B's rooms now add up to its total, where they were ₹… short. Saved as <code>showcase-02</code>.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>Design sync for journey 02 (<code>npm run design-sync</code>): SpaceCraft's saved design goes to the customer app on its own, with SpaceCraft's presentation and quotation. Option A is now v5 (₹…: SpaceCraft prices it ₹… lower today than v3) and Option B v6 (₹…). The Design tab's tiles open them.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>Journey 02 brought up to date in the customer app. SpaceCraft's latest Option A (v3, ₹… all in) and Option B, the whole home finished (v4, ₹…, not locked), sent to Homebook with their plans and 3D views. The Design tab switches between the options before booking. A conversation across 02's stages (<code>server/scripts/chat-02.js</code>), with V. Sen named as designer from the studio visit. The move-in moves to Sun 31 Jan when the whole home takes longer (earliest move-in Sat 23 Jan, book by Mon 26 Oct). The sandbox moved to 18 Oct for journeys 01 to 04; journey 10 stays on its real dates. 03 and 04 re-planned off Sunday, with their told handover dates matched to the plan again. Save point <code>showcase-02</code>.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>Journey 04's move-in moved to Sun 1 Nov the way the app works: the customer asked in Chat, P. Naidu moved it in Roster and replied, and Timeline re-published the plan against it. The move-in card says when an agreed date was moved and that the customer asked. The server stamps events after the home's last one, as the pages do. <code>video-04</code> holds this state.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>Journey 04's chat filled for the video across every stage (<code>server/scripts/chat-04.js</code>), saved as <code>video-04</code>. The welcome message names the measurement day in words. The sandbox keeps 15 Oct across restarts.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>Dates corrected. Timeline now plans installation as a week from delivery, with replacement parts at most 7 days more; journeys 03 and 04 re-published and their told handover dates revised to match. Replacement parts show as their own step. The test journeys moved to the real day, 15 Oct, with every date in their stories.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>The move-in date holds. The customer sets it until booking, never earlier than the earliest we could have the home ready. From booking it is agreed (committed at All-Set-Go): the card shows a lock, and the customer asks the team to move it, with a date and why. The request waits on the card until a person replies. Nobody can set it earlier than the handover plus Timeline's 3 days. Timeline publishes only against the agreed date. New events on the sandbox's fixed day now sort after the home's last event.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>This spec: the promise, the structure, the flow from first question to life after the keys, and the plan in three phases. Real site photos on journey 04 (eight from the PM's installation visit, one from the electrical vendor) filed as InsitePro and the vendor app would, under the step they belong to, with who took them and a caption. Stand-ins and placeholders kept from the customer.</span></li>
+    <li data-date="2026-10-13"><span class="d">13 Oct 2026</span><span>Rebuilt: Home, Journey, Chat, Design, Payments and Files. The assistant with hand-off by name. Dates for every step from Timeline's planner, worked back from a move-in date the customer sets. The quote room by room with SpaceCraft's 3D views. Journey 02's booked design restored and filed in 3D.</span></li>
+    <li data-date="2026-10-12"><span class="d">12 Oct 2026</span><span>The customer app replaces the customer page: the home on a phone, from the first question to the keys.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li><b>Phase 1, Trust (next):</b> what you asked for and where it is; what we told you, kept; InsitePro and the vendor app uploading their photos; your jobs before delivery; updates before they ask.</li>
+    <li><b>Phase 2, Control:</b> change something and see it first; pay when you can see it; who is in my home today; delivery as a tracker; snags from a photo; approve and sign with a one-time password.</li>
+    <li><b>Phase 3, Delight and after:</b> walk through the home before it is built; the furniture being made; family mode; the assistant on Claude, in their language; a manual for the home after the keys.</li>
+    <li>InsitePro keeps photo bytes on the phone and files none; the sandbox makes stand-ins, which the app keeps from the customer.</li>
+    <li>Journey 02's plan and presentation files are from other versions (v8, Option A; v2, Option B); the tiles say so.</li>
+    <li>The sandbox service counts a hand-off as unanswered in its own lists only after a restart; the pages already do.</li>
+  </ul>
+</section>
+<footer class="spec">Checked against the code on 18 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

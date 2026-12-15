@@ -1,0 +1,58 @@
+path: /cost/home-interiors
+title: What decides the cost of home interiors? | HomeLane
+description: "Four things decide what home interiors cost: how much of the home you do, the tier, each room's layout and size, and your city. Quotes include {fact:gst}."
+kind: cost
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: What it costs, href: /cost/home-interiors }
+reviewedBy: estimation-lead
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Cost guide
+    heading: What decides the cost of home interiors?
+    lede: "Four things: how much of the home you do, the tier you pick, the layout and size of each room, and your city. Every HomeLane quote includes {fact:gst} in the total."
+    image: Dining_Eclectic
+    imageAlt: A warm HomeLane dining room with wooden furniture
+  - type: answer
+    question: How much do home interiors cost in Bengaluru?
+    answer: "HomeLane's published ranges for Bengaluru are {fact:price_home_1bhk_blr} for a 1BHK, {fact:price_home_2bhk_blr} for a 2BHK and {fact:price_home_3bhk_blr} for a 3BHK. By area, Essential interiors run {fact:price_sqft_essential_blr} and premium interiors {fact:price_sqft_premium_blr}. Where your home lands depends on the rooms you do, their sizes and the finishes."
+    table:
+      caption: Published ranges in Bengaluru
+      head: [Home, Whole home, "Kitchen, wardrobes and storage only"]
+      rows:
+        - [1BHK, "{fact:price_home_1bhk_blr}", "{fact:price_modular_1bhk_blr}"]
+        - [2BHK, "{fact:price_home_2bhk_blr}", "{fact:price_modular_2bhk_blr}"]
+        - [3BHK, "{fact:price_home_3bhk_blr}", "{fact:price_modular_3bhk_blr}"]
+  - type: answer
+    question: What makes one home cost more than another?
+    answer: Scope comes first. A kitchen on its own and a whole 3BHK are different jobs. Then the tier, which sets the finishes and fittings. Then the layout and size of each room, and last, your city and how ready the site is.
+    table:
+      caption: The four cost drivers, in the order they matter
+      head: [Driver, What changes the price, Ask yourself]
+      rows:
+        - [Scope, The rooms and units you do, Which rooms must be ready before you move in?]
+        - [Tier, "Finishes, hardware and storage detail", "Will you live in it, rent it out, or want it to feel special?"]
+        - [Layout and size, "Wall length, corners, tall units, islands", "Is the kitchen straight, L-shaped, U-shaped or open?"]
+        - [City and site, Site readiness and access, Does the home need civil work first?]
+  - type: tiers
+    heading: What each tier includes
+    intro: Most homes mix tiers. A Luxury kitchen with Comfort wardrobes is common.
+  - type: notIncluded
+    heading: What is not in an estimate
+  - type: answer
+    question: Is GST included in HomeLane prices?
+    answer: "Yes. HomeLane quotes include {fact:gst} in the total. It is not added on top at the end."
+  - type: payments
+    heading: How the payments are split
+  - type: gate
+    heading: See real numbers for a home like yours
+    body: Pick your home size and how you will use it. Share your number and you see your range, a room-by-room split and estimates for homes like yours that we have designed.
+    scope: home
+  - type: links
+    heading: Cost guides by room and home
+    items:
+      - { label: Modular kitchen, href: /cost/modular-kitchen, note: Layout and size decide most of it }
+      - { label: Wardrobes, href: /cost/wardrobe, note: Doors, height and inside fittings }
+      - { label: 2BHK interiors, href: /cost/2bhk, note: A typical scope and timeline }
+      - { label: 3BHK interiors, href: /cost/3bhk, note: A typical scope and timeline }

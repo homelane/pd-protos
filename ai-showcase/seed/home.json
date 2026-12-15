@@ -1,0 +1,743 @@
+{
+ "id": "Ben-T-3020000010",
+ "note": "Synthetic test home (journey 10). The family and team are made up; the design is real HomeLane catalogue units. Money figures removed for the public copy.",
+ "home": {
+  "config": "3 BHK",
+  "area": "1,498 sq ft",
+  "locality": "Sarjapur Road, Bengaluru",
+  "plan": "Type B3"
+ },
+ "household": "The customer (works from home three days a week), her husband, their daughter (7) and his mother (72, walks with a stick).",
+ "looks": {
+  "kitchen": "Steel Blue, handleless",
+  "master": "Honey Oak frame with Greige shutters",
+  "daughter": "Mallow Mauve with a mirror band",
+  "mother": "Natural Oak with a mirror",
+  "tv": "Smoked Walnut and Tangerine gloss"
+ },
+ "order": {
+  "valueExGst": null,
+  "gst": null,
+  "payableWithGst": null,
+  "version": "v4, finalised 15 Aug 2026",
+  "warrantyYears": 10
+ },
+ "team": [
+  {
+   "role": "Sales champ",
+   "name": "R. Bhat"
+  },
+  {
+   "role": "Designer",
+   "name": "A. Fernandes"
+  },
+  {
+   "role": "Design manager",
+   "name": "S. Ghosh"
+  },
+  {
+   "role": "Project manager",
+   "name": "D. Pillai"
+  },
+  {
+   "role": "Installation manager",
+   "name": "D. Patel"
+  },
+  {
+   "role": "Lead carpenter",
+   "name": "R. Gowda"
+  },
+  {
+   "role": "Community manager",
+   "name": "P. Naidu"
+  }
+ ],
+ "payments": [
+  {
+   "milestone": "Booking (10%)",
+   "amount": null,
+   "linkSent": "2026-07-22",
+   "paid": "2026-07-26",
+   "method": "UPI"
+  },
+  {
+   "milestone": "Masking (20%)",
+   "amount": null,
+   "linkSent": "2026-08-19",
+   "paid": "2026-08-19",
+   "method": "IMPS"
+  },
+  {
+   "milestone": "Ready to produce (60%)",
+   "amount": null,
+   "linkSent": "2026-08-24",
+   "paid": "2026-08-25",
+   "method": "IMPS"
+  },
+  {
+   "milestone": "Before dispatch (balance)",
+   "amount": null,
+   "linkSent": "2026-09-14",
+   "paid": "2026-09-15",
+   "method": "IMPS"
+  }
+ ],
+ "plan": {
+  "promisedHandover": "2026-10-26",
+  "moveIn": "2026-10-13",
+  "steps": [
+   {
+    "step": "Booking",
+    "planned": "2026-07-26",
+    "actual": "2026-07-26"
+   },
+   {
+    "step": "Site measurement",
+    "planned": "2026-07-31",
+    "actual": "2026-07-31"
+   },
+   {
+    "step": "Design final",
+    "planned": "2026-08-15",
+    "actual": "2026-08-15"
+   },
+   {
+    "step": "Masking",
+    "planned": "2026-08-19",
+    "actual": "2026-08-19"
+   },
+   {
+    "step": "Ready to produce",
+    "planned": "2026-08-25",
+    "actual": "2026-08-25"
+   },
+   {
+    "step": "Factory",
+    "planned": "2026-09-14",
+    "actual": "2026-09-14"
+   },
+   {
+    "step": "Dispatch",
+    "planned": "2026-09-15",
+    "actual": "2026-09-15"
+   },
+   {
+    "step": "Delivery",
+    "planned": "2026-09-17",
+    "actual": "2026-09-17"
+   },
+   {
+    "step": "Installation",
+    "planned": "2026-09-30",
+    "actual": "2026-09-30"
+   },
+   {
+    "step": "Inspection",
+    "planned": "2026-10-01",
+    "actual": "2026-10-01"
+   },
+   {
+    "step": "Handover",
+    "planned": "2026-10-10",
+    "actual": "2026-10-10"
+   }
+  ]
+ },
+ "events": [
+  {
+   "date": "2026-06-24",
+   "kind": "update",
+   "text": "Studio visit booked for Sat 27 Jun, 11:30, HomeLane HSR Layout."
+  },
+  {
+   "date": "2026-06-27",
+   "kind": "meeting",
+   "text": "Studio visit with R. Bhat and A. Fernandes: kitchens and wardrobes; no all-white, warm and easy to wipe."
+  },
+  {
+   "date": "2026-07-04",
+   "kind": "design",
+   "text": "First design (v1): ₹… with GST."
+  },
+  {
+   "date": "2026-07-12",
+   "kind": "design",
+   "text": "v2 online: crockery and puja units added, ₹…"
+  },
+  {
+   "date": "2026-07-18",
+   "kind": "design",
+   "text": "v3: study table added in the master bedroom, ₹…"
+  },
+  {
+   "date": "2026-07-26",
+   "kind": "payment",
+   "text": "Booked: ₹… received (UPI). Welcome to HomeLane."
+  },
+  {
+   "date": "2026-07-31",
+   "kind": "meeting",
+   "text": "Site measurement with S. Hegde: a 230 mm column in the dining wall, so the crockery unit becomes 450 wide."
+  },
+  {
+   "date": "2026-08-08",
+   "kind": "design",
+   "text": "v4 after measurement: crockery 450 wide, a side table for his mother, the puja shelf raised: ₹…"
+  },
+  {
+   "date": "2026-08-15",
+   "kind": "design",
+   "text": "Design finalised (v4), with the final 3D and drawings."
+  },
+  {
+   "date": "2026-08-19",
+   "kind": "payment",
+   "text": "Masking at the site with D. Pillai and A. Fernandes; ₹… received."
+  },
+  {
+   "date": "2026-08-25",
+   "kind": "payment",
+   "text": "₹… received: the order goes to the factory."
+  },
+  {
+   "date": "2026-08-26",
+   "kind": "update",
+   "text": "D. Pillai (project manager) introduced: false ceiling and electrical from 2 Sep, furniture by mid-September."
+  },
+  {
+   "date": "2026-08-29",
+   "kind": "update",
+   "text": "Production started at the factory."
+  },
+  {
+   "date": "2026-09-02",
+   "kind": "update",
+   "text": "False ceiling and electrical started at the site."
+  },
+  {
+   "date": "2026-09-12",
+   "kind": "update",
+   "text": "Dispatch on Tue 15 Sep; delivery Thu 17 Sep, 9 to 12, with D. Pillai on site."
+  },
+  {
+   "date": "2026-09-14",
+   "kind": "payment",
+   "text": "Production complete; the balance link sent (₹…)."
+  },
+  {
+   "date": "2026-09-15",
+   "kind": "payment",
+   "text": "Balance received; the furniture left the factory."
+  },
+  {
+   "date": "2026-09-17",
+   "kind": "delivery",
+   "text": "Delivered. 10 shutter panels were crushed at the corners in transit (7 kitchen fronts, 3 master wardrobe shutters) and 6 wardrobe handles were missing. Replacements on site by Tue 22 Sep; installation goes ahead around them. The transporter is charged; nothing to the customer."
+  },
+  {
+   "date": "2026-09-18",
+   "kind": "update",
+   "text": "Installation started."
+  },
+  {
+   "date": "2026-09-22",
+   "kind": "update",
+   "text": "The 10 replacement panels are fitted; the 6 handles go on with all the handles on Tue 29 Sep."
+  },
+  {
+   "date": "2026-09-26",
+   "kind": "meeting",
+   "text": "Site visit: counter joint explained, dust in the puja corner goes with the deep clean, drawers checked for his mother."
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "update",
+   "text": "All handles fitted."
+  },
+  {
+   "date": "2026-09-30",
+   "kind": "update",
+   "text": "Installation complete. Inspection on Thu 1 Oct, 11:00."
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "snag",
+   "text": "Inspection: two snags raised. S1: a master wardrobe drawer handle. S2: scuffs and a chip on the master bedroom skirting."
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "snag",
+   "text": "Both snags closed, with after photos."
+  },
+  {
+   "date": "2026-10-08",
+   "kind": "update",
+   "text": "Deep clean done."
+  },
+  {
+   "date": "2026-10-10",
+   "kind": "handover",
+   "text": "Handed over at 11:00. 10-year warranty starts today."
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "update",
+   "text": "Moving day."
+  }
+ ],
+ "rooms": [
+  {
+   "room": "Kitchen",
+   "units": [
+    {
+     "code": "GOLA-B2DR-600",
+     "name": "Gola Base Cabinet 2 Drawer, 600 wide",
+     "w_mm": 600,
+     "h_mm": 800,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-H3DR-V1-900",
+     "name": "Gola Hob Cabinet 3 Drawer-Version 1, 900 wide",
+     "w_mm": 900,
+     "h_mm": 800,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-B1SPO-200",
+     "name": "Gola Base Cabinet Bottle Pull Out, 200 wide",
+     "w_mm": 200,
+     "h_mm": 800,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-BBC1S-LEFT-1150",
+     "name": "Gola Base Blind Corner Module 1 Shutter - Left, 1150 wide",
+     "w_mm": 1150,
+     "h_mm": 800,
+     "d_mm": 596,
+     "qty": 1
+    },
+    {
+     "code": "hlCounter",
+     "name": "Counter top",
+     "w_mm": 2862,
+     "h_mm": 20,
+     "d_mm": 600,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-B1SPO-200",
+     "name": "Gola Base Cabinet Bottle Pull Out, 200 wide",
+     "w_mm": 200,
+     "h_mm": 800,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-SB1S-V1-600",
+     "name": "Gola Sink Unit 1 Shutter With Bottom-Version 1, 600 wide",
+     "w_mm": 600,
+     "h_mm": 800,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-B1SPO-200",
+     "name": "Gola Base Cabinet Bottle Pull Out, 200 wide",
+     "w_mm": 200,
+     "h_mm": 800,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "hlCounter",
+     "name": "Counter top",
+     "w_mm": 1024,
+     "h_mm": 20,
+     "d_mm": 600,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-W1S-600",
+     "name": "Gola Wall Cabinet 1 Shutter, 600 wide",
+     "w_mm": 600,
+     "h_mm": 600,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "GOLA-W1S-600",
+     "name": "Gola Wall Cabinet 1 Shutter, 600 wide",
+     "w_mm": 600,
+     "h_mm": 600,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "LF-SPO-1S-525",
+     "name": "Loft Frame and Shutter Pushed Open-1S, 525 wide",
+     "w_mm": 600,
+     "h_mm": 650,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "LF-SPO-1S-525",
+     "name": "Loft Frame and Shutter Pushed Open-1S, 525 wide",
+     "w_mm": 600,
+     "h_mm": 650,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "LSP-LEFT-665",
+     "name": "Loft Side Panel Left, 118 wide",
+     "w_mm": 118,
+     "h_mm": 743,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "LTF-1000",
+     "name": "Loft Top Filler, 1000 wide",
+     "w_mm": 482,
+     "h_mm": 193,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "LSP-RIGHT-665",
+     "name": "Loft Side Panel Right, 118 wide",
+     "w_mm": 118,
+     "h_mm": 743,
+     "d_mm": 348,
+     "qty": 1
+    },
+    {
+     "code": "LTF-1000",
+     "name": "Loft Top Filler, 1000 wide",
+     "w_mm": 482,
+     "h_mm": 193,
+     "d_mm": 348,
+     "qty": 1
+    }
+   ],
+   "other": [
+    "Cooktop / hob",
+    "Chimney",
+    "Sink"
+   ]
+  },
+  {
+   "room": "M. Bedroom",
+   "units": [
+    {
+     "code": "HW-2S-1000-2",
+     "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+     "w_mm": 1185,
+     "h_mm": 2100,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "LF-S-1S-525-T",
+     "name": "Loft Frame and Shutter-1S, 525 wide, on tall units",
+     "w_mm": 593,
+     "h_mm": 650,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "LF-S-1S-525-T",
+     "name": "Loft Frame and Shutter-1S, 525 wide, on tall units",
+     "w_mm": 593,
+     "h_mm": 650,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "HW-1S-500",
+     "name": "Hinged Wardrobe With 1 Shutter, 500 wide",
+     "w_mm": 590,
+     "h_mm": 2100,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "LF-S-1S-525-T",
+     "name": "Loft Frame and Shutter-1S, 525 wide, on tall units",
+     "w_mm": 590,
+     "h_mm": 650,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "HWF-50",
+     "name": "Hinged Wardrobe Filler, 50 wide",
+     "w_mm": 53,
+     "h_mm": 2100,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "LSP-LEFT-665",
+     "name": "Loft Side Panel Left, 118 wide",
+     "w_mm": 118,
+     "h_mm": 650,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "LSP-RIGHT-665",
+     "name": "Loft Side Panel Right, 118 wide",
+     "w_mm": 118,
+     "h_mm": 650,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "LTF-1000",
+     "name": "Loft Top Filler, 1000 wide",
+     "w_mm": 1592,
+     "h_mm": 93,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "HLJ-ST1DR-500",
+     "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+     "w_mm": 500,
+     "h_mm": 500,
+     "d_mm": 373,
+     "qty": 1
+    },
+    {
+     "code": "HLJ-ST1DR-500",
+     "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+     "w_mm": 500,
+     "h_mm": 500,
+     "d_mm": 373,
+     "qty": 1
+    },
+    {
+     "code": "STPDR-1200",
+     "name": "Study Table Pencile Drawer, 1200 wide",
+     "w_mm": 1200,
+     "h_mm": 750,
+     "d_mm": 580,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Bedroom 3",
+   "units": [
+    {
+     "code": "HW-2S-1000-2",
+     "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+     "w_mm": 975,
+     "h_mm": 2100,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "HWF-50",
+     "name": "Hinged Wardrobe Filler, 50 wide",
+     "w_mm": 52,
+     "h_mm": 2100,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "LSP-LEFT-665",
+     "name": "Loft Side Panel Left, 118 wide",
+     "w_mm": 118,
+     "h_mm": 643,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "INSW-2DR-1800",
+     "name": "Inset Sliding Wardrobe - 2 Door, 1800 wide",
+     "w_mm": 1800,
+     "h_mm": 2100,
+     "d_mm": 625,
+     "qty": 1
+    },
+    {
+     "code": "HLJ-ST1DR-500",
+     "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+     "w_mm": 500,
+     "h_mm": 500,
+     "d_mm": 373,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Bathroom 1",
+   "units": [
+    {
+     "code": "VSSB2S-V1-800",
+     "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+     "w_mm": 800,
+     "h_mm": 570,
+     "d_mm": 618,
+     "qty": 1
+    },
+    {
+     "code": "VW1AGS-600",
+     "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+     "w_mm": 600,
+     "h_mm": 600,
+     "d_mm": 193,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Bathroom 2",
+   "units": [
+    {
+     "code": "VSSB2S-V1-800",
+     "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+     "w_mm": 800,
+     "h_mm": 570,
+     "d_mm": 618,
+     "qty": 1
+    },
+    {
+     "code": "VW1AGS-600",
+     "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+     "w_mm": 600,
+     "h_mm": 600,
+     "d_mm": 193,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Bathroom 3",
+   "units": [
+    {
+     "code": "VSSB2S-V1-800",
+     "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+     "w_mm": 800,
+     "h_mm": 570,
+     "d_mm": 618,
+     "qty": 1
+    },
+    {
+     "code": "VW1AGS-600",
+     "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+     "w_mm": 600,
+     "h_mm": 600,
+     "d_mm": 193,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Foyer",
+   "units": [
+    {
+     "code": "SR2FD1TD-900",
+     "name": "Shoe Rack 2 Flap down shutter 1 Top Drawer, 900 wide",
+     "w_mm": 900,
+     "h_mm": 1050,
+     "d_mm": 325,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Living",
+   "units": [
+    {
+     "code": "B2SPO-S-900",
+     "name": "Base 2 Shutter Push Open-S, 900 wide",
+     "w_mm": 900,
+     "h_mm": 518,
+     "d_mm": 578,
+     "qty": 1
+    },
+    {
+     "code": "T2AGS-S-900",
+     "name": "Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide",
+     "w_mm": 900,
+     "h_mm": 2100,
+     "d_mm": 603,
+     "qty": 1
+    },
+    {
+     "code": "PSPT2S-SJ-900",
+     "name": "Pantheon Shrine Puja Tall 2 Shutter With Sun Jalli, 900 wide",
+     "w_mm": 900,
+     "h_mm": 1810,
+     "d_mm": 473,
+     "qty": 1
+    }
+   ],
+   "other": [
+    "False Ceiling",
+    "Painting",
+    "Lighting",
+    "Electrical"
+   ]
+  },
+  {
+   "room": "Bedroom 2",
+   "units": [
+    {
+     "code": "HLJ-ST1DR-500",
+     "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+     "w_mm": 500,
+     "h_mm": 500,
+     "d_mm": 373,
+     "qty": 1
+    },
+    {
+     "code": "HLJ-ST1DR-500",
+     "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+     "w_mm": 500,
+     "h_mm": 500,
+     "d_mm": 373,
+     "qty": 1
+    },
+    {
+     "code": "INSW-2DR-1800",
+     "name": "Inset Sliding Wardrobe - 2 Door, 1800 wide",
+     "w_mm": 1800,
+     "h_mm": 2100,
+     "d_mm": 625,
+     "qty": 1
+    }
+   ],
+   "other": []
+  },
+  {
+   "room": "Dining",
+   "units": [
+    {
+     "code": "C-T1GS1S-S-450",
+     "name": "Crockery Tall 1 Glass Shutter 1 Shutter, 450 wide",
+     "w_mm": 450,
+     "h_mm": 2100,
+     "d_mm": 473,
+     "qty": 1
+    }
+   ],
+   "other": []
+  }
+ ]
+}

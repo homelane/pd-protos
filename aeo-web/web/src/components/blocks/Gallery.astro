@@ -1,0 +1,22 @@
+---
+import Rich from '../Rich.astro';
+import { shared } from '../../lib/shared';
+import Photo from '../Photo.astro';
+const { b } = Astro.props;
+const { looks } = await shared();
+const items = looks.filter((l) => l.room === b.room);
+---
+<section class="section">
+  <div class="wrap">
+    <h2><Rich text={b.heading} /></h2>
+    {b.intro && <p class="lede measure"><Rich text={b.intro} /></p>}
+    <div class="gallery" style="margin-top:20px">
+      {items.map((l) => (
+        <figure>
+          <a href={l.pageUrl}><Photo src={l.img} alt={l.alt.split('. ')[0]} sizes="(min-width: 900px) 25vw, 50vw" /></a>
+          <figcaption>{l.name}{l.shape ? ` · ${l.shape}` : ''}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

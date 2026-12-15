@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo checks</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><div class="top__in"><a class="home" href="/">← AI that does the work</a><h1>Photo checks</h1><span class="tag">Factory and site</span></div></header>
+<main class="page">
+  <div class="banner" hidden></div>
+  <p class="lede">A phone photo, checked against what the design says should be there. At dispatch: counted and inspected before the truck leaves, so a crushed panel never reaches the site. On site: what is in, what is left, how far along the room is, and a note for the family.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h2>1. What are we checking?</h2>
+      <div class="row"><button class="chip on" data-mode="progress">Site progress</button><button class="chip" data-mode="dispatch">Dispatch, before the truck leaves</button></div>
+      <h3>Room</h3><select id="room" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel)"></select>
+      <p class="small muted" id="expected"></p>
+      <h3>Photo</h3>
+      <div class="row"><label class="btn">Take or choose photos<input id="file" type="file" accept="image/*" multiple capture="environment" hidden></label><span class="muted small">or a sample:</span><button class="chip" data-sample="kitchen-navy.jpg">Kitchen</button><button class="chip" data-sample="kitchen-light.jpg">Kitchen 2</button><button class="chip" data-sample="bedroom-navy.jpg">Bedroom</button></div>
+      <div class="thumbs" id="thumbs"></div>
+      <button class="btn" id="check" disabled>Check it</button>
+    </div>
+    <div class="card" id="result"><h2>2. What Claude finds</h2><p class="muted">Counts, damage, progress, what’s left, the next step, and a note the family would get.</p></div>
+  </div>
+  <p class="foot">The design is a synthetic family’s home (journey 10) in HomeLane catalogue units. The samples are HomeLane renders standing in for site photos.</p>
+</main>
+<script src="/common.js"></script>
+<script src="/photos.js"></script>
+</body>
+</html>

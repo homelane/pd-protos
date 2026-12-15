@@ -1,0 +1,147 @@
+---
+import '../styles/hl.css';
+import '../styles/designcafe.css';
+import { getCollection } from 'astro:content';
+import { BRAND } from '../brand';
+import { fact } from '../lib/facts';
+import { abs } from '../lib/schema';
+import Fact from '../components/Fact.astro';
+import Assistant from '../components/islands/Assistant';
+import AssistantNudge from '../components/AssistantNudge.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  canonical?: string;
+  indexable?: boolean;
+  jsonld?: object;
+  option?: 'A' | 'B' | 'C';
+  page?: { path: string; kind: string; city?: string; widgets: string[]; flow?: string | null };
+  markdown?: string; // the page's markdown copy, for AI readers
+}
+const { title, description, path, canonical, indexable = true, jsonld, page, markdown } = Astro.props;
+
+const [phone, warranty, delivery] = await Promise.all([fact('phone'), fact('warranty_years'), fact('delivery_days')]);
+
+const nav = BRAND.nav;
+// Footer links to the pages this brand has
+const have = new Set((await getCollection('pages')).map((p) => p.data.path));
+const only = (xs: { label: string; href: string }[]) => xs.filter((x) => have.has(x.href));
+const footPlan = only([
+  { label: 'What decides the cost', href: '/cost/home-interiors' },
+  { label: BRAND.cta.label, href: '/estimate' },
+  { label: 'Plan your move-in', href: '/plan-your-move-in' },
+  { label: 'Is my home ready?', href: '/is-my-home-ready' },
+  { label: 'What do I pay, and when?', href: '/what-do-i-pay-and-when' },
+  { label: 'What happens at a studio visit?', href: '/studio-visit' },
+  { label: 'See your home in 3D', href: '/see-your-home-in-3d' },
+  { label: BRAND.id === 'designcafe' ? 'How we work' : 'How it works', href: '/how-it-works' },
+]);
+const footRooms = only([
+  { label: 'Modular kitchens', href: '/modular-kitchen' },
+  { label: 'Wardrobes', href: '/cost/wardrobe' },
+  { label: '2BHK interiors', href: '/cost/2bhk' },
+  { label: '3BHK interiors', href: '/cost/3bhk' },
+]);
+const footVisit = only([
+  { label: 'Bengaluru', href: '/cities/bengaluru' },
+  { label: 'Mumbai, Thane and Navi Mumbai', href: '/cities/mumbai' },
+  { label: 'HSR Layout, Bengaluru', href: '/studios/bengaluru-hsr-layout' },
+  { label: 'Modular or carpenter-made?', href: '/guides/modular-vs-carpenter-kitchen' },
+]);
+const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en-IN" data-brand={BRAND.id}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(canonical ?? path)} />
+    {!indexable && <meta name="robots" content="noindex, follow" />}
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content={BRAND.themeColor} />
+    <link rel="icon" href={BRAND.favicon} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={BRAND.fonts} rel="stylesheet" />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label={`${BRAND.name} home`}>
+          <img src={BRAND.logo.src} alt={BRAND.name} width={BRAND.logo.width} height={BRAND.logo.height} />
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        </nav>
+        <div class="header-end">
+          <a class="header-phone" href={`tel:${phone.value}`}>{phone.display}</a>
+          <a class="btn btn-primary" href={BRAND.cta.href} data-assistant={BRAND.cta.flow}>{BRAND.cta.label}</a>
+          <details class="menu">
+            <summary aria-label="Menu">Menu</summary>
+            <div class="menu-panel">
+              {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+              <a href={`tel:${phone.value}`}>Call {phone.display}</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    {/* Loads on first use (src/directives/assistant.js), which also reads the sandbox's day for its dates. */}
+    <Assistant client:assistant={page?.flow ?? ''} page={page} />
+    <AssistantNudge page={page} />
+    {page && <div id="hl-page" hidden data-path={page.path} data-kind={page.kind} data-city={page.city}></div>}
+    <script>
+      // Page views and reading depth for the persona blend, once the browser is idle (no React).
+      const el = document.getElementById('hl-page');
+      if (el) {
+        // A city page sets the visitor's city, so the assistant quotes that city's ranges and studios.
+        if (el.dataset.city) import('../lib/profile-core').then((m) => m.setAnswers({ city: el.dataset.city }));
+        const run = () => import('../lib/pageview').then((m) => m.pageView({ path: el.dataset.path!, kind: el.dataset.kind! }));
+        if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 3000 }); else setTimeout(run, 1500);
+      }
+    </script>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <img class="gem" src={BRAND.icon} alt="" width="36" height="36" />
+            <p><b>{BRAND.footer.lead}</b> {BRAND.footer.tagline}</p>
+            {BRAND.id === 'designcafe'
+              ? <p class="meta">Our own designers, our own factory, our own workforce, with a <Fact f={warranty} /> warranty. Delivery turnarounds start at <Fact f={delivery} />.</p>
+              : <p class="meta">Designed, made in our factories and installed by our teams, with a <Fact f={warranty} /> warranty and a <Fact f={delivery} /> delivery guarantee on most items.</p>}
+          </div>
+          <div>
+            <h3>Plan</h3>
+            <ul>{footPlan.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3>Rooms</h3>
+            <ul>{footRooms.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3>Visit</h3>
+            <ul>
+              {footVisit.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+              <li><a href={`tel:${phone.value}`}>Call {phone.display}</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine">© {new Date().getFullYear()} {BRAND.name}. {BRAND.estimates ? 'Published ranges are a guide; your own estimate is shared one to one, after you share your number.' : 'Published ranges are a guide; your designer prepares a personalised design proposal for your home.'}</p>
+      </div>
+    </footer>
+  </body>
+</html>

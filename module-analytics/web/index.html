@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homevista Module Analytics</title>
+<style>
+  :root { --d-carcass: #8a6d3b; --d-back: #9aa3ab; --d-in: #5b8a5a; --d-front: #c9a227; --d-front-line: #8a6d0f; --d-line: #4a4f55; --bg: #f6f5f2; --panel: #ffffff; --fg: #1f2328; --muted: #67707a; --line: #e3e1dc; --soft: #f1efea; --hl: #b5361f; --dc: #1f5f8b; --other: #6b6b6b; --on: #1f2328; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --panel: #1c1f23; --fg: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c; --hl: #f0785e; --dc: #7fb3e0; --other: #a0a7b0; --on: #e8e6e3; --d-carcass: #d2b07a; --d-back: #7d868f; --d-in: #8fc28d; --d-front: #e3c25a; --d-front-line: #f0d77f; --d-line: #c9ced4; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-left)) 0; }
+  .top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; }
+  .src { color: var(--muted); font-size: 12px; }
+  .foot { color: var(--muted); font-size: 12px; text-align: center; padding: 18px max(16px, env(safe-area-inset-left)) 24px; border-top: 1px solid var(--line); margin-top: 24px; }
+  .toplink { margin-left: auto; font-size: 12px; }
+  nav { display: flex; gap: 2px; margin-top: 8px; overflow-x: auto; }
+  nav button { border: 0; background: none; padding: 9px 12px; font: inherit; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+  nav button.on { color: var(--fg); border-bottom-color: var(--on); font-weight: 600; }
+  main { padding: 16px max(16px, env(safe-area-inset-left)); max-width: 1280px; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .card .n { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .card .l { color: var(--muted); font-size: 12px; }
+  .card .split { margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .hl { color: var(--hl); } .dc { color: var(--dc); } .ot { color: var(--other); }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
+  .note { color: var(--muted); font-size: 12px; max-width: 80ch; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  select, input { height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: inherit; background: var(--panel); color: var(--fg); }
+  input { min-width: 220px; }
+  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--soft); position: sticky; top: 0; }
+  td.num, th.num { text-align: right; }
+  /* overview: two tables to a row, every column in view (PD, 26 Nov 2026) */
+  .cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .cols2 { grid-template-columns: minmax(0, 1fr); } }
+  table.fit { table-layout: fixed; font-size: 13px; }
+  table.fit th, table.fit td { padding: 6px 6px; overflow-wrap: anywhere; }
+  table.fit th:first-child, table.fit td:first-child { width: 34%; }
+  /* a card's definition on its info icon */
+  .info { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--muted); color: var(--muted); font: italic 600 10px/1 Georgia, serif; cursor: help; position: relative; vertical-align: 1px; }
+  .info:hover::after, .info:focus::after { content: attr(data-def); position: absolute; z-index: 5; left: 50%; top: 20px; transform: translateX(-50%); width: 260px; padding: 8px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-style: normal; font-weight: 400; box-shadow: 0 4px 14px rgba(0,0,0,.18); white-space: normal; text-align: left; }
+  .srcline { font-size: 11px; color: var(--muted); margin: 10px 0 0; max-width: 110ch; }
+  .lv { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 12px; background: var(--soft); white-space: nowrap; }
+  .lv-High { background: #2f8f4e; color: #fff; } .lv-Medium { background: #8cc0e5; color: #10243f; } .lv-Low { background: #ffc766; color: #3a2a00; } .lv-Quoted { background: #f1d4c4; color: #5a2a10; }
+  .funnel { display: flex; gap: 6px; flex-wrap: wrap; } .funnel div { flex: 1 1 110px; background: var(--soft); border-radius: 8px; padding: 8px 10px; } .funnel b { display: block; font-size: 18px; }
+  .sxrow { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .sxpic { flex: 0 0 auto; min-width: 200px; }
+  .sxpic img.sx3 { width: 300px; max-width: 100%; height: auto; display: block; }
+  .sxpic .dviews { display: flex; gap: 6px; }
+  .sxtext { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+  .sxtext details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--soft); }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.HomeLane { color: var(--hl); border-color: currentColor; } .pill.DesignCafe { color: var(--dc); border-color: currentColor; }
+  .pill.live { color: #2f7a43; border-color: currentColor; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  a { color: inherit; }
+  .more { margin-top: 8px; }
+  button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--dc); cursor: pointer; text-decoration: underline; }
+  .dviews { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .dv { margin: 0; max-width: 100%; } .dv svg { max-width: 100%; height: auto; }
+  .dvt { font-size: 11px; fill: var(--muted); }
+  .status { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .status b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .grp { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .grp .mods { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .grp .mods button { border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 13px; color: var(--fg); cursor: pointer; }
+  .grp .mods button.HomeLane { border-left: 3px solid var(--hl); } .grp .mods button.DesignCafe { border-left: 3px solid var(--dc); }
+  .side { display: flex; flex-wrap: wrap; gap: 18px; }
+  .flag { color: var(--hl); font-weight: 600; }
+  ul.plain { margin: 6px 0; padding-left: 18px; } ul.plain li { margin: 3px 0; }
+  .fly { position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); overflow: hidden; }
+  .flybar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 8px 0; }
+  .flybar button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .flybar input[type=range] { min-width: 0; height: auto; }
+  .flybar label { font-size: 13px; color: var(--muted); display: inline-flex; gap: 4px; align-items: center; }
+  .flybar label input { min-width: 0; height: auto; }
+  .pick { font-size: 13px; margin-top: 8px; }
+  .ok { color: #2f7a43; } .bad { color: var(--hl); } .meh { color: #a06a00; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+  .key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  #scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 20; }
+  #detail { position: fixed; top: 0; right: 0; bottom: 0; width: min(1100px, 94vw); background: var(--bg); border-left: 1px solid var(--line); box-shadow: -12px 0 32px rgba(0,0,0,.18); transform: translateX(105%); transition: transform .3s ease; overflow-y: auto; z-index: 21; padding: 0 max(16px, env(safe-area-inset-right)) 24px 16px; }
+  body.drawer #scrim { opacity: 1; pointer-events: auto; } body.drawer #detail { transform: none; } body.drawer { overflow: hidden; }
+  .dhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg); padding: 12px 0 8px; border-bottom: 1px solid var(--line); }
+  .dhead h2 { margin: 0; }
+  .dclose { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .mlayout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .mlayout { grid-template-columns: 1fr; } }
+  .fampane { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .fampane input#famq { width: 100%; min-width: 0; margin: 8px 0; }
+  .famtop { display: flex; justify-content: space-between; align-items: baseline; }
+  .famrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 3px 0; font-size: 13px; }
+  .famrow input { min-width: 0; height: auto; margin: 0; }
+  .famrow .fname { color: var(--fg); text-decoration: none; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .famrow .fname:hover { text-decoration: underline; }
+  .famrow .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .famall { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 4px; font-weight: 600; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--panel); color: var(--muted); padding: 0 14px; height: 34px; font: inherit; cursor: pointer; }
+  .seg button.on { background: var(--fg); color: var(--bg); font-weight: 600; }
+  .fgroup { margin-bottom: 18px; }
+  .fhead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .mcard { display: flex; flex-direction: column; gap: 3px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; font: inherit; color: var(--fg); cursor: pointer; min-width: 0; }
+  .mcard:hover { border-color: var(--muted); }
+  .thumb { height: 170px; display: flex; align-items: center; justify-content: center; background: var(--soft); border-radius: 7px; overflow: hidden; margin-bottom: 4px; }
+  .thumb svg { max-width: 100%; max-height: 166px; width: auto; height: auto; }
+  .thumb .dv { margin: 0; } .thumb img { max-width: 100%; max-height: 100%; }
+  .mname { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mmeta { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* the utilisation tables: a narrow name column and wrapping text, so every column fits on one screen */
+  table.ut th, table.ut td { padding: 6px 8px; }
+  table.ut .ucol-name { width: 170px; max-width: 170px; }
+  table.ut .ucol-name .mmeta, table.ut .ucol-sizes, table.ut td .mmeta { white-space: normal; overflow-wrap: anywhere; }
+  table.ut .ucol-sizes { min-width: 200px; max-width: 280px; }
+  .morefams { display: block; margin: 8px auto 20px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; }
+  .pair { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+  .pside { min-width: 0; } .pside .thumb { cursor: pointer; }
+  .pbrand { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .pwhy { margin: 8px 0 4px; font-size: 13px; }
+  .pcol { min-width: 0; }
+  .mods button { border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 13px; color: var(--fg); cursor: pointer; }
+  .mods { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .mods button.HomeLane { border-left: 3px solid var(--hl); } .mods button.DesignCafe { border-left: 3px solid var(--dc); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Homevista Module Analytics</h1><span class="src" id="src"></span><a class="link toplink" href="/principles" target="_blank" rel="noopener">Construction principles</a><button class="link" id="go-qc" style="font-size:12px" title="Every module built, drilled and checked by SKU Creator V2's generator">Build checks (taken apart)</button></div>
+  <nav id="tabs"><button data-t="overview" class="on">Overview</button><button data-t="compare">Compare</button><button data-t="modules">Modules</button><button data-t="twins">Like for like</button><button data-t="structures">Extended like for like</button><button data-t="utilisation">Utilisation</button></nav>
+</header>
+<main id="main">Loading…</main>
+<footer class="foot">Copyright (c) Homevista Decor and Furnishings Private Limited</footer>
+<script src="/draw.js"></script>
+<script type="module" src="/fly.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

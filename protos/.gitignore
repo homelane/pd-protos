@@ -1,0 +1,105 @@
+# Protos is one local git repo for every project. It has no remote: never add one or push it.
+# Tracked: code, docs, source data and the files one app hands another.
+# Not tracked: installs, builds, runtime stores, keys and real customer data (below).
+# Each project's own .gitignore still applies on top of this one.
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# installs and caches
+node_modules/
+.vite/
+.vite-build/
+.cache/
+
+# builds: regenerable (npm run build, npm run bundles, npm run check:views, npm run check)
+dist/
+.astro/
+.ssr/
+OMS Alterego/oms-console/preview/
+tools/.logs/
+# ADLC agent-eval traces (npm run test:dev); the baselines in tools/adlc/baselines ARE tracked
+tools/.adlc/
+tools/.journeys/
+# the release gate's reports, logs and screenshots (npm run release)
+tools/.release/
+# what design sync last sent each home (npm run design-sync): runtime state
+tools/.design-sync/
+AEO Web Alterego/web/reports/
+
+# runtime stores: databases and uploads that change on every run
+SKU Creator Alterego/server/.data/
+SKU Creator Alterego/server/storage/
+OMS Alterego/oms-console/server/data/pg*/
+OMS Alterego/oms-console/server/data/sandbox/pg*/
+# the ledgers' file stores: rebuilt from server/scripts/fixtures/files by scripts/attach-files.js
+OMS Alterego/oms-console/server/data/files/
+OMS Alterego/oms-console/server/data/sandbox/files/
+AEO Web Alterego/web/.data/
+AEO Web Alterego/web/.data-dc/
+AEO Web Alterego/web/dist-dc/
+# Vercel builds and the per-brand deploy folders (their project links included): rebuilt by npm run vercel:build
+AEO Web Alterego/web/.vercel/
+AEO Web Alterego/web/.vercel-deploy/
+# DesignCafe's dev root borrows web/'s installs through a symlink (a file to git, so dist/-style rules miss it)
+AEO Web Alterego/web-dc/node_modules
+# crawls of homelane.com and designcafe.com (hundreds of MB): rebuilt by `npm run all` in content-engine/
+AEO Web Alterego/content-engine/data/
+AEO Web Alterego/content-engine/report.html
+SpaceCraft Alterego/prototype-4/.data/
+# Prestige's published floor plans (third-party images, hundreds of MB): rebuilt by plan-corpus/crawl-prestige.mjs
+SpaceCraft Alterego/plan-corpus/*/images/
+# the builders' photographs of their projects, for SpaceCraft v4 for visitors' cards: rebuilt by its npm run photos
+SpaceCraft Alterego/prototype-4/external/data/photos/
+SpaceCraft Alterego/plan-corpus/*/gallery.html
+# AICore's store: rebuilt from the apps by `npm run rebuild` in AICore/
+AICore/.data/
+# AICore's Claude key for npm run ask (never committed)
+AICore/.env
+# the factory planner's store, its copy of V2's catalogue and its batches' machine files
+Factory Alterego/.data/
+Customer 360 Alterego/.data/
+# the factories' own test exports (Cut Rite, OptiPlanning): real customer names, never in git
+Factory Alterego/Homag Test 5 Projects file*
+Factory Alterego/Test 5 Projects BESSIE File*
+Factory Alterego/Zip files*
+Timeline Alterego/server/data/plans.json
+Timeline Alterego/server/data/assumptions.local.json
+
+# keys: never commit (tools/git-hooks/pre-commit also refuses them)
+.env
+.env.*
+!.env.example
+*claude-key*
+
+# real customer data
+# real site photos of customers' homes (only their manifest is tracked)
+OMS Alterego/oms-console/server/scripts/fixtures/site-photos/*.jpg
+Timeline Alterego/server/data/seed/quotes/
+SpaceCraft Alterego/spacecraft-homes/
+SpaceCraft Alterego/spacecraft-drawings/
+SpaceCraft Alterego/spacecraft-tvwalls/
+
+# Nucleus database dumps (HomeLane's preprod config and prices, its login tables included): the .7z archives and
+# their extracted folders, "Nuclues" spelling too
+/Nuc*[Dd]ump*
+# DesignCafe's Nucleus price export (PD, 30 Nov 2026): its costs and markups, the Excel folder and the zip it came in
+/DC[ _]Nucleus*
+
+# the HomeLane Store's Magento code (PD, 7 Nov 2026: reviewed, never developed on): its auth.json and config files
+# hold the store's credentials
+/HomelaneStore-production/
+/HomelaneStore-code.zip
+
+# per-machine Claude Code state
+**/.claude/settings.local.json
+**/.claude/scheduled_tasks.lock
+
+# SpaceCraft on SKU Creator V2: its catalogue, models and icons, made by SKU Creator V2 (npm run spacecraft:export there)
+SpaceCraft Alterego/prototype-3/data/v2/
+# Atom's room budget model carried into SpaceCraft (HomeLane order-value aggregates, this Mac only): made by engine/room-budgets.mjs
+SpaceCraft Alterego/prototype-3/data/room_budgets.js
+# the kitchen kit (box and facades, from the Base Unit Lab and Atom: HomeLane's usage, this Mac only): made by engine/kitchen-kit.mjs
+SpaceCraft Alterego/prototype-3/data/kitchen_kit.js
+SpaceCraft Alterego/agents/.data/

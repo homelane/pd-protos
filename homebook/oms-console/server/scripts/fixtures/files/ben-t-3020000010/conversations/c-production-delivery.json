@@ -1,0 +1,38 @@
+[
+  {
+    "n": 29,
+    "file": "2026-09-07-check_in.txt",
+    "at": "2026-09-07T18:00:00+05:30",
+    "kind": "check_in",
+    "mode": "call",
+    "participants": ["customer", "customer_husband", "project_manager"],
+    "durationMin": 7,
+    "excerpt": "So we moved the light up into the false ceiling, just in front of the unit, so the light falls inside, on the shelves. And the switch has gone to the other side, away from where the doors swing, at the height of her hand when she's standing with her stick.",
+    "themes": ["site services", "puja corner", "elder-friendly", "production", "balance payment", "delivery date"],
+    "mood": "engaged"
+  },
+  {
+    "n": 30,
+    "file": "2026-09-12-delivery_date_call.txt",
+    "at": "2026-09-12T11:15:00+05:30",
+    "kind": "delivery_date_call",
+    "mode": "call",
+    "participants": ["customer", "project_manager"],
+    "durationMin": 5,
+    "excerpt": "If anything is damaged, I'll see it on Thursday at the door, photograph it, and write it on the delivery note before the truck leaves. The factory remakes it, and you hear it from me that same day. You won't discover it in October. Everything is in good hands.",
+    "themes": ["delivery", "balance payment", "dispatch", "installation start", "trust"],
+    "mood": "calm"
+  },
+  {
+    "n": 35,
+    "file": "2026-09-21-check_in.txt",
+    "at": "2026-09-21T18:00:00+05:30",
+    "kind": "check_in",
+    "mode": "call",
+    "participants": ["customer", "project_manager"],
+    "durationMin": 8,
+    "excerpt": "The handling on the truck is the transporter's, and that's why they are paying for the damage. But the corner guards not being on those two crates is a packing miss at our factory. That part is ours.",
+    "themes": ["AO/MND", "replacements", "installation progress", "countertop templating", "site visit", "handover date", "trust"],
+    "mood": "anxious"
+  }
+]

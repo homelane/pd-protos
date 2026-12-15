@@ -1,0 +1,87 @@
+path: /cities/bengaluru
+title: Home interiors in Bengaluru | HomeLane
+description: "HomeLane designs, makes and fits home interiors across Bengaluru. A whole 2BHK costs {fact:price_home_2bhk_blr}, most of it is installed within {fact:delivery_days} of design sign-off, and design can start before you get the keys."
+kind: city
+city: bengaluru
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Bengaluru, href: /cities/bengaluru }
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-14"
+blocks:
+  - type: pageHead
+    eyebrow: Bengaluru
+    heading: Home interiors in Bengaluru
+    lede: "We design, make and fit kitchens, wardrobes and whole homes across Bengaluru, from Hebbal to Electronic City. A whole 2BHK costs {fact:price_home_2bhk_blr}, and most of it is installed within {fact:delivery_days} of design sign-off. Design can start from your builder's floor plan, before you get the keys."
+    image: Kitchen_Eclectic
+    imageAlt: A warm, eclectic HomeLane kitchen
+  - type: glance
+    studiosIn: [bengaluru]
+    studiosLabel: Studios in Bengaluru
+    facts: [price_home_2bhk_blr, delivery_days, warranty_years]
+  - type: cityStudios
+    heading: Our studios in Bengaluru
+    sub: Walk through full-size kitchens and wardrobes, compare finishes side by side, and watch a designer build your home in 3D. Walk in, or book a time.
+    cities: [bengaluru]
+  - type: answer
+    question: How much do home interiors cost in Bengaluru?
+    answer: "A whole 2BHK costs {fact:price_home_2bhk_blr}, a 1BHK {fact:price_home_1bhk_blr} and a 3BHK {fact:price_home_3bhk_blr}. If you do only the kitchen, wardrobes and storage, a 2BHK costs {fact:price_modular_2bhk_blr}."
+    table:
+      caption: HomeLane's published ranges for Bengaluru
+      head: [Home, Whole home, "Kitchen, wardrobes and storage"]
+      rows:
+        - [1BHK, "{fact:price_home_1bhk_blr}", "{fact:price_modular_1bhk_blr}"]
+        - [2BHK, "{fact:price_home_2bhk_blr}", "{fact:price_modular_2bhk_blr}"]
+        - [3BHK, "{fact:price_home_3bhk_blr}", "{fact:price_modular_3bhk_blr}"]
+    points:
+      - "By area: {fact:price_sqft_essential_blr} for Essential finishes, {fact:price_sqft_premium_blr} for premium."
+      - The tier, the kitchen layout and how many rooms you do decide where you land.
+      - Your own estimate, for your rooms, shows as soon as you share your number.
+  - type: estimator
+    heading: What will your Bengaluru home cost?
+    sub: Tell me its size and how you will use it. You see Bengaluru's published range at once, and numbers for your own rooms once you share your number.
+    scope: home
+  - type: story
+    story: priya-and-karthik
+    heading: A Bengaluru home we did
+  - type: answer
+    question: Can you start before I get the keys?
+    answer: "Yes. Design can start from your builder's floor plan before possession. Only measuring and masking need the home itself, so the keys date sets when installation starts, not when design does."
+    points:
+      - Bring the floor plan from your builder or the sales brochure.
+      - We measure every wall once you have the keys, and adjust the design before anything is made.
+  - type: dollhouse
+    heading: Have your builder's floor plan?
+    sub: See your home in 3D with every door and window in place, then build it with a designer.
+  - type: answer
+    question: Will you work around my apartment association's rules?
+    answer: "Yes. Most gated communities and apartment associations set work hours, lift use and rules for moving material in. We plan the installation around them from the start."
+    points:
+      - Bring your association's rules for interior work to the studio, if you have them.
+      - "Delays from association permissions, site readiness or access fall outside the {fact:delivery_days} guarantee, so we plan for them before production starts."
+  - type: answer
+    question: What does the delivery guarantee cover?
+    answer: "Installation within {fact:delivery_days} covers {fact:delivery_terms}, once the milestone payment is made. If we miss the date we committed to, {fact:late_rent}."
+    points:
+      - It does not cover major civil work or carpentry made on site.
+      - "Painted (PU) doors take up to {fact:delivery_days_b}."
+  - type: areas
+    heading: Where we work in Bengaluru
+    intro: Our designers work across the city, including these areas.
+    cities: [bengaluru]
+  - type: faq
+    heading: More Bengaluru questions
+    items:
+      - q: Can I pay in EMIs?
+        a: "Yes: {fact:emi}."
+      - q: What does the warranty cover?
+        a: "Your {fact:warranty_years} warranty covers {fact:warranty_cover}. You also get {fact:service_visit}."
+      - q: Which studio should I visit?
+        a: The one nearest your home. Our studios run from Hebbal and Hennur in the north to Electronic City and Sarjapur in the south, and from Whitefield in the east to RR Nagar in the west.
+  - type: links
+    heading: Plan your Bengaluru home
+    items:
+      - { label: What does a 2BHK cost?, href: /cost/2bhk, note: Ranges, what is included and what is not }
+      - { label: When should I start?, href: /plan-your-move-in, note: Plan back from your move-in date }
+      - { label: Modular kitchens, href: /modular-kitchen, note: Layouts, sizes and what each tier includes }
+      - { label: Visit HSR Layout, href: /studios/bengaluru-hsr-layout, note: What a studio visit is like }

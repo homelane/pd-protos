@@ -1,0 +1,6 @@
+---
+export const prerender = false;
+// The facts live on the internal page, which runs in dev only (PD, 26 Oct 2026): a built server answers 404 here too.
+if (!import.meta.env.DEV) return new Response('Not found', { status: 404 });
+return Astro.redirect('/internal#facts', 301);
+---

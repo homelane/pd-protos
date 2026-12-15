@@ -1,0 +1,55 @@
+{
+  "_about": "Tags given to every page and section in data/content.db. Each value is a case-insensitive regular expression. A section gets a tag when its heading matches, or its text matches twice. Edit, then run node db.mjs.",
+  "rooms": {
+    "kitchen": "\\b(kitchens?|modular kitchens?)\\b",
+    "wardrobe": "\\b(wardrobes?|closets?|almirahs?)\\b",
+    "bedroom": "\\b(bed ?rooms?)\\b",
+    "kids-room": "\\b(kids?|children'?s?|child'?s?|nursery)\\b.{0,15}\\b(rooms?|bed ?rooms?)\\b",
+    "living-room": "\\b(living rooms?|drawing rooms?|living areas?)\\b",
+    "tv-unit": "\\b(tv (units?|walls?|cabinets?|panels?)|entertainment units?)\\b",
+    "dining": "\\b(dining|crockery)\\b",
+    "bathroom": "\\b(bathrooms?|washrooms?|vanity|vanities)\\b",
+    "pooja": "\\b(pooja|puja|mandir)\\b",
+    "home-office": "\\b(home offices?|study (rooms?|tables?|units?|areas?)|work ?stations?|work from home)\\b",
+    "balcony": "\\b(balcon(y|ies))\\b",
+    "false-ceiling": "\\b(false ceilings?|pop ceilings?|ceiling designs?)\\b",
+    "foyer": "\\b(foyers?|entrance|shoe racks?)\\b",
+    "lighting": "\\b(lighting|lights|chandeliers?|pendant lamps?)\\b",
+    "flooring": "\\b(flooring|floor tiles?|wall tiles?|tiles)\\b",
+    "walls": "\\b(wall paints?|wallpapers?|wall panel(l)?ing|wall decor|textured walls?)\\b",
+    "space-saving": "\\b(space[- ]saving|murphy beds?|foldable|wall[- ]mounted beds?|multi[- ]functional furniture)\\b"
+  },
+  "intents": {
+    "cost": "(\\b(costs?|prices?|pricing|budgets?|lakhs?|inr|per sq\\.? ?ft)\\b|₹|\\brs\\.?\\s?\\d)",
+    "timeline": "\\b(\\d+\\s*(days?|weeks?)|timelines?|how long|delivery|move[- ]in)\\b",
+    "process": "\\b(process|steps?|how it works|consultations?|site visits?|measurements?|installation|handover|design sessions?|book(ing)?)\\b",
+    "materials": "\\b(plywood|mdf|hdf|particle ?board|laminates?|acrylic|veneers?|lacquer|quartz|granite|bwp|bwr|hinges?|soft[- ]close|hardware)\\b",
+    "warranty": "\\b(warrant(y|ies)|guarantees?)\\b",
+    "payments": "\\b(emis?|payments?|instal?lments?|loans?|financ(e|ing))\\b",
+    "vastu": "\\bvastu\\b",
+    "maintenance": "\\b(clean(ing)?|maintenance|maintain|termites?|damp(ness)?|moisture|humid(ity)?)\\b",
+    "renovation": "\\b(renovat\\w*|remodel\\w*|makeovers?|refurbish\\w*|redevelopment)\\b",
+    "small-homes": "\\b(small (homes?|flats?|apartments?|spaces?)|compact|space[- ]saving)\\b",
+    "styles": "\\b(minimalist|contemporary|traditional|scandinavian|japandi|industrial|bohemian|boho|art deco|rustic|mid[- ]century|neo[- ]classical)\\b",
+    "rental": "\\b(rent(al|ed|ing)? out|rental|tenants?|investment propert(y|ies))\\b",
+    "local-life": "\\b(societ(y|ies)|monsoon|builders?|possession|gated communit(y|ies)|high[- ]rise)\\b"
+  },
+  "homes": {
+    "1bhk": "\\b1\\s*-?\\s*bhk\\b",
+    "2bhk": "\\b2\\s*-?\\s*bhk\\b",
+    "3bhk": "\\b3\\s*-?\\s*bhk\\b",
+    "4bhk": "\\b4\\s*-?\\s*bhk\\b",
+    "villa": "\\b(villas?|independent houses?|bungalows?|duplex(es)?|penthouses?)\\b"
+  },
+  "cityAliases": {
+    "bangalore": ["bengaluru", "bangalore"],
+    "gurgaon": ["gurugram", "gurgaon"],
+    "mysore": ["mysuru", "mysore"],
+    "trivandrum": ["thiruvananthapuram", "trivandrum"],
+    "visakhapatnam": ["visakhapatnam", "vizag"],
+    "kochi": ["kochi", "cochin"],
+    "mangalore": ["mangaluru", "mangalore"],
+    "navi-mumbai": ["navi mumbai"],
+    "delhi": ["delhi", "new delhi"]
+  }
+}

@@ -1,0 +1,93 @@
+---
+// The whole studio network on one block: the count, the cities with their own page, every
+// city's studios by region (plain HTML, crawlable), and the first question of a studio visit.
+// A visitor whose city we know sees that city first (a few lines of script, no React).
+import Rich from '../Rich.astro';
+import { BRAND } from '../../brand';
+import { citiesByCount, CITY_PAGES, REGIONS, hoursText, studiosIn, areasIn, NETWORK } from '../../lib/studios';
+
+const { b } = Astro.props;
+const cities = citiesByCount();
+const featured = (b.featured as string[]).map((k) => ({ k, ...CITY_PAGES[k], studios: studiosIn([k]), areas: areasIn([k]) }));
+const pickCities = cities.slice(0, 7);
+// The commonest opening days and hours, from the brand's own studio data
+const mode = <T,>(xs: T[]) => { const m = new Map<string, { v: T; n: number }>(); for (const x of xs) { const k = JSON.stringify(x); const e = m.get(k) ?? { v: x, n: 0 }; e.n++; m.set(k, e); } return [...m.values()].sort((a, b) => b.n - a.n)[0]; };
+const t12 = (h: string) => { const [a, b] = h.split(':').map(Number); return `${a % 12 || 12}${b ? `:${String(b).padStart(2, '0')}` : ''}${a >= 12 ? 'pm' : 'am'}`; };
+const DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const days = mode(NETWORK.studios.map((s) => s.days));
+const daysText = days.v.length === 7 ? 'every day' : `${days.v[0].slice(0, 3)} to ${days.v.at(-1)!.slice(0, 3)}`;
+const hours = mode(NETWORK.studios.filter((s) => s.opens && s.closes).map((s) => [s.opens!, s.closes!]));
+---
+<section class="section" id="studios">
+  <div class="wrap">
+    <p class="eyebrow">Studios</p>
+    <h2><Rich text={b.heading} /></h2>
+    <p class="lede" style="max-width:var(--measure)"><Rich text={b.sub} /></p>
+
+    <div class="net-stats">
+      <div><b>{NETWORK.count}</b><span>studios</span></div>
+      <div><b>{NETWORK.cityCount}</b><span>cities with a studio</span></div>
+      <div><b>{days.n}</b><span>open {daysText}</span></div>
+      {hours && <div><b>{hours.n}</b><span>open {t12(hours.v[0])} to {t12(hours.v[1])}</span></div>}
+    </div>
+
+    <div class="net-featured">
+      {featured.map((c) => (
+        <a class="net-city" href={c.path} data-city={c.k}>
+          <span class="net-city-n">{c.studios.length} studios</span>
+          <span class="net-city-name">{c.label}</span>
+          <span class="net-city-areas">{c.studios.map((s) => s.area).join(' · ')}</span>
+          <span class="net-city-go">Home interiors in {c.name} →</span>
+        </a>
+      ))}
+      <div class="ask-card net-ask">
+        <p class="q">Which city is your home in?</p>
+        <div class="chips">
+          {pickCities.map((c) => <a class="chip" href="/studio-visit" data-assistant="visit" data-slot="city" data-answer={c.slug}>{c.name}</a>)}
+          <a class="chip" href="/studio-visit" data-assistant="visit" data-slot="city" data-answer="other">Another city</a>
+        </div>
+        <p class="meta">I'll show the studios near you and book a time with a {BRAND.person}.</p>
+      </div>
+    </div>
+
+    <div class="net-regions">
+      {REGIONS.map((r) => {
+        const rc = cities.filter((c) => c.region === r);
+        if (!rc.length) return null;
+        const n = rc.reduce((a, c) => a + c.studios.length, 0);
+        return (
+          <details class="net-region" data-region={r}>
+            <summary><b>{r}</b> <span>{n} studios in {rc.length} cities</span></summary>
+            <div class="net-list">
+              {rc.sort((a, b) => a.name.localeCompare(b.name)).map((c) => (
+                <div class="net-row" data-city={c.slug}>
+                  <h3>{c.name} <span>{c.studios.length}</span></h3>
+                  <ul>
+                    {c.studios.map((s) => (
+                      <li>
+                        <b>{s.area}</b>
+                        <span class="meta">{hoursText(s)}</span>
+                        <a href={s.maps} rel="noopener">Map</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<script>
+  // A visitor whose city we know (from a city page, or the assistant) sees it first.
+  try {
+    const city = JSON.parse(localStorage.getItem('hl-home-v1') || 'null')?.answers?.city;
+    if (city) {
+      document.querySelectorAll<HTMLElement>(`.net-city[data-city="${city}"]`).forEach((el) => { el.classList.add('is-yours'); el.parentElement?.prepend(el); });
+      const row = document.querySelector<HTMLElement>(`.net-row[data-city="${city}"]`) ?? document.querySelector<HTMLElement>(`.net-row[data-city="${city === 'mumbai' ? 'thane' : city}"]`);
+      if (row) { row.classList.add('is-yours'); const d = row.closest('details'); if (d) d.open = true; row.parentElement?.prepend(row); }
+    }
+  } catch {}
+</script>

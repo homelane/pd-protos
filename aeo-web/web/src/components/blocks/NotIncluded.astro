@@ -1,0 +1,13 @@
+---
+import Rich from '../Rich.astro';
+import { fact } from '../../lib/facts';
+const { b } = Astro.props;
+const f = await fact('not_included');
+---
+<section class="section subtle">
+  <div class="wrap answer">
+    <h2><Rich text={b.heading} /></h2>
+    <p class="short">{f.display}. {f.note}</p>
+    <ul>{(f.detail ?? []).map((d) => <li>{d}</li>)}</ul>
+  </div>
+</section>

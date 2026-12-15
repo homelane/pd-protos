@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SKU Creator V3 · Availability</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .wrap { padding: 14px 16px 120px; max-width: 1400px; }
+  .lead { max-width: 920px; margin: 4px 0 12px; }
+  .counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .counts div { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 10px; }
+  .counts b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .counts span { font-size: 12px; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+  .filters input[type=search], .filters select, .bar input { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; font: inherit; background: var(--panel); }
+  .filters input[type=search] { min-width: 240px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-right: 1px solid var(--line); background: var(--panel); padding: 5px 11px; cursor: pointer; font-size: 12.5px; }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--soft); font-size: 11.5px; letter-spacing: .03em; color: var(--muted); z-index: 1; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.grp td { background: var(--soft); font-weight: 600; font-size: 12px; color: var(--ink); }
+  tr.offrow td { color: var(--muted); }
+  tr.offrow td.opt { text-decoration: line-through; }
+  .st { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 11px; white-space: nowrap; border: 1px solid var(--line); }
+  .st.on { background: var(--ok-soft); color: var(--ok); border-color: #b7dfc2; }
+  .st.off { background: var(--accent-soft); color: var(--accent); border-color: #ecc6b6; }
+  .st.part { background: var(--warn-soft); color: var(--warn); border-color: #ecd9a6; }
+  .who { color: var(--muted); font-size: 11.5px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; box-shadow: 0 -4px 14px rgba(0,0,0,.05); }
+  .bar[hidden] { display: none; }
+  .bar .go { border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 7px; padding: 6px 12px; cursor: pointer; }
+  .bar .go.light { background: var(--panel); color: var(--ink); }
+  .bar .go:disabled { opacity: .45; cursor: default; }
+  .preview { position: fixed; right: 16px; bottom: 64px; width: min(460px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+  .preview[hidden] { display: none; }
+  .preview h3 { margin: 0 0 6px; font-size: 14px; }
+  .preview ul { margin: 6px 0; padding-left: 18px; font-size: 12.5px; }
+  .sets { margin-top: 18px; }
+  .sets li { margin: 6px 0; font-size: 12.5px; }
+  .sets button { margin-left: 6px; font-size: 11.5px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+  .err { color: var(--accent); }
+  .def { font-size: 10.5px; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  #gridt td, #gridt th { padding: 4px 6px; }
+  button.cell { min-width: 74px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 6px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  button.cell i { display: block; font-style: normal; font-size: 10px; color: var(--muted, #777); }
+  button.cell.off { text-decoration: line-through; opacity: .55; }
+  button.cell[aria-pressed="true"] { outline: 2px solid var(--ink); }
+</style>
+</head><body>
+<header class="top">
+  <div class="brand"><b>SKU Creator V3</b><span>Availability: every layer option, switched on or off, in bulk</span></div>
+  <nav class="tabs" aria-label="Views">
+    <a class="navlink" href="/">The unit in 3D</a>
+    <a class="navlink" href="/modules.html">HomeLane and DesignCafe modules</a>
+    <a class="navlink" href="/props.html">Props</a>
+    <a class="navlink" href="/hardware.html">Hardware</a>
+  </nav>
+</header>
+<div class="wrap">
+  <p class="lead small muted">Units are built up from layers (carcass, facade, accessories, front type), so the configurations are never stored: they are worked out from V3's rules each time. What is stored is what a person switches off, here, by name and with a reason, everywhere or on one carcass; everything else is on. SpaceCraft gets each change at once and refuses a switched-off option with who and when. Configurations count each carcass's configuration at its standard sizes with each front type it takes (widths between are made to the millimetre as well). Homes are last year's, for the Nucleus modules whose closest V3 module is that option. A saved design keeps its units; a switch stops new ones. Claude and V3's agents only propose a switch.</p>
+  <div class="counts" id="counts"></div>
+  <div class="filters">
+    <label class="small">Where <select id="where"><option value="">Every carcass</option></select></label>
+    <div class="seg" id="layers" role="group" aria-label="Layer"></div>
+    <input type="search" id="q" placeholder="Search an option" aria-label="Search an option">
+    <label class="small"><input type="checkbox" id="onlyOff"> Only what is off</label>
+    <span class="small muted" id="shown"></span>
+  </div>
+  <div id="grid" class="tbl" hidden><p class="muted">Each board on each kind of unit: last year's homes whose units of that kind used it (any part, prelam of the grade counted with it). Pick cells, then switch them off or on below.</p><table id="gridt"></table></div>
+  <div id="tblwrap"><div class="tbl"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Pick every row shown"></th><th>Option</th><th class="n">Configurations</th><th class="n">On</th><th class="n">Homes last year</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+  <section class="sets"><h3 class="small muted">Sets made</h3><ul id="sets"></ul></section>
+</div>
+<div class="bar" id="bar" hidden>
+  <b id="picked"></b>
+  <input id="by" placeholder="Your name" aria-label="Your name" size="16">
+  <input id="why" placeholder="Why (optional)" aria-label="Why" size="34">
+  <button type="button" class="go" data-act="off">Switch off</button>
+  <button type="button" class="go light" data-act="on">Switch on</button>
+  <button type="button" class="go light" id="clear">Clear</button>
+  <span class="err small" id="err"></span>
+</div>
+<div class="preview" id="preview" hidden></div>
+<script type="module" src="/switches.js"></script>
+</body></html>

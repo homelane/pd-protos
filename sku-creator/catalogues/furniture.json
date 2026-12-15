@@ -1,0 +1,422 @@
+{
+ "name": "HomeLane modern furniture",
+ "note": "Loose furniture generated in SKU Creator (furniture.modern@1) for the design canvas; replaces the external demo models. Priced elsewhere (price files not in the public copy); the 2-seater dining set and the island stay drafts (nothing comparable on the store). Added 15 Oct 2026: ottomans, sofa cum beds, a futon, a wall bed and a daybed, more dining sets and round tables, centre and console tables, accent and office chairs, standing desks and five Samsung TVs, each drawn at its source product's size and priced from store-prices-2026-10-15.json (HomeLane Store) or store-prices-2026-10-15-brand.json (brand or retailer, for what the store does not sell); they have no canvas role yet (role null).",
+ "items": [
+  {
+   "sku_id": "0011537d-884a-4282-bd4b-8595ef3b1451",
+   "sku_code": "LF-BED-QUEEN",
+   "piece": "bed_queen",
+   "role": "bed",
+   "name": "Queen bed, channel-tufted upholstered headboard",
+   "category": "furniture.beds"
+  },
+  {
+   "sku_id": "c2ab1453-e1b5-4a9e-ba13-99a755198d3b",
+   "sku_code": "LF-BED-KING",
+   "piece": "bed_king",
+   "role": "bedPremium",
+   "name": "King platform bed, slatted walnut headboard",
+   "category": "furniture.beds"
+  },
+  {
+   "sku_id": "40344248-d6c8-4484-9ae0-5a9f418d90de",
+   "sku_code": "LF-TV-55",
+   "piece": "tv_55",
+   "role": "tv",
+   "name": "55-inch TV with soundbar",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "51821d75-f7e6-4b74-9d15-abb263ca0413",
+   "sku_code": "LF-TV-65",
+   "piece": "tv_65",
+   "role": "tvPremium",
+   "name": "65-inch TV with soundbar",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "9b3f8e14-ea23-4662-8634-57f3a3710b38",
+   "sku_code": "LF-SOFA-3S-TRACK",
+   "piece": "sofa_3s",
+   "role": "sofa",
+   "name": "3-seater sofa, track arms, oatmeal boucle",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "c5945e2b-2e18-4055-938f-8d0e0fafc834",
+   "sku_code": "LF-SOFA-L-CHAISE",
+   "piece": "sofa_l",
+   "role": "sofaPremium",
+   "name": "L-shaped sectional with chaise, charcoal",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "a6ac2f6f-c59e-4ee6-9edb-9462ae068533",
+   "sku_code": "LF-CHAIR-LOUNGE",
+   "piece": "lounge_chair",
+   "role": "accentChair",
+   "name": "Lounge chair, walnut frame, terracotta",
+   "category": "furniture.chairs"
+  },
+  {
+   "sku_id": "fe30eeb3-98f7-4fec-8841-a36e3a267b1f",
+   "sku_code": "LF-CT-ROUND-MARBLE",
+   "piece": "coffee_round",
+   "role": "coffeePremium",
+   "name": "Round coffee table, marble top, fluted travertine base",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "a0e61eb5-f67b-4bc8-ac14-b7637f45416a",
+   "sku_code": "LF-CT-WALNUT",
+   "piece": "coffee_rect",
+   "role": "coffee",
+   "name": "Walnut coffee table with shelf",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "5fc89dd0-a29a-4889-bb03-3e3ef0f1194e",
+   "sku_code": "LF-DIN-4",
+   "piece": "dining_4",
+   "role": "dining4",
+   "name": "4-seater dining set, oak and sage",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "86e4fb4e-431f-4829-8d12-111e85039815",
+   "sku_code": "LF-DIN-6",
+   "piece": "dining_6",
+   "role": "dining6",
+   "name": "6-seater dining set, walnut and oatmeal",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "fcceac09-d7d8-42d4-9f3d-2ac443d5bf45",
+   "sku_code": "LF-PLANT-FLOOR",
+   "piece": "floor_plant",
+   "role": "plant",
+   "name": "Floor plant in a planter",
+   "category": "furniture.decor"
+  },
+  {
+   "sku_id": "38604bc9-90bf-4124-8841-8b9f761f4d1e",
+   "sku_code": "LF-ISLAND-BREAKFAST",
+   "piece": "island",
+   "role": "island",
+   "name": "Kitchen island with breakfast counter and 2 stools",
+   "category": "kitchen.kitchen-new-modules"
+  },
+  {
+   "sku_id": "eb341e39-6e1e-4591-baa6-041090f2a8eb",
+   "sku_code": "LF-SOFA-2S-TRACK",
+   "piece": "sofa_2s",
+   "role": "sofaCompact",
+   "name": "2-seater sofa, track arms, oatmeal boucle",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "4390189f-1043-4c7e-8db9-87ada437fc12",
+   "sku_code": "LF-CT-SMALL-WALNUT",
+   "piece": "coffee_small",
+   "role": "coffeeCompact",
+   "name": "Small round coffee table, walnut top",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "b31582ef-8773-45a5-9bb5-5a98b1963841",
+   "sku_code": "LF-ST-MARBLE",
+   "piece": "side_table",
+   "role": "sideTable",
+   "name": "Side table, marble top",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "bfb25603-d189-4d95-9294-2ae9dc6ac6d8",
+   "sku_code": "LF-DIN-2",
+   "piece": "dining_2",
+   "role": "dining2",
+   "name": "2-seater dining set, oak and sage",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "fdc45609-e8e6-4d75-99e5-e0a89ef99395",
+   "sku_code": "LF-TV-43",
+   "piece": "tv_43",
+   "role": "tvCompact",
+   "name": "43-inch TV",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "5b7ea6b4-3899-447d-8803-7caf5335ed1e",
+   "sku_code": "LF-OTT-ROUND-FLUTED",
+   "piece": "pouf_round",
+   "role": null,
+   "name": "Round pouf, fluted, on a gold plinth, sage",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "5065e573-17ec-4978-84bd-0a9c29f8c037",
+   "sku_code": "LF-OTT-PEBBLE",
+   "piece": "pouf_pebble",
+   "role": null,
+   "name": "Pebble pouf with storage, terracotta",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "56b6f285-fea9-41a8-936d-f904cb9e8122",
+   "sku_code": "LF-OTT-CUBE-STORAGE",
+   "piece": "ottoman_cube",
+   "role": null,
+   "name": "Storage cube ottoman, hinged lid, ink blue",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "90548f4e-52ac-425c-8f8f-a186936dd5c8",
+   "sku_code": "LF-OTT-BENCH",
+   "piece": "ottoman_bench",
+   "role": null,
+   "name": "Ottoman bench, channel-tufted velvet on gold legs, ink blue",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "94fad14a-fef0-464f-b953-3cd2048d33a3",
+   "sku_code": "LF-OTT-FOOTSTOOL",
+   "piece": "footstool_round",
+   "role": null,
+   "name": "Round storage footstool on metal legs, mocha",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "f9c46306-fbed-4615-b041-650fa0c341eb",
+   "sku_code": "LF-DIN-4-ROUND-WOOD",
+   "piece": "dining_4_round_wood",
+   "role": null,
+   "name": "Round 4-seater dining set, oak pedestal table",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "cbd97d9c-e001-4f7b-9bf1-dc0a3c279908",
+   "sku_code": "LF-DIN-4-ROUND-MARBLE",
+   "piece": "dining_4_round_marble",
+   "role": null,
+   "name": "Round marble dining table, 4-seater, gold legs (table only)",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "d98bf3e1-9916-4d5c-af34-8089329c523b",
+   "sku_code": "LF-DIN-4-MARBLE-BENCH",
+   "piece": "dining_4_marble_bench",
+   "role": null,
+   "name": "Marble dining set, 2 velvet chairs and a bench, sage",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "5cde7908-dade-482b-8161-8be58f76c33d",
+   "sku_code": "LF-DIN-6-WOOD",
+   "piece": "dining_6_wood",
+   "role": null,
+   "name": "6-seater wood dining set, cross-back chairs",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "f607890b-5a4e-4d81-9073-a7cb45adf0cc",
+   "sku_code": "LF-RT-ROUND-PEDESTAL",
+   "piece": "table_round_pedestal",
+   "role": null,
+   "name": "Round dining table, marble top, black pedestal",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "d2fb3278-08d1-4b43-9c7e-42d7b213419b",
+   "sku_code": "LF-RT-CAFE-70",
+   "piece": "table_round_cafe",
+   "role": null,
+   "name": "Round cafe table, 70 cm, anthracite",
+   "category": "furniture.dining-tables"
+  },
+  {
+   "sku_id": "8567d3f2-4a6c-47fa-9115-026f7957ebcf",
+   "sku_code": "LF-CT-TRESTLE-GLASS",
+   "piece": "coffee_trestle_glass",
+   "role": null,
+   "name": "Centre table, solid-wood trestle, glass top",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "eb6e0859-5bb6-4ace-9a17-9b1c9648baed",
+   "sku_code": "LF-CT-NEST-MARBLE",
+   "piece": "coffee_nesting_oval",
+   "role": null,
+   "name": "Nesting centre tables, organic marble tops, set of 2",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "500f7845-2e79-4fc5-9824-ccc1f72d859b",
+   "sku_code": "LF-CON-TIERED",
+   "piece": "console_tiered",
+   "role": null,
+   "name": "Console table, tiered top, open shelf, walnut",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "2b16f211-59e4-491e-bf15-2a0b094e7e81",
+   "sku_code": "LF-CON-SIDEBOARD",
+   "piece": "sideboard_drawers",
+   "role": null,
+   "name": "Sideboard console, 2 drawers and an open shelf, walnut",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "c27815ac-c870-4da3-92b7-a1e656caee57",
+   "sku_code": "LF-SCB-FOAM-3S",
+   "piece": "sofa_bed_foam",
+   "role": null,
+   "name": "3-seater sofa cum bed, fold-out foam, slate grey",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "0f6dfea4-a706-4dd0-9993-71d912d3d451",
+   "sku_code": "LF-SCB-FLIP-2S",
+   "piece": "sofa_bed_flip",
+   "role": null,
+   "name": "2-seater sofa cum bed with storage, mocha",
+   "category": "furniture.sofas"
+  },
+  {
+   "sku_id": "e73feceb-2b24-4575-9a07-99a60c9184cb",
+   "sku_code": "LF-BED-FUTON",
+   "piece": "futon",
+   "role": null,
+   "name": "Futon sofa bed, black steel frame, charcoal",
+   "category": "furniture.beds"
+  },
+  {
+   "sku_id": "b0bf3df9-702a-4b7d-a28c-7e871fd8d13e",
+   "sku_code": "LF-BED-WALL-QUEEN",
+   "piece": "wall_bed",
+   "role": null,
+   "name": "Queen wall bed (Murphy), walnut, with mattress and headboard",
+   "category": "furniture.beds"
+  },
+  {
+   "sku_id": "d0266dd9-e44f-4330-9196-ebed9b803985",
+   "sku_code": "LF-BED-DAYBED",
+   "piece": "daybed",
+   "role": null,
+   "name": "Daybed (divan) with back and arms, sheesham, with mattress",
+   "category": "furniture.beds"
+  },
+  {
+   "sku_id": "9e267ac6-9b7c-496d-bec4-a52a2c082252",
+   "sku_code": "LF-CHAIR-BARREL",
+   "piece": "accent_barrel",
+   "role": null,
+   "name": "Accent chair, barrel back on legs, camel",
+   "category": "furniture.chairs"
+  },
+  {
+   "sku_id": "89e73662-0225-4756-994c-6b0b21637167",
+   "sku_code": "LF-CHAIR-SWIVEL",
+   "piece": "accent_swivel",
+   "role": null,
+   "name": "Swivel barrel lounge chair, ink blue",
+   "category": "furniture.chairs"
+  },
+  {
+   "sku_id": "b2a3466d-feac-4efb-aa82-4ec9a8168ff9",
+   "sku_code": "LF-CHAIR-OFFICE-MESH",
+   "piece": "office_mesh",
+   "role": null,
+   "name": "Office chair, mesh mid back, fixed arms",
+   "category": "furniture.chairs"
+  },
+  {
+   "sku_id": "4c4dca3a-d536-4ff3-91ae-6134241bec87",
+   "sku_code": "LF-CHAIR-OFFICE-HIGH",
+   "piece": "office_high",
+   "role": null,
+   "name": "Office chair, high back mesh with headrest",
+   "category": "furniture.chairs"
+  },
+  {
+   "sku_id": "e3faa253-8f9e-41fc-bc68-c2c0ac48f31a",
+   "sku_code": "LF-CHAIR-OFFICE-GREEN",
+   "piece": "office_green",
+   "role": null,
+   "name": "Office chair, ergonomic mid back with lumbar, sage",
+   "category": "furniture.chairs"
+  },
+  {
+   "sku_id": "6a0397db-02f7-4df9-9777-50edf318ee85",
+   "sku_code": "LF-DESK-STAND-150",
+   "piece": "desk_standing_150",
+   "role": null,
+   "name": "Standing desk, electric, 150 x 60 cm, walnut top",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "6e76c603-25f3-442a-9bcc-ee5f3a871fb3",
+   "sku_code": "LF-DESK-STAND-110",
+   "piece": "desk_standing_110",
+   "role": null,
+   "name": "Standing desk, electric, 110 x 60 cm, oak top",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "d9b8c7b0-0611-475e-b2e9-e4f86c41aa72",
+   "sku_code": "LF-TV-43-NEOQLED",
+   "piece": "tv_43_neoqled",
+   "role": null,
+   "name": "43-inch Neo QLED 4K TV (Samsung QN70H)",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "03e993c7-8b00-4df4-a2f8-e366ca1afc82",
+   "sku_code": "LF-TV-50-NEOQLED",
+   "piece": "tv_50_neoqled",
+   "role": null,
+   "name": "50-inch Neo QLED 4K TV (Samsung QN70H)",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "3eea3ec1-10c8-4879-8903-e931f263f21f",
+   "sku_code": "LF-TV-55-NEOQLED",
+   "piece": "tv_55_neoqled",
+   "role": null,
+   "name": "55-inch Neo QLED 4K TV (Samsung QN70H)",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "bce61495-ab1f-47b4-b85b-5ae9253271ac",
+   "sku_code": "LF-TV-65-FRAME",
+   "piece": "tv_65_frame",
+   "role": null,
+   "name": "65-inch The Frame 4K TV (Samsung LS03H)",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "8078570f-30f7-46f0-a549-b9caf27be24f",
+   "sku_code": "LF-TV-75-CRYSTAL",
+   "piece": "tv_75_crystal",
+   "role": null,
+   "name": "75-inch Crystal 4K UHD TV (Samsung U8300H)",
+   "category": "furniture"
+  },
+  {
+   "sku_id": "c358790a-bb5a-4d72-8300-d948de318363",
+   "sku_code": "LF-CT-SQUARE-LOW",
+   "piece": "coffee_square_low",
+   "role": null,
+   "name": "Low square centre table with a round side table, hazel veneer",
+   "category": "furniture.coffee-tables"
+  },
+  {
+   "sku_id": "0f6c3590-f56e-4500-9ad3-6ec273605699",
+   "sku_code": "LF-CT-NEST-ROUND-ONYX",
+   "piece": "coffee_nesting_round",
+   "role": null,
+   "name": "Round nesting centre tables, onyx tops on gold drums, set of 2",
+   "category": "furniture.coffee-tables"
+  }
+ ]
+}

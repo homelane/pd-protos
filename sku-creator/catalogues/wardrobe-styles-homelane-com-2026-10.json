@@ -1,0 +1,760 @@
+{
+ "name": "Wardrobe styles from homelane.com designs",
+ "source": "https://www.homelane.com/interior-design/wardrobe-design",
+ "read": "2026-10-11",
+ "basis": "19 of the 20 wardrobe designs on page 1 of HomeLane's wardrobe gallery (Contemporary Oasis, HLKT00000836, is left out: its photo barely shows the wardrobe). Shades are colours read off each design's photo; their display colours are approximate and their codes are pending until the Core Finish Sheet is digitised. Matte shutters are laminate, glossy ones High-gloss laminate (1 mm), and lacquered and smoked glass are glass. A style sets colours only; doors and handles record what the photo shows. Each style cites its design.",
+ "shades": [
+  {
+   "code": "laminate-honey-oak",
+   "finish_code": "laminate",
+   "name": "Honey Oak",
+   "preview_hex": "#c4925c",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-floral-escape-guest-bedroom-floor-to-ceiling-wardrobe-design-cid-HLKT00000765",
+   "seen_in": [
+    "HLKT00000765 The Floral Escape Guest Bedroom: Floor-to-Ceiling Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-taupe",
+   "finish_code": "laminate",
+   "name": "Taupe",
+   "preview_hex": "#8a7d6c",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/it-s-all-about-grey-matter-master-bedroom-floor-to-ceiling-wardrobe-design-cid-HLKT00000760",
+   "seen_in": [
+    "HLKT00000760 It’s All About Grey Matter Master Bedroom: Floor-to-Ceiling Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-natural-oak",
+   "finish_code": "laminate",
+   "name": "Natural Oak",
+   "preview_hex": "#d4b07f",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/a-tinge-of-earth-master-bedroom-wardrobe-cid-HLKT00000759",
+   "seen_in": [
+    "HLKT00000759 A Tinge of Earth: Master Bedroom Wardrobe"
+   ]
+  },
+  {
+   "code": "laminate-driftwood",
+   "finish_code": "laminate",
+   "name": "Driftwood",
+   "preview_hex": "#75675b",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-kids-bedroom-modular-wardrobe-design-cid-HLKT00000758",
+   "seen_in": [
+    "HLKT00000758 The Grand Millennial Style Kids’ Bedroom: Modular Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-damask-beige",
+   "finish_code": "laminate",
+   "name": "Damask Beige (patterned)",
+   "preview_hex": "#d9c7a2",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-bedroom-sliding-door-wardrobe-design-cid-HLKT00000757",
+   "seen_in": [
+    "HLKT00000757 The Grand Millennial Style Bedroom: Sliding Door Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-weathered-ash",
+   "finish_code": "laminate",
+   "name": "Weathered Ash",
+   "preview_hex": "#c2b4a0",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-master-bedroom-wardrobe-design-cid-HLKT00000756",
+   "seen_in": [
+    "HLKT00000756 The Grand Millennial Style: Master Bedroom Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-olive",
+   "finish_code": "laminate",
+   "name": "Olive",
+   "preview_hex": "#8f8c4a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/green-meadow-master-bedroom-sliding-door-wardrobe-design-cid-HLKT00000755",
+   "seen_in": [
+    "HLKT00000755 Green Meadow Master Bedroom: Sliding Door Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-terrazzo-print",
+   "finish_code": "laminate",
+   "name": "Terrazzo Print",
+   "preview_hex": "#9c917c",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/green-meadow-master-bedroom-sliding-door-wardrobe-design-cid-HLKT00000755",
+   "seen_in": [
+    "HLKT00000755 Green Meadow Master Bedroom: Sliding Door Wardrobe Design"
+   ]
+  },
+  {
+   "code": "laminate-dark-walnut",
+   "finish_code": "laminate",
+   "name": "Dark Walnut",
+   "preview_hex": "#5f4233",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/alluring-cream-and-wood-grain-straight-wardrobe-cid-HLKT00000736",
+   "seen_in": [
+    "HLKT00000736 Alluring Cream And Wood Grain Straight Wardrobe",
+    "HLKT00000727 Muted White Lacquered Glass Sliding Door Wardrobe"
+   ]
+  },
+  {
+   "code": "laminate-greige-oak",
+   "finish_code": "laminate",
+   "name": "Greige Oak",
+   "preview_hex": "#a8957d",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/demure-wood-grain-sliding-door-wardrobe-cid-HLKT00000731",
+   "seen_in": [
+    "HLKT00000731 Demure Wood Grain Sliding Door Wardrobe"
+   ]
+  },
+  {
+   "code": "laminate-slate-grey",
+   "finish_code": "laminate",
+   "name": "Slate Grey",
+   "preview_hex": "#55524f",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/groovy-grey-sliding-door-wardrobe-cid-HLKT00000730",
+   "seen_in": [
+    "HLKT00000730 Groovy Grey Sliding Door Wardrobe"
+   ]
+  },
+  {
+   "code": "laminate-whitewash-wood",
+   "finish_code": "laminate",
+   "name": "Whitewash Wood",
+   "preview_hex": "#d6ccbb",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/chartreuse-green-kids-wardrobe-with-study-table-cid-HLKT00000729",
+   "seen_in": [
+    "HLKT00000729 Chartreuse Green Kids Wardrobe With Study Table"
+   ]
+  },
+  {
+   "code": "laminate-chartreuse",
+   "finish_code": "laminate",
+   "name": "Chartreuse",
+   "preview_hex": "#c8cf34",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/chartreuse-green-kids-wardrobe-with-study-table-cid-HLKT00000729",
+   "seen_in": [
+    "HLKT00000729 Chartreuse Green Kids Wardrobe With Study Table"
+   ]
+  },
+  {
+   "code": "laminate-bottle-green",
+   "finish_code": "laminate",
+   "name": "Bottle Green",
+   "preview_hex": "#34472f",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/chartreuse-green-kids-wardrobe-with-study-table-cid-HLKT00000729",
+   "seen_in": [
+    "HLKT00000729 Chartreuse Green Kids Wardrobe With Study Table"
+   ]
+  },
+  {
+   "code": "laminate-sand",
+   "finish_code": "laminate",
+   "name": "Sand",
+   "preview_hex": "#d2bf96",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/classic-blue-and-wood-mirrored-wardrobe-cid-HLKT00000728",
+   "seen_in": [
+    "HLKT00000728 Classic Blue and Wood Mirrored Wardrobe"
+   ]
+  },
+  {
+   "code": "laminate-smoked-walnut",
+   "finish_code": "laminate",
+   "name": "Smoked Walnut",
+   "preview_hex": "#5f5047",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/stately-in-greige-walk-in-wardrobe-cid-HLKT00000784",
+   "seen_in": [
+    "HLKT00000784 Stately in Greige Walk-in Wardrobe"
+   ]
+  },
+  {
+   "code": "high-gloss-champagne",
+   "finish_code": "high-gloss",
+   "name": "Champagne",
+   "preview_hex": "#e3d2b4",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-bedroom-sliding-door-wardrobe-design-cid-HLKT00000757",
+   "seen_in": [
+    "HLKT00000757 The Grand Millennial Style Bedroom: Sliding Door Wardrobe Design"
+   ]
+  },
+  {
+   "code": "high-gloss-mallow-mauve",
+   "finish_code": "high-gloss",
+   "name": "Mallow Mauve",
+   "preview_hex": "#a86c88",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/mallow-mauve-sliding-door-wardrobe-cid-HLKT00000735",
+   "seen_in": [
+    "HLKT00000735 Mallow Mauve Sliding Door Wardrobe"
+   ]
+  },
+  {
+   "code": "high-gloss-cream",
+   "finish_code": "high-gloss",
+   "name": "Cream",
+   "preview_hex": "#ede4d0",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/alluring-burgundy-and-cream-multitone-wardrobe-cid-HLKT00000734",
+   "seen_in": [
+    "HLKT00000734 Alluring Burgundy And Cream Multitone Wardrobe"
+   ]
+  },
+  {
+   "code": "high-gloss-navy-blue",
+   "finish_code": "high-gloss",
+   "name": "Navy Blue",
+   "preview_hex": "#1d3352",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/classic-blue-and-wood-mirrored-wardrobe-cid-HLKT00000728",
+   "seen_in": [
+    "HLKT00000728 Classic Blue and Wood Mirrored Wardrobe"
+   ]
+  },
+  {
+   "code": "glass-smoked-bronze",
+   "finish_code": "glass",
+   "name": "Smoked Bronze Glass",
+   "preview_hex": "#3d302a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/luminous-loft-master-bedroom-design-cid-HLKT00000835",
+   "seen_in": [
+    "HLKT00000835 Luminous Loft Master Bedroom Design"
+   ]
+  },
+  {
+   "code": "glass-crimson-lacquered",
+   "finish_code": "glass",
+   "name": "Crimson Lacquered Glass",
+   "preview_hex": "#a8161b",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-bedroom-sliding-door-wardrobe-design-cid-HLKT00000757",
+   "seen_in": [
+    "HLKT00000757 The Grand Millennial Style Bedroom: Sliding Door Wardrobe Design"
+   ]
+  },
+  {
+   "code": "glass-ocean-blue-lacquered",
+   "finish_code": "glass",
+   "name": "Ocean Blue Lacquered Glass",
+   "preview_hex": "#3646a0",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/ocean-blue-lacquered-glass-wardrobe-cid-HLKT00000733",
+   "seen_in": [
+    "HLKT00000733 Ocean Blue Lacquered Glass Wardrobe"
+   ]
+  },
+  {
+   "code": "glass-aqua-lacquered",
+   "finish_code": "glass",
+   "name": "Aqua Lacquered Glass",
+   "preview_hex": "#6fc3d3",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/ocean-blue-lacquered-glass-wardrobe-cid-HLKT00000733",
+   "seen_in": [
+    "HLKT00000733 Ocean Blue Lacquered Glass Wardrobe"
+   ]
+  },
+  {
+   "code": "glass-white-lacquered",
+   "finish_code": "glass",
+   "name": "White Lacquered Glass",
+   "preview_hex": "#f1f2f0",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/ocean-blue-lacquered-glass-wardrobe-cid-HLKT00000733",
+   "seen_in": [
+    "HLKT00000733 Ocean Blue Lacquered Glass Wardrobe",
+    "HLKT00000727 Muted White Lacquered Glass Sliding Door Wardrobe"
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "code": "w-luminous-loft",
+   "room": "wardrobe",
+   "name": "Smoked Bronze Glass in Black Frames",
+   "description": "Sliding shutters of smoked bronze glass on slim black frames, the lit wood shelves inside showing through.",
+   "base_shade": "glass-smoked-bronze",
+   "wall_shade": null,
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": "laminate-warm-teak",
+   "profile_shade": "metal-matte-black",
+   "pattern": "plain",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "glass",
+    "dark",
+    "modern",
+    "industrial"
+   ],
+   "source_title": "Luminous Loft Master Bedroom Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/luminous-loft-master-bedroom-design-cid-HLKT00000835",
+   "source_ref": "HLKT00000835"
+  },
+  {
+   "code": "w-stately-greige",
+   "room": "wardrobe",
+   "name": "Greige Walk-in with Smoked Walnut Drawers",
+   "description": "An open greige walk-in with lit hanging bays and a bank of smoked walnut drawers with cut-out grips.",
+   "base_shade": "laminate-soft-greige",
+   "wall_shade": null,
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": "laminate-smoked-walnut",
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "open",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "minimal",
+    "wood"
+   ],
+   "source_title": "Stately in Greige Walk-in Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/stately-in-greige-walk-in-wardrobe-cid-HLKT00000784",
+   "source_ref": "HLKT00000784"
+  },
+  {
+   "code": "w-floral-escape",
+   "room": "wardrobe",
+   "name": "Honey Oak frame with Greige shutters",
+   "description": "Greige shutters set in a honey oak frame, with an oak loft above.",
+   "base_shade": "laminate-soft-greige",
+   "wall_shade": "laminate-honey-oak",
+   "insert_shade": null,
+   "loft_shade": "laminate-honey-oak",
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "frame",
+   "doors": "hinged",
+   "handles": "handles",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "nature",
+    "wood",
+    "soft"
+   ],
+   "source_title": "The Floral Escape Guest Bedroom: Floor-to-Ceiling Wardrobe Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-floral-escape-guest-bedroom-floor-to-ceiling-wardrobe-design-cid-HLKT00000765",
+   "source_ref": "HLKT00000765"
+  },
+  {
+   "code": "w-grey-matter",
+   "room": "wardrobe",
+   "name": "Mirror and Smoked Glass",
+   "description": "Floor-to-ceiling sliding panels of mirror alternating with smoked grey glass, taupe panels above and black profiles.",
+   "base_shade": "mirror-plain-mirror",
+   "wall_shade": "glass-tinted-glass",
+   "insert_shade": null,
+   "loft_shade": "laminate-taupe",
+   "accent_shade": null,
+   "profile_shade": "metal-matte-black",
+   "pattern": "outer",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "mirror",
+    "glass",
+    "modern"
+   ],
+   "source_title": "It’s All About Grey Matter Master Bedroom: Floor-to-Ceiling Wardrobe Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/it-s-all-about-grey-matter-master-bedroom-floor-to-ceiling-wardrobe-design-cid-HLKT00000760",
+   "source_ref": "HLKT00000760"
+  },
+  {
+   "code": "w-tinge-of-earth",
+   "room": "wardrobe",
+   "name": "Natural Oak with a mirror",
+   "description": "Natural oak hinged shutters and loft, with a full-height mirror panel to one side.",
+   "base_shade": "laminate-natural-oak",
+   "wall_shade": null,
+   "insert_shade": "mirror-plain-mirror",
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "hinged",
+   "handles": "handles",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "wood",
+    "nature"
+   ],
+   "source_title": "A Tinge of Earth: Master Bedroom Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/a-tinge-of-earth-master-bedroom-wardrobe-cid-HLKT00000759",
+   "source_ref": "HLKT00000759"
+  },
+  {
+   "code": "w-grand-millennial-kids",
+   "room": "wardrobe",
+   "name": "Driftwood Grey",
+   "description": "A driftwood grey L-shaped wardrobe and loft with a mahogany dresser beside it.",
+   "base_shade": "laminate-driftwood",
+   "wall_shade": null,
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": "laminate-mahogany",
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "hinged",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "wood",
+    "kids",
+    "modern"
+   ],
+   "source_title": "The Grand Millennial Style Kids’ Bedroom: Modular Wardrobe Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-kids-bedroom-modular-wardrobe-design-cid-HLKT00000758",
+   "source_ref": "HLKT00000758"
+  },
+  {
+   "code": "w-grand-millennial-sliding",
+   "room": "wardrobe",
+   "name": "Champagne, Damask and Crimson Glass",
+   "description": "Champagne gloss sliding panels with damask-patterned panels, crimson lacquered glass inserts and a mirror.",
+   "base_shade": "high-gloss-champagne",
+   "wall_shade": "laminate-damask-beige",
+   "insert_shade": "glass-crimson-lacquered",
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": "metal-brushed-steel",
+   "pattern": "blocks",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "classic",
+    "rich",
+    "warm"
+   ],
+   "source_title": "The Grand Millennial Style Bedroom: Sliding Door Wardrobe Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-bedroom-sliding-door-wardrobe-design-cid-HLKT00000757",
+   "source_ref": "HLKT00000757"
+  },
+  {
+   "code": "w-grand-millennial-ash",
+   "room": "wardrobe",
+   "name": "Weathered Ash",
+   "description": "Weathered ash hinged shutters and drawers with an open niche and bar handles.",
+   "base_shade": "laminate-weathered-ash",
+   "wall_shade": null,
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "hinged",
+   "handles": "handles",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "nature",
+    "wood",
+    "soft"
+   ],
+   "source_title": "The Grand Millennial Style: Master Bedroom Wardrobe Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/the-grand-millennial-style-master-bedroom-wardrobe-design-cid-HLKT00000756",
+   "source_ref": "HLKT00000756"
+  },
+  {
+   "code": "w-green-meadow",
+   "room": "wardrobe",
+   "name": "Olive and Terrazzo with a mirror",
+   "description": "Olive upper panels over terrazzo-print lower panels, with a mirror on the centre door.",
+   "base_shade": "laminate-olive",
+   "wall_shade": "laminate-terrazzo-print",
+   "insert_shade": "mirror-plain-mirror",
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "split",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "green",
+    "nature",
+    "eclectic"
+   ],
+   "source_title": "Green Meadow Master Bedroom: Sliding Door Wardrobe Design",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/green-meadow-master-bedroom-sliding-door-wardrobe-design-cid-HLKT00000755",
+   "source_ref": "HLKT00000755"
+  },
+  {
+   "code": "w-cream-wood-grain",
+   "room": "wardrobe",
+   "name": "Cream and Dark Walnut",
+   "description": "Cream inner doors between dark walnut outer doors, one carrying a full-length mirror.",
+   "base_shade": "laminate-champagne",
+   "wall_shade": "laminate-dark-walnut",
+   "insert_shade": "mirror-plain-mirror",
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "outer",
+   "doors": "hinged",
+   "handles": "handles",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "wood",
+    "classic"
+   ],
+   "source_title": "Alluring Cream And Wood Grain Straight Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/alluring-cream-and-wood-grain-straight-wardrobe-cid-HLKT00000736",
+   "source_ref": "HLKT00000736"
+  },
+  {
+   "code": "w-mallow-mauve",
+   "room": "wardrobe",
+   "name": "Mallow Mauve with a mirror band",
+   "description": "Mallow mauve gloss sliding panels top and bottom, with a mirror band across the middle.",
+   "base_shade": "high-gloss-mallow-mauve",
+   "wall_shade": "mirror-plain-mirror",
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": "metal-brushed-steel",
+   "pattern": "band",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "pastel",
+    "soft",
+    "mirror"
+   ],
+   "source_title": "Mallow Mauve Sliding Door Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/mallow-mauve-sliding-door-wardrobe-cid-HLKT00000735",
+   "source_ref": "HLKT00000735"
+  },
+  {
+   "code": "w-burgundy-cream",
+   "room": "wardrobe",
+   "name": "Cream with a Burgundy band",
+   "description": "Cream gloss sliding panels with a burgundy gloss band across the middle.",
+   "base_shade": "high-gloss-cream",
+   "wall_shade": "high-gloss-wine-red",
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": "metal-brushed-steel",
+   "pattern": "band",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "bold",
+    "rich"
+   ],
+   "source_title": "Alluring Burgundy And Cream Multitone Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/alluring-burgundy-and-cream-multitone-wardrobe-cid-HLKT00000734",
+   "source_ref": "HLKT00000734"
+  },
+  {
+   "code": "w-ocean-blue",
+   "room": "wardrobe",
+   "name": "Ocean Blue and Aqua lacquered glass",
+   "description": "Lacquered glass sliding panels: ocean blue at the top, aqua at the bottom, a white band between.",
+   "base_shade": "glass-ocean-blue-lacquered",
+   "wall_shade": "glass-aqua-lacquered",
+   "insert_shade": "glass-white-lacquered",
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "split",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "blue",
+    "bright",
+    "glass"
+   ],
+   "source_title": "Ocean Blue Lacquered Glass Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/ocean-blue-lacquered-glass-wardrobe-cid-HLKT00000733",
+   "source_ref": "HLKT00000733"
+  },
+  {
+   "code": "w-mustard-grey",
+   "room": "wardrobe",
+   "name": "Mustard and Slate blocks",
+   "description": "Blocks of mustard and slate grey gloss across floor-to-ceiling sliding panels.",
+   "base_shade": "high-gloss-chrome-yellow",
+   "wall_shade": "high-gloss-steel-grey",
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "blocks",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "bright",
+    "bold"
+   ],
+   "source_title": "Mustard and Grey Floor-to-Ceiling Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/mustard-and-grey-floor-to-ceiling-wardrobe-cid-HLKT00000732",
+   "source_ref": "HLKT00000732"
+  },
+  {
+   "code": "w-demure-wood",
+   "room": "wardrobe",
+   "name": "Greige Oak with a mirror",
+   "description": "Greige oak sliding panels either side of a mirror panel, under a white gloss loft.",
+   "base_shade": "laminate-greige-oak",
+   "wall_shade": null,
+   "insert_shade": "mirror-plain-mirror",
+   "loft_shade": "high-gloss-silken-white",
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "wood",
+    "soft",
+    "minimal"
+   ],
+   "source_title": "Demure Wood Grain Sliding Door Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/demure-wood-grain-sliding-door-wardrobe-cid-HLKT00000731",
+   "source_ref": "HLKT00000731"
+  },
+  {
+   "code": "w-groovy-grey",
+   "room": "wardrobe",
+   "name": "Slate Grey with an open centre",
+   "description": "Slate grey sliding panels either side of an open white centre with shelves and hanging space.",
+   "base_shade": "laminate-slate-grey",
+   "wall_shade": null,
+   "insert_shade": null,
+   "loft_shade": null,
+   "accent_shade": "laminate-pristine-white",
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "modern",
+    "minimal",
+    "dark"
+   ],
+   "source_title": "Groovy Grey Sliding Door Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/groovy-grey-sliding-door-wardrobe-cid-HLKT00000730",
+   "source_ref": "HLKT00000730"
+  },
+  {
+   "code": "w-chartreuse-kids",
+   "room": "wardrobe",
+   "name": "Whitewash, Chartreuse and Bottle Green",
+   "description": "Whitewashed wood with blocks of chartreuse and bottle green, and open chartreuse cubbies beside it.",
+   "base_shade": "laminate-whitewash-wood",
+   "wall_shade": "laminate-chartreuse",
+   "insert_shade": "laminate-bottle-green",
+   "loft_shade": null,
+   "accent_shade": "laminate-chartreuse",
+   "profile_shade": null,
+   "pattern": "blocks",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "kids",
+    "bright",
+    "green"
+   ],
+   "source_title": "Chartreuse Green Kids Wardrobe With Study Table",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/chartreuse-green-kids-wardrobe-with-study-table-cid-HLKT00000729",
+   "source_ref": "HLKT00000729"
+  },
+  {
+   "code": "w-classic-blue-wood",
+   "room": "wardrobe",
+   "name": "Navy with a Sand loft",
+   "description": "Navy gloss sliding shutters with a mirror panel, under a sand-coloured loft.",
+   "base_shade": "high-gloss-navy-blue",
+   "wall_shade": null,
+   "insert_shade": "mirror-plain-mirror",
+   "loft_shade": "laminate-sand",
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "blue",
+    "classic"
+   ],
+   "source_title": "Classic Blue and Wood Mirrored Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/classic-blue-and-wood-mirrored-wardrobe-cid-HLKT00000728",
+   "source_ref": "HLKT00000728"
+  },
+  {
+   "code": "w-muted-white-glass",
+   "room": "wardrobe",
+   "name": "White lacquered glass with a Walnut band",
+   "description": "White lacquered glass sliding panels with a dark walnut band, and a white gloss loft.",
+   "base_shade": "glass-white-lacquered",
+   "wall_shade": "laminate-dark-walnut",
+   "insert_shade": null,
+   "loft_shade": "high-gloss-silken-white",
+   "accent_shade": null,
+   "profile_shade": null,
+   "pattern": "band",
+   "doors": "sliding",
+   "handles": "handleless",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "white",
+    "minimal",
+    "glass"
+   ],
+   "source_title": "Muted White Lacquered Glass Sliding Door Wardrobe",
+   "source_url": "https://www.homelane.com/interior-design/wardrobe-design/muted-white-lacquered-glass-sliding-door-wardrobe-cid-HLKT00000727",
+   "source_ref": "HLKT00000727"
+  }
+ ]
+}

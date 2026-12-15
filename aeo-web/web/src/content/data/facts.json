@@ -1,0 +1,883 @@
+[
+  {
+    "id": "phone",
+    "group": "Brand",
+    "label": "Customer phone number",
+    "display": "1800-102-4663",
+    "value": "18001024663",
+    "source": "homelane.com header, contact page, llms.txt",
+    "sourceUrl": "https://www.homelane.com/contact-us",
+    "checked": "2026-10-09",
+    "status": "approved",
+    "candidates": [
+      {
+        "display": "1800-102-4663",
+        "source": "homelane.com header, contact page, llms.txt"
+      },
+      {
+        "display": "1800-102-663",
+        "source": "Studio structured data on the Bengaluru city page (+911800102663). Looks like a missing digit"
+      }
+    ],
+    "approvedBy": "PD",
+    "approvedOn": "2026-10-09"
+  },
+  {
+    "id": "homes_delivered",
+    "group": "Brand",
+    "label": "Homes delivered",
+    "display": "55,000+",
+    "value": 55000,
+    "source": "homelane.com homepage stats block",
+    "sourceUrl": "https://www.homelane.com/",
+    "checked": "2026-10-09",
+    "status": "approved",
+    "candidates": [
+      {
+        "display": "55,000+",
+        "source": "homelane.com homepage stats block"
+      },
+      {
+        "display": "25,000+",
+        "source": "homelane.com homepage reasons-to-believe block (homes_completed)"
+      }
+    ],
+    "approvedBy": "PD",
+    "approvedOn": "2026-10-09"
+  },
+  {
+    "id": "designers",
+    "group": "Brand",
+    "label": "In-house designers",
+    "display": "600+",
+    "value": 600,
+    "source": "homelane.com homepage stats",
+    "sourceUrl": "https://www.homelane.com/",
+    "checked": "2026-10-09",
+    "status": "approved",
+    "approvedBy": "PD",
+    "approvedOn": "2026-10-09"
+  },
+  {
+    "id": "studios",
+    "group": "Brand",
+    "label": "Experience Centres",
+    "display": "85",
+    "value": 85,
+    "source": "homelane.com store locator: 85 showrooms in its own list (14 Oct 2026); homepage \"85 Studios\"",
+    "sourceUrl": "https://www.homelane.com/cities",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "candidates": [
+      {
+        "display": "85",
+        "source": "homelane.com store locator list and homepage, 14 Oct 2026"
+      },
+      {
+        "display": "84",
+        "source": "homelane.com homepage data, 9 Oct 2026 (approved by PD then)"
+      },
+      {
+        "display": "69+",
+        "source": "homelane.com/cities banner, 14 Oct 2026"
+      },
+      {
+        "display": "66+",
+        "source": "homelane.com/decko, 14 Oct 2026"
+      },
+      {
+        "display": "40",
+        "source": "homelane.com modular kitchen page, 14 Oct 2026"
+      }
+    ],
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14",
+    "note": "Studios in 47 cities; 33 of the 85 are run by franchise partners (internal only). Each one is in src/data/studio-network.json."
+  },
+  {
+    "id": "cities",
+    "group": "Brand",
+    "label": "Cities served",
+    "display": "55",
+    "value": 55,
+    "source": "homelane.com store locator: 55 cities in its city list (14 Oct 2026); homepage \"55 Cities\"",
+    "sourceUrl": "https://www.homelane.com/cities",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14",
+    "note": "Studios in 47 of them.",
+    "candidates": [
+      {
+        "display": "55",
+        "source": "homelane.com store locator city list and homepage, 14 Oct 2026"
+      },
+      {
+        "display": "54",
+        "source": "homelane.com homepage data, 9 Oct 2026 (approved by PD then)"
+      },
+      {
+        "display": "39+",
+        "source": "homelane.com/cities banner, 14 Oct 2026"
+      },
+      {
+        "display": "40",
+        "source": "homelane.com bedroom design page, 14 Oct 2026"
+      }
+    ]
+  },
+  {
+    "id": "warranty_years",
+    "group": "Promise",
+    "label": "Warranty",
+    "display": "10-year",
+    "value": 10,
+    "unit": "years",
+    "source": "homelane.com homepage: Flat 10 Year Warranty",
+    "sourceUrl": "https://www.homelane.com/",
+    "checked": "2026-10-09",
+    "status": "approved",
+    "approvedBy": "PD",
+    "approvedOn": "2026-10-09"
+  },
+  {
+    "id": "warranty_cover",
+    "group": "Promise",
+    "label": "What the warranty covers",
+    "display": "cabinets, shutters and factory workmanship",
+    "value": "cabinets",
+    "detail": [
+      "Cabinet frames and shutters against swelling, delamination and edge peeling.",
+      "Factory workmanship: joinery, machine-cut finishes and sealed edges.",
+      "Branded hardware carries its maker's warranty, and HomeLane handles the claim for you."
+    ],
+    "source": "homelane.com Bengaluru page FAQ \"What warranty do you offer?\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "service_visit",
+    "group": "Promise",
+    "label": "Free service visit",
+    "display": "one free service visit within 6 months of handover",
+    "value": 6,
+    "unit": "months",
+    "note": "For adjustments such as shutter alignment or drawer runners.",
+    "source": "homelane.com Bengaluru page FAQ: \"one complimentary service visit within the first 6 months of handover\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "mum_compact",
+    "group": "Mumbai",
+    "label": "Mumbai homes HomeLane does a large share of",
+    "display": "1BHK and 2BHK homes under 700 sq ft",
+    "value": 700,
+    "unit": "sq ft",
+    "source": "homelane.com Mumbai page FAQ: \"a large share of our projects are 1BHK and 2BHK apartments under 700 sq. ft.\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "mum_humidity",
+    "group": "Mumbai",
+    "label": "Monsoon humidity in Mumbai",
+    "display": "over 85%",
+    "value": 85,
+    "unit": "%",
+    "note": "Boards that resist water and termites, with factory-sealed edges, are standard on every Mumbai project, not an upgrade.",
+    "source": "homelane.com Mumbai page FAQ: \"monsoon humidity routinely crosses 85%\"; \"standard in every HomeLane Mumbai project, not optional upgrades\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "delivery_days",
+    "group": "Promise",
+    "label": "Delivery guarantee, most items (Type A)",
+    "display": "45 days",
+    "value": 45,
+    "unit": "days",
+    "note": "Counted from design sign-off and the production payment (All-Set-Go) to installation done.",
+    "source": "Quote T&Cs, Delivery Guarantee clause (Jan and Apr 2026 price lists)",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-09",
+    "status": "approved",
+    "approvedBy": "PD",
+    "approvedOn": "2026-10-09"
+  },
+  {
+    "id": "delivery_days_b",
+    "group": "Promise",
+    "label": "Delivery guarantee, Type B items",
+    "display": "55 days",
+    "value": 55,
+    "unit": "days",
+    "note": "Type B: painted (PU) doors, Armadio, painting, flooring, wallpaper and lighting, and woodwork orders of 15 to 25 lakh. Loose furniture has no fixed delivery guarantee.",
+    "source": "Quote T&Cs, Delivery Guarantee clause: (45 + 10) days. Note corrected 11 Oct 2026 from the T&C: loose furniture is Type C (no fixed guarantee), not Type B",
+    "checked": "2026-10-09",
+    "status": "approved",
+    "approvedBy": "PD",
+    "approvedOn": "2026-10-09"
+  },
+  {
+    "id": "delivery_terms",
+    "group": "Promise",
+    "label": "What the delivery guarantee covers",
+    "display": "modular kitchens, wardrobes, TV units and fixed storage, from design sign-off",
+    "value": "modular",
+    "detail": [
+      "It starts once the design is signed off and the milestone payment is made.",
+      "It covers modular kitchens, wardrobes, TV units and fixed storage.",
+      "It does not cover major civil work or custom on-site carpentry.",
+      "Delays from site readiness, society permissions or access restrictions are excluded."
+    ],
+    "source": "homelane.com Mumbai locality FAQ (Andheri): \"covers modular kitchens, wardrobes, TV units and fixed storage furniture ... Delays due to site readiness, society permissions, or access restrictions are excluded\"; same terms on Bengaluru locality pages",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai/anderi",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "late_rent",
+    "group": "Promise",
+    "label": "If delivery is late",
+    "display": "HomeLane pays your rent",
+    "value": "rent",
+    "note": "If HomeLane misses your committed delivery date.",
+    "source": "homelane.com Mumbai page FAQ: \"If HomeLane misses your committed delivery date in Mumbai, we pay your rent\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "design_days",
+    "group": "Timeline",
+    "label": "Booking to design sign-off",
+    "display": "about 4 weeks",
+    "value": 29,
+    "unit": "days",
+    "note": "Measurement, space planning, 3D design, masking, drawings check and sign-off.",
+    "source": "OMS 55-day template, matched to a real order (Timeline Alterego). Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "after_keys_days",
+    "group": "Timeline",
+    "label": "Design steps that need the keys",
+    "display": "about 2 weeks",
+    "value": 14,
+    "unit": "days",
+    "note": "Site measurement, masking, final drawings check and sign-off happen at the home.",
+    "source": "OMS template steps that need site access (Timeline Alterego). Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "handover_days",
+    "group": "Timeline",
+    "label": "Installation done to handover",
+    "display": "about 2 weeks",
+    "value": 13,
+    "unit": "days",
+    "note": "Installation quality check, snags closed, handover.",
+    "source": "OMS template (Timeline Alterego). Not stated on homelane.com (checked 11 Oct 2026). Conflict: the Bengaluru page says the 45 days already cover \"installation, and final cleanup\"",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "gst",
+    "group": "Pricing rules",
+    "label": "GST on quotes",
+    "display": "18% GST",
+    "value": 18,
+    "unit": "%",
+    "source": "Three real HomeLane quotes, Jan and Apr 2026 price lists. homelane.com T&C says the Order Value is \"inclusive of all discounts and tax\" but never states 18% (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting",
+    "note": "Included in the quote total, not added on top."
+  },
+  {
+    "id": "pay_book",
+    "group": "Payments",
+    "label": "Book your order",
+    "display": "10%",
+    "value": 10,
+    "unit": "%",
+    "note": "Of woodwork and home decor services.",
+    "source": "homelane.com T&C: \"10% of the total quote value (woodwork + non-woodwork), paid at the time of order booking\"; homepage step strip says the same",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "pay_design",
+    "group": "Payments",
+    "label": "Finalise your design",
+    "display": "10%",
+    "value": 10,
+    "unit": "%",
+    "note": "Locks the design and starts site masking.",
+    "source": "homelane.com T&C: second instalment of 10% \"payable before the Site Masking\"",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "pay_factory",
+    "group": "Payments",
+    "label": "Send designs to factory",
+    "display": "30% of woodwork, 80% of decor",
+    "value": 30,
+    "unit": "%",
+    "note": "Starts production.",
+    "source": "homelane.com T&C: \"30% of the woodwork quote value and 80% of the non-woodwork quote value\" at the Works Contract; homepage: \"to begin factory production\"",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "pay_dispatch",
+    "group": "Payments",
+    "label": "Kick off dispatch",
+    "display": "the remaining 50% of woodwork",
+    "value": 50,
+    "unit": "%",
+    "note": "Dispatch and installation begin.",
+    "source": "homelane.com T&C: \"Remaining 50% of the woodwork\", due by the \"Ready to Dispatch\" email (before dispatch). Note: the homepage FAQ says final payment at move-in; the T&C governs",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "design_session",
+    "group": "Brand",
+    "label": "First design session",
+    "display": "free",
+    "value": 0,
+    "source": "homelane.com: Book Free 3D Design Session. 11 Oct 2026: homelane.com still says \"BOOK FREE DESIGN SESSION\" and \"Free Personalised 3D Designs\"; left as PD flagged it",
+    "sourceUrl": "https://www.homelane.com/",
+    "checked": "2026-10-09",
+    "status": "needs-fix"
+  },
+  {
+    "id": "tier_essential",
+    "group": "Tiers",
+    "label": "Essential",
+    "display": "For homes you will rent out",
+    "value": "essential",
+    "detail": [
+      "Hard-wearing finishes that wipe clean",
+      "Doors and drawers that close softly",
+      "Storage planned for everyday use, nothing extra"
+    ],
+    "source": "Tier name and line: homelane.com estimator. What it includes: drafted for this prototype. 11 Oct 2026: names match the estimator (\"Essential Interiors: For homes to be rented out\", \"Comfort Interiors: For the first-time homeowners\", \"Luxury Interiors: Best of design and style\"); what each includes is not on homelane.com",
+    "sourceUrl": "https://www.homelane.com/quotes/estimate-flow",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "tier_comfort",
+    "group": "Tiers",
+    "label": "Comfort",
+    "display": "For a first home you will live in",
+    "value": "comfort",
+    "detail": [
+      "A mix of matt and high-gloss finishes",
+      "More drawers and pull-outs where you reach every day",
+      "Smoother hinges and channels that last longer"
+    ],
+    "source": "Tier name and line: homelane.com estimator. What it includes: drafted for this prototype. 11 Oct 2026: names match the estimator (\"Essential Interiors: For homes to be rented out\", \"Comfort Interiors: For the first-time homeowners\", \"Luxury Interiors: Best of design and style\"); what each includes is not on homelane.com",
+    "sourceUrl": "https://www.homelane.com/quotes/estimate-flow",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "tier_luxury",
+    "group": "Tiers",
+    "label": "Luxury",
+    "display": "For a home that should feel special",
+    "value": "luxury",
+    "detail": [
+      "Painted, lacquered or wood-veneer finishes",
+      "Handle-free fronts and lighting inside units",
+      "More custom detailing, room by room"
+    ],
+    "source": "Tier name and line: homelane.com estimator. What it includes: drafted for this prototype. 11 Oct 2026: names match the estimator (\"Essential Interiors: For homes to be rented out\", \"Comfort Interiors: For the first-time homeowners\", \"Luxury Interiors: Best of design and style\"); what each includes is not on homelane.com",
+    "sourceUrl": "https://www.homelane.com/quotes/estimate-flow",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "not_included",
+    "group": "Pricing rules",
+    "label": "Not in the estimate",
+    "display": "Priced after a designer has seen your home",
+    "value": "list",
+    "detail": [
+      "Civil and plumbing changes: breaking or building walls, moving water points",
+      "Electrical work, false ceilings and painting",
+      "Appliances such as the hob, chimney and built-in oven",
+      "Loose furniture and decor: beds, sofas, dining tables, curtains"
+    ],
+    "note": "HomeLane does all of these. They are separate lines on the quote (services, appliances, furniture), so they are not in the room estimate.",
+    "source": "homelane.com T&C: a quote \"may have both woodwork and non-woodwork (civil work, Custom carpentry, Appliances, HDS)\", with plumbing and electrical only an estimate at booking; homepage lists false ceiling, lights, paint and movable furniture as HomeLane services",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions"
+  },
+  {
+    "id": "visit_lead_days",
+    "group": "Timeline",
+    "label": "Studio visit before booking",
+    "display": "a week",
+    "value": 7,
+    "unit": "days",
+    "note": "Time to see the finishes, settle the design direction and decide, before booking.",
+    "source": "Assumed for the planner; not in any HomeLane data. Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "move_in_buffer_days",
+    "group": "Timeline",
+    "label": "Handover to move-in",
+    "display": "a week",
+    "value": 7,
+    "unit": "days",
+    "note": "Cleaning, settling small snags and moving in.",
+    "source": "Timeline Alterego assumption (moveInBuffer). Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "civil_extra_days",
+    "group": "Timeline",
+    "label": "Extra time for wall or plumbing changes",
+    "display": "about 10 days",
+    "value": 10,
+    "unit": "days",
+    "note": "Civil work is estimated separately in the quote terms (Type C).",
+    "source": "Timeline Alterego assumption (civilExtra), from the quote T&Cs' Type C clause. Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "measure_after_booking_days",
+    "group": "Timeline",
+    "label": "Booking to site measurement",
+    "display": "about a week",
+    "value": 6,
+    "unit": "days",
+    "note": "A designer measures the home once it is booked and the keys are in hand.",
+    "source": "OMS 55-day template: booking to site measurement, 5 site days. Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "pay_design_after_booking_days",
+    "group": "Payments",
+    "label": "When the second 10% falls due",
+    "display": "about 3 weeks after booking",
+    "value": 21,
+    "unit": "days",
+    "note": "After measurement, space planning and the 3D design are done, before site masking.",
+    "source": "OMS 55-day template: measurement 5 + space planning 4 + design finalisation 11 + payment 1. Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "dispatch_after_signoff_days",
+    "group": "Timeline",
+    "label": "Design sign-off to dispatch",
+    "display": "about 3 weeks",
+    "value": 22,
+    "unit": "days",
+    "note": "Files reviewed, production, and dispatch from the factory.",
+    "source": "OMS 55-day template: files review 4 + production start 1 + factory 16 + dispatch 1. Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "site_ready_before_dispatch_days",
+    "group": "Timeline",
+    "label": "Home ready before dispatch",
+    "display": "a week before dispatch",
+    "value": 7,
+    "unit": "days",
+    "note": "Access, water, power and permissions in place so material can be delivered and stored.",
+    "source": "OMS template: site ready for delivery 7 days before dispatch. Not stated on homelane.com (checked 11 Oct 2026)",
+    "checked": "2026-10-09",
+    "status": "awaiting"
+  },
+  {
+    "id": "price_home_1bhk_blr",
+    "group": "Published prices",
+    "label": "1BHK interiors in Bengaluru",
+    "display": "₹3L to ₹6L",
+    "value": "300000-600000",
+    "source": "homelane.com Bengaluru page FAQ: 1BHK \"Rs. 3 to 6 lakhs\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_home_2bhk_blr",
+    "group": "Published prices",
+    "label": "2BHK interiors in Bengaluru",
+    "display": "₹6L to ₹8L",
+    "value": "600000-800000",
+    "source": "homelane.com Bengaluru page FAQ: 2BHK \"Rs. 6 to 8 lakhs\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_home_3bhk_blr",
+    "group": "Published prices",
+    "label": "3BHK interiors in Bengaluru",
+    "display": "₹8L to ₹16L",
+    "value": "800000-1600000",
+    "source": "homelane.com Bengaluru page FAQ: 3BHK \"Rs. 8 to 16 lakhs\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_modular_1bhk_blr",
+    "group": "Published prices",
+    "label": "1BHK kitchen, wardrobes and storage only, Bengaluru",
+    "display": "₹1.5L to ₹4L",
+    "value": "150000-400000",
+    "source": "homelane.com Bengaluru page: modular-only 1BHK Rs 1.5 to 4L",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_modular_2bhk_blr",
+    "group": "Published prices",
+    "label": "2BHK kitchen, wardrobes and storage only, Bengaluru",
+    "display": "₹4L to ₹6L",
+    "value": "400000-600000",
+    "source": "homelane.com Bengaluru page: modular-only 2BHK Rs 4 to 6L",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_modular_3bhk_blr",
+    "group": "Published prices",
+    "label": "3BHK kitchen, wardrobes and storage only, Bengaluru",
+    "display": "₹6L to ₹8L",
+    "value": "600000-800000",
+    "source": "homelane.com Bengaluru page: modular-only 3BHK Rs 6 to 8L",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_sqft_essential_blr",
+    "group": "Published prices",
+    "label": "Essential interiors per sq ft, Bengaluru",
+    "display": "₹1,800 to ₹2,200 a sq ft",
+    "value": "1800-2200",
+    "source": "homelane.com Bengaluru page: Essential interiors \"Rs.1,800 and Rs. 2,200 per sq.ft.\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_sqft_premium_blr",
+    "group": "Published prices",
+    "label": "Premium interiors per sq ft, Bengaluru",
+    "display": "₹2,800 to ₹3,200 a sq ft",
+    "value": "2800-3200",
+    "source": "homelane.com Bengaluru page: premium tier \"Rs. 2,800 to Rs. 3,200 per sq.ft.\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_kitchen",
+    "group": "Published prices",
+    "label": "Modular kitchen",
+    "display": "₹1L to ₹5L",
+    "value": "100000-500000",
+    "source": "homelane.com FAQs: modular kitchen \"Rs 1 lakh to Rs 5 lakhs\"",
+    "sourceUrl": "https://www.homelane.com/faqs",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_kitchen_straight",
+    "group": "Published prices",
+    "label": "Straight modular kitchen",
+    "display": "₹75,000 to ₹1.5L",
+    "value": "75000-150000",
+    "source": "homelane.com kitchen price guide, 8 Feb 2026: straight ₹75,000 to 1,50,000",
+    "sourceUrl": "https://www.homelane.com/design-ideas/modular-kitchen-design/modular-kitchen-prices-in-india/",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_kitchen_l",
+    "group": "Published prices",
+    "label": "L-shaped modular kitchen",
+    "display": "₹1.5L to ₹3L",
+    "value": "150000-300000",
+    "source": "homelane.com kitchen price guide, 8 Feb 2026: L-shaped ₹1.5 to 3L",
+    "sourceUrl": "https://www.homelane.com/design-ideas/modular-kitchen-design/modular-kitchen-prices-in-india/",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_kitchen_u",
+    "group": "Published prices",
+    "label": "U-shaped modular kitchen",
+    "display": "₹1.8L to ₹3.5L",
+    "value": "180000-350000",
+    "source": "homelane.com kitchen price guide, 8 Feb 2026: U-shaped ₹1.8 to 3.5L",
+    "sourceUrl": "https://www.homelane.com/design-ideas/modular-kitchen-design/modular-kitchen-prices-in-india/",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_kitchen_island",
+    "group": "Published prices",
+    "label": "Island kitchen",
+    "display": "₹2.5L to ₹5L or more",
+    "value": "250000-500000",
+    "source": "homelane.com kitchen price guide, 8 Feb 2026: island ₹2.5 to 5L+",
+    "sourceUrl": "https://www.homelane.com/design-ideas/modular-kitchen-design/modular-kitchen-prices-in-india/",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_wardrobe",
+    "group": "Published prices",
+    "label": "Wardrobe",
+    "display": "₹30,000 to ₹1.5L",
+    "value": "30000-150000",
+    "source": "homelane.com wardrobe FAQ: \"Rs 30,000 to Rs 1.5L\"",
+    "sourceUrl": "https://www.homelane.com/faqs/wardrobe",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_wardrobe_6ft",
+    "group": "Published prices",
+    "label": "Hinged wardrobe six feet wide, laminate finish",
+    "display": "₹62,000 to ₹93,000",
+    "value": "62000-93000",
+    "source": "homelane.com wardrobe page: 6ft, pre-laminated particle board, basic accessories \"between INR62,000 and INR93,000\"; sliding doors add 20 to 30%",
+    "sourceUrl": "https://www.homelane.com/interior-design/wardrobe-design",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "price_home_2bhk_mum_budget",
+    "group": "Published prices",
+    "label": "2BHK in Mumbai, budget finishes",
+    "display": "₹6.5L",
+    "value": 650000,
+    "note": "Covers modular kitchens, wardrobes, TV units, a basic false ceiling and painting.",
+    "source": "homelane.com Mumbai page FAQ: \"a complete 2BHK interior typically starts around Rs. 6.5 lakhs for budget finishes\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "candidates": [
+      {
+        "display": "₹6L to ₹8L (2BHK, full home)",
+        "source": "homelane.com Mumbai locality pages, e.g. /mumbai/anderi (24 pages)"
+      },
+      {
+        "display": "₹3.4L Essential to ₹5.8L Luxury (2BHK)",
+        "source": "homelane.com Mumbai cost guide (blog)"
+      }
+    ],
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "price_home_2bhk_mum",
+    "group": "Published prices",
+    "label": "2BHK in Mumbai, standard finishes",
+    "display": "₹8.5L to ₹11.5L",
+    "value": "850000-1150000",
+    "note": "Covers modular kitchens, wardrobes, TV units, a basic false ceiling and painting.",
+    "source": "homelane.com Mumbai page FAQ: \"Rs. 8.5 to 11.5 lakhs for standard\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "candidates": [
+      {
+        "display": "₹6L to ₹8L (2BHK, full home)",
+        "source": "homelane.com Mumbai locality pages, e.g. /mumbai/anderi (24 pages)"
+      },
+      {
+        "display": "₹3.4L Essential to ₹5.8L Luxury (2BHK)",
+        "source": "homelane.com Mumbai cost guide (blog)"
+      }
+    ],
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "price_home_2bhk_mum_premium",
+    "group": "Published prices",
+    "label": "2BHK in Mumbai, premium finishes",
+    "display": "₹11.5L",
+    "value": 1150000,
+    "note": "Covers modular kitchens, wardrobes, TV units, a basic false ceiling and painting.",
+    "source": "homelane.com Mumbai page FAQ: \"Rs. 11.5 lakhs onwards for premium\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "price_home_3bhk_mum",
+    "group": "Published prices",
+    "label": "3BHK in Mumbai",
+    "display": "₹10L to ₹18L",
+    "value": "1000000-1800000",
+    "note": "Covers modular kitchens, wardrobes, TV units, a basic false ceiling and painting.",
+    "source": "homelane.com Mumbai page FAQ: \"A 3BHK usually ranges from Rs. 10 to 18 lakhs\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "candidates": [
+      {
+        "display": "₹8L to ₹16L (full home)",
+        "source": "homelane.com Mumbai locality pages"
+      }
+    ],
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "price_home_4bhk_mum",
+    "group": "Published prices",
+    "label": "4BHK in Mumbai",
+    "display": "₹15L",
+    "value": 1500000,
+    "note": "Starting price. Covers modular kitchens, wardrobes, TV units, a basic false ceiling and painting.",
+    "source": "homelane.com Mumbai page FAQ: \"a 4BHK can start from Rs. 15 lakhs upwards\"",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "price_sqft_mum",
+    "group": "Published prices",
+    "label": "Per sq ft in Mumbai",
+    "display": "₹800 to ₹2,500 a sq ft",
+    "value": "800-2500",
+    "note": "Essential about ₹800 to ₹1,200; mid-range ₹1,200 to ₹1,800; premium ₹1,800 to ₹2,500 or more. Indicative.",
+    "source": "homelane.com Mumbai page FAQ: \"approximately Rs. 800 to Rs. 2,500 or more\" per sq ft",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-mumbai",
+    "checked": "2026-10-14",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-14"
+  },
+  {
+    "id": "emi",
+    "group": "Payment terms",
+    "label": "EMI",
+    "display": "no-cost EMI for up to 9 months, and low-interest EMI for up to 24 months",
+    "value": "9/24",
+    "source": "homelane.com Bengaluru page FAQ \"Do you offer EMI options?\": HDFC and Pinelabs; no-cost up to 9 months, low-interest up to 24 months, processing fee from Rs 399 plus GST",
+    "sourceUrl": "https://www.homelane.com/cities/interior-designers-bangalore",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11",
+    "note": "Through HDFC and Pine Labs, with a processing fee."
+  },
+  {
+    "id": "refund_window",
+    "group": "Payment terms",
+    "label": "Cancelling after booking",
+    "display": "a full refund of the booking amount within 96 hours of booking, before site measurement or the first design discussion",
+    "value": "96h",
+    "source": "homelane.com T&C section I (bookings from 11 Nov 2025): 100% refund of the Order Booking Amount within 96 hours and before site measurement or first design discussion; after that, nil refund",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  },
+  {
+    "id": "min_order",
+    "group": "Payment terms",
+    "label": "Smallest order",
+    "display": "₹1.5L of woodwork",
+    "value": "150000",
+    "source": "homelane.com T&C: minimum \"INR 1,50,000 of woodwork\" to book",
+    "sourceUrl": "https://www.homelane.com/homelane-terms-conditions",
+    "checked": "2026-10-11",
+    "status": "approved",
+    "approvedBy": "Claude, checked on homelane.com (approval delegated by PD, 11 Oct 2026)",
+    "approvedOn": "2026-10-11"
+  }
+]

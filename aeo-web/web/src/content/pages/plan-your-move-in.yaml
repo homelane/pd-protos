@@ -1,0 +1,34 @@
+path: /plan-your-move-in
+title: When should I start my home interiors? Plan your move-in | HomeLane
+description: "Start {calc:start_weeks} before you want to move in. Enter your move-in date and keys date to see when to visit an Experience Centre, when to book and when your home will be ready."
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Plan your move-in, href: /plan-your-move-in }
+reviewedBy: project-manager
+reviewedOn: "2026-10-09"
+blocks:
+  - type: planner
+    heading: When should I start my home interiors?
+    sub: "Start {calc:start_weeks} before you want to move in, and visit an Experience Centre first. Tell us your dates and we will work out yours."
+  - type: answer
+    question: How long before moving in should I start home interiors?
+    answer: "Start {calc:start_weeks} before you want to move in. That covers a studio visit {fact:visit_lead_days} before you book, {fact:design_days} of design, {fact:delivery_days} to make and install most items, {fact:handover_days} for checks and handover, and {fact:move_in_buffer_days} to settle in."
+    points:
+      - "Design can start before you get the keys. Measuring, masking and the final drawings need the home, {fact:after_keys_days} before sign-off."
+      - "Moving walls or plumbing adds {fact:civil_extra_days}. Painted (PU) doors take up to {fact:delivery_days_b} to make and install, and loose furniture follows its own timeline, given in your quote."
+  - type: answer
+    question: When should I visit an Experience Centre?
+    answer: "Visit {fact:visit_lead_days} before you book. That gives you time to see the finishes side by side, meet a designer and settle the direction for your home before the design clock starts."
+    points:
+      - Bring your floor plan, or photos and rough measurements.
+      - Bring whoever else is deciding, so choices get made in one visit.
+  - type: timeline
+    heading: How we work out your dates
+  - type: answer
+    question: What if my move-in date is too close?
+    answer: "The planner tells you the earliest date you could move in if you visit a studio this week, and what is holding it back: either the keys, because measuring needs the home, or the time to design, make and install."
+  - type: cta
+    heading: Know your numbers too?
+    body: Your dates and your budget go together. See what a home like yours costs.
+    cta: { label: Get your estimate, href: /estimate }

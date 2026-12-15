@@ -1,0 +1,950 @@
+{
+ "note": "Problems the release gate found and listed, recorded as found: each is a bug to fix, not an acceptance. A run lists them as known and fails only on new ones. npm run release -- --save-known rewrites this from a run (it drops what is fixed); --save-known-from <report> does it from a run already reviewed.",
+ "saved_at": "2026-11-07T05:21:58.828Z",
+ "problems": {
+  "designs|mehta on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "sheikh on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "reddy on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "sheikh on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "reddy on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180 (Ben-T-3020000001)|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on test-2bhk-1180 (Ben-T-3020000001): homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "deepa on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rao on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rao on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "deepa on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rao on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002): homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "reddy on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "sheikh on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "reddy on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "sheikh on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003): homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rao on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rao on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "deepa on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rao on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rao on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "deepa on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on test-1bhk-640 (Ben-T-3020000004)|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on test-1bhk-640 (Ben-T-3020000004): homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "sheikh on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "reddy on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "sheikh on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "reddy on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "mehta on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "menon on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on lakeside-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "deepa on lakeside-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rao on type-b3|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rao on type-b3: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on open-kitchen-3bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on open-kitchen-3bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "deepa on compact-2bhk: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-2bhk-1180|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rao on test-2bhk-1180: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "kapoor on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on test-1bhk-640|homebook-catalogue||# unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter": {
+   "text": "rahul on test-1bhk-640: homebook-catalogue: 1 unit code(s) Send gives Homebook that its catalogue doesn't know: hlCounter",
+   "since": "2026-10-21"
+  },
+  "handoff|01 (menon): Homebook reads it|# module code(s) \"not in the catalogue\": hlCounter": {
+   "text": "01 (menon): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter",
+   "since": "2026-10-21"
+  },
+  "handoff|02 (mehta): Homebook reads it|# module code(s) \"not in the catalogue\": hlCounter": {
+   "text": "02 (mehta): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter",
+   "since": "2026-10-21"
+  },
+  "handoff|03 (kapoor): Homebook reads it|# module code(s) \"not in the catalogue\": hlCounter": {
+   "text": "03 (kapoor): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter",
+   "since": "2026-10-21"
+  },
+  "handoff|04 (rahul): Homebook reads it|# module code(s) \"not in the catalogue\": hlCounter": {
+   "text": "04 (rahul): Homebook reads it: 1 module code(s) \"not in the catalogue\": hlCounter",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|sc:plan.bedroom-size|Bedroom 2|#1": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Bedroom 2: sc:plan.bedroom-size: A bedroom fits a bed: Bedroom 2 is 5.5 x 4.1 ft: too small for a bed (it needs 8.7 x 7.3 ft). It is probably a strip the plan trace misnamed.",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|sc:walk.min|Living cum dining|#1": {
+   "text": "mehta on lakeside-3bhk, Living cum dining: sc:walk.min: Walkways at least 2.5 ft: The Floating TV console with rounded walnut ends, 2 drawers, tapered fronts with gold trim, 2700 wide narrows the way to Sit out below 2.5 ft.",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-joint|Kitchen, wall T|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall T: loft-joint: a loft joint at 1167 mm stands over the middle of GOLA-W1S (677..1293)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-line|Kitchen, wall T|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall T: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-line|Kitchen, wall B|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|counter-gap|Kitchen, wall B|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall B: counter-gap: the counter runs 629..3323 mm with no unit under it at 2068..2159 mm (91 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-joint|Kitchen, wall L|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall L: loft-joint: a loft joint at 3117 mm stands over the middle of LBP-K-EP (2327..3243)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-line|Kitchen, wall L|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall L: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-gap|Kitchen, wall R|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall R: loft-gap: a 283 mm gap in the lofts at 3443..3726 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on lakeside-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall R: loft-joint: a loft joint at 2953 mm stands over the middle of GOLA-T1BS1TSO (2827..3443); a loft joint at 3317 mm stands over the middle of GOLA-T1BS1TSO (2827..3443)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on lakeside-3bhk|counter-gap|Kitchen, wall B|#1": {
+   "text": "menon on lakeside-3bhk, Kitchen, wall B: counter-gap: the counter runs 629..3323 mm with no unit under it at 2068..2159 mm (91 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on type-b3|loft-edge|Kitchen, wall B|#1": {
+   "text": "sheikh on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-LEFT at 509..643 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on type-b3|loft-edge|Kitchen, wall B|#2": {
+   "text": "sheikh on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-RIGHT at 2289..2423 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on type-b3|counter-gap|Kitchen, wall B|#1": {
+   "text": "sheikh on type-b3, Kitchen, wall B: counter-gap: the counter runs 29..2903 mm with no unit under it at 29..79 mm (50 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on open-kitchen-3bhk|counter-gap|Kitchen, wall R|#1": {
+   "text": "reddy on open-kitchen-3bhk, Kitchen, wall R: counter-gap: the counter runs 29..3110 mm with no unit under it at 3018..3110 mm (92 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on compact-2bhk|loft-joint|Kitchen, wall T|#1": {
+   "text": "mehta on compact-2bhk, Kitchen, wall T: loft-joint: a loft joint at 1467 mm stands over the middle of GOLA-W2S (677..1593); a loft joint at 1769 mm stands over the middle of GOLA-T1BS1TSO (1643..2259)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on compact-2bhk|loft-line|Kitchen, wall T|#1": {
+   "text": "mehta on compact-2bhk, Kitchen, wall T: loft-line: the lofts on this wall are not in one line: tops at 2660, 2670 mm, bottoms at 2000, 2020 mm",
+   "since": "2026-10-21"
+  },
+  "designs|menon on compact-2bhk|loft-joint|Kitchen, wall T|#1": {
+   "text": "menon on compact-2bhk, Kitchen, wall T: loft-joint: a loft joint at 1467 mm stands over the middle of GOLA-W2S (677..1593); a loft joint at 1769 mm stands over the middle of GOLA-T1BS1TSO (1643..2259)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on compact-2bhk|loft-line|Kitchen, wall T|#1": {
+   "text": "menon on compact-2bhk, Kitchen, wall T: loft-line: the lofts on this wall are not in one line: tops at 2660, 2670 mm, bottoms at 2000, 2020 mm",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on test-1bhk-640|loft-edge|Kitchen, wall B|#1": {
+   "text": "reddy on test-1bhk-640, Kitchen, wall B: loft-edge: the loft side panel LSP-RIGHT at 393..527 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180 (Ben-T-3020000001)|loft-gap|Kitchen, wall R|#1": {
+   "text": "menon on test-2bhk-1180 (Ben-T-3020000001), Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1843..1927 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180 (Ben-T-3020000001)|loft-joint|Kitchen, wall R|#1": {
+   "text": "menon on test-2bhk-1180 (Ben-T-3020000001), Kitchen, wall R: loft-joint: a loft joint at 1717 mm stands over the middle of GOLA-W2S (927..1843); a loft joint at 2053 mm stands over the middle of LBP-K-EP (1927..2843)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180 (Ben-T-3020000001)|loft-line|Kitchen, wall R|#1": {
+   "text": "menon on test-2bhk-1180 (Ben-T-3020000001), Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-joint|Dress, wall R|#1": {
+   "text": "kapoor on lakeside-3bhk, Dress, wall R: loft-joint: a loft joint at 153 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 657 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 1219 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 1782 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 2285 mm stands over the middle of INSW-3DR (86..2352)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-joint|Dress, wall R|#2": {
+   "text": "kapoor on lakeside-3bhk, Dress, wall R: loft-joint: the wardrobes meet at 93 mm under the middle of LSP-LEFT (27..161); the wardrobes meet at 2345 mm under the middle of LSP-RIGHT (2277..2411)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-joint|Kitchen, wall T|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall T: loft-joint: a loft joint at 1167 mm stands over the middle of GOLA-W1S (677..1293)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-line|Kitchen, wall T|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall T: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-line|Kitchen, wall B|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|counter-gap|Kitchen, wall B|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall B: counter-gap: the counter runs 629..3323 mm with no unit under it at 2068..2159 mm (91 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-joint|Kitchen, wall L|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall L: loft-joint: a loft joint at 3117 mm stands over the middle of LBP-K-EP (2327..3243)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-line|Kitchen, wall L|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall L: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-gap|Kitchen, wall R|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall R: loft-gap: a 283 mm gap in the lofts at 3443..3726 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "kapoor on lakeside-3bhk, Kitchen, wall R: loft-joint: a loft joint at 2953 mm stands over the middle of GOLA-T1BS1TSO (2827..3443); a loft joint at 3317 mm stands over the middle of GOLA-T1BS1TSO (2827..3443)",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on type-b3|loft-edge|Kitchen, wall B|#1": {
+   "text": "deepa on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-LEFT at 509..643 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on type-b3|loft-edge|Kitchen, wall B|#2": {
+   "text": "deepa on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-RIGHT at 2289..2423 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on type-b3|counter-gap|Kitchen, wall B|#1": {
+   "text": "deepa on type-b3, Kitchen, wall B: counter-gap: the counter runs 29..2903 mm with no unit under it at 29..79 mm (50 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on open-kitchen-3bhk|loft-joint|Kitchen, wall L|#1": {
+   "text": "rao on open-kitchen-3bhk, Kitchen, wall L: loft-joint: a loft joint at 1271 mm stands over the middle of GOLA-W1S (1145..1761); a loft joint at 2235 mm stands over the middle of GOLA-W1S (1745..2361)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on open-kitchen-3bhk|loft-gap|Kitchen, wall R|#1": {
+   "text": "rao on open-kitchen-3bhk, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1893..1977 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|rao on open-kitchen-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "rao on open-kitchen-3bhk, Kitchen, wall R: loft-joint: a loft joint at 1767 mm stands over the middle of GOLA-W1S (1277..1893); a loft joint at 2103 mm stands over the middle of LBP-K-EP (1977..2893); a loft joint at 2767 mm stands over the middle of LBP-K-EP (1977..2893)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on open-kitchen-3bhk|loft-line|Kitchen, wall R|#1": {
+   "text": "rao on open-kitchen-3bhk, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on compact-2bhk|loft-joint|Kitchen, wall T|#1": {
+   "text": "kapoor on compact-2bhk, Kitchen, wall T: loft-joint: a loft joint at 1467 mm stands over the middle of GOLA-W2S (677..1593); a loft joint at 1769 mm stands over the middle of GOLA-T1BS1TSO (1643..2259)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on compact-2bhk|loft-line|Kitchen, wall T|#1": {
+   "text": "kapoor on compact-2bhk, Kitchen, wall T: loft-line: the lofts on this wall are not in one line: tops at 2660, 2670 mm, bottoms at 2000, 2020 mm",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|loft-edge|Kitchen, wall T|#1": {
+   "text": "rahul on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 559..693 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|loft-edge|Kitchen, wall T|#2": {
+   "text": "rahul on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-LEFT at 1118..1253 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|loft-edge|Kitchen, wall T|#3": {
+   "text": "rahul on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 1900..2035 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|counter-gap|Kitchen, wall T|#1": {
+   "text": "rahul on compact-2bhk, Kitchen, wall T: counter-gap: the counter runs 29..2257 mm with no unit under it at 1093..1118 mm (25 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|loft-edge|Kitchen, wall L|#1": {
+   "text": "rahul on compact-2bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-LEFT at 1759..1893 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|counter-gap|Kitchen, wall L|#1": {
+   "text": "rahul on compact-2bhk, Kitchen, wall L: counter-gap: the counter runs 629..2104 mm with no unit under it at 2071..2104 mm (34 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-1bhk-640|loft-joint|Kitchen, wall B|#1": {
+   "text": "rao on test-1bhk-640, Kitchen, wall B: loft-joint: a loft joint at 1119 mm stands over the middle of GOLA-W1S (993..1609)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-1bhk-640|loft-line|Kitchen, wall B|#1": {
+   "text": "rao on test-1bhk-640, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-1bhk-640|loft-joint|Kitchen, wall R|#1": {
+   "text": "rao on test-1bhk-640, Kitchen, wall R: loft-joint: a loft joint at 3142 mm stands over the middle of LBP-K-EP (2327..3268)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-1bhk-640|loft-line|Kitchen, wall R|#1": {
+   "text": "rao on test-1bhk-640, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|loft-joint|Kitchen-1, wall T|#1": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Kitchen-1, wall T: loft-joint: a loft joint at 1467 mm stands over the middle of GOLA-W2S (677..1593)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|loft-joint|Kitchen-1, wall B|#1": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Kitchen-1, wall B: loft-joint: a loft joint at 1617 mm stands over the middle of GOLA-WAQ1S (1202..1743); a loft joint at 2939 mm stands over the middle of GOLA-WAQ1S (2813..3354)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|loft-joint|Kitchen-1, wall L|#1": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Kitchen-1, wall L: loft-joint: a loft joint at 2517 mm stands over the middle of LBP-K-EP (1727..2643)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|loft-line|Kitchen-1, wall L|#1": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Kitchen-1, wall L: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on type-b3|loft-joint|Kitchen, wall B|#1": {
+   "text": "mehta on type-b3, Kitchen, wall B: loft-joint: a loft joint at 517 mm stands over the middle of GOLA-W1S (27..643); a loft joint at 2415 mm stands over the middle of GOLA-W1S (2289..2905)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on type-b3|loft-joint|Kitchen, wall B|#1": {
+   "text": "menon on type-b3, Kitchen, wall B: loft-joint: a loft joint at 517 mm stands over the middle of GOLA-W1S (27..643); a loft joint at 2415 mm stands over the middle of GOLA-W1S (2289..2905)",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on open-kitchen-3bhk|loft-edge|Kitchen, wall L|#1": {
+   "text": "sheikh on open-kitchen-3bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-RIGHT at 1121..1255 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on open-kitchen-3bhk|loft-edge|Kitchen, wall L|#2": {
+   "text": "sheikh on open-kitchen-3bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-LEFT at 2203..2337 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on open-kitchen-3bhk|loft-edge|Kitchen, wall R|#1": {
+   "text": "sheikh on open-kitchen-3bhk, Kitchen, wall R: loft-edge: the loft side panel LSP-RIGHT at 2684..2818 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on open-kitchen-3bhk|counter-gap|Kitchen, wall R|#1": {
+   "text": "sheikh on open-kitchen-3bhk, Kitchen, wall R: counter-gap: the counter runs 29..3110 mm with no unit under it at 3018..3110 mm (92 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|loft-edge|Kitchen, wall T|#1": {
+   "text": "reddy on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 559..693 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|loft-edge|Kitchen, wall T|#2": {
+   "text": "reddy on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-LEFT at 1118..1253 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|loft-edge|Kitchen, wall T|#3": {
+   "text": "reddy on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 1900..2035 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|counter-gap|Kitchen, wall T|#1": {
+   "text": "reddy on compact-2bhk, Kitchen, wall T: counter-gap: the counter runs 29..2257 mm with no unit under it at 1093..1118 mm (25 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|loft-edge|Kitchen, wall L|#1": {
+   "text": "reddy on compact-2bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-LEFT at 1759..1893 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|counter-gap|Kitchen, wall L|#1": {
+   "text": "reddy on compact-2bhk, Kitchen, wall L: counter-gap: the counter runs 629..2104 mm with no unit under it at 2071..2104 mm (34 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-2bhk-1180|loft-gap|Kitchen, wall R|#1": {
+   "text": "mehta on test-2bhk-1180, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1843..1927 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-2bhk-1180|loft-joint|Kitchen, wall R|#1": {
+   "text": "mehta on test-2bhk-1180, Kitchen, wall R: loft-joint: a loft joint at 1717 mm stands over the middle of GOLA-W2S (927..1843); a loft joint at 2053 mm stands over the middle of LBP-K-EP (1927..2843)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-2bhk-1180|loft-line|Kitchen, wall R|#1": {
+   "text": "mehta on test-2bhk-1180, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180|loft-gap|Kitchen, wall R|#1": {
+   "text": "menon on test-2bhk-1180, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1843..1927 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180|loft-joint|Kitchen, wall R|#1": {
+   "text": "menon on test-2bhk-1180, Kitchen, wall R: loft-joint: a loft joint at 1717 mm stands over the middle of GOLA-W2S (927..1843); a loft joint at 2053 mm stands over the middle of LBP-K-EP (1927..2843)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-2bhk-1180|loft-line|Kitchen, wall R|#1": {
+   "text": "menon on test-2bhk-1180, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-joint|Dress, wall R|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Dress, wall R: loft-joint: a loft joint at 153 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 657 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 1219 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 1782 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 2285 mm stands over the middle of INSW-3DR (86..2352)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-joint|Dress, wall R|#2": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Dress, wall R: loft-joint: the wardrobes meet at 93 mm under the middle of LSP-LEFT (27..161); the wardrobes meet at 2345 mm under the middle of LSP-RIGHT (2277..2411)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-joint|Kitchen, wall T|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall T: loft-joint: a loft joint at 1167 mm stands over the middle of GOLA-W1S (677..1293)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-line|Kitchen, wall T|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall T: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-line|Kitchen, wall B|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|counter-gap|Kitchen, wall B|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall B: counter-gap: the counter runs 629..3323 mm with no unit under it at 2068..2159 mm (91 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-joint|Kitchen, wall L|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall L: loft-joint: a loft joint at 3117 mm stands over the middle of LBP-K-EP (2327..3243)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-line|Kitchen, wall L|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall L: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-gap|Kitchen, wall R|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall R: loft-gap: a 283 mm gap in the lofts at 3443..3726 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on lakeside-3bhk (Ben-T-3020000003)|loft-joint|Kitchen, wall R|#1": {
+   "text": "kapoor on lakeside-3bhk (Ben-T-3020000003), Kitchen, wall R: loft-joint: a loft joint at 2953 mm stands over the middle of GOLA-T1BS1TSO (2827..3443); a loft joint at 3317 mm stands over the middle of GOLA-T1BS1TSO (2827..3443)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on lakeside-3bhk|loft-joint|Dress, wall R|#1": {
+   "text": "rao on lakeside-3bhk, Dress, wall R: loft-joint: a loft joint at 153 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 657 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 1219 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 1782 mm stands over the middle of INSW-3DR (86..2352); a loft joint at 2285 mm stands over the middle of INSW-3DR (86..2352)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on lakeside-3bhk|loft-joint|Dress, wall R|#2": {
+   "text": "rao on lakeside-3bhk, Dress, wall R: loft-joint: the wardrobes meet at 93 mm under the middle of LSP-LEFT (27..161); the wardrobes meet at 2345 mm under the middle of LSP-RIGHT (2277..2411)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on lakeside-3bhk|loft-line|Kitchen, wall B|#1": {
+   "text": "rao on lakeside-3bhk, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|rao on lakeside-3bhk|counter-gap|Kitchen, wall B|#1": {
+   "text": "rao on lakeside-3bhk, Kitchen, wall B: counter-gap: the counter runs 629..3323 mm with no unit under it at 2068..2159 mm (91 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on type-b3|loft-joint|Kitchen, wall B|#1": {
+   "text": "kapoor on type-b3, Kitchen, wall B: loft-joint: a loft joint at 517 mm stands over the middle of GOLA-W1S (27..643); a loft joint at 2415 mm stands over the middle of GOLA-W1S (2289..2905)",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on type-b3|loft-edge|Kitchen, wall B|#1": {
+   "text": "rahul on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-LEFT at 509..643 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on type-b3|loft-edge|Kitchen, wall B|#2": {
+   "text": "rahul on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-RIGHT at 2289..2423 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on type-b3|counter-gap|Kitchen, wall B|#1": {
+   "text": "rahul on type-b3, Kitchen, wall B: counter-gap: the counter runs 29..2903 mm with no unit under it at 29..79 mm (50 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on open-kitchen-3bhk|loft-edge|Kitchen, wall L|#1": {
+   "text": "deepa on open-kitchen-3bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-RIGHT at 1121..1255 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on open-kitchen-3bhk|loft-edge|Kitchen, wall L|#2": {
+   "text": "deepa on open-kitchen-3bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-LEFT at 2203..2337 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on open-kitchen-3bhk|loft-edge|Kitchen, wall R|#1": {
+   "text": "deepa on open-kitchen-3bhk, Kitchen, wall R: loft-edge: the loft side panel LSP-RIGHT at 2684..2818 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on open-kitchen-3bhk|counter-gap|Kitchen, wall R|#1": {
+   "text": "deepa on open-kitchen-3bhk, Kitchen, wall R: counter-gap: the counter runs 29..3110 mm with no unit under it at 3018..3110 mm (92 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on compact-2bhk|loft-joint|Kitchen, wall T|#1": {
+   "text": "rao on compact-2bhk, Kitchen, wall T: loft-joint: a loft joint at 1467 mm stands over the middle of GOLA-W2S (677..1593)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-2bhk-1180|loft-gap|Kitchen, wall R|#1": {
+   "text": "kapoor on test-2bhk-1180, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1843..1927 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-2bhk-1180|loft-joint|Kitchen, wall R|#1": {
+   "text": "kapoor on test-2bhk-1180, Kitchen, wall R: loft-joint: a loft joint at 1717 mm stands over the middle of GOLA-W2S (927..1843); a loft joint at 2053 mm stands over the middle of LBP-K-EP (1927..2843)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-2bhk-1180|loft-line|Kitchen, wall R|#1": {
+   "text": "kapoor on test-2bhk-1180, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on type-b3|loft-edge|Kitchen, wall B|#1": {
+   "text": "reddy on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-LEFT at 509..643 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on type-b3|loft-edge|Kitchen, wall B|#2": {
+   "text": "reddy on type-b3, Kitchen, wall B: loft-edge: the loft side panel LSP-RIGHT at 2289..2423 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on type-b3|counter-gap|Kitchen, wall B|#1": {
+   "text": "reddy on type-b3, Kitchen, wall B: counter-gap: the counter runs 29..2903 mm with no unit under it at 29..79 mm (50 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on open-kitchen-3bhk|loft-joint|Kitchen, wall L|#1": {
+   "text": "mehta on open-kitchen-3bhk, Kitchen, wall L: loft-joint: a loft joint at 1271 mm stands over the middle of GOLA-W1S (1145..1761); a loft joint at 2235 mm stands over the middle of GOLA-W1S (1745..2361)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on open-kitchen-3bhk|loft-gap|Kitchen, wall R|#1": {
+   "text": "mehta on open-kitchen-3bhk, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1893..1977 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on open-kitchen-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "mehta on open-kitchen-3bhk, Kitchen, wall R: loft-joint: a loft joint at 1767 mm stands over the middle of GOLA-W1S (1277..1893); a loft joint at 2103 mm stands over the middle of LBP-K-EP (1977..2893); a loft joint at 2767 mm stands over the middle of LBP-K-EP (1977..2893)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on open-kitchen-3bhk|loft-line|Kitchen, wall R|#1": {
+   "text": "mehta on open-kitchen-3bhk, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|menon on open-kitchen-3bhk|loft-joint|Kitchen, wall L|#1": {
+   "text": "menon on open-kitchen-3bhk, Kitchen, wall L: loft-joint: a loft joint at 1271 mm stands over the middle of GOLA-W1S (1145..1761); a loft joint at 2235 mm stands over the middle of GOLA-W1S (1745..2361)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on open-kitchen-3bhk|loft-gap|Kitchen, wall R|#1": {
+   "text": "menon on open-kitchen-3bhk, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1893..1977 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|menon on open-kitchen-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "menon on open-kitchen-3bhk, Kitchen, wall R: loft-joint: a loft joint at 1767 mm stands over the middle of GOLA-W1S (1277..1893); a loft joint at 2103 mm stands over the middle of LBP-K-EP (1977..2893); a loft joint at 2767 mm stands over the middle of LBP-K-EP (1977..2893)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on open-kitchen-3bhk|loft-line|Kitchen, wall R|#1": {
+   "text": "menon on open-kitchen-3bhk, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|loft-edge|Kitchen, wall T|#1": {
+   "text": "sheikh on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 559..693 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|loft-edge|Kitchen, wall T|#2": {
+   "text": "sheikh on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-LEFT at 1118..1253 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|loft-edge|Kitchen, wall T|#3": {
+   "text": "sheikh on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 1900..2035 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|counter-gap|Kitchen, wall T|#1": {
+   "text": "sheikh on compact-2bhk, Kitchen, wall T: counter-gap: the counter runs 29..2257 mm with no unit under it at 1093..1118 mm (25 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|loft-edge|Kitchen, wall L|#1": {
+   "text": "sheikh on compact-2bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-LEFT at 1759..1893 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|counter-gap|Kitchen, wall L|#1": {
+   "text": "sheikh on compact-2bhk, Kitchen, wall L: counter-gap: the counter runs 629..2104 mm with no unit under it at 2071..2104 mm (34 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on test-2bhk-1180|loft-edge|Kitchen, wall B|#1": {
+   "text": "reddy on test-2bhk-1180, Kitchen, wall B: loft-edge: the loft side panel LSP-RIGHT at 1897..2032 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-1bhk-640|loft-joint|Kitchen, wall B|#1": {
+   "text": "mehta on test-1bhk-640, Kitchen, wall B: loft-joint: a loft joint at 1119 mm stands over the middle of GOLA-W1S (993..1609)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-1bhk-640|loft-line|Kitchen, wall B|#1": {
+   "text": "mehta on test-1bhk-640, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-1bhk-640|loft-joint|Kitchen, wall R|#1": {
+   "text": "mehta on test-1bhk-640, Kitchen, wall R: loft-joint: a loft joint at 3142 mm stands over the middle of LBP-K-EP (2327..3268)",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on test-1bhk-640|loft-line|Kitchen, wall R|#1": {
+   "text": "mehta on test-1bhk-640, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-1bhk-640|loft-joint|Kitchen, wall B|#1": {
+   "text": "menon on test-1bhk-640, Kitchen, wall B: loft-joint: a loft joint at 1119 mm stands over the middle of GOLA-W1S (993..1609)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-1bhk-640|loft-line|Kitchen, wall B|#1": {
+   "text": "menon on test-1bhk-640, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-1bhk-640|loft-joint|Kitchen, wall R|#1": {
+   "text": "menon on test-1bhk-640, Kitchen, wall R: loft-joint: a loft joint at 3142 mm stands over the middle of LBP-K-EP (2327..3268)",
+   "since": "2026-10-21"
+  },
+  "designs|menon on test-1bhk-640|loft-line|Kitchen, wall R|#1": {
+   "text": "menon on test-1bhk-640, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|rao on type-b3|loft-joint|Kitchen, wall B|#1": {
+   "text": "rao on type-b3, Kitchen, wall B: loft-joint: a loft joint at 517 mm stands over the middle of GOLA-W1S (27..643); a loft joint at 2415 mm stands over the middle of GOLA-W1S (2289..2905)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on open-kitchen-3bhk|loft-joint|Kitchen, wall L|#1": {
+   "text": "kapoor on open-kitchen-3bhk, Kitchen, wall L: loft-joint: a loft joint at 1271 mm stands over the middle of GOLA-W1S (1145..1761); a loft joint at 2235 mm stands over the middle of GOLA-W1S (1745..2361)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on open-kitchen-3bhk|loft-gap|Kitchen, wall R|#1": {
+   "text": "kapoor on open-kitchen-3bhk, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1893..1977 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on open-kitchen-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "kapoor on open-kitchen-3bhk, Kitchen, wall R: loft-joint: a loft joint at 1767 mm stands over the middle of GOLA-W1S (1277..1893); a loft joint at 2103 mm stands over the middle of LBP-K-EP (1977..2893); a loft joint at 2767 mm stands over the middle of LBP-K-EP (1977..2893)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on open-kitchen-3bhk|loft-line|Kitchen, wall R|#1": {
+   "text": "kapoor on open-kitchen-3bhk, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on open-kitchen-3bhk|counter-gap|Kitchen, wall R|#1": {
+   "text": "rahul on open-kitchen-3bhk, Kitchen, wall R: counter-gap: the counter runs 29..3110 mm with no unit under it at 3018..3110 mm (92 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|loft-edge|Kitchen, wall T|#1": {
+   "text": "deepa on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 559..693 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|loft-edge|Kitchen, wall T|#2": {
+   "text": "deepa on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-LEFT at 1118..1253 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|loft-edge|Kitchen, wall T|#3": {
+   "text": "deepa on compact-2bhk, Kitchen, wall T: loft-edge: the loft side panel LSP-RIGHT at 1900..2035 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|counter-gap|Kitchen, wall T|#1": {
+   "text": "deepa on compact-2bhk, Kitchen, wall T: counter-gap: the counter runs 29..2257 mm with no unit under it at 1093..1118 mm (25 mm)",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|loft-edge|Kitchen, wall L|#1": {
+   "text": "deepa on compact-2bhk, Kitchen, wall L: loft-edge: the loft side panel LSP-LEFT at 1759..1893 mm stands with no loft beside it",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|counter-gap|Kitchen, wall L|#1": {
+   "text": "deepa on compact-2bhk, Kitchen, wall L: counter-gap: the counter runs 629..2104 mm with no unit under it at 2071..2104 mm (34 mm, at the wall: a filler wanted)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-2bhk-1180|loft-gap|Kitchen, wall R|#1": {
+   "text": "rao on test-2bhk-1180, Kitchen, wall R: loft-gap: a 84 mm gap in the lofts at 1843..1927 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-2bhk-1180|loft-joint|Kitchen, wall R|#1": {
+   "text": "rao on test-2bhk-1180, Kitchen, wall R: loft-joint: a loft joint at 1717 mm stands over the middle of GOLA-W2S (927..1843); a loft joint at 2053 mm stands over the middle of LBP-K-EP (1927..2843)",
+   "since": "2026-10-21"
+  },
+  "designs|rao on test-2bhk-1180|loft-line|Kitchen, wall R|#1": {
+   "text": "rao on test-2bhk-1180, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-1bhk-640|loft-joint|Kitchen, wall B|#1": {
+   "text": "kapoor on test-1bhk-640, Kitchen, wall B: loft-joint: a loft joint at 1119 mm stands over the middle of GOLA-W1S (993..1609)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-1bhk-640|loft-line|Kitchen, wall B|#1": {
+   "text": "kapoor on test-1bhk-640, Kitchen, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-1bhk-640|loft-joint|Kitchen, wall R|#1": {
+   "text": "kapoor on test-1bhk-640, Kitchen, wall R: loft-joint: a loft joint at 3142 mm stands over the middle of LBP-K-EP (2327..3268)",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on test-1bhk-640|loft-line|Kitchen, wall R|#1": {
+   "text": "kapoor on test-1bhk-640, Kitchen, wall R: loft-line: the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "browser|design|loft-gap|Kitchen, wall R|#1": {
+   "text": "the design in the browser: loft-gap (Kitchen, wall R): a 84 mm gap in the lofts at 1843..1927 mm, over the wall units",
+   "since": "2026-10-21"
+  },
+  "browser|design|loft-joint|Kitchen, wall R|#1": {
+   "text": "the design in the browser: loft-joint (Kitchen, wall R): a loft joint at 1717 mm stands over the middle of GOLA-W2S (927..1843); a loft joint at 2053 mm stands over the middle of LBP-K-EP (1927..2843)",
+   "since": "2026-10-21"
+  },
+  "browser|design|loft-line|Kitchen, wall R|#1": {
+   "text": "the design in the browser: loft-line (Kitchen, wall R): the lofts on this wall are not in one line: tops at 2650, 2660 mm",
+   "since": "2026-10-21"
+  },
+  "designs|menon on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "menon on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|kapoor on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "kapoor on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|rahul on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "rahul on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|reddy on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "reddy on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|rao on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "rao on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|sheikh on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "sheikh on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|deepa on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "deepa on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-21"
+  },
+  "designs|mehta on compact-2bhk|sc:living.tv-unit|Living|#1": {
+   "text": "mehta on compact-2bhk, Living: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-10-22"
+  },
+  "designs|mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002)|loft-line|Kitchen-1, wall B|#1": {
+   "text": "mehta on plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53 (Ben-T-3020000002), Kitchen-1, wall B: loft-line: the lofts on this wall are not in one line: tops at 2660, 2650 mm",
+   "since": "2026-11-04"
+  },
+  "v4rooms|evergreen/a, Living / dining: no dining table": {
+   "text": "evergreen/a, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-raintree-park/aurum-s, Pantry: no kitchen units": {
+   "text": "prestige-raintree-park/aurum-s, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-raintree-park/aurum-u, Pantry: no kitchen units": {
+   "text": "prestige-raintree-park/aurum-u, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|eden-park/a1, Living / dining: no dining table": {
+   "text": "eden-park/a1, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|eden-park/a2, Living / dining: no dining table": {
+   "text": "eden-park/a2, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|eden-park/a5, Living / dining: no dining table": {
+   "text": "eden-park/a5, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|eden-park/b1, Living / dining: no dining table": {
+   "text": "eden-park/b1, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|eden-park/b2, Living / dining: no sofa": {
+   "text": "eden-park/b2, Living / dining: no sofa",
+   "since": "2026-11-06"
+  },
+  "v4rooms|evergreen/b2, Living / dining: no dining table": {
+   "text": "evergreen/b2, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|evergreen/c2, Living / dining: no dining table": {
+   "text": "evergreen/c2, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|fernvale/2bhk-classic-a3-t1, Living / dining: no dining table": {
+   "text": "fernvale/2bhk-classic-a3-t1, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-pine-forest/b1, Pantry: no kitchen units": {
+   "text": "prestige-pine-forest/b1, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-pine-forest/b1a, Pantry: no kitchen units": {
+   "text": "prestige-pine-forest/b1a, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-pine-forest/b2, Pantry: no kitchen units": {
+   "text": "prestige-pine-forest/b2, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-raintree-park/aurum-u1, Pantry: no kitchen units": {
+   "text": "prestige-raintree-park/aurum-u1, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-raintree-park/aurum-u1r, Pantry: no kitchen units": {
+   "text": "prestige-raintree-park/aurum-u1r, Pantry: no kitchen units",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-southern-star/c2, Living & dining: no dining table": {
+   "text": "prestige-southern-star/c2, Living & dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "v4rooms|prestige-southern-star/c3, Living / dining: no dining table": {
+   "text": "prestige-southern-star/c3, Living / dining: no dining table",
+   "since": "2026-11-06"
+  },
+  "designs|mehta on lakeside-3bhk|loft-joint|Kitchen, wall R|#2": {
+   "text": "mehta on lakeside-3bhk, Kitchen, wall R: loft-joint: the wall units meet at 3205 mm under the middle of LF-S-2S (3047..3743)",
+   "since": "2026-11-23"
+  },
+  "designs|kapoor on type-b3|loft-joint|Bedroom 2, wall B|#1": {
+   "text": "kapoor on type-b3, Bedroom 2, wall B: loft-joint: a loft joint at 3316 mm stands over the middle of 4DSF (1371..3388)",
+   "since": "2026-11-23"
+  },
+  "designs|kapoor on type-b3|loft-joint|Bedroom 2, wall B|#2": {
+   "text": "kapoor on type-b3, Bedroom 2, wall B: loft-joint: the wardrobes meet at 3381 mm under the middle of LSP-LEFT (3307..3442)",
+   "since": "2026-11-23"
+  },
+  "designs|reddy on open-kitchen-3bhk|loft-joint|Kitchen, wall R|#1": {
+   "text": "reddy on open-kitchen-3bhk, Kitchen, wall R: loft-joint: the wall units meet at 2122 mm under the middle of LF-S-2S (1227..2158); the wall units meet at 2149 mm under the middle of LF-S-2S (2112..3112); the wall units meet at 3051 mm under the middle of LF-S-2S (2112..3112)",
+   "since": "2026-11-23"
+  },
+  "designs|rao on compact-2bhk|sc:living.tv-unit|Dining|#1": {
+   "text": "rao on compact-2bhk, Dining: sc:living.tv-unit: A TV unit and a TV panel in every living room: The living room has no TV unit.",
+   "since": "2026-11-23"
+  }
+ }
+}

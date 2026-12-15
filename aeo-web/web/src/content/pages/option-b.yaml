@@ -1,0 +1,29 @@
+path: /option-b
+title: Plan your home interiors from your keys date | HomeLane
+description: Tell us when you get the keys and how you will use the home. Get dates for design, installation and handover, the tier that fits, and what is not included.
+kind: home
+option: B
+indexable: false
+canonical: /
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-09"
+blocks:
+  - type: answerFirst
+    heading: Tell us when you get the keys. We will plan the rest.
+    sub: Two questions give you dates for design, installation and handover, and when to visit a studio. Real prices show as soon as you share your number.
+  - type: proof
+    facts: [homes_delivered, designers, studios, warranty_years]
+  - type: planner
+    heading: Have a move-in date in mind?
+    sub: "We work back from it: when to visit a studio, when to book, when we need the keys."
+  - type: notIncluded
+    heading: What is not in an estimate, before you ask
+  - type: steps
+    heading: From design to move-in, and what you pay at each step
+  - type: answer
+    question: Why does HomeLane ask for my number before showing prices?
+    answer: "Because the numbers are worked out for your home, from designs we have priced room by room, so we share them one to one. They show on your screen the moment you confirm the code, and a designer can turn them into one quote."
+  - type: cta
+    heading: Rather talk it through?
+    body: "Call {fact:phone} or visit a studio. Bring your floor plan and whoever else is deciding."
+    cta: { label: Find a studio, href: /studios/bengaluru-hsr-layout }

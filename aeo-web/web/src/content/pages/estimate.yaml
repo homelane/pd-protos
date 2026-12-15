@@ -1,0 +1,27 @@
+path: /estimate
+title: Get your home interiors estimate | HomeLane
+description: "Plan from your keys date, find the tier that fits, and see real numbers for a home like yours as soon as you share your number. Quotes include {fact:gst}."
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Your estimate, href: /estimate }
+reviewedBy: estimation-lead
+reviewedOn: "2026-10-09"
+blocks:
+  - type: estimator
+    heading: Get your estimate
+    sub: Two questions find the tier that fits your home. Share your number and real prices show straight away, next to homes like yours that we have designed.
+    scope: home
+  - type: answer
+    question: How is the estimate worked out?
+    answer: "We price the rooms you pick against homes of the same size that SpaceCraft, our design software, has planned at your tier. The range runs from the leanest of those designs to the fullest. It includes {fact:gst} and our design fee. Your designer turns it into one quote once they have your floor plan."
+    points:
+      - The range covers furniture and fittings for the rooms you pick.
+      - Next to it you see two of those designs, with their floor plans and what each would cost.
+  - type: notIncluded
+    heading: What is not in the estimate
+  - type: payments
+    heading: How the payments are split
+  - type: answer
+    question: Why do you ask for my number before showing prices?
+    answer: Because the numbers are worked out for your home, from designs we have priced room by room, so we share them one to one. They show on your screen as soon as you confirm the code, with no waiting for a call.

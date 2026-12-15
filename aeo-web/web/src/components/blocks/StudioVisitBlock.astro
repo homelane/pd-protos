@@ -1,0 +1,27 @@
+---
+import Rich from '../Rich.astro';
+import StudioVisit from '../islands/StudioVisit';
+import { getEntry } from 'astro:content';
+import { fact, plannerDurations } from '../../lib/facts';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const d = await plannerDurations();
+const phone = await fact('phone');
+const s = (await getEntry('studios', b.studio ?? 'bengaluru-hsr-layout'))!;
+const studio = {
+  id: s.id,
+  name: s.data.name,
+  address: `${s.data.street}, ${s.data.city} ${s.data.postalCode}`,
+  opens: s.data.hours.opens,
+  closes: s.data.hours.closes,
+  map: `https://www.google.com/maps/search/?api=1&query=${s.data.lat},${s.data.lng}`,
+};
+---
+<section class="section" id="visit">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Studio visit</p>
+    <Heading><Rich text={b.heading} /></Heading>
+    <p class="lede"><Rich text={b.sub} /></p>
+    {first ? <StudioVisit client:load studio={studio} d={d} phone={phone.display} /> : <StudioVisit client:visible studio={studio} d={d} phone={phone.display} />}
+  </div>
+</section>

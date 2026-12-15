@@ -1,0 +1,671 @@
+{
+ "made": "2026-12-11T16:29:17.030Z",
+ "source": "Catalogue Consolidation's R2P quote store (homes that reached R2P in the 12 months to 28 Nov 2026), its boards and the 6 boards of the 1 Dec 2026 review, read-only; modules to carcasses by data/module-links.json",
+ "rule": "a board counts on a carcass when a unit of that kind was quoted with it in any part (sides, shutters, back); a prelam board counts with the board of its grade (its homes also under prelam); homes are counted once per brand",
+ "six": [
+  {
+   "id": "hdhmr16",
+   "name": "HDHMR 16 mm",
+   "d": "Raw, 8x4. Shutters, both brands."
+  },
+  {
+   "id": "bwr16",
+   "name": "BWR ply 16 mm",
+   "d": "Raw, 8x4. The ply carcass: DesignCafe's commercial ply 16 mm is issued as BWR in the factory."
+  },
+  {
+   "id": "bwp16",
+   "name": "BWP 16 mm",
+   "d": "Raw, 8x4. Wet areas: one waterproof grade."
+  },
+  {
+   "id": "mdfr16",
+   "name": "MDF-R 16 mm",
+   "d": "Raw, 8x4. Moisture-resistant MDF under HomeLane's laminate fronts."
+  },
+  {
+   "id": "back6dry",
+   "name": "6 mm back panel, dry areas",
+   "d": "Raw, 8x4. Commercial ply or MDF: the material is the category team's call."
+  },
+  {
+   "id": "back6wet",
+   "name": "6 mm back panel, wet areas",
+   "d": "Raw, 8x4. BWR or BWP."
+  }
+ ],
+ "carcasses": {
+  "base": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "base-full": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "sink": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "hob": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    }
+   }
+  },
+  "nobottom": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "corner": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "wall": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    }
+   }
+  },
+  "chimney": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    }
+   }
+  },
+  "wall-corner": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "tall": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    }
+   }
+  },
+  "loft": {
+   "homes": {
+    "HL": null,
+    "DC": null,
+    "pieces": null
+   },
+   "boards": {
+    "bwr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "hdhmr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "back6dry": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "mdfr16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null,
+     "prelam": {
+      "HL": null,
+      "DC": null
+     }
+    },
+    "other": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "bwp16": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    },
+    "back6wet": {
+     "HL": null,
+     "DC": null,
+     "pieces": null
+    }
+   }
+  }
+ },
+ "note": "usage counts removed for the public copy"
+}

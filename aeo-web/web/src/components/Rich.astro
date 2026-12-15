@@ -1,0 +1,8 @@
+---
+// Renders copy that may contain {fact:id} tokens.
+import { segments } from '../lib/facts';
+import Fact from './Fact.astro';
+interface Props { text: string }
+const parts = await segments(Astro.props.text);
+---
+{parts.map((p) => (p.kind === 'text' ? <Fragment set:text={p.text} /> : <Fact f={p.fact} />))}

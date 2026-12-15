@@ -1,0 +1,34 @@
+path: /studios/bengaluru-hsr-layout
+title: HomeLane HSR Layout, Bengaluru | Experience Centre
+description: "Visit HomeLane in HSR Layout, Bengaluru. Touch every finish, watch your home built in 3D, and leave with one quote. Call {fact:phone}."
+kind: studio
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Studios, href: /studios/bengaluru-hsr-layout }
+  - { label: HSR Layout, href: /studios/bengaluru-hsr-layout }
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Experience Centre · Bengaluru
+    heading: HomeLane HSR Layout
+    lede: Touch every finish, open every drawer and watch a designer build your home in 3D. Bring your floor plan and whoever else is deciding.
+    image: Dining_Eclectic
+    imageAlt: A warm HomeLane dining room
+  - type: studio
+    studio: bengaluru-hsr-layout
+    heading: Find us
+  - type: studioVisit
+    studio: bengaluru-hsr-layout
+    heading: Book your visit
+    sub: Pick a day and a time. Here is what to bring, so the visit counts.
+  - type: answer
+    question: What happens in a studio visit?
+    answer: "You see the three tiers side by side, a designer builds your home in 3D from your floor plan, and your range becomes one quote."
+    points:
+      - Bring your floor plan, or photos and rough measurements.
+      - Bring whoever else is deciding, so choices get made in one visit.
+  - type: gate
+    heading: Know your numbers before you come
+    body: See your range now, and your designer starts from it at the studio.
+    scope: home

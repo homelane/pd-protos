@@ -1,0 +1,17 @@
+---
+import Rich from '../Rich.astro';
+import LookPicker from '../islands/LookPicker';
+import { shared } from '../../lib/shared';
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const s = await shared();
+const picks = ['kitchen', 'wardrobe'].flatMap((r) => s.looks.filter((l) => l.room === r).slice(0, 4));
+---
+<section class="section" id="looks" style="padding-top:40px">
+  <div class="wrap">
+    <p class="eyebrow">Start with what you like</p>
+    <Heading><Rich text={b.heading} /></Heading>
+    <p class="lede measure"><Rich text={b.sub} /></p>
+    <LookPicker client:load looks={picks} tiers={s.tiers} phone={s.phone.display} studio={s.studioRef} />
+  </div>
+</section>

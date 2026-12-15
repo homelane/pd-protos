@@ -1,0 +1,6 @@
+{
+  "name": "conversation-recorder",
+  "private": true,
+  "description": "Protos prototype; this package.json only carries the test script (node --test, no dependencies).",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

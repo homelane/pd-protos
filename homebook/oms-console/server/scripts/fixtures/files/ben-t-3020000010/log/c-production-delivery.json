@@ -1,0 +1,439 @@
+[
+  {
+    "at": "2026-08-29T10:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Production has started. Your order went into the factory this morning: the Steel Blue kitchen, the wardrobes for all three bedrooms, the TV wall, the puja and crockery units, the study table and everything else in your final design. The factory needs about 16 days, so it should be ready around Mon 14 Sep. Your project manager, D. Pillai, will keep you posted on the site work.",
+    "attachments": [],
+    "cards": [{"kind": "step", "id": "production_start"}],
+    "handoff": null,
+    "about": "Production started"
+  },
+  {
+    "at": "2026-08-29T10:26:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Finally! Is the puja unit in this lot too? Amma keeps asking if it is being made with the higher shelf.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Production started"
+  },
+  {
+    "at": "2026-08-29T10:27:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Yes. Everything in your final design (v4) is one production order, including the Pantheon Shrine puja unit with the sun jalli doors. Its lowest shelf is raised, as A. Fernandes changed it after the measurement.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Production started"
+  },
+  {
+    "at": "2026-09-02T09:15:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Site work starts today at your home: false ceiling and electrical. The team works 9:00 to 6:00 and has the Wing 4 security pass. D. Pillai checks the work as it goes.",
+    "attachments": [],
+    "cards": [{"kind": "step", "id": "hds_phase1_start"}],
+    "handoff": null,
+    "about": "Site services and the painter"
+  },
+  {
+    "at": "2026-09-02T19:48:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "When does the painter come? My cousin says painting has to be finished before the furniture comes, is that how you do it? Also I want to bring Amma to see the puja corner only once the paint smell is gone.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Site services and the painter"
+  },
+  {
+    "at": "2026-09-02T19:49:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "From your plan: the painter comes after the false ceiling and electrical are finished. Putty, primer and the main coats are done before the furniture arrives, so the walls are dry before anything is fitted. A final touch-up coat comes after installation, before the deep clean. So yes, the painting is done before the furniture. I've asked your project manager, D. Pillai, to confirm the exact days; he will reply here.",
+    "attachments": [],
+    "cards": [],
+    "handoff": {"role": "project_manager", "name": "D. Pillai"},
+    "about": "Site services and the painter"
+  },
+  {
+    "at": "2026-09-02T20:15:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Good evening. Confirming the days: the false ceiling and electrical finish by Sat 5 Sep. The painter starts Tue 8 Sep at 9: putty, primer, then two coats on the walls and the ceiling, finished by Sat 12 Sep. That gives the rooms a few days to dry before the furniture comes in mid-September. The final touch-up coat is after installation. For Amma, any day after Sat 12 Sep is good; with the windows open, the smell goes in a day or two.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Site services and the painter"
+  },
+  {
+    "at": "2026-09-02T20:22:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Perfect. That's exactly what I needed to know. Thank you.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Site services and the painter"
+  },
+  {
+    "at": "2026-09-07T18:20:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "As discussed on today's call:\n1. False ceiling and electrical done on Sat 5 Sep; every point tested.\n2. Puja corner: the light is moved into the false ceiling, in front of the unit, so it falls on the shelves. The switch is on the side away from the doors' swing, 1,000 mm from the floor. No wire anywhere near the puja unit. Photos attached. If Amma wants the switch higher or lower, tell me this week, before the painter's last coat.\n3. Painter: Tue 8 to Sat 12 Sep.\n4. Factory on track; the puja unit (lowest shelf raised), crockery unit, TV wall and study table are in this week's work.\n5. Balance ₹…: the link comes when production finishes, around Mon 14 Sep. Nothing more is due on the order after it.\n6. Delivery likely Thu 17 Sep; the firm date from me by Sat 12 Sep.\nNext call: Mon 21 Sep, 6 pm.",
+    "attachments": [
+      {"kind": "photo", "caption": "Puja corner: new light point in the false ceiling, in front of the unit"},
+      {"kind": "photo", "caption": "Puja corner: switch at 1,000 mm, away from the doors"}
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "Check-in follow-up: puja light and dates"
+  },
+  {
+    "at": "2026-09-07T18:41:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Showed Amma the photo. She says 1,000 is fine, she can reach it with the stick in her other hand. Please keep it there.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Check-in follow-up: puja light and dates"
+  },
+  {
+    "at": "2026-09-07T18:44:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Noted. It stays at 1,000. Thank you, and thank Amma for me.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Check-in follow-up: puja light and dates"
+  },
+  {
+    "at": "2026-09-14T10:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Production is complete. Every unit in your final design has passed the factory's check and is being packed. Your balance payment is due now: ₹…. Once it is in, your furniture is dispatched; delivery is planned for Thu 17 Sep.",
+    "attachments": [{"kind": "photo", "caption": "Your finished units at the factory, ready for packing"}],
+    "cards": [{"kind": "step", "id": "produced"}, {"kind": "pay", "milestoneId": "balance"}],
+    "handoff": null,
+    "about": "Balance payment"
+  },
+  {
+    "at": "2026-09-14T10:09:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Is this the last payment on the order?",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Balance payment"
+  },
+  {
+    "at": "2026-09-14T10:10:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Yes. ₹… is the balance, the last payment on your order. Once it is in, the order is fully paid and the furniture is dispatched.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Balance payment"
+  },
+  {
+    "at": "2026-09-14T10:18:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "I'll pay first thing tomorrow morning, the salary shows late on Mondays. D. Pillai said the truck still leaves Tuesday if I pay early?",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Balance payment"
+  },
+  {
+    "at": "2026-09-14T10:19:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Yes. The truck is loaded this evening and leaves once the payment shows. Paid early on Tue 15 Sep, delivery stays Thu 17 Sep, between 9:00 and 12:00.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Balance payment"
+  },
+  {
+    "at": "2026-09-15T07:46:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Paid the balance by IMPS just now.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Balance payment"
+  },
+  {
+    "at": "2026-09-15T09:40:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Balance received: ₹… (IMPS). Your order is fully paid, thank you. Your furniture left the factory this morning and reaches your home on Thu 17 Sep, between 9:00 and 12:00.",
+    "attachments": [
+      {"kind": "document", "caption": "Receipt: balance ₹… (IMPS)"},
+      {"kind": "photo", "caption": "Your crates on the truck at the factory"}
+    ],
+    "cards": [{"kind": "step", "id": "dispatch"}],
+    "handoff": null,
+    "about": "Dispatch"
+  },
+  {
+    "at": "2026-09-15T09:52:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Thank you. Two more days.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Dispatch"
+  },
+  {
+    "at": "2026-09-16T17:00:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "Tomorrow, Thu 17 Sep, your furniture is delivered between 9:00 and 12:00. D. Pillai is on site from 9:00 to receive it and count every piece against the packing list. The service lift at Wing 4 is booked for the morning. Installation starts on Fri 18 Sep at 9:00 with lead carpenter R. Gowda's team.",
+    "attachments": [],
+    "cards": [{"kind": "team"}],
+    "handoff": null,
+    "about": "Delivery and installation start"
+  },
+  {
+    "at": "2026-09-16T17:12:00+05:30",
+    "channel": "whatsapp",
+    "from": "customer",
+    "name": null,
+    "text": "Do I need to be there? I have calls till 1.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Delivery and installation start"
+  },
+  {
+    "at": "2026-09-16T17:13:00+05:30",
+    "channel": "whatsapp",
+    "from": "assistant",
+    "name": null,
+    "text": "No need. D. Pillai receives the delivery and signs for it, and sends you the count and photos once everything is up. You are welcome to come in the evening.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "Delivery and installation start"
+  },
+  {
+    "at": "2026-09-17T11:50:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Delivered at site. All the crates are up at your home, and D. Pillai is checking every piece against the packing list now.",
+    "attachments": [{"kind": "photo", "caption": "Crates up in the living room"}],
+    "cards": [{"kind": "step", "id": "deliver_at_site"}],
+    "handoff": null,
+    "about": "Delivery and installation start"
+  },
+  {
+    "at": "2026-09-17T13:10:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "While unloading we found 10 shutter panels crushed at the corners in transit and 6 handles missing. We are replacing them now; the new pieces will be on site by Tue 22 Sep, and installation goes ahead around them.",
+    "attachments": [
+      {"kind": "photo", "caption": "Crushed corner on a kitchen shutter"},
+      {"kind": "photo", "caption": "Crushed corner on a master wardrobe shutter"},
+      {"kind": "photo", "caption": "Hardware box checked against the list: one handle packet short"}
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T13:22:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "This is exactly what I was scared of. Ten panels?? Which ones? Last time the carpenter vanished for three weeks and now this. Is this going to push everything?",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T13:23:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "I'm sorry, and I understand why this worries you. D. Pillai is on site with the pieces; I've asked him to answer you himself.",
+    "attachments": [],
+    "cards": [],
+    "handoff": {"role": "project_manager", "name": "D. Pillai"},
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T13:38:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "I'm sorry. I know this is the thing you told me you were afraid of, and I don't take it lightly. I was there when the crates were opened. What I have done:\n1. Photographed every damaged panel and the crates before the transporter's crew left, and wrote it on the delivery note, signed by the driver. The transporter is charged for the damage; nothing comes to you.\n2. Called the factory at 12:30. They are remaking your 10 panels first, ahead of other orders, and sending the 6 handles with them. On site by Tue 22 Sep.\n3. Nothing else is delayed. The carcasses and everything else came in good condition. Installation starts tomorrow at 9 as planned. Shutters only go on once the carcasses are up and levelled, which takes the first days anyway, so the team won't wait for them.\nOf the 10 panels, 7 are kitchen fronts (shutters and drawer fronts) and 3 are master wardrobe shutters. The handles are one packet of 6 wardrobe handles that wasn't in the hardware box.\nI'll update you here when the new panels leave the factory, and we speak on Monday at 6 as planned.",
+    "attachments": [
+      {"kind": "photo", "caption": "The two shutter crates as they came off the truck"},
+      {"kind": "photo", "caption": "Delivery note with the damage written and signed by the driver"}
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T13:52:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Okay. At least you were there and told me straight. Please send it in writing, which panel from which unit. And I want to see the new ones next to the old ones before they go up.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T14:25:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "List attached: the 10 panels unit by unit, and the 6 handles. When the new ones come on Tue 22 Sep, I'll hold a new panel next to one from the same batch and send you the photo before R. Gowda fits anything.",
+    "attachments": [{"kind": "document", "caption": "Damaged and missing items: 10 panels by unit, 6 handles"}],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T14:40:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Thanks for the quick response. Please make sure the blue matches exactly, she will notice.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T14:46:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Same shade and the same finish, made against your order's reference. I'll check them in daylight against panels from the same batch before anything is fitted.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-17T17:40:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Sorting done: every piece is unpacked, checked and placed room by room. Installation starts tomorrow, Fri 18 Sep, at 9:00.",
+    "attachments": [{"kind": "photo", "caption": "Units sorted room by room"}],
+    "cards": [{"kind": "step", "id": "segregation"}],
+    "handoff": null,
+    "about": "Delivery and installation start"
+  },
+  {
+    "at": "2026-09-19T18:30:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Update on the replacements: the factory finished your 10 panels today and checked them against your order's shade reference. They leave tonight with the 6 handles, packed flat with corner guards in their own crate. Still on site Tue 22 Sep.",
+    "attachments": [{"kind": "photo", "caption": "Replacement panels packed flat with corner guards"}],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-19T18:44:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Thank you for telling me without my asking.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: damaged panels and missing handles"
+  },
+  {
+    "at": "2026-09-22T11:20:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "The replacements are here: 10 panels and 6 handles, all counted. Here is the side-by-side I promised, a new kitchen shutter next to one from the same batch, in daylight by the window. Same shade. R. Gowda fits them after lunch.",
+    "attachments": [
+      {"kind": "photo", "caption": "New kitchen shutter beside one from the same batch, in daylight"},
+      {"kind": "photo", "caption": "Replacement handles, 6 of 6"}
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: replacements fitted"
+  },
+  {
+    "at": "2026-09-22T15:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "The replacement panels are fitted: 10 shutter panels (7 kitchen fronts, 3 master wardrobe shutters). The 6 wardrobe handles are on site and go on with all the handles at the end of installation. The damaged and missing items are closed.",
+    "attachments": [
+      {"kind": "photo", "caption": "Replacement kitchen fronts fitted"},
+      {"kind": "photo", "caption": "Replacement master wardrobe shutters fitted"}
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: replacements fitted"
+  },
+  {
+    "at": "2026-09-22T15:24:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Saw the photos. The blue matches. I can breathe now. Thank you, and please thank the team.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: replacements fitted"
+  },
+  {
+    "at": "2026-09-22T15:40:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Good work. Thank you for closing it on the date.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "AO/MND: replacements fitted"
+  }
+]

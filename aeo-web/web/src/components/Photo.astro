@@ -1,0 +1,8 @@
+---
+// A HomeLane product photo from super.homelane.com, resized at build time to what the
+// page shows (AVIF, then WebP), cropped to 4:3. Remote originals are 50 to 70 KB each.
+import { Picture } from 'astro:assets';
+interface Props { src: string; alt: string; sizes: string; eager?: boolean; priority?: boolean }
+const { src, alt, sizes, eager = false, priority = false } = Astro.props;
+---
+<Picture src={src} alt={alt} width={800} height={600} widths={[400, 800]} sizes={sizes} formats={['avif', 'webp']} fit="cover" loading={eager ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />

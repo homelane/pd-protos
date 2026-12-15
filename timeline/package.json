@@ -1,0 +1,13 @@
+{
+  "name": "timeline-alterego",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Back-schedules a HomeLane home from its move-in date and a quote",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix web install && npm --prefix server run seed",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web run build && npm --prefix server start",
+    "test": "npm --prefix server test"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "aicore",
+  "private": true,
+  "description": "AICore: one structured store for briefs, designs, quotes, BOMs, plans and the catalogue across the Protos apps, and the pipeline that fills it",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "migrate": "node src/cli.mjs migrate",
+    "ingest": "node src/cli.mjs ingest",
+    "rebuild": "node src/cli.mjs rebuild",
+    "sync": "node src/cli.mjs sync",
+    "watch": "node src/cli.mjs watch",
+    "status": "node src/cli.mjs status",
+    "sql": "node src/cli.mjs sql",
+    "describe": "node src/cli.mjs describe",
+    "record": "node src/cli.mjs record",
+    "reprice": "node src/cli.mjs reprice",
+    "ask": "node src/cli.mjs ask",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.8"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nucleus-pricing-alterego",
+  "private": true,
+  "type": "module",
+  "description": "Nucleus Pricing: what the Nucleus pricing dump holds (price versions, input prices, markups), laid out simply. Reads the dump read-only into .data; 127.0.0.1 only; never deployed.",
+  "scripts": {
+    "snapshot": "node --max-old-space-size=6144 src/snapshot.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

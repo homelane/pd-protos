@@ -1,0 +1,16 @@
+{
+  "name": "restyle-alterego",
+  "private": true,
+  "type": "module",
+  "description": "Restyle: a photo of your room, restyled in a HomeLane look, with similar pieces from the catalogue (P0, this Mac only)",
+  "scripts": {
+    "looks": "node scripts/build-looks.mjs",
+    "start": "node server/server.mjs",
+    "web": "npm run dev --prefix web",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "fastify": "^5.2.1",
+    "sharp": "^0.33.5"
+  }
+}

@@ -1,0 +1,34 @@
+path: /how-it-works
+title: How HomeLane works, from design to move-in | HomeLane
+description: "Six steps from your first design session to handover, what you pay at each step, and how long each takes. {fact:delivery_days} delivery guarantee for most items."
+kind: process
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: How it works, href: /how-it-works }
+reviewedBy: project-manager
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: How it works
+    heading: From design to move-in, step by step.
+    lede: "Six steps, with what you pay at each one. Most items are made and installed within {fact:delivery_days} of design sign-off, a guarantee written into your quote terms."
+  - type: steps
+    heading: The six steps
+  - type: payments
+    heading: What you pay, and when
+    intro: Payments follow the work. Nothing goes to the factory until you have signed off the design.
+  - type: timeline
+    heading: How long each stage takes
+  - type: answer
+    question: Who makes and installs a HomeLane home?
+    answer: "We design it, make the modular units in our own factories and install them with our own teams. One company answers for all of it, under a {fact:warranty_years} warranty."
+  - type: faq
+    heading: Process questions
+    items:
+      - q: Can design start before I get the keys?
+        a: "Yes. Layouts and 3D designs need only your floor plan. Measuring, masking and sign-off take {fact:after_keys_days} once you have the keys."
+      - q: What if my home needs civil work?
+        a: Civil, plumbing and electrical work is planned with your design and shows as separate lines on your quote. It can add time, and your designer will tell you how much.
+  - type: planner
+    heading: Plan your dates
+    sub: "Tell us when you want to move in and when you get the keys. We work out when to visit a studio and when to book."

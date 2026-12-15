@@ -1,0 +1,30 @@
+---
+import Rich from '../Rich.astro';
+import Fact from '../Fact.astro';
+import { fact } from '../../lib/facts';
+const { b } = Astro.props;
+const [visit, design, afterKeys, build, buildB, civil, handover, buffer] = await Promise.all(
+  ['visit_lead_days', 'design_days', 'after_keys_days', 'delivery_days', 'delivery_days_b', 'civil_extra_days', 'handover_days', 'move_in_buffer_days'].map(fact),
+);
+---
+<section class="section subtle">
+  <div class="wrap answer">
+    <h2><Rich text={b.heading} /></h2>
+    {b.intro && <p class="short"><Rich text={b.intro} /></p>}
+    <div class="table-wrap">
+      <table>
+        <caption>From your first studio visit to moving in</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">How long</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Studio visit</td><td><Fact f={visit} /> before booking</td><td>{visit.note}</td></tr>
+          <tr><td>Design</td><td><Fact f={design} /></td><td>{design.note} Of that, <Fact f={afterKeys} /> needs the keys; the rest can start from your floor plan.</td></tr>
+          <tr><td>Make and install</td><td><Fact f={build} /></td><td>{build.note} Guaranteed in the quote terms.</td></tr>
+          <tr><td>Longer items</td><td><Fact f={buildB} /></td><td>{buildB.note}</td></tr>
+          <tr><td>Wall or plumbing changes</td><td><Fact f={civil} /> more</td><td>{civil.note}</td></tr>
+          <tr><td>Handover</td><td><Fact f={handover} /></td><td>{handover.note}</td></tr>
+          <tr><td>Move in</td><td><Fact f={buffer} /></td><td>{buffer.note}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+{
+  "_about": "Mock of what the OMS / SpaceCraft backend would return per customer: stage, actual dates of done steps, the move-in date on file, and the quote versions. Quote CONTENTS are the four real sample PDFs (parsed into data/seed/quotes). Stages, actual dates, move-in dates, version labels and created dates are invented for the demo. The ID is the Customer ID (not the lead ID).",
+  "customers": [
+    {
+      "customerId": "Ben-T-3020000099",
+      "stage": "alignment",
+      "stageLabel": "Alignment: comparing options before booking",
+      "moveInDate": "2027-01-15",
+      "moveInReason": "Griha pravesh",
+      "bookedQuoteUuid": null,
+      "actuals": {},
+      "quotes": [
+        { "quoteUuid": "f3dc569a-e607-413c-ad77-35b5f665acec", "versionLabel": "Option A: walk-in with Altus wardrobes", "createdAt": "2026-08-08T12:57:00+05:30" },
+        { "quoteUuid": "86470839-4481-4845-b36a-1a6a4dae96c5", "versionLabel": "Option B: dresser with glass-profile wardrobes", "createdAt": "2026-08-08T12:57:27+05:30" }
+      ]
+    },
+    {
+      "customerId": "Ben-T-3020000098",
+      "stage": "design",
+      "stageLabel": "Design in progress: measured, space planning done",
+      "moveInDate": "2026-12-20",
+      "moveInReason": "Lease on current flat ends",
+      "bookedQuoteUuid": "b020117c-0acd-453c-9e3f-cf92a6c80d16",
+      "actuals": { "booking": "2026-09-12", "measurement": "2026-09-18", "space_planning": "2026-09-23" },
+      "quotes": [
+        { "quoteUuid": "b020117c-0acd-453c-9e3f-cf92a6c80d16", "versionLabel": "Booked quote", "createdAt": "2026-09-10T16:20:00+05:30" }
+      ]
+    },
+    {
+      "customerId": "Ben-T-3020000097",
+      "stage": "production",
+      "stageLabel": "In production: All-Set-Go on 5 Sep",
+      "moveInDate": "2026-11-28",
+      "moveInReason": "Family moving in before December",
+      "bookedQuoteUuid": "a36bcf36-5ba3-4d08-9e8d-afa866a4a852",
+      "actuals": {
+        "booking": "2026-08-03", "measurement": "2026-08-08", "space_planning": "2026-08-12", "design_final": "2026-08-25",
+        "design_payment": "2026-08-26", "masking": "2026-08-29", "final_qc": "2026-09-02", "scope_approval": "2026-09-03",
+        "r2p": "2026-09-05", "site_ready": "2026-09-05", "files_review": "2026-09-09", "production_start": "2026-09-11"
+      },
+      "quotes": [
+        { "quoteUuid": "a36bcf36-5ba3-4d08-9e8d-afa866a4a852", "versionLabel": "Final quote", "createdAt": "2026-07-30T11:05:00+05:30" }
+      ]
+    }
+  ]
+}

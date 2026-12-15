@@ -1,0 +1,826 @@
+{
+ "name": "Kitchen styles from homelane.com designs",
+ "source": "https://www.homelane.com/interior-design/modular-kitchen-design?page=2",
+ "read": "2026-10-11",
+ "basis": "20 kitchen designs on page 2 of HomeLane's modular kitchen gallery. Shades are colours read off each design's photo; their display colours are approximate and their codes are pending until the Core Finish Sheet is digitised. Matte shutters are laminate; glossy ones High-gloss laminate (1 mm). Each style cites its design.",
+ "shades": [
+  {
+   "code": "laminate-burnt-umber-wood",
+   "finish_code": "laminate",
+   "name": "Burnt Umber Wood",
+   "preview_hex": "#8b5f4b",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/burnt-umber-l-shaped-modular-kitchen-cid-HLKT00000802",
+   "seen_in": [
+    "HLKT00000802 Burnt Umber L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-pristine-white",
+   "finish_code": "laminate",
+   "name": "Pristine White",
+   "preview_hex": "#f2f1ee",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/burnt-umber-l-shaped-modular-kitchen-cid-HLKT00000802",
+   "seen_in": [
+    "HLKT00000802 Burnt Umber L-Shaped Modular Kitchen",
+    "HLKT00000782 Coastal Breeze Modern Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-imperial-blue",
+   "finish_code": "laminate",
+   "name": "Imperial Blue",
+   "preview_hex": "#34508a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/imperial-blue-u-shaped-modular-kitchen-cid-HLKT00000764",
+   "seen_in": [
+    "HLKT00000764 Imperial Blue U-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-blonde-wood",
+   "finish_code": "laminate",
+   "name": "Blonde Wood",
+   "preview_hex": "#d8c8ad",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/imperial-blue-u-shaped-modular-kitchen-cid-HLKT00000764",
+   "seen_in": [
+    "HLKT00000764 Imperial Blue U-Shaped Modular Kitchen",
+    "HLKT00000750 Green Meadow L-Shaped Modular Kitchen",
+    "HLKT00000780 Pure Elegance Kitchen And Dining"
+   ]
+  },
+  {
+   "code": "laminate-meadow-green",
+   "finish_code": "laminate",
+   "name": "Meadow Green",
+   "preview_hex": "#3a8273",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/green-meadow-l-shaped-modular-kitchen-cid-HLKT00000750",
+   "seen_in": [
+    "HLKT00000750 Green Meadow L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-lavender",
+   "finish_code": "laminate",
+   "name": "Lavender",
+   "preview_hex": "#c6b2d6",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/purple-haze-straight-modular-kitchen-cid-HLKT00000753",
+   "seen_in": [
+    "HLKT00000753 Purple Haze Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-rust",
+   "finish_code": "laminate",
+   "name": "Rust",
+   "preview_hex": "#bb5034",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/industrial-edge-l-shaped-modular-kitchen-cid-HLKT00000751",
+   "seen_in": [
+    "HLKT00000751 Industrial Edge L Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-pebble-grey",
+   "finish_code": "laminate",
+   "name": "Pebble Grey",
+   "preview_hex": "#a7a39d",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/industrial-edge-l-shaped-modular-kitchen-cid-HLKT00000751",
+   "seen_in": [
+    "HLKT00000751 Industrial Edge L Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-nero-marble",
+   "finish_code": "laminate",
+   "name": "Nero Marble (black, white-veined)",
+   "preview_hex": "#2e2b29",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/industrial-edge-l-shaped-modular-kitchen-cid-HLKT00000751",
+   "seen_in": [
+    "HLKT00000751 Industrial Edge L Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-sky-blue",
+   "finish_code": "laminate",
+   "name": "Sky Blue",
+   "preview_hex": "#9fdde2",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/sky-blue-straight-modular-kitchen-cid-HLKT00000495",
+   "seen_in": [
+    "HLKT00000495 Sky Blue Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-rustic-beige-wood",
+   "finish_code": "laminate",
+   "name": "Rustic Beige Wood",
+   "preview_hex": "#d6cdb3",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/rustic-beige-straight-modular-kitchen-with-island-cid-HLKT00000752",
+   "seen_in": [
+    "HLKT00000752 Rustic Beige Straight Modular Kitchen with Island"
+   ]
+  },
+  {
+   "code": "laminate-blush-pink",
+   "finish_code": "laminate",
+   "name": "Blush Pink",
+   "preview_hex": "#ecb6a8",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/rustic-beige-straight-modular-kitchen-with-island-cid-HLKT00000752",
+   "seen_in": [
+    "HLKT00000752 Rustic Beige Straight Modular Kitchen with Island"
+   ]
+  },
+  {
+   "code": "laminate-soft-greige",
+   "finish_code": "laminate",
+   "name": "Soft Greige",
+   "preview_hex": "#e3dedb",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/pure-elegance-kitchen-and-dining-cid-HLKT00000780",
+   "seen_in": [
+    "HLKT00000780 Pure Elegance Kitchen And Dining"
+   ]
+  },
+  {
+   "code": "laminate-warm-teak",
+   "finish_code": "laminate",
+   "name": "Warm Teak",
+   "preview_hex": "#85593a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-and-modish-studio-design-cid-HLKT00000781",
+   "seen_in": [
+    "HLKT00000781 Moody and Modish Studio Design"
+   ]
+  },
+  {
+   "code": "laminate-matte-black",
+   "finish_code": "laminate",
+   "name": "Matte Black",
+   "preview_hex": "#262523",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-and-modish-studio-design-cid-HLKT00000781",
+   "seen_in": [
+    "HLKT00000781 Moody and Modish Studio Design"
+   ]
+  },
+  {
+   "code": "laminate-petrol-teal",
+   "finish_code": "laminate",
+   "name": "Petrol Teal",
+   "preview_hex": "#2f5a63",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/eclectic-beauty-straight-modular-kitchen-cid-HLKT00000754",
+   "seen_in": [
+    "HLKT00000754 Eclectic Beauty Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "laminate-champagne",
+   "finish_code": "laminate",
+   "name": "Champagne",
+   "preview_hex": "#ede2c3",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/passion-flower-l-shaped-modular-kitchen-cid-HLKT00000493",
+   "seen_in": [
+    "HLKT00000493 Passion Flower L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-citrus-lime",
+   "finish_code": "high-gloss",
+   "name": "Citrus Lime",
+   "preview_hex": "#c4d23a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-citrus-l-shaped-modular-kitchen-cid-HLKT00000497",
+   "seen_in": [
+    "HLKT00000497 Moody Citrus L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-cobblestone-grey",
+   "finish_code": "high-gloss",
+   "name": "Cobblestone Grey",
+   "preview_hex": "#868a8c",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-citrus-l-shaped-modular-kitchen-cid-HLKT00000497",
+   "seen_in": [
+    "HLKT00000497 Moody Citrus L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-chrome-yellow",
+   "finish_code": "high-gloss",
+   "name": "Chrome Yellow",
+   "preview_hex": "#f2c232",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/bumble-bee-u-shaped-modular-kitchen-cid-HLKT00000488",
+   "seen_in": [
+    "HLKT00000488 Bumble Bee U-Shaped Modular Kitchen",
+    "HLKT00000496 Soothing Summer Straight Modular Kitchen",
+    "HLKT00000754 Eclectic Beauty Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-steel-grey",
+   "finish_code": "high-gloss",
+   "name": "Steel Grey",
+   "preview_hex": "#4b5054",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/bumble-bee-u-shaped-modular-kitchen-cid-HLKT00000488",
+   "seen_in": [
+    "HLKT00000488 Bumble Bee U-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-jet-black",
+   "finish_code": "high-gloss",
+   "name": "Jet Black",
+   "preview_hex": "#151515",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/dark-envy-u-shaped-modular-kitchen-cid-HLKT00000490",
+   "seen_in": [
+    "HLKT00000490 Dark Envy U-Shaped Modular Kitchen",
+    "HLKT00000491 Dark Phoenix L-Shaped Black and Wine Red Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-envy-lime",
+   "finish_code": "high-gloss",
+   "name": "Envy Lime",
+   "preview_hex": "#9bb22c",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/dark-envy-u-shaped-modular-kitchen-cid-HLKT00000490",
+   "seen_in": [
+    "HLKT00000490 Dark Envy U-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-wine-red",
+   "finish_code": "high-gloss",
+   "name": "Wine Red",
+   "preview_hex": "#a01c1f",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/dark-phoenix-l-shaped-black-and-wine-red-modular-kitchen-cid-HLKT00000491",
+   "seen_in": [
+    "HLKT00000491 Dark Phoenix L-Shaped Black and Wine Red Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-steel-blue",
+   "finish_code": "high-gloss",
+   "name": "Steel Blue",
+   "preview_hex": "#3e5c7d",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/classic-blue-l-shaped-modular-kitchen-cid-HLKT00000489",
+   "seen_in": [
+    "HLKT00000489 Classic Blue L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-blackcurrant",
+   "finish_code": "high-gloss",
+   "name": "Blackcurrant",
+   "preview_hex": "#5c2b45",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/passion-flower-l-shaped-modular-kitchen-cid-HLKT00000493",
+   "seen_in": [
+    "HLKT00000493 Passion Flower L-Shaped Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-berry",
+   "finish_code": "high-gloss",
+   "name": "Berry",
+   "preview_hex": "#5a1f2c",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/purple-passion-straight-modular-kitchen-cid-HLKT00000494",
+   "seen_in": [
+    "HLKT00000494 Purple Passion Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-forest-green",
+   "finish_code": "high-gloss",
+   "name": "Forest Green",
+   "preview_hex": "#3f7a2a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/nature-bliss-straight-modular-kitchen-cid-HLKT00000492",
+   "seen_in": [
+    "HLKT00000492 Nature Bliss Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "high-gloss-silken-white",
+   "finish_code": "high-gloss",
+   "name": "Silken White",
+   "preview_hex": "#f4f3f0",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/nature-bliss-straight-modular-kitchen-cid-HLKT00000492",
+   "seen_in": [
+    "HLKT00000492 Nature Bliss Straight Modular Kitchen",
+    "HLKT00000496 Soothing Summer Straight Modular Kitchen"
+   ]
+  },
+  {
+   "code": "stone-speckled-grey-granite",
+   "finish_code": "stone",
+   "name": "Speckled Grey Granite",
+   "preview_hex": "#8f8d8b",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/dark-phoenix-l-shaped-black-and-wine-red-modular-kitchen-cid-HLKT00000491",
+   "seen_in": [
+    "HLKT00000491 Dark Phoenix L-Shaped Black and Wine Red Modular Kitchen",
+    "HLKT00000750 Green Meadow L-Shaped Modular Kitchen",
+    "HLKT00000492 Nature Bliss Straight Modular Kitchen",
+    "HLKT00000496 Soothing Summer Straight Modular Kitchen",
+    "HLKT00000752 Rustic Beige Straight Modular Kitchen with Island"
+   ]
+  },
+  {
+   "code": "stone-white-marble",
+   "finish_code": "stone",
+   "name": "White Marble",
+   "preview_hex": "#eeebe6",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/purple-haze-straight-modular-kitchen-cid-HLKT00000753",
+   "seen_in": [
+    "HLKT00000753 Purple Haze Straight Modular Kitchen",
+    "HLKT00000780 Pure Elegance Kitchen And Dining"
+   ]
+  },
+  {
+   "code": "stone-black-marble",
+   "finish_code": "stone",
+   "name": "Black Marble",
+   "preview_hex": "#232120",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-and-modish-studio-design-cid-HLKT00000781",
+   "seen_in": [
+    "HLKT00000781 Moody and Modish Studio Design"
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "code": "burnt-umber",
+   "name": "Burnt Umber and White",
+   "description": "Wood-grain burnt umber base units under matte white wall units, with open shelves in the same wood beside the hob.",
+   "base_shade": "laminate-burnt-umber-wood",
+   "wall_shade": "laminate-pristine-white",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": "laminate-burnt-umber-wood",
+   "counter_shade": "stone-black-granite",
+   "handles": "handles",
+   "backsplash": "Beige patterned tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "wood",
+    "classic"
+   ],
+   "source_title": "Burnt Umber L-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/burnt-umber-l-shaped-modular-kitchen-cid-HLKT00000802",
+   "source_ref": "HLKT00000802"
+  },
+  {
+   "code": "coastal-breeze",
+   "name": "All White, floor to ceiling",
+   "description": "White units throughout, the wall units running up to the ceiling; colour comes from the furniture around it.",
+   "base_shade": "laminate-pristine-white",
+   "wall_shade": "laminate-pristine-white",
+   "loft_shade": null,
+   "tall_shade": "laminate-pristine-white",
+   "accent_shade": null,
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "Grey glass splashback",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "white",
+    "minimal",
+    "compact"
+   ],
+   "source_title": "Coastal Breeze Modern Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/coastal-breeze-modern-kitchen-cid-HLKT00000782",
+   "source_ref": "HLKT00000782"
+  },
+  {
+   "code": "moody-modish",
+   "name": "Warm Teak and Matte Black",
+   "description": "Warm teak base units under matte black wall units, with black marble on the counter and the backsplash.",
+   "base_shade": "laminate-warm-teak",
+   "wall_shade": "laminate-matte-black",
+   "loft_shade": null,
+   "tall_shade": "laminate-matte-black",
+   "accent_shade": null,
+   "counter_shade": "stone-black-marble",
+   "handles": "handleless",
+   "backsplash": "Black marble",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "dark",
+    "wood",
+    "bold"
+   ],
+   "source_title": "Moody and Modish Studio Design",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-and-modish-studio-design-cid-HLKT00000781",
+   "source_ref": "HLKT00000781"
+  },
+  {
+   "code": "pure-elegance",
+   "name": "Soft Greige with open wood shelves",
+   "description": "Soft greige units throughout with open blonde-wood shelves, a white marble island and white subway tile.",
+   "base_shade": "laminate-soft-greige",
+   "wall_shade": "laminate-soft-greige",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": "laminate-blonde-wood",
+   "counter_shade": "stone-white-marble",
+   "handles": "handleless",
+   "backsplash": "White subway tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "white",
+    "minimal",
+    "scandinavian"
+   ],
+   "source_title": "Pure Elegance Kitchen And Dining",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/pure-elegance-kitchen-and-dining-cid-HLKT00000780",
+   "source_ref": "HLKT00000780"
+  },
+  {
+   "code": "imperial-blue",
+   "name": "Imperial Blue and Blonde Wood",
+   "description": "Deep blue base units with blonde-wood wall units and white tall units (the photo shows the wood; the design text calls it blue and white).",
+   "base_shade": "laminate-imperial-blue",
+   "wall_shade": "laminate-blonde-wood",
+   "loft_shade": null,
+   "tall_shade": "laminate-pristine-white",
+   "accent_shade": null,
+   "counter_shade": "stone-white-quartz",
+   "handles": "handleless",
+   "backsplash": "Blue and white patterned tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "blue",
+    "wood",
+    "scandinavian",
+    "bold"
+   ],
+   "source_title": "Imperial Blue U-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/imperial-blue-u-shaped-modular-kitchen-cid-HLKT00000764",
+   "source_ref": "HLKT00000764"
+  },
+  {
+   "code": "eclectic-beauty",
+   "name": "Chrome Yellow and Petrol Teal",
+   "description": "Glossy chrome yellow base units with petrol teal wall units and lit glass display cabinets.",
+   "base_shade": "high-gloss-chrome-yellow",
+   "wall_shade": "laminate-petrol-teal",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": null,
+   "counter_shade": "stone-white-quartz",
+   "handles": "handleless",
+   "backsplash": "Blue patterned tile",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "bright",
+    "eclectic",
+    "bold"
+   ],
+   "source_title": "Eclectic Beauty Straight Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/eclectic-beauty-straight-modular-kitchen-cid-HLKT00000754",
+   "source_ref": "HLKT00000754"
+  },
+  {
+   "code": "purple-haze",
+   "name": "Lavender",
+   "description": "Soft lavender units throughout with white marble counters and an open niche.",
+   "base_shade": "laminate-lavender",
+   "wall_shade": "laminate-lavender",
+   "loft_shade": null,
+   "tall_shade": "laminate-lavender",
+   "accent_shade": null,
+   "counter_shade": "stone-white-marble",
+   "handles": "handles",
+   "backsplash": "White tile",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "pastel",
+    "soft"
+   ],
+   "source_title": "Purple Haze Straight Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/purple-haze-straight-modular-kitchen-cid-HLKT00000753",
+   "source_ref": "HLKT00000753"
+  },
+  {
+   "code": "rustic-beige",
+   "name": "Rustic Beige Wood and Blush Pink",
+   "description": "Beige wood-texture units with a blush pink drawer bank and glass-fronted display cabinets.",
+   "base_shade": "laminate-rustic-beige-wood",
+   "wall_shade": "laminate-rustic-beige-wood",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": "laminate-blush-pink",
+   "counter_shade": "stone-speckled-grey-granite",
+   "handles": "handles",
+   "backsplash": "Pastel patterned tile",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "pastel",
+    "warm",
+    "wood"
+   ],
+   "source_title": "Rustic Beige Straight Modular Kitchen with Island",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/rustic-beige-straight-modular-kitchen-with-island-cid-HLKT00000752",
+   "source_ref": "HLKT00000752"
+  },
+  {
+   "code": "industrial-edge",
+   "name": "Rust, Pebble Grey and Nero Marble",
+   "description": "Rust base units, pebble grey wall units and tall units in a white-veined black marble finish.",
+   "base_shade": "laminate-rust",
+   "wall_shade": "laminate-pebble-grey",
+   "loft_shade": null,
+   "tall_shade": "laminate-nero-marble",
+   "accent_shade": null,
+   "counter_shade": "stone-white-quartz",
+   "handles": "handleless",
+   "backsplash": "Hexagon tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "industrial",
+    "bold",
+    "dark"
+   ],
+   "source_title": "Industrial Edge L Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/industrial-edge-l-shaped-modular-kitchen-cid-HLKT00000751",
+   "source_ref": "HLKT00000751"
+  },
+  {
+   "code": "green-meadow",
+   "name": "Meadow Green and Blonde Wood",
+   "description": "Teal-green base and tall units with blonde-wood wall units and open niches.",
+   "base_shade": "laminate-meadow-green",
+   "wall_shade": "laminate-blonde-wood",
+   "loft_shade": null,
+   "tall_shade": "laminate-meadow-green",
+   "accent_shade": null,
+   "counter_shade": "stone-speckled-grey-granite",
+   "handles": "profile",
+   "backsplash": "White brick tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "green",
+    "wood",
+    "nature"
+   ],
+   "source_title": "Green Meadow L-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/green-meadow-l-shaped-modular-kitchen-cid-HLKT00000750",
+   "source_ref": "HLKT00000750"
+  },
+  {
+   "code": "soothing-summer",
+   "name": "Chrome Yellow and Silken White",
+   "description": "Glossy chrome yellow base units and open shelves with white gloss wall and tall units.",
+   "base_shade": "high-gloss-chrome-yellow",
+   "wall_shade": "high-gloss-silken-white",
+   "loft_shade": null,
+   "tall_shade": "high-gloss-silken-white",
+   "accent_shade": "high-gloss-chrome-yellow",
+   "counter_shade": "stone-speckled-grey-granite",
+   "handles": "profile",
+   "backsplash": "White tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "bright",
+    "compact"
+   ],
+   "source_title": "Soothing Summer Straight Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/soothing-summer-straight-modular-kitchen-cid-HLKT00000496",
+   "source_ref": "HLKT00000496"
+  },
+  {
+   "code": "sky-blue",
+   "name": "Sky Blue",
+   "description": "Sky blue units throughout with open shelves in the same colour and a glass-fronted wall unit.",
+   "base_shade": "laminate-sky-blue",
+   "wall_shade": "laminate-sky-blue",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": "laminate-sky-blue",
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "White tile",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "pastel",
+    "blue",
+    "compact"
+   ],
+   "source_title": "Sky Blue Straight Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/sky-blue-straight-modular-kitchen-cid-HLKT00000495",
+   "source_ref": "HLKT00000495"
+  },
+  {
+   "code": "moody-citrus",
+   "name": "Citrus Lime and Cobblestone Grey",
+   "description": "Glossy citrus lime base units under glossy cobblestone grey wall units, with glass-fronted cabinets by the window.",
+   "base_shade": "high-gloss-citrus-lime",
+   "wall_shade": "high-gloss-cobblestone-grey",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": null,
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "White subway tile",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "bright",
+    "bold"
+   ],
+   "source_title": "Moody Citrus L-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/moody-citrus-l-shaped-modular-kitchen-cid-HLKT00000497",
+   "source_ref": "HLKT00000497"
+  },
+  {
+   "code": "purple-passion",
+   "name": "Berry with white open shelves",
+   "description": "Glossy berry base and wall units with white open shelves and a glass-fronted wall unit.",
+   "base_shade": "high-gloss-berry",
+   "wall_shade": "high-gloss-berry",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": "high-gloss-silken-white",
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "Patterned tile band",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "bold",
+    "rich"
+   ],
+   "source_title": "Purple Passion Straight Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/purple-passion-straight-modular-kitchen-cid-HLKT00000494",
+   "source_ref": "HLKT00000494"
+  },
+  {
+   "code": "passion-flower",
+   "name": "Blackcurrant and Champagne",
+   "description": "Glossy blackcurrant base and tall units with champagne wall units and glass-fronted cabinets.",
+   "base_shade": "high-gloss-blackcurrant",
+   "wall_shade": "laminate-champagne",
+   "loft_shade": null,
+   "tall_shade": "high-gloss-blackcurrant",
+   "accent_shade": null,
+   "counter_shade": "stone-white-quartz",
+   "handles": "handleless",
+   "backsplash": "Bold patterned tile",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "bold",
+    "rich"
+   ],
+   "source_title": "Passion Flower L-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/passion-flower-l-shaped-modular-kitchen-cid-HLKT00000493",
+   "source_ref": "HLKT00000493"
+  },
+  {
+   "code": "nature-bliss",
+   "name": "Forest Green and Silken White",
+   "description": "Glossy forest green base units and open shelves with white gloss wall and tall units.",
+   "base_shade": "high-gloss-forest-green",
+   "wall_shade": "high-gloss-silken-white",
+   "loft_shade": null,
+   "tall_shade": "high-gloss-silken-white",
+   "accent_shade": "high-gloss-forest-green",
+   "counter_shade": "stone-speckled-grey-granite",
+   "handles": "profile",
+   "backsplash": "White tile",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "green",
+    "nature",
+    "compact"
+   ],
+   "source_title": "Nature Bliss Straight Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/nature-bliss-straight-modular-kitchen-cid-HLKT00000492",
+   "source_ref": "HLKT00000492"
+  },
+  {
+   "code": "dark-envy",
+   "name": "Jet Black and Envy Lime",
+   "description": "Glossy black base and tall units with lime wall units and an open lime shelf unit.",
+   "base_shade": "high-gloss-jet-black",
+   "wall_shade": "high-gloss-envy-lime",
+   "loft_shade": null,
+   "tall_shade": "high-gloss-jet-black",
+   "accent_shade": "high-gloss-envy-lime",
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "White tile",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "dark",
+    "bold"
+   ],
+   "source_title": "Dark Envy U-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/dark-envy-u-shaped-modular-kitchen-cid-HLKT00000490",
+   "source_ref": "HLKT00000490"
+  },
+  {
+   "code": "dark-phoenix",
+   "name": "Jet Black and Wine Red",
+   "description": "Glossy black base, tall units and lofts to the ceiling, with wine red wall units and open shelves.",
+   "base_shade": "high-gloss-jet-black",
+   "wall_shade": "high-gloss-wine-red",
+   "loft_shade": "high-gloss-jet-black",
+   "tall_shade": "high-gloss-jet-black",
+   "accent_shade": null,
+   "counter_shade": "stone-speckled-grey-granite",
+   "handles": "handles",
+   "backsplash": "Cream tile",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "dark",
+    "bold"
+   ],
+   "source_title": "Dark Phoenix L-Shaped Black and Wine Red Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/dark-phoenix-l-shaped-black-and-wine-red-modular-kitchen-cid-HLKT00000491",
+   "source_ref": "HLKT00000491"
+  },
+  {
+   "code": "classic-blue",
+   "name": "Steel Blue",
+   "description": "Glossy steel blue units throughout with glass-fronted wall units and white subway tile.",
+   "base_shade": "high-gloss-steel-blue",
+   "wall_shade": "high-gloss-steel-blue",
+   "loft_shade": null,
+   "tall_shade": null,
+   "accent_shade": null,
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "White subway tile",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "blue",
+    "modern"
+   ],
+   "source_title": "Classic Blue L-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/classic-blue-l-shaped-modular-kitchen-cid-HLKT00000489",
+   "source_ref": "HLKT00000489"
+  },
+  {
+   "code": "bumble-bee",
+   "name": "Steel Grey and Chrome Yellow",
+   "description": "Glossy steel grey base and tall units with chrome yellow wall units and open yellow shelves.",
+   "base_shade": "high-gloss-steel-grey",
+   "wall_shade": "high-gloss-chrome-yellow",
+   "loft_shade": null,
+   "tall_shade": "high-gloss-steel-grey",
+   "accent_shade": "high-gloss-chrome-yellow",
+   "counter_shade": "stone-black-granite",
+   "handles": "handleless",
+   "backsplash": "White tile",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "bright",
+    "bold"
+   ],
+   "source_title": "Bumble Bee U-Shaped Modular Kitchen",
+   "source_url": "https://www.homelane.com/interior-design/modular-kitchen-design/bumble-bee-u-shaped-modular-kitchen-cid-HLKT00000488",
+   "source_ref": "HLKT00000488"
+  }
+ ]
+}

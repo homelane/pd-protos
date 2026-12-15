@@ -1,0 +1,146 @@
+[
+  {
+    "n": 37,
+    "file": "2026-09-26-site_visit.txt",
+    "at": "2026-09-26T10:30:00+05:30",
+    "kind": "site_visit",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_mother_in_law",
+      "project_manager",
+      "installation_manager",
+      "installer",
+      "vendor"
+    ],
+    "durationMin": 35,
+    "excerpt": "Why is there a joint here, near the sink? I thought the counter would be one piece.",
+    "themes": [
+      "site visit",
+      "countertop seam",
+      "puja corner dust",
+      "elder-friendly",
+      "replacement panels",
+      "tangerine panel",
+      "what's left"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 40,
+    "file": "2026-09-30-inspection_call.txt",
+    "at": "2026-09-30T17:45:00+05:30",
+    "kind": "inspection_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "project_manager"
+    ],
+    "durationMin": 6,
+    "excerpt": "Anything that is not as it should be, you tell me, and I log it on the spot in the app. That is what we call a snag.",
+    "themes": [
+      "installation complete",
+      "inspection date",
+      "what a snag is",
+      "utility tap"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 41,
+    "file": "2026-10-01-inspection.txt",
+    "at": "2026-10-01T11:00:00+05:30",
+    "kind": "inspection",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "project_manager",
+      "designer_1"
+    ],
+    "durationMin": 45,
+    "excerpt": "This blue! Arre, look at this blue. In the daylight.",
+    "themes": [
+      "inspection",
+      "snags",
+      "kitchen",
+      "puja unit",
+      "countertop seam",
+      "budget kept"
+    ],
+    "mood": "delighted"
+  },
+  {
+    "n": 42,
+    "file": "2026-10-02-snag_call.txt",
+    "at": "2026-10-02T18:30:00+05:30",
+    "kind": "snag_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "project_manager"
+    ],
+    "durationMin": 6,
+    "excerpt": "Both snags will be done by Monday the 5th at the latest. If Gowda and the painter can come tomorrow, they come tomorrow.",
+    "themes": [
+      "snags",
+      "deep clean",
+      "handover date",
+      "move-in",
+      "service lift booking"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 44,
+    "file": "2026-10-05-check_in.txt",
+    "at": "2026-10-05T18:00:00+05:30",
+    "kind": "check_in",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "project_manager"
+    ],
+    "durationMin": 5,
+    "excerpt": "Amma wants to light a lamp in the puja unit. On Saturday, first thing, before we see anything else. Is that okay?",
+    "themes": [
+      "snags closed",
+      "deep clean",
+      "handover plan",
+      "puja lamp",
+      "elder-friendly",
+      "service lift booking"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 45,
+    "file": "2026-10-10-handover.txt",
+    "at": "2026-10-10T11:00:00+05:30",
+    "kind": "handover",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "customer_mother_in_law",
+      "customer_daughter",
+      "project_manager",
+      "designer_1",
+      "design_manager",
+      "installer"
+    ],
+    "durationMin": 50,
+    "excerpt": "The thing I'll remember is, you called before we had to. Every second Monday, six o'clock, before I could even think of calling.",
+    "themes": [
+      "handover",
+      "puja lamp",
+      "mauve wardrobe",
+      "warranty",
+      "service requests",
+      "keys and welcome kit",
+      "OTP sign-off",
+      "thanks to the team"
+    ],
+    "mood": "delighted"
+  }
+]

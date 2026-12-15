@@ -1,0 +1,32 @@
+path: /see-your-home-in-3d
+title: See your home in 3D from your floor plan | HomeLane
+description: Upload your builder's floor plan and see your home as a 3D dollhouse, with every room, door and window in place, before you meet a designer.
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: See your home in 3D, href: /see-your-home-in-3d }
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-11"
+blocks:
+  - type: dollhouse
+    heading: See your home in 3D
+    sub: Upload the floor plan from your builder and walk around your home as a dollhouse, with every room, door and window where the plan puts them. Then design it with us.
+  - type: answer
+    question: Can I see my home in 3D before I book?
+    answer: Yes. Share your floor plan and you see the home as a 3D dollhouse you can turn and zoom, with every room, door and window in place. A designer then designs your interiors on that same plan, in 3D, at a studio or on a video call.
+  - type: answer
+    question: Which floor plans can be shown in 3D?
+    answer: Plans our designers have traced. Every wall, door and window comes from your builder's plan, drawn by a person and checked before it is used, so the 3D view starts from your real home. If your plan is new to us, a designer traces it and walks you through it.
+    points:
+      - A photo or PDF of the builder's plan works, as long as the room sizes can be read.
+      - Your file stays on your device until a designer asks for it.
+  - type: answer
+    question: Why does the 3D view show every door and window?
+    answer: Because doors and windows decide where furniture and storage can go. A wardrobe cannot stand in front of a window, and a kitchen needs the door clear. Starting from a plan that has all of them means your design fits the first time.
+  - type: answer
+    question: What happens after I see my home in 3D?
+    answer: Book a studio visit or a video call. Your designer opens the same plan, places your kitchen, wardrobes and storage in it, and turns the design into one quote.
+  - type: cta
+    heading: Ready to design it?
+    body: Book a studio visit and your designer starts from your plan.
+    cta: { label: Book a studio visit, href: /studio-visit }

@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline Alterego · Product spec</title>
+<meta name="description" content="Works a HomeLane home back from the customer's move-in date and a quote: the date each step must happen by, whether the date can be met, and what pushes it out, for designers, planners and customers.">
+<meta name="spec-project" content="Timeline Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-10-16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Timeline Alterego</h1>
+  <p class="lede">A family books with a move-in date in mind, but nothing joins that date to the quote's delivery terms and the steps around them. Timeline takes the move-in date and a quote, works back to the date each step has to happen by, says whether the date can be met from today, and if not, gives the earliest date and what is pushing it out.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>14 Oct 2026</b></span>
+    <span class="chip">Run <code>npm run dev</code></span>
+    <span class="chip">Opens at <b>http://localhost:5191</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">34</div><div class="l">tests: 13 engine, 14 programme, 7 API</div></div>
+    <div class="card"><div class="n">67</div><div class="l">values, each labelled: 4 T&amp;C, 20 OMS template, 9 Homevista SOP, 34 assumed</div></div>
+    <div class="card"><div class="n">7</div><div class="l">screens, plus 7 tabs on the Plan screen</div></div>
+    <div class="card"><div class="n">17</div><div class="l">API routes</div></div>
+    <div class="card"><div class="n">4</div><div class="l">seed quotes from real PDFs: 3 mock customers, 42 rooms that reconcile</div></div>
+    <div class="card"><div class="n">36</div><div class="l">Roster task dates set by one publish</div></div>
+  </div>
+  <ul>
+    <li>Give it a move-in date and a quote. It gives the latest date for every step, from booking to handover.</li>
+    <li>It says "On track, N days to spare" or "Can't make it", with the earliest move-in and how many days each item costs.</li>
+    <li>Designers compare 2 or 3 quote versions against the date, until All-Set-Go.</li>
+    <li>Planners see the task plan as a Gantt, and publish it to Roster as the plan of record once the home books.</li>
+    <li>Customers get a printable timeline in plain words.</li>
+    <li>It works out whether the order needs a 45, 55 or 75-day programme from its trades, crews and custom work, not its price, and sets the quote's own T&amp;C tier beside it.</li>
+    <li>Every duration says where it comes from: Quote T&amp;C, OMS template, Homevista SOP or Assumed.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>The quote's own T&amp;C sets a delivery tier: 45 days, 45 + 10 days, or an estimate, counted from All-Set-Go. The OMS has a template for the design steps before that. Neither is tied to the day the family wants to move in. So before booking, a designer can't say whether the date works with this quote, which item is slowing it down, or by when the customer must book. After booking, the planner has no dated plan worked back from that day.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>Designer</td><td>Before booking: checks a quote against the move-in date, compares 2 or 3 versions, finds what pulls the date in, gives the customer a book-by date.</td></tr>
+      <tr><td>Planner</td><td>After booking: follows the task plan and Gantt as actual dates come in, and publishes the plan of record to Roster.</td></tr>
+      <tr><td>Customer</td><td>Gets one printed page: when each step happens, what we need from them, and what to pay when.</td></tr>
+      <tr><td>Ops</td><td>Owns the durations on the Assumptions screen and replaces the assumed ones with real numbers.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li><b>Never present an assumed number as fact.</b> Every duration carries its source: Quote T&amp;C, OMS template or Assumed. The label shows on milestones, the Gantt table and the Assumptions screen (Protos rule; PLAN §2, 29 Sep 2026).</li>
+    <li><b>Promise-safe dates.</b> Handover is never promised sooner than All-Set-Go + the programme: 45, 55 or 75 days, the smallest that covers the work plus the risk of the work mix. Since 14 Oct 2026; before that it was installation and the T&amp;C window (PLAN §3.3).</li>
+    <li><b>Time comes from the work, not the price.</b> A modular home takes the same time at any value. Custom work, the number of outside crews on site and where custom work is made decide the programme (PD, 14 Oct 2026).</li>
+    <li><b>The programme drives the promise; the quote's tier sits beside it.</b> Where the two differ, the plan says so and shows the possible delay and penalty. Beyond 75 days is an exception that needs an explicit estimate (PD, 14 Oct 2026).</li>
+    <li><b>Customer view in plain words.</b> No trade names, no internal steps, no source labels or prototype notes. "The made-to-order wall unit adds about two weeks", not the finish code (customers never pick materials by name; customer pages stay clean).</li>
+    <li><b>The ID on a quote is the customer ID,</b> not the lead ID, and it is labelled that way everywhere (PD, PLAN §1).</li>
+    <li><b>Absence is flagged, not guessed.</b> A line no rule matches takes Type A, as the T&amp;C says, and is flagged for review.</li>
+    <li><b>Timeline owns the plan; Roster records it.</b> Publishing turns Timeline's plan into Roster's plan of record (since 9 Oct 2026).</li>
+    <li><b>Local only.</b> The seed quotes hold real names. Both servers stay on localhost.</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul>
+      <li>One home at a time, from a SpaceCraft quotation PDF or a quote SpaceCraft sent to Roster</li>
+      <li>Delivery tiers from the quote's T&amp;C, with a reason per line</li>
+      <li>A 45, 55 or 75-day programme from the work mix: trades, outside crews, custom work, snag orders</li>
+      <li>Three journeys: before booking, booking to All-Set-Go, All-Set-Go to handover</li>
+      <li>Designer, planner and customer views in one app</li>
+      <li>Editable durations with source labels</li>
+      <li>Saved plans on this machine</li>
+      <li>Publishing the plan of record to the Roster sandbox</li>
+    </ul></div>
+    <div class="box"><h3>Out, for now</h3><ul>
+      <li>The real HomeLane quote API and OMS feed (mock backend until shared)</li>
+      <li>Holidays and festival blackouts by city</li>
+      <li>Factory, vendor and city capacity (crews are counted, not booked; the OMS template's 16 factory days is kept)</li>
+      <li>An LLM for classifying lines (rules only)</li>
+      <li>Logins, several users, or a record of who changed a duration</li>
+      <li>Re-publishing to Roster on its own when scope or dates change</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-09-29"><td>Quote intake</td><td>PDF parser: reads a SpaceCraft quotation PDF into one quote shape (rooms, items, totals, payments, woodwork value)</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/parse/quotePdf.js</code>, <code>server/src/parse/pdfText.js</code></td><td>Rows come from font size, weight and x position, each item anchored on its ₹ price. pdfjs-dist 6 with script execution off.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Quote intake</td><td>Room-total check: each room is checked against its printed total; the Plan screen warns if one doesn't add up</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/parse/quotePdf.js</code>, <code>web/src/views/PlanView.jsx</code></td><td>All 42 rooms in the 4 samples reconcile. The golden test skips when the sample PDFs aren't on the machine.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Quote intake</td><td>Mock quote backend: 4 sample quotes for 3 customers, each with a stage, actual dates and a move-in date on file</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/data/seed/quotes/</code>, <code>server/data/mock-oms.json</code>, <code>server/scripts/seed.js</code></td><td>Stages, dates and version labels are invented. Seed quotes hold real names: local only, not in git. Phones and emails are dropped.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Quote intake</td><td>Quote upload: drop a quotation PDF and go straight to its plan</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/api/quotes.js</code>, <code>web/src/views/Home.jsx</code></td><td>Held in memory; kept only if a plan is saved (the saved plan keeps a copy). A file that isn't a PDF is refused.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Quote intake</td><td>Roster quotes: every version SpaceCraft sent to Roster shows under its test home</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>server/src/sources/roster.js</code></td><td>Merged over the mock backend and cached 5 seconds. Falls back quietly to the mock backend if the ledger is down.</td></tr>
+      <tr data-status="planned" data-since="2026-09-29"><td>Quote intake</td><td>Real HomeLane quote API and OMS feed in place of the mock backend</td><td><span class="status">Planned</span></td><td class="when">29 Sep</td><td><code>server/src/sources/index.js</code></td><td>The one swap point. Endpoint, auth, version and created date still unknown (PLAN §7). Parked for the team.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Delivery tier per line (A 45 days, B 45 + 10, C estimate) with the T&amp;C line as its reason; the quote takes its slowest line</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/classify/classify.js</code>, <code>server/data/rulebook.json</code></td><td>31 rules (11 A, 15 B, 5 C) and 4 section defaults. Tested: the 4 samples land in B, B, C and C.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Woodwork over ₹15 lakh lifts the quote to Type B, shown as a quote-level driver</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/classify/classify.js</code></td><td>Basis: Modules + Accessories after discount, switchable to before. The rule's note shows the clause 13 conflict for ops or legal.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Unmatched lines take Type A and are flagged "no rule matched, check"</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/classify/classify.js</code>, <code>web/src/components/ScopeReview.jsx</code></td><td>Follows the T&amp;C: an unmarked item is Type A.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Altus floor-to-ceiling wardrobes as Type B, flagged "check this rule"</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/data/rulebook.json</code></td><td>Matches the Floor-to-Ceiling subcategory or the word Altus only. The tier is still an open question.</td></tr>
+      <tr data-status="partial" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Catalogue notes on lines: PU from a single vendor, Aristo profiles, Saint-Gobain glass, finishes limited by city</td><td><span class="status">Partial</span></td><td class="when">29 Sep</td><td><code>server/data/rulebook.json</code>, <code>web/src/components/ScopeReview.jsx</code></td><td>7 rules carry a note, shown as text in Scope review. City limits aren't checked against the quote's city, and there is no "to be discontinued soon" flag (PLAN §2 lists both).</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Customer-scope switches: customer supplies the hob or chimney, or the granite; electrical shifting in their scope; working-hours limits at site</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/data/rulebook.json</code>, <code>web/src/components/ScopeReview.jsx</code></td><td>Each is Type B in the T&amp;C and adds a dated customer to-do.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Scope review tab: by room, change a line's tier or leave it out; filters for raised, needs review and changed lines; undo</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/components/ScopeReview.jsx</code></td><td>The plan re-runs on every change.</td></tr>
+      <tr data-status="dropped" data-since="2026-09-29"><td>Classifier and rulebook</td><td>Scope review as its own step before the plan</td><td><span class="status">Dropped</span></td><td class="when">29 Sep</td><td><code>PLAN.md</code> §3.4</td><td>Replaced by the Scope review tab on the Plan screen.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Task network for the home: design (OMS template), factory and dispatch, bought-in items, site services, installation, QC and handover, move-in</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/network.js</code></td><td>Only work in the quote gets a task. Site services follow SITE_RULES: civil, electrical, ceiling inspected before delivery; painting after installation.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Backward pass from move-in gives the latest-by dates; forward pass from today and the actual dates gives the earliest; slack and the driving chain</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/cpm.js</code></td><td>Done steps stay at their actual dates. Nothing pending is planned before today.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Scheduler</td><td>Promise-safe dates: handover is never earlier than All-Set-Go + the programme (45, 55 or 75 days)</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/programme.js</code></td><td>The programme ends at handover (Homevista SOP). "The programme ends at" on the Assumptions screen can put it back at installation done. "Plan against: operational" drops the window. Since 15 Oct the dispatch is timed for it, so nothing waits between QC and handover.</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Scheduler</td><td>Installation week: from material at site to everything installed in a week at most (6 site days), then QC and handover a day each. Services (electrical, false ceiling, civil) no longer hold the delivery: they are done alongside and by installation complete. Finishing trades overlap the installation crew</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>server/src/schedule/network.js</code> (<code>fitInstallWeek</code>), <code>installWeek</code> in the assumptions</td><td>PD, 15 Oct 2026. Made-to-order carpentry stays outside the week, on its own estimate. Replaces SITE_RULES "ceiling before delivery" and "painting after modular".</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Scheduler</td><td>The programme's spare days sit before dispatch: dispatch is timed so delivery, installation, QC and handover run straight to the end of the programme. Once the furniture has left the factory, nothing holds the work back</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>server/src/schedule/plan.js</code> (<code>runOnce</code>)</td><td>Was: handover held to the programme, so the float showed as a wait between QC and handover (journey 04's QC was 26 days after installation).</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Scheduler</td><td>Replacement parts: a part found damaged or missing at unpacking (Roster's delivery shortfall) is made, shipped and fitted within 7 days; installation completes when it is in. The plan of record carries its date for Roster</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>replacementFromRoster</code> in <code>server/src/roster/map.js</code>, <code>network.js</code></td><td>PD, 15 Oct 2026: adds up to 7 days, never more.</td></tr>
+      <tr data-status="dropped" data-since="2026-10-14"><td>Scheduler</td><td>Type C estimated timeline: 55 days + the largest custom estimate (carpentry 15, civil 10, panels 10, doors and windows 15)</td><td><span class="status">Dropped</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/network.js</code></td><td>Replaced by the computed programme. A Type C quote now shows "no guarantee" beside it.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Site work skips Sundays; transit counts calendar days, but material arrives only on a site work day</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/calendar.js</code></td><td>Design and factory steps count calendar days.</td></tr>
+      <tr data-status="planned" data-since="2026-09-29"><td>Scheduler</td><td>Holidays and festival blackouts by city</td><td><span class="status">Planned</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/calendar.js</code></td><td>Not in v1; Sundays only (PLAN §7).</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Installation time grows with the rooms that have fitted furniture</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/network.js</code></td><td>3 site days + 0.4 per room, assumed. PLAN §5 says 5 + 0.6; the data file wins.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Drivers: the plan re-run without each item that raises the tier, with the days each one costs; also "without the Type C items" and "as a Type A order"</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/plan.js</code>, <code>web/src/views/plan/Drivers.jsx</code></td><td>Each driver also gets a sentence in customer words, with no trade names.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>Programme from the work mix: the smallest of 45 / 55 / 75 days that covers the work in sequence plus the risk held back</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/programme.js</code>, <code>server/src/schedule/workmix.js</code></td><td>The work in sequence is the task chain from All-Set-Go to handover on a reference Monday, so the same work gets the same programme on any day. Price is not an input.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>Crews: each line belongs to a team; outside crews to coordinate are counted, and each hand-off from one crew to another costs a site day</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/data/rulebook.json</code> (teams, kindTeam), <code>server/src/schedule/network.js</code></td><td>16 teams. The install team and anything on the factory path is not counted; cleaning and unloading crews are not counted either.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>Custom work split by where it is made: a factory (partitions) runs beside production and is fitted; on site (panelling, beading, pelmets) is a serial block after the modular work</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/data/rulebook.json</code> (customWhere), <code>server/src/classify/classify.js</code></td><td>PD, 14 Oct 2026: some custom work is made in a factory, some on site. A line the rules do not name is treated as on site and flagged. Scope review can move a line.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>Risk held back: days per outside crew, for custom items made off-site and custom work built on site, and an allowance for a snag order</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/workmix.js</code></td><td>All assumed (1.5 days a crew; 5; 3; chance × days). The crew number is set so the two Type B sample homes come out at 55 days, as their T&amp;C says. Ops to calibrate.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>Exception: work that needs more than 75 days is flagged with its own estimate and is not given a standard programme</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/programme.js</code></td><td>PD, 14 Oct 2026. Both custom-heavy sample quotes land here.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>The quote's T&amp;C set beside the programme: tier, days, and whether the work mix keeps it (covered, at risk, will miss, no guarantee) with the possible delay and penalty</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/workmix.js</code></td><td>Counted to installation done, as the T&amp;C does. The penalty is ₹1,000 a day (T&amp;C). The customer page shows a guarantee only where the work is expected to keep it.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>What would shorten it: the programme re-run without each outside crew, then without all of them</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/plan.js</code></td><td>Shows what the work mix costs, not a suggestion to drop it.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Programme</td><td>Three journeys: before booking (book by), booking to All-Set-Go (design), All-Set-Go to handover (the programme); each re-anchors on the actual date before it, and the programme is committed once All-Set-Go is done</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/plan.js</code></td><td>Shows the commitment and the forecast slip against it. PD wrote "Artifi"; read as R2P (open).</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Scheduler</td><td>QC and handover take a day each; handover is planned 3 days before move-in</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/data/assumptions.default.json</code></td><td>PD, 14 Oct 2026. Was 3 + 2 + 6 site days and a 7-day buffer.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Scheduler</td><td>Snag orders: a what-if where QC finds a part that must be re-made, shipped and fitted before handover; the programme already holds an allowance</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/network.js</code></td><td>The what-if shows whether the programme's float absorbs it or handover slips. 7 days at most (PD, 15 Oct 2026; was 8).</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Scheduler</td><td>Site facts: keys in hand from a date, and whether measurement may happen before then; nothing that needs the home is planned earlier</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/cpm.js</code></td><td>Replaces the SOP's nine possession and measurement scenarios with two inputs.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Scheduler</td><td>Design time by effort: grows with rooms that have fitted furniture and with bespoke trades, within the SOP's 5 to 40 days</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/src/schedule/workmix.js</code></td><td>Not by price. The per-room and per-trade steps are assumed.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Scheduler</td><td>Produced to dispatch takes 4 days, so dispatch falls 25 days after All-Set-Go</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/data/assumptions.default.json</code></td><td>Homevista SOP. The OMS template has 1 day.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Verdict: "On track, N days to spare" with book-by and All-Set-Go-by, or "Can't make it" with the earliest move-in and one click to plan for it</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/plan.js</code>, <code>web/src/views/plan/Verdict.jsx</code></td><td>Marked tight at 3 days or less to spare.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Scheduler</td><td>Payments from the quote with due dates and what each unlocks; customer to-dos with dates</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/schedule/plan.js</code>, <code>web/src/views/plan/Payments.jsx</code>, <code>web/src/views/plan/Todos.jsx</code></td><td>4 stages: booking (10%), design validation, production start, balance before dispatch.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Role switch (Designer, Planner, Customer) and a "Plan as of" date for demos</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/App.jsx</code></td><td>The role sets the Plan screen's tab order. Both are kept in the browser.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Customers screen: search by customer ID, name or property; upload a PDF; the last 4 saved plans</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/views/Home.jsx</code>, <code>server/src/api/quotes.js</code></td><td>Shows each customer's stage and move-in date on file.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Customer screen: move-in date, then each quote version with its tier, verdict and book-by; tick 2 or 3 to compare</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/views/Customer.jsx</code></td><td>After All-Set-Go only the booked quote opens.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Plan screen: the verdict, then 7 tabs: dates to hit, programme, what sets the date, scope review, payments, customer to-dos, Gantt</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/views/PlanView.jsx</code>, <code>web/src/views/plan/</code></td><td>Split into one file per tab on 14 Oct. The Programme tab was added the same day.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Views</td><td>Programme tab: the three journeys, how the days add up with a scale, who is on site, what the quote promises, what would shorten it</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>web/src/views/plan/Programme.jsx</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Views</td><td>Site facts and what-ifs panel on the Plan screen: keys-in-hand date, measure before keys, snag order; kept with a saved plan</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>web/src/views/PlanView.jsx</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Gantt: phase lanes, the chain that sets move-in, latest-by marks, today and move-in lines, the programme window band; a table view</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/components/Gantt.jsx</code></td><td>The table view shows each task's owner, slack and source label.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Compare: 2 or 3 versions side by side: tier, programme, verdict, earliest move-in, book-by, masking-by, All-Set-Go-by, material at site, handover, what would pull it in</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/views/Compare.jsx</code>, <code>server/src/api/planning.js</code></td><td>One customer at a time. Closed after All-Set-Go. The programme row shows the days the work needs, the risk held back and the crews.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Views</td><td>Customer timeline: one printable HomeLane page in plain words, with what we need from you and the payments</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/views/CustomerPrint.jsx</code></td><td>No trade names, internal steps or source labels. Says "estimate" for Type C. Print or save as PDF from the browser.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-29"><td>Assumptions</td><td>Every duration labelled Quote T&amp;C, OMS template, Homevista SOP or Assumed, with a note on where it came from</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/data/assumptions.default.json</code>, <code>web/src/ui.jsx</code></td><td>67 values: 4 T&amp;C, 20 OMS template, 9 SOP, 34 assumed. The SOP label arrived on 14 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Assumptions</td><td>Assumptions screen: filter by source, edit, save, reset to defaults; edits apply to every plan on this machine</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>web/src/views/Assumptions.jsx</code>, <code>server/src/store/files.js</code></td><td>The server checks each value. Only changes are stored, in <code>server/data/assumptions.local.json</code>.</td></tr>
+      <tr data-status="planned" data-since="2026-09-29"><td>Assumptions</td><td>Real HomeLane lead times in place of the 34 assumed values</td><td><span class="status">Planned</span></td><td class="when">29 Sep</td><td><code>server/data/assumptions.default.json</code></td><td>The catalogue has no lead times. Ops to replace them (README). The risk and crew numbers need Roster's planned-against-actual to calibrate.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-29"><td>Saved plans</td><td>Save a plan with its move-in date and scope changes; re-run it from today and see what moved; delete it</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/src/api/saved-plans.js</code>, <code>web/src/views/SavedPlans.jsx</code></td><td>Stored in <code>server/data/plans.json</code>, not in git.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Saved plans</td><td>Journey resets take back a test journey's saved plans and keep everyone else's</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>../tools/journey.mjs</code></td><td>Protos tooling: <code>npm run journey -- reset</code>.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Roster link</td><td>Reads Roster homes: customer, stage, the booked quote, actual task dates, the move-in date that matters</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>server/src/sources/roster.js</code>, <code>server/src/roster/map.js</code></td><td>Roster's dates feed Timeline's forward pass. Comparison closes when Roster records ready to produce.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Roster link</td><td>Context float: Roster's adopted context adds days before steps that keep slipping, for Roster homes only</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>server/src/roster/context.js</code></td><td>The Plan screen says which steps got float and from which context version.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Roster link</td><td>Publish to Roster: the plan becomes the plan of record (<code>plan.set</code>) with 36 Roster task dates, once the home has booked</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>server/src/api/planning.js</code>, <code>server/src/roster/map.js</code></td><td>Uses the earliest dates; the main line never runs backwards. Refused before booking (409) or with Roster down (503).</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Roster link</td><td>The move-in date is Roster's: a booked home's plan of record is published against the move-in date agreed with the customer, and carries it. Any other date on the Plan screen is a what-if, with the agreed date one click away</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>server/src/api/planning.js</code>, <code>web/src/views/PlanView.jsx</code></td><td>Publishing another date is refused (409) until the team moves it in Roster. PD, 15 Oct 2026: the move-in date holds once confirmed.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Roster link</td><td>A Roster home plans on the sandbox's day, the same day publishing uses</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>server/src/api/planFor.js</code>, <code>server/src/sources/roster.js</code></td><td>"Plan as of" still wins. Mock and uploaded quotes plan from the real date.</td></tr>
+      <tr data-status="dropped" data-since="2026-10-10"><td>Roster link</td><td>Roster dev ledger (:5180) as the default source</td><td><span class="status">Dropped</span></td><td class="when">10 Oct</td><td><code>server/src/index.js</code></td><td>Replaced by the sandbox ledger :5280. <code>ROSTER_LEDGER</code> can still point at :5180, or be <code>off</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Roster link</td><td>Roster's customer app uses Timeline's planner: before a plan is published, each step to come gets a date worked back from move-in</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>../OMS Alterego/oms-console/scripts/timeline-planner.mjs</code></td><td>Bundled at build time with the default assumptions. Run <code>npm run bundles</code> in <code>oms-console</code> after a scheduler or default change.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-29"><td>Tests</td><td>Engine tests: parser golden set, classifier tiers and reasons, calendar, site rules, the programme window, drivers, payments</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/test/engine.test.js</code></td><td>13 tests; with the programme tests, 36 passing on 15 Oct 2026.</td></tr>
+      <tr data-status="built" data-since="2026-10-14"><td>Tests</td><td>Programme tests: bucket choice, modular against mixed, value not a driver, crews and hand-offs, custom split, contract, possession, snag orders, journeys, design time, Roster task ids</td><td><span class="status">Built</span></td><td class="when">14 Oct</td><td><code>server/test/programme.test.js</code></td><td>14 tests, passing on 14 Oct 2026. Run with <code>npm test</code> in <code>server/</code>.</td></tr>
+      <tr data-status="built" data-since="2026-09-29"><td>Tests</td><td>API tests on a throwaway copy of the data: lookup, plan, bad input, compare lock, assumptions, saved plans, upload</td><td><span class="status">Built</span></td><td class="when">29 Sep</td><td><code>server/test/api.test.js</code></td><td>7 tests. <code>npm run test:all</code> in Protos runs them with <code>ROSTER_LEDGER=off</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Tests</td><td>Story test: Timeline plans the test home on the sandbox's day, publishes after booking, and follows a moved clock</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>../tools/test-story.mjs</code></td><td>Protos tooling, about 20 seconds, on throwaway copies. Timeline has no Roster test of its own.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+
+  <h3>1. Designer compares quote versions against a move-in date, before booking</h3>
+  <p>A family has 2 or 3 quote versions and a day they want to move in. The designer starts it, before the order is booked.</p>
+  <div class="flow">
+    <div class="node"><small>Designer</small>Find the customer</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Set the move-in date</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Plan every version</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Compare 2 or 3</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Review scope and drivers</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Save, print for the customer</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Designer</td><td>Customers</td><td>Searches by the customer ID on the quote, a name or a property, or drops a quote PDF. Quotes come from the mock backend, Roster or an upload. The real quote API: <span class="status planned">Planned</span></td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Designer</td><td>Customer</td><td>Sees the stage and the move-in date on file, and changes the date if the family's plans moved.</td><td>Nothing; the date stays in the page address</td></tr>
+      <tr><td>3</td><td>Timeline</td><td><code>POST /api/plan</code></td><td>Plans every version against the date, as of today (or "Plan as of"). Each shows its tier, verdict and book-by.</td><td>Nothing</td></tr>
+      <tr><td>4</td><td>Designer</td><td>Compare</td><td>Ticks 2 or 3 versions. Sees tier, verdict, earliest move-in, book-by, masking-by, All-Set-Go-by, material at site, and what would pull each one in. Closed after All-Set-Go.</td><td>Nothing</td></tr>
+      <tr><td>5</td><td>Designer</td><td>Plan: Scope review, What sets the date</td><td>Opens the best option. Leaves out or re-tiers lines, switches on customer-scope items. Sees the days each driver costs, and the sentence to say to the customer.</td><td>Nothing until saved</td></tr>
+      <tr><td>6</td><td>Designer</td><td>Plan</td><td>Save plan: keeps the quote, the move-in date and the scope changes, to re-run later.</td><td><code>server/data/plans.json</code></td></tr>
+      <tr><td>7</td><td>Designer</td><td>Customer timeline</td><td>Prints the plain-words page for the family (workflow 3). The family books in Roster.</td><td>A PDF on the designer's machine, if saved</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. Planner publishes the plan of record to Roster at booking</h3>
+  <p>A test home in the Roster sandbox has a quote from SpaceCraft. The planner starts it once the home books.</p>
+  <div class="flow">
+    <div class="node"><small>Designer</small>SpaceCraft sends the quote</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Reads the home from Roster</div><span class="arrow">→</span>
+    <div class="node"><small>Planner</small>Checks the plan</div><span class="arrow">→</span>
+    <div class="node"><small>Roster</small>Home books</div><span class="arrow">→</span>
+    <div class="node"><small>Planner</small>Publish to Roster</div><span class="arrow">→</span>
+    <div class="node"><small>Roster</small>Plan of record</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Designer</td><td>SpaceCraft</td><td>Sends the design and its quote to Roster.</td><td>A quote on the Roster ledger</td></tr>
+      <tr><td>2</td><td>Timeline</td><td>Roster source</td><td>On the next request (cache 5 seconds), reads the home, its quotes, actual dates, move-in date and Roster's adopted context.</td><td>Memory only</td></tr>
+      <tr><td>3</td><td>Planner</td><td>Plan, Planner role</td><td>Opens the quote. The Gantt comes first. The plan is as of the sandbox's day, and a note shows any context float.</td><td>Nothing</td></tr>
+      <tr><td>4</td><td>Customer, sales</td><td>Roster</td><td>The home books. Until then "Publish to Roster" is greyed out.</td><td>Booking on the Roster ledger</td></tr>
+      <tr><td>5</td><td>Planner</td><td>Plan</td><td>Clicks "Publish to Roster". Timeline re-plans as of Roster's day with the page's move-in date (or the one on file), and turns 21 Timeline steps into 36 Roster tasks.</td><td><code>plan.set</code> on the Roster ledger: task dates, tier, window, earliest move-in, by timeline</td></tr>
+      <tr><td>6</td><td>Planner</td><td>Plan</td><td>Sees "Published to Roster: N tasks, handover" with the date.</td><td>Roster's event number</td></tr>
+      <tr><td>7</td><td>Planner</td><td>Plan</td><td>If the scope or the date changes later, publishes again. Nothing re-publishes on its own.</td><td>A new <code>plan.set</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Customer timeline printout</h3>
+  <p>The designer or planner makes it whenever the customer needs the dates: at a quote meeting, at booking, or after a change.</p>
+  <div class="flow">
+    <div class="node"><small>Designer</small>Open Customer timeline</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Write it in plain words</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Print or save as PDF</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Read dates and to-dos</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Designer or planner</td><td>Plan</td><td>Clicks "Customer timeline", or switches the role to Customer to preview it in place.</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Timeline</td><td>Print page</td><td>Plans again with the same move-in date and the saved scope changes.</td><td>Nothing</td></tr>
+      <tr><td>3</td><td>Timeline</td><td>Print page</td><td>Writes one summary: before booking, book by and sign off by; after booking, the expected handover; if the date can't be met, the earliest date and the top 2 reasons in plain words.</td><td>Nothing</td></tr>
+      <tr><td>4</td><td>Timeline</td><td>Print page</td><td>Lists the steps in the customer's words and marks the ones that need them, then the to-dos and the 4 payments with amounts. Type C says the dates are an estimate, not a guarantee.</td><td>Nothing</td></tr>
+      <tr><td>5</td><td>Designer</td><td>Browser</td><td>"Print or save as PDF".</td><td>A PDF on the designer's machine</td></tr>
+      <tr><td>6</td><td>Customer</td><td>Paper or PDF</td><td>Reads it. No trade names, internal steps or source labels.</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4. Ops edits assumptions</h3>
+  <p>Ops starts it when a real lead time is known, or when a duration keeps proving wrong.</p>
+  <div class="flow">
+    <div class="node"><small>Ops</small>Open Assumptions</div><span class="arrow">→</span>
+    <div class="node"><small>Ops</small>Filter by source</div><span class="arrow">→</span>
+    <div class="node"><small>Ops</small>Edit and save</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Check and store</div><span class="arrow">→</span>
+    <div class="node"><small>Everyone</small>Every plan uses it</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ops</td><td>Assumptions</td><td>Sees all 51 values in 7 groups, each with its label: Quote T&amp;C (3), OMS template (24), Assumed (24).</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Ops</td><td>Assumptions</td><td>Filters to Assumed to see what has no HomeLane source yet.</td><td>Nothing</td></tr>
+      <tr><td>3</td><td>Ops</td><td>Assumptions</td><td>Changes a number or a switch (plan against the promise or the work alone; woodwork before or after discount). The default stays visible beside it.</td><td>Nothing until saved</td></tr>
+      <tr><td>4</td><td>Timeline</td><td><code>PUT /api/assumptions</code></td><td>Refuses unknown names, negative numbers and options not on the list.</td><td>Only the changes, in <code>server/data/assumptions.local.json</code></td></tr>
+      <tr><td>5</td><td>Everyone</td><td>Every plan on this machine</td><td>Plans, comparisons, saved-plan re-runs and publishing use the new values. Roster homes add context float on top. Roster's customer app keeps the defaults.</td><td>Nothing more</td></tr>
+      <tr><td>6</td><td>Ops</td><td>Assumptions</td><td>"Reset to defaults" clears every edit.</td><td><code>assumptions.local.json</code> emptied</td></tr>
+      <tr><td>7</td><td>Ops</td><td>Outside the app</td><td>Real lead times replace the assumed defaults: <span class="status planned">Planned</span></td><td><code>server/data/assumptions.default.json</code>, then <code>npm run bundles</code> in Roster</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5. Timeline follows the sandbox clock</h3>
+  <p>Someone playing a test journey moves the Roster sandbox's day forward. Timeline follows on its own.</p>
+  <div class="flow">
+    <div class="node"><small>Launcher</small>Move the sandbox day</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Read the new day</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Fix done steps, re-plan the rest</div><span class="arrow">→</span>
+    <div class="node"><small>Planner</small>Re-run saved plans</div><span class="arrow">→</span>
+    <div class="node"><small>Planner</small>Publish on the same day</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Whoever plays a journey</td><td>Roster sandbox launcher</td><td>Moves the sandbox day forward. Only the launcher moves it.</td><td>The new day on the Roster ledger</td></tr>
+      <tr><td>2</td><td>Timeline</td><td>Roster source</td><td>On the next request after 5 seconds, reads the day from <code>/api/health</code> and the home's actual dates.</td><td>Memory only</td></tr>
+      <tr><td>3</td><td>Timeline</td><td>Every Roster home's plan</td><td>Plans as of that day. Steps Roster has done stay at their actual dates; the rest is scheduled from that day. "Plan as of" still overrides it.</td><td>Nothing</td></tr>
+      <tr><td>4</td><td>Planner</td><td>Saved plans</td><td>Re-run shows whether the earliest move-in moved, and from what to what.</td><td><code>lastRun</code> in <code>server/data/plans.json</code></td></tr>
+      <tr><td>5</td><td>Planner</td><td>Plan</td><td>Publishing uses the same day, so the screen and the plan of record agree.</td><td><code>plan.set</code> on the Roster ledger</td></tr>
+      <tr><td>6</td><td>Anyone</td><td>Mock and uploaded quotes</td><td>Keep planning from the real date.</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ul>
+    <li>One plan = classify the quote, build the task network, run a forward and a backward pass, then shape the views.</li>
+    <li>Booking to All-Set-Go follows the OMS template, with the design time set by how much there is to design: 33 to 39 days across the four samples.</li>
+    <li>All-Set-Go to handover is the programme: the work in sequence plus the risk of the work mix, rounded up to 45, 55 or 75 days. Handover is held to that, and the work before it keeps its own earlier dates, so the risk days are float on the plan.</li>
+    <li>Booking to move-in comes to 92 and 94 days for the two Type B samples, and 129 and 136 for the two custom-heavy ones, which need 87 and 94 days after All-Set-Go (exceptions). The one real 55-day order took 76 days from booking to handover; the Type B samples come to 89 and 91, because the programme holds back risk days.</li>
+  </ul>
+  <div class="flow">
+    <div class="node"><small>Source</small>Mock backend, Roster or upload</div><span class="arrow">→</span>
+    <div class="node"><small>Quote</small>Rooms, items, totals, payments</div><span class="arrow">→</span>
+    <div class="node"><small>Classifier</small>Tier A, B or C with a reason; crews and custom work</div><span class="arrow">→</span>
+    <div class="node"><small>Scheduler</small>Network, programme, backward and forward pass</div><span class="arrow">→</span>
+    <div class="node"><small>Views</small>Designer, planner, customer</div>
+  </div>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Quote source</td><td>The one place that knows where quotes and progress come from: mock backend plus uploads. The swap point for the real quote API.</td><td><code>server/src/sources/index.js</code></td></tr>
+      <tr><td>Roster source</td><td>Reads Roster homes, quotes, actual dates, context and the sandbox day; merges them over the quote source.</td><td><code>server/src/sources/roster.js</code></td></tr>
+      <tr><td>Roster mapping</td><td>Timeline steps to Roster tasks for publishing, and Roster's actual dates back into the forward pass.</td><td><code>server/src/roster/map.js</code></td></tr>
+      <tr><td>Context float</td><td>Adds the float Roster's adopted context asks for to Timeline's durations, for Roster homes.</td><td><code>server/src/roster/context.js</code></td></tr>
+      <tr><td>Parser</td><td>Quotation PDF to the quote shape, with the room-total check.</td><td><code>server/src/parse/</code></td></tr>
+      <tr><td>Quote shape</td><td>The one quote shape every source returns.</td><td><code>server/src/model/quote.js</code></td></tr>
+      <tr><td>Classifier</td><td>Tags each line with a tier, kind, fulfilment path, team, where custom work is made, flags and reason; works out the quote tier, drivers, scope and the work-mix profile.</td><td><code>server/src/classify/classify.js</code></td></tr>
+      <tr><td>Work mix</td><td>Teams on site, the custom split, design time by effort, the risk held back, the choice of 45 / 55 / 75, and the T&amp;C contract check. Pure functions.</td><td><code>server/src/schedule/workmix.js</code></td></tr>
+      <tr><td>Programme</td><td>Runs the network on its own to get the work in sequence, adds the risk, picks the programme, and adds the promise window to the network.</td><td><code>server/src/schedule/programme.js</code></td></tr>
+      <tr><td>Task network</td><td>Builds the steps for this home, one function per phase; each step has its crew, and a hand-off day is added where one crew follows another.</td><td><code>server/src/schedule/network.js</code></td></tr>
+      <tr><td>Calendar</td><td>Calendar days and site days (no Sundays); "today" is the machine's local date.</td><td><code>server/src/schedule/calendar.js</code></td></tr>
+      <tr><td>Passes</td><td>Forward and backward passes, slack, the driving chain.</td><td><code>server/src/schedule/cpm.js</code></td></tr>
+      <tr><td>Plan builder</td><td><code>makePlan</code>: verdict, programme, journeys, milestones, tasks, payments, to-dos, drivers. Roster imports it, so its inputs stay fixed and its output only grows.</td><td><code>server/src/schedule/plan.js</code></td></tr>
+      <tr><td>API</td><td>17 routes in 4 groups: quotes, planning (plan, compare, publish), assumptions, saved plans; plus health and rulebook.</td><td><code>server/src/index.js</code>, <code>server/src/api/</code></td></tr>
+      <tr><td>Stores</td><td>Saved plans and edited assumptions as JSON files, written safely (temp file, then rename).</td><td><code>server/src/store/files.js</code></td></tr>
+      <tr><td>Web app</td><td>React 18.2 with Vite: 7 screens, the Gantt and Scope review, HomeLane brand.</td><td><code>web/src/</code></td></tr>
+      <tr><td>Dev runner</td><td>Starts the API and the web app together; stops with a message if a port is taken.</td><td><code>scripts/dev.mjs</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Rulebook: 31 line rules, 4 section defaults, the ₹15 lakh rule, 4 customer-scope switches, 16 teams with the kind-to-team map, and the rules for where custom work is made</td><td><code>server/data/rulebook.json</code></td><td>source</td></tr>
+      <tr><td>Default assumptions: 67 values with source labels and notes</td><td><code>server/data/assumptions.default.json</code></td><td>source</td></tr>
+      <tr><td>Mock OMS: 3 customers' stages, actual dates, move-in dates, version labels (invented)</td><td><code>server/data/mock-oms.json</code></td><td>source</td></tr>
+      <tr><td>Seed quotes: 4 parsed sample PDFs (real names; not in git)</td><td><code>server/data/seed/quotes/</code></td><td>generated (<code>npm run seed</code>)</td></tr>
+      <tr><td>Edited assumptions</td><td><code>server/data/assumptions.local.json</code></td><td>runtime</td></tr>
+      <tr><td>Saved plans</td><td><code>server/data/plans.json</code></td><td>runtime</td></tr>
+      <tr><td>Uploaded quotes and the Roster cache</td><td>Server memory</td><td>runtime</td></tr>
+      <tr><td>Built web app</td><td><code>web/dist/</code></td><td>generated (<code>npm run build</code>)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Roster sandbox ledger :5280</td><td>IN</td><td>Customers, the quotes SpaceCraft published, actual task dates, the booked quote, the move-in date, the adopted context, the sandbox day</td><td><code>GET /api/quotes</code>, <code>/api/quotes/:uuid</code>, <code>/api/orders/:id?full=1</code>, <code>/api/context</code>, <code>/api/health</code>; cached 5 seconds; falls back to the mock backend</td></tr>
+      <tr><td>Roster sandbox ledger :5280</td><td>OUT</td><td>The plan of record: 36 task dates, tier, window, earliest move-in</td><td>"Publish to Roster", <code>POST /api/roster/publish</code>, then Roster's <code>POST /api/events</code> with <code>plan.set</code></td></tr>
+      <tr><td>SpaceCraft</td><td>IN, through Roster</td><td>Quotes, once SpaceCraft sends a design to Roster</td><td>No direct link; Timeline reads them from the sandbox</td></tr>
+      <tr><td>OMS Alterego showcase</td><td>OUT, code</td><td>The planner, rulebook and default assumptions, to write the test journeys</td><td><code>../OMS Alterego/oms-console/server/scripts/showcase.js</code> imports <code>server/src/schedule/plan.js</code>, <code>server/src/roster/map.js</code>, <code>server/src/roster/context.js</code>, <code>server/data/rulebook.json</code>, <code>server/data/assumptions.default.json</code>. Don't move or rename them.</td></tr>
+      <tr><td>Roster customer app</td><td>OUT, code</td><td>The planner, so a home with no plan of record still gets a date for every step</td><td>Bundled at build time by <code>../OMS Alterego/oms-console/scripts/timeline-planner.mjs</code>; <code>npm run bundles</code> after changes</td></tr>
+      <tr><td>AEO website</td><td>OUT, text</td><td>Timing facts cite Timeline: the 29-day design phase, the move-in buffer, the civil estimate, installation to handover. Out of date since 14 Oct: the buffer is 3 days, the civil estimate is gone, QC and handover are 2 days (those facts are still awaiting approval)</td><td><code>../AEO Web Alterego/web/src/content/data/facts.json</code>; its <code>check.mjs</code> keeps "Timeline Alterego" off customer pages</td></tr>
+      <tr><td>Protos tools</td><td>Both</td><td>App list and ports, doctor checks (ports, imports, seed), test runs, journey resets of saved plans</td><td><code>../tools/lib.mjs</code>, <code>doctor.mjs</code>, <code>test-all.mjs</code>, <code>test-story.mjs</code>, <code>journey.mjs</code></td></tr>
+      <tr><td>Sample quote PDFs</td><td>IN</td><td>The 4 real quotes behind the mock backend and the parser tests</td><td><code>~/Downloads/Homelane Quote Samples</code>, read by <code>npm run setup</code> and <code>npm test</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>npm run setup      # once: installs server and web, parses the sample PDFs into the mock backend
+npm run dev        # API on :5190, app on http://localhost:5191
+npm test           # 34 tests: parser, classifier, scheduler, programme, API
+npm start          # builds the web app and serves everything from :5190
+
+# from Protos/
+npm run up         # starts Timeline with the other shared apps
+npm run doctor     # after any change that crosses projects
+npm run test:story # the Roster hand-off end to end, on throwaway copies</code></pre>
+  <ul>
+    <li><b>Ports:</b> API 5190 on 127.0.0.1, web 5191 on localhost. If either is taken, <code>npm run dev</code> says so and stops; usually Timeline is already running.</li>
+    <li><b>Settings:</b> <code>ROSTER_LEDGER</code> (default <code>http://127.0.0.1:5280</code>; <code>http://127.0.0.1:5180</code> for the dev ledger; <code>off</code> for the mock backend only), <code>PORT</code>, <code>DATA_DIR</code>, <code>LOG_LEVEL</code> (warnings and errors by default; <code>info</code> logs each request).</li>
+    <li><b>Start it from a terminal tab.</b> The app's preview launcher can't read <code>~/Downloads</code>.</li>
+    <li><b>Roster down:</b> Timeline quietly uses the mock backend; "Publish to Roster" fails with 503. If something other than the ledger holds :5280, Timeline gets HTML and falls back too.</li>
+    <li><b>Seed:</b> <code>npm run setup</code> reads <code>~/Downloads/Homelane Quote Samples</code>. Another folder: <code>npm --prefix server run seed -- &lt;folder&gt;</code>. The parser and upload tests skip without the PDFs.</li>
+    <li><b>After changing the scheduler or <code>assumptions.default.json</code>,</b> run <code>npm run bundles</code> in <code>../OMS Alterego/oms-console</code> so Roster's customer app gets the same planner.</li>
+    <li><b>Node:</b> the server needs Node 24 or later.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">29 Sep</td><td>One engine, three views: designer before booking, planner after booking, a printable customer page.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Booking to All-Set-Go comes from the OMS template (about 29 days); All-Set-Go to installation done comes from the quote's tier (A 45, B 45 + 10, C estimate).</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>The guarantee clock runs from All-Set-Go (sign-off, works contract, 3rd instalment) to installation done. QC, snags and handover come after it.</td><td>PD (Q&amp;A, PLAN §1); still listed open in PLAN §8</td></tr>
+      <tr><td class="when">29 Sep</td><td>The target is the move-in date. Handover is a buffer earlier: 7 days, assumed, editable.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Design and factory steps count calendar days; site steps run Monday to Saturday. No holiday list in v1.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Woodwork over ₹15 lakh moves a quote to Type B. The conflict with clause 13 is shown in the app for ops or legal to settle.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Type C uses an assumed vendor estimate per item type, flagged "estimate, not guaranteed".</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Rules only, no LLM. Unmatched lines take Type A, as the T&amp;C says, and are flagged.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>The ID on the quote is the customer ID, not the lead ID.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Compare 2 or 3 versions, only until All-Set-Go; after that the plan follows the booked quote.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>React 18.2 (Vite) and Node with Fastify; saved plans in a local JSON file, no database.</td><td>PD (Q&amp;A, PLAN §1)</td></tr>
+      <tr><td class="when">29 Sep</td><td>Built on Node 24 (24.21 installed); the HomeLane skill lists 25.</td><td>Build default, open</td></tr>
+      <tr><td class="when">29 Sep</td><td>Altus floor-to-ceiling wardrobes default to Type B, flagged.</td><td>Build default, open</td></tr>
+      <tr><td class="when">29 Sep</td><td>The ₹15 lakh test uses Modules + Accessories after discount (switchable to before).</td><td>Build default, open</td></tr>
+      <tr><td class="when">29 Sep</td><td>Fitted wall panelling is Type B, flagged for review, though the T&amp;C lists ceiling and wall panels under Type C.</td><td>Build default (PLAN §8)</td></tr>
+      <tr><td class="when">29 Sep</td><td>pdfjs-dist 6, not 5, because of a script-execution advisory on 5 when opening untrusted PDFs.</td><td>Build (PLAN §8)</td></tr>
+      <tr><td class="when">9 Oct</td><td>Timeline owns the plan; Roster records it as <code>plan.set</code>, and only for a home that has booked.</td><td>Roster link build (README)</td></tr>
+      <tr><td class="when">10 Oct</td><td>Every Protos app uses the Roster sandbox ledger :5280 by default; Timeline plans Roster homes on the sandbox's day.</td><td>Protos rule (README)</td></tr>
+      <tr><td class="when">13 Oct</td><td>Roster's customer app bundles Timeline's planner, with the default assumptions.</td><td>Roster build (README)</td></tr>
+      <tr><td class="when">14 Oct</td><td>75 days is the catch-all: whatever does not fit 45 or 55 days is promised at most 75. Work that needs more is flagged as an exception for an explicit estimate.</td><td>PD (14 Oct)</td></tr>
+      <tr><td class="when">14 Oct</td><td>Three separate journeys, each re-anchored on the actual date before it: before booking, booking to R2P, R2P onwards.</td><td>PD (14 Oct)</td></tr>
+      <tr><td class="when">14 Oct</td><td>Default buffer of about 3 days between handover and move-in. QC and handover take a day each. Snags can need additional orders, which the system accounts for.</td><td>PD (14 Oct)</td></tr>
+      <tr><td class="when">14 Oct</td><td>The programme comes from the work mix, not the project value: custom work needs more time (vendor bandwidth), highly modular homes are easy at any value, and the number of distinct vendor teams on site matters, some of which can overlap and some cannot.</td><td>PD (14 Oct)</td></tr>
+      <tr><td class="when">14 Oct</td><td>Custom carpentry is mixed: some is made in a factory (a custom wall partition), some is built on site (custom wall panelling). The trade level comes first. The computed programme drives the promise.</td><td>PD (14 Oct)</td></tr>
+      <tr><td class="when">14 Oct</td><td>Homevista's SOP and move-in governance doc are the baseline for the rule engine; where something in them looks illogical, it is questioned rather than copied.</td><td>PD (14 Oct)</td></tr>
+      <tr><td class="when">14 Oct</td><td>The programme ends at handover, as in the SOP, not at installation done as the T&amp;C counts it. The T&amp;C tier is shown beside it.</td><td>Build default, open</td></tr>
+      <tr><td class="when">14 Oct</td><td>The risk numbers (1.5 days a crew, 5 and 3 for custom work, a 35% chance of a snag order that takes 7 days at most) and the crew list are assumed. The crew number is set so the two Type B samples come out at 55.</td><td>Build default, open</td></tr>
+      <tr><td class="when">14 Oct</td><td>Measurement keeps the OMS template's 5 site days; the SOP's 2 days assumes the keys are in hand. The keys-in-hand date is an input instead.</td><td>Build default, open</td></tr>
+      <tr><td class="when">14 Oct</td><td>Refactor with behaviour unchanged; <code>makePlan</code>, <code>planToRoster</code>, <code>withContext</code>, the two JSON files and the environment stay as they are, because Roster uses them.</td><td>Refactor commit</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li><b>Node 25 or 24?</b> Built on 24. PD's call.</li>
+    <li><b>Altus floor-to-ceiling wardrobes:</b> Type A (aluminium hinged or sliding) or Type B (Armadio-class)? Defaults to B. PD with ops.</li>
+    <li><b>Woodwork value for the ₹15 lakh rule:</b> before or after discount? Defaults to after. And clause 13 says the guarantee doesn't apply at ₹15 lakh or more. Ops and legal; parked for the team.</li>
+    <li><b>What the 45 days counts up to:</b> installation done (default). Ops and legal.</li>
+    <li><b>Fitted wall panelling:</b> Type B as built, or Type C? Ops.</li>
+    <li><b>Holidays and festival blackouts by city.</b> Ops.</li>
+    <li><b>The real quote API:</b> endpoint, auth, and whether it returns the version and created date. Parked for the team.</li>
+    <li><b>The 34 assumed values</b> need real numbers. Ops.</li>
+    <li><b>"Artifi":</b> PD wrote "OB to Artifi" for the middle journey. Built as booking to R2P (All-Set-Go). Confirm.</li>
+    <li><b>Movement before handover:</b> built as handover planned 3 days before move-in. If it means early access before the formal handover, the plan needs an access date too. PD.</li>
+    <li><b>Snag orders:</b> built as a re-made part that must be shipped and fitted before handover, 7 days at most (PD, 15 Oct 2026), 35% chance. If it means extra items the customer adds, that is a different thing. Ops for the lead time.</li>
+    <li><b>The crew list, the one-day hand-off and which crews can overlap</b> need a project manager's review. Parked for the team.</li>
+    <li><b>Calibration:</b> the risk numbers should be fitted to Roster's planned-against-actual once there are enough finished homes. Not built.</li>
+    <li><b>The 55-day sample homes sit at the edge.</b> One Type B sample needs exactly 55 days with no spare, so one more trade moves it to 75. That cliff is in the 45 / 55 / 75 scale itself (PD).</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>The plan screen says Homebook, not Roster (Published to Homebook, the move-in date agreed at booking, Homebook context).</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>Installation week (PD): material at site to everything installed in a week at most, services alongside rather than before delivery, finishing trades overlapping the installation crew, a replacement part 7 days at most (read from Roster's delivery shortfall), QC and handover a day each. The programme's spare days now sit before dispatch, not between QC and handover. Roster's installation steps are dated with installation, and a step still to do is never published before today. 36 tests pass; journeys 03 and 04 re-published.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>Publish holds to the move-in date agreed in Roster: another date is refused, and the plan of record carries its move-in date. The Plan screen marks other dates as what-ifs and turns Publish off for them. 34 tests pass. Roster now refuses a move-in earlier than the handover plus this 3-day buffer.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>Work-mix programme: the promise is now 45, 55 or 75 days from All-Set-Go to handover, worked out from trades, outside crews and custom work (made in a factory or on site), with the quote's T&amp;C tier beside it. Three journeys, a Programme tab, snag orders, keys-in-hand and measurement inputs, design time by effort, QC and handover a day each, buffer 3 days, SOP values and label. Roster's task ids and <code>makePlan</code>'s inputs are unchanged. 34 tests, <code>doctor</code> and <code>test:story</code> pass. Roster's customer app still holds the old planner until <code>npm run bundles</code>.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>Refactor, same behaviour: planner, classifier and network split into builders; routes moved to <code>server/src/api/</code>; Plan screen split into <code>web/src/views/plan/</code>. Checked on 500 planner scenarios, 106 requests and about 125 screen states; <code>npm test</code>, <code>test:story</code> and <code>doctor</code> passed. Web app rebuilt.</span></li>
+    <li data-date="2026-10-13"><span class="d">13 Oct 2026</span><span>Roster's customer app bundles Timeline's planner, so every step to come gets a date worked back from move-in before a plan is published. README note.</span></li>
+    <li data-date="2026-10-12"><span class="d">12 Oct 2026</span><span>README notes: <code>npm run up</code> starts Timeline, a taken port stops <code>npm run dev</code> with a message, <code>LOG_LEVEL=info</code> for per-request logs.</span></li>
+    <li data-date="2026-10-11"><span class="d">11 Oct 2026</span><span>Protos journey save points and resets take back a test journey's Timeline saved plans.</span></li>
+    <li data-date="2026-10-10"><span class="d">10 Oct 2026</span><span>Roster sandbox :5280 becomes the default source; Roster homes plan on the sandbox's day. The story test covers plan, publish and one clock. First git baseline.</span></li>
+    <li data-date="2026-10-09"><span class="d">9 Oct 2026</span><span>Roster link: reads Roster homes, quotes, actual dates and the adopted context; context float; "Publish to Roster" posts <code>plan.set</code>.</span></li>
+    <li data-date="2026-09-29"><span class="d">29 Sep 2026</span><span>Built in one day, M1 to M6: parser (all 42 rooms reconcile), classifier and rulebook, scheduler, API, 7 screens, 20 tests; checked in the browser. PLAN.md and README written.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li><b>Next:</b> real lead times from ops for the 34 assumed values; settle the open questions above; calibrate the risk from Roster's planned-against-actual.</li>
+    <li><b>Next, parked for the team:</b> swap the mock backend for the real quote API and OMS.</li>
+    <li><b>Roster's customer app and the showcase's baseline were built on the old planner.</b> Run <code>npm run bundles</code> in <code>../OMS Alterego/oms-console</code> (and regenerate the baseline) when its other changes are done; the test home dates move with the new numbers.</li>
+    <li><b>Assumption edits stay on this machine.</b> Roster's customer app and the showcase use <code>assumptions.default.json</code>, so an edit on the Assumptions screen doesn't reach them. Nothing records who changed a value.</li>
+    <li><b>Publishing is by hand.</b> A later scope or date change needs another "Publish to Roster".</li>
+    <li><b>Catalogue notes are text only:</b> no check of city limits against the quote's city, no "to be discontinued soon" flag.</li>
+    <li><b>Uploaded quotes live in memory</b> and are lost on restart unless a plan was saved.</li>
+    <li><b>On the Customer screen, Roster quotes show a fixed price version</b> ("HL 2026.10") and no valid-till date (<code>server/src/sources/roster.js</code>).</li>
+    <li><b>Doc drift in PLAN.md:</b> §4's file names (<code>mockStore.js</code>, <code>drivers.js</code>, <code>plans.js</code>) and §5's installation numbers (5 + 0.6 per room; the data says 3 + 0.4) are out of date. The code wins.</li>
+    <li><b>The seed quotes hold real customer and staff names.</b> Keep this folder local.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 15 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

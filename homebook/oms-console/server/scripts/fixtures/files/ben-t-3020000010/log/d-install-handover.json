@@ -1,0 +1,499 @@
+[
+  {
+    "at": "2026-09-26T12:05:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Will the tangerine panel on the TV unit scratch with my daughter's toys? Saw it at the site this morning and I love it, but she throws her stuffed elephant at everything, and it's shiny.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "TV unit, tangerine panel"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T12:05:30+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Good question. From the care note for your TV wall: the tangerine accent is a gloss panel and sits above hand height; the lower part of the wall, where hands and toys usually reach, is the matte smoked walnut. Gloss can take fine hairline marks if something hard or gritty is rubbed across it; a soft toy bumping it won't harm it. To clean it, use a soft, slightly damp cloth and then a dry one. No scrub pads or powder cleaners. I've asked your designer, A. Fernandes, to answer for your wall specifically.",
+    "attachments": [],
+    "cards": [],
+    "handoff": {
+      "role": "designer_1",
+      "name": "A. Fernandes"
+    },
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T12:09:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Thanks. Waiting for A. Fernandes then. In our house the toys get thrown quite high.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T14:32:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Hi! D. Pillai sent me a photo from this morning, it looks lovely up. On scratching: the tangerine panel starts above the TV, well above your daughter's head when she's standing, so everyday hands don't reach it. The part she can reach is the smoked walnut below, which is matte and forgiving; small marks don't show on it the way they would on a shiny surface. That's why we kept the shine up high and matte where hands reach, like you asked at the studio.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T14:34:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "A soft toy, even a big elephant, won't scratch it. What can mark gloss is something hard dragged across it: a toy car, a pencil, a ring, or a dusting cloth with grit in it. So wipe it with a soft damp microfibre, then dry. No scrubber, no powder, no spray with alcohol in it. If a fine mark ever appears, raise it with us and we'll look at it.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T14:36:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "One more thing, if you'd like it: we can put a clear protective film on the tangerine panel for the first month, while the packers and the move happen and the house settles. It goes on after the deep clean, so no dust gets trapped under it, and you peel it off yourself after a month. Nothing extra to pay. Shall I?",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T15:10:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Yes please! That's exactly what I wanted to hear. And thank you for the detail, really. Forwarding this to my husband, it's his favourite wall.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T15:14:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "Done. I've told D. Pillai and R. Gowda: clear film on the tangerine panel after the deep clean, before the handover. I'll remind you when to peel it.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-26T18:40:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Read the thread. Thank you, A. Fernandes. The film is a good idea. From the photos the wall already looks better than the 3D.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "will the tangerine panel scratch"
+  },
+  {
+    "at": "2026-09-28T09:42:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Hi D. Pillai, going through Saturday's photos: the tap in the utility drips, and it's right above where the washing machine goes. Is that ours or the builder's? And with the sloping floor there, will the water collect?",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Utility tap, dripping"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "utility tap"
+  },
+  {
+    "at": "2026-09-28T10:05:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Good morning, ma'am. Ours to sort before handover. The plumber comes on Wed 30 Sep for the kitchen sink and the three vanities, and I've added the utility tap to his list: he'll fix the drip and check the fitting. While he's there I'll pour a bucket in the utility and see where the water runs, because of the slope you saw at the measurement. Photo to you when it's done.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "utility tap"
+  },
+  {
+    "at": "2026-09-28T10:08:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Perfect, thank you. Wednesday it is.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "utility tap"
+  },
+  {
+    "at": "2026-09-30T12:20:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Plumber done. Utility tap fixed and tested, no drip. Kitchen sink and the three vanities connected, no leaks. I poured a full bucket in the utility: it runs to the drain, except one small spot by the wall where the floor slopes the other way. Nothing near the washing machine. I'll call you this evening about the inspection.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Utility tap fixed"
+      },
+      {
+        "kind": "photo",
+        "caption": "Utility floor after a bucket of water"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "utility tap"
+  },
+  {
+    "at": "2026-10-03T14:58:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Both snags from your inspection on Thu 1 Oct are closed. S1: master bedroom wardrobe drawer, handle fitted. S2: master bedroom skirting, marks cleaned, chip filled and the stretch touched up. The after photos are on each snag. Next: the deep clean on Thu 8 Oct.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "S1 after: master wardrobe drawer with its handle"
+      },
+      {
+        "kind": "photo",
+        "caption": "S2 after: master bedroom skirting touched up"
+      }
+    ],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "installation_quality_check"
+      }
+    ],
+    "handoff": null,
+    "about": "snags closed"
+  },
+  {
+    "at": "2026-10-03T15:00:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Both done today, two days before Monday. R. Gowda fitted the wardrobe drawer's handle this morning and went round every handle in the house once more, wardrobes, side tables, study table and TV unit; all the others are fine. The painter did the whole stretch of the master skirting so the colour is even, not patchy. It's drying, so please don't lean anything on it till Monday.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Master wardrobe drawers, every handle checked"
+      },
+      {
+        "kind": "photo",
+        "caption": "Master bedroom skirting, full stretch"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "snags closed"
+  },
+  {
+    "at": "2026-10-03T15:20:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Two days early! Thank you. I zoomed in on the skirting, it looks like nothing ever happened. Showing Amma the photos now.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "snags closed"
+  },
+  {
+    "at": "2026-10-03T15:45:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Noted. Thank you, D. Pillai. Under-promise, over-deliver.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "snags closed"
+  },
+  {
+    "at": "2026-10-04T10:00:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your handover is on Sat 10 Oct, 11:00, at your home in Wing 4. D. Pillai will walk every room with you, hand over the keys and the welcome kit, and explain your warranty. You sign with an OTP sent to the phone number on your order, so please bring that phone. Before then: the deep clean on Thu 8 Oct.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "ready_for_handover"
+      }
+    ],
+    "handoff": null,
+    "about": "handover date"
+  },
+  {
+    "at": "2026-10-04T10:14:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Noted, thank you. All four of us will be there.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handover date"
+  },
+  {
+    "at": "2026-10-09T18:40:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Walked the whole house this evening with your inspection list from the 1st, every line, every drawer, every shutter. All closed. The painter's last touch-up went round every room before yesterday's deep clean, and the film is on the tangerine panel. For tomorrow: two visitors' slots inside the gate, V-11 and V-12, your names are with the guard. See you at 11.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Living room after the deep clean, tangerine panel under its film"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "ready for the handover"
+  },
+  {
+    "at": "2026-10-09T19:05:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Thank you! Amma has already chosen her saree for tomorrow. See you at 11.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "ready for the handover"
+  },
+  {
+    "at": "2026-10-10T12:05:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Your home is handed over. Congratulations and welcome home! You signed with your OTP at 11:38 today. Your 10-year warranty starts today and covers what we made and fitted. The warranty card and a care guide for every finish are in your welcome kit, and also under Documents in the app.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "step",
+        "id": "handover"
+      }
+    ],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-10T12:06:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "How to raise a service request, any time in the next 10 years: in the app, tap Service, pick the room, say what's wrong and add a photo. Or send a message here or on WhatsApp and I'll raise it for you. The service team calls you to fix a time, and you see the request closed in the app with a photo, the same way your snags closed.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-10T12:30:00+05:30",
+    "channel": "app",
+    "from": "design_manager",
+    "name": "S. Ghosh",
+    "text": "Thank you for this morning, all four of you. Amma lighting the lamp is the picture I'll keep from this year. Welcome home.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-10T13:10:00+05:30",
+    "channel": "app",
+    "from": "designer_1",
+    "name": "A. Fernandes",
+    "text": "A reminder from me: the film on the tangerine panel comes off after Diwali. Peel from one corner, slowly, at an angle, no knife. And I'm waiting for the Sunday rasam photo from the blue kitchen.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-10T13:25:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Thank you, all of you. Amma hasn't stopped smiling. Our daughter wants to sleep in her wardrobe tonight. We told her we haven't even moved yet.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "The family at the TV wall"
+      },
+      {
+        "kind": "photo",
+        "caption": "Our daughter at her mauve wardrobe"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-11T19:20:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Quick question. If a drawer stops closing softly after a year or two, that's a service request under the warranty, right? Not something we pay for?",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-11T19:21:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Yes. A drawer or door that stops closing softly is covered by your warranty, so there's no charge for it. Raise a service request in the app or here with a photo, and the service team comes to adjust it. Your warranty card lists the few things that aren't covered, such as damage from water left standing or from changes made by someone else.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-11T19:30:00+05:30",
+    "channel": "app",
+    "from": "customer_husband",
+    "name": null,
+    "text": "Good. Thanks.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "handed over: warranty and service requests"
+  },
+  {
+    "at": "2026-10-12T18:10:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "D. Pillai, packers confirmed for tomorrow, 8 am. Service lift booked 8 to 1. Wish us luck!",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "moving day"
+  },
+  {
+    "at": "2026-10-12T18:25:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "All the best for tomorrow, ma'am. Tell the packers: sheets on the floor, carry the big things, don't slide them, and nothing leaning on the shutters. If anything gets a mark, send a photo here and I'll sort it. My phone is on all day.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "moving day"
+  },
+  {
+    "at": "2026-10-13T07:30:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Happy moving day! Your new home is ready for you. Settle in slowly, and if anything needs a look after the move, send a photo here and I'll raise it for you.",
+    "attachments": [],
+    "cards": [
+      {
+        "kind": "movein",
+        "date": "2026-10-13"
+      }
+    ],
+    "handoff": null,
+    "about": "moving day"
+  },
+  {
+    "at": "2026-10-13T13:40:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "Packers done. Everything is in. Not one scratch. The elephant lives in the bedroom now, as promised.",
+    "attachments": [
+      {
+        "kind": "photo",
+        "caption": "Living room on moving day"
+      }
+    ],
+    "cards": [],
+    "handoff": null,
+    "about": "moving day"
+  },
+  {
+    "at": "2026-10-13T13:55:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Wonderful. Welcome home, properly this time. Give my regards to Amma.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "moving day"
+  },
+  {
+    "at": "2026-10-13T19:30:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "One quick question, now that you've moved in. On a scale of 0 to 10, how likely are you to recommend HomeLane to a friend or family member? A line on why would help the team.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "NPS"
+  },
+  {
+    "at": "2026-10-13T21:05:00+05:30",
+    "channel": "app",
+    "from": "customer",
+    "name": null,
+    "text": "9. The blue kitchen and Amma's puja unit are exactly what we wanted, and D. Pillai called before we had to, every single time. One point less for the crushed panels in transit, though even that was fixed in five days and nothing else moved.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "NPS"
+  },
+  {
+    "at": "2026-10-13T21:06:00+05:30",
+    "channel": "app",
+    "from": "assistant",
+    "name": null,
+    "text": "Thank you. I've shared your 9 and your words with D. Pillai, A. Fernandes, S. Ghosh and the team. Welcome home.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "NPS"
+  },
+  {
+    "at": "2026-10-13T21:30:00+05:30",
+    "channel": "app",
+    "from": "project_manager",
+    "name": "D. Pillai",
+    "text": "Thank you, ma'am. That one I'll keep. And the panels: noted, and already taken up with the factory's packing team.",
+    "attachments": [],
+    "cards": [],
+    "handoff": null,
+    "about": "NPS"
+  }
+]

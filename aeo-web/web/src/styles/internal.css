@@ -1,0 +1,10 @@
+/* Internal page only: status pills and fact markers. Never imported by customer pages. */
+/* Facts in copy */
+.fact { white-space: nowrap; }
+.fact[data-status="awaiting"], .fact[data-status="needs-fix"] { text-decoration: underline dotted var(--pending); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+.fact[data-status="needs-fix"] { text-decoration-color: var(--cta); }
+.pill { display: inline-block; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
+.pill.awaiting { color: #8a4a12; background: #FDEBDD; }
+.pill.approved { color: var(--color-royal-blue); background: var(--bg-tint); }
+.pill.needs-fix { color: var(--cta); background: #FCE9E9; }
+.pill.gated { color: #fff; background: var(--heading); }
