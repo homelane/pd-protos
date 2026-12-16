@@ -20,7 +20,7 @@ const OUT = path.join(ROOT, '.vercel-deploy/.vercel/output');
 const FN = path.join(OUT, 'functions/index.func');
 
 // the server and only what it imports (checked below by loading it)
-const SRC = ['server.mjs', 'gate.mjs', 'analytics.mjs', 'snapshot.mjs', 'reading.mjs', 'construct.mjs', 'families.mjs', 'sameness.mjs', 'structures.mjs', 'utilisation.mjs'];
+const SRC = ['server.mjs', 'gate.mjs', 'analytics.mjs', 'snapshot.mjs', 'reading.mjs', 'construct.mjs', 'families.mjs', 'sameness.mjs', 'structures.mjs', 'utilisation.mjs', 'describe.mjs', 'search.mjs'];
 const DATA = ['modules.json', 'construction.json', 'utilisation.json', 'deconstruct.json', 'readings.json', 'merged.json'];
 
 // 0. the principles page, made again from the same data

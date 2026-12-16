@@ -7,7 +7,7 @@
 <meta name="description" content="Every HomeLane and DesignCafe module in the Nucleus dump, split and compared in text and numbers.">
 <meta name="spec-project" content="Module Analytics Alterego">
 <meta name="spec-state" content="active">
-<meta name="spec-updated" content="2026-11-26">
+<meta name="spec-updated" content="2026-12-16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style id="spec-css">
@@ -168,6 +168,7 @@ footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--l
       <tr data-status="built" data-since="2026-11-25"><td>Deconstruction</td><td>Each module opened in 3D with a fly-by from the front round to the side, coming apart and back; every drilled hole on its panel; click a part for its size, edging and holes; its drilled panels, cut list and QC findings beside it; a Taken apart tab with the QC record</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>web/fly.js</code></td><td>three.js from V2's packages, local</td></tr>
       <tr data-status="built" data-since="2026-11-26"><td>Compare</td><td>Extended like for like: each module split into structure (box) and facade (fronts); structures compared across the brands, facades listed with brands, modules and sizes</td><td><span class="status">Built</span></td><td class="when">2026-11-26</td><td class="where"><code>src/structures.mjs</code></td><td>no Claude</td></tr>
       <tr data-status="built" data-since="2026-11-26"><td>Utilisation</td><td>Homes per module at each quote stage in the last year from Snowflake, levels, sizes quoted, by structure and facade</td><td><span class="status">Built</span></td><td class="when">2026-11-26</td><td class="where"><code>src/utilisation.mjs</code></td><td>counts only; HomeLane 6 stages, DesignCafe 3</td></tr>
+      <tr data-status="built" data-since="2026-12-16"><td>Find a module</td><td>Every module in words, written by code from its own data (Nucleus row, construction, last year's quotes, build check), and a Find a module tab: ask in plain words, get the modules that fit, each with its description, drawing and panel</td><td><span class="status">Built</span></td><td class="when">2026-12-16</td><td class="where"><code>src/describe.mjs</code>, <code>src/search.mjs</code>, <code>npm run describe</code></td><td>local search, no Claude; reads brand, status, sizes and counts; the trade's words (handleless, tandem, pantry)</td></tr>
       <tr data-status="dropped" data-since="2026-11-25"><td>Data</td><td>Prices: what a module costs or sells for</td><td><span class="status">Dropped</span></td><td class="when">2026-11-25</td><td class="where"><code></code></td><td>text details only; which products price it, not what they charge</td></tr>
     </tbody>
   </table></div>
@@ -175,6 +176,7 @@ footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--l
 <section id="log">
   <h2>Build log</h2>
   <ul class="log">
+    <li data-date="2026-12-16"><span class="d">16 Dec 2026</span><span>Every module in words and a Find a module tab (PD: "write a text description for every module ... add a chat for searchability, so if I search for it, it should throw a module as a result"). Each of the 5,078 descriptions is written by code from the module's own data only, never guessed and with no price; the module's panel opens with it, and npm run describe writes them all to .data/descriptions.csv. The tab is a conversation answered with modules: a question is read for brand, status (live unless old is asked), sizes the module must be made at, counts of drawers and doors, and the trade's words for the same thing, then ranked by match and last year's homes. Local, no Claude, so it runs on the deployed build too.</span></li>
     <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Named Homevista Module Analytics, with "Copyright (c) Homevista Decor and Furnishings Private Limited" in the footer of every page: the app, the principles page and the sign-in page (PD).</span></li>
     <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Tabs simplified (PD: "remove the like-for-like function tab and rename HomeLane versus DesignCafe as like-for-like", Extended like for like kept): the Claude-read Like for like tab is out ; DesignCafe against HomeLane is now Like for like; #likes opens it.</span></li>
     <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Ready for Vercel (PD: "move the module analytics tool to deployment via Vercel", with the insights agent's email list and shared password): npm run vercel:build makes a 60 MB build of the analytics only (never the Nucleus dump, V2, keys or .env, checked file by file), one function behind the sign-in (src/gate.mjs); APP_PASSWORD and ACCESS_EMAILS are set on the Vercel project by PD.</span></li>
