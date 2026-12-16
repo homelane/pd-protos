@@ -4,6 +4,8 @@
   "description": "PD's prototypes. Commands that work across every project in this folder; see README.md.",
   "engines": { "node": ">=22" },
   "scripts": {
+    "publish:public": "node tools/publish/publish.mjs",
+    "publish:public:dry": "node tools/publish/publish.mjs --dry",
     "up": "node tools/up.mjs",
     "status": "node tools/status.mjs",
     "doctor": "node tools/doctor.mjs",
