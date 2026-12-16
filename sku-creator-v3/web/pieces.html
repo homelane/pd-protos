@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SKU Creator V3: bed and dining (L2)</title>
+<style>html,body{margin:0;height:100%;background:#f4f2ee;font:13px system-ui} canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+// loop L2's pieces in a plain view, for scripts/spacecraft-pieces.mjs: window.PIECE.set('bed'|'dining2|4|6'), .glb(), a picture
+import * as THREE from '/vendor/three.module.js';
+import { RoomEnvironment } from '/vendor/RoomEnvironment.js';
+import { bed, dining } from '/pieces3d.js';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#f4f2ee');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: '#e7e1d6', roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 50);
+let current = null;
+function view(k) {
+  const b = new THREE.Box3().setFromObject(current), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(s.x, s.z) * 1.35;
+  const at = { quarter: [0.75, 0.62, 1], front: [0, 0.35, 1], top: [0.01, 1.6, 0.4] }[k] || [0.75, 0.62, 1];
+  camera.position.set(c.x + at[0] * r, at[1] * r + 0.3, c.z + at[2] * r); camera.lookAt(c.x, s.y * 0.35, c.z); renderer.render(scene, camera);
+}
+window.PIECE = {
+  set(k) { if (current) scene.remove(current); current = k === 'bed' ? bed(THREE) : dining(THREE, k); current.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+    scene.add(current); view('quarter'); const b = new THREE.Box3().setFromObject(current), s = b.getSize(new THREE.Vector3());
+    return { W: Math.round(s.x * 1000), D: Math.round(s.z * 1000), H: Math.round(s.y * 1000) }; },
+  view,
+  async glb() {
+    const { GLTFExporter } = await import('/vendor/GLTFExporter.js');
+    const buf = await new GLTFExporter().parseAsync(current, { binary: true, onlyVisible: true });
+    let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s);
+  },
+};
+window.PIECE.ready = true;
+</script>
+</body>
+</html>
