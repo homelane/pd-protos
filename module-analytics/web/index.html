@@ -133,12 +133,30 @@
   .mods button { border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 13px; color: var(--fg); cursor: pointer; }
   .mods { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
   .mods button.HomeLane { border-left: 3px solid var(--hl); } .mods button.DesignCafe { border-left: 3px solid var(--dc); }
+  /* find a module: a conversation that answers with modules (PD, 16 Dec 2026) */
+  .chat { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
+  .ask { display: flex; gap: 8px; position: sticky; top: 92px; z-index: 1; background: var(--bg); padding: 6px 0; }
+  .ask input { flex: 1 1 auto; min-width: 0; height: 42px; font-size: 15px; }
+  .ask button { height: 42px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
+  .tries { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tries button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .turn { display: grid; gap: 8px; }
+  .you { justify-self: end; max-width: 80%; background: var(--fg); color: var(--bg); padding: 8px 12px; border-radius: 12px 12px 2px 12px; }
+  .ans { background: var(--panel); border: 1px solid var(--line); border-radius: 12px 12px 12px 2px; padding: 10px 12px; display: grid; gap: 8px; }
+  .ans .read { font-size: 12px; color: var(--muted); }
+  .hit { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 8px; font: inherit; color: var(--fg); cursor: pointer; }
+  .hit:hover { border-color: var(--muted); }
+  .hit .thumb { height: 110px; margin: 0; } .hit .thumb svg { max-height: 106px; }
+  .hit .desc { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .hit .hname { font-weight: 600; overflow-wrap: anywhere; }
+  @media (max-width: 560px) { .hit { grid-template-columns: 1fr; } }
+  .words { font-size: 14px; line-height: 1.55; }
 </style>
 </head>
 <body>
 <header>
   <div class="top"><h1>Homevista Module Analytics</h1><span class="src" id="src"></span><a class="link toplink" href="/principles" target="_blank" rel="noopener">Construction principles</a><button class="link" id="go-qc" style="font-size:12px" title="Every module built, drilled and checked by SKU Creator V2's generator">Build checks (taken apart)</button></div>
-  <nav id="tabs"><button data-t="overview" class="on">Overview</button><button data-t="compare">Compare</button><button data-t="modules">Modules</button><button data-t="twins">Like for like</button><button data-t="structures">Extended like for like</button><button data-t="utilisation">Utilisation</button></nav>
+  <nav id="tabs"><button data-t="overview" class="on">Overview</button><button data-t="find">Find a module</button><button data-t="compare">Compare</button><button data-t="modules">Modules</button><button data-t="twins">Like for like</button><button data-t="structures">Extended like for like</button><button data-t="utilisation">Utilisation</button></nav>
 </header>
 <main id="main">Loading…</main>
 <footer class="foot">Copyright (c) Homevista Decor and Furnishings Private Limited</footer>

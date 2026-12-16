@@ -14,7 +14,7 @@
     tab = t;
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
     try { history.replaceState(null, '', `#${t}`); } catch {}
-    ({ overview, compare, modules, twins, structures, utilisation, qc })[t]().catch((e) => { $('#main').innerHTML = `<p class="note">${esc(e.message)}</p>`; });
+    ({ overview, find, compare, modules, twins, structures, utilisation, qc })[t]().catch((e) => { $('#main').innerHTML = `<p class="note">${esc(e.message)}</p>`; });
   }
   $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
   // the build checks sit off the main bar (PD, 26 Nov 2026), behind a small link at the top
@@ -225,7 +225,7 @@
     const m = await api(`/api/modules/${id}`);
     const yn = (b) => (b ? 'yes' : 'no');
     const s = m.size, c = m.construction;
-    const facts = `<div class="panel"><h2 style="margin-top:0">The module in Nucleus</h2>
+    const facts = `${m.description ? `<div class="panel"><h2 style="margin-top:0">In words</h2><p class="words">${esc(m.description)}</p></div>` : ''}<div class="panel"><h2 style="margin-top:0">The module in Nucleus</h2>
       <div class="cols"><dl>
         <dt>Nucleus id</dt><dd>${m.id}</dd><dt>Remarks</dt><dd>${esc(m.remarks) || '(none)'}${m.more ? `; ${esc(m.more)}` : ''}</dd>
         <dt>Sold under</dt><dd>${esc(m.brands.join(', '))}</dd><dt>Product line</dt><dd>${esc(m.line)}</dd>
@@ -254,6 +254,43 @@
     box.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => detail(b.dataset.id)));
     startFly(id);
   }
+  // ---------- find a module: ask in plain words, get modules back (PD, 16 Dec 2026) ----------
+  const chat = [];
+  const TRIES = ['3 drawer Gola base unit', 'handleless 2 drawer DesignCafe', 'sink unit 900 wide', 'tall pantry unit', 'wardrobe with external drawers', 'loft over a wardrobe', 'TV unit with drawers', 'puja unit', 'blind corner base unit', 'glass wall unit 2 doors', 'old 2 shutter wall unit'];
+  function readLine(a) {
+    const out = [a.brand ? a.brand : 'both brands', a.status === 'live' ? 'live only' : a.status === 'notlive' ? 'ended or disabled only' : 'any status'];
+    for (const z of a.sizes) out.push(`made at ${num(z.v)} mm ${({ w: 'wide', h: 'high', d: 'deep' })[z.k]}`);
+    if (a.words.length) out.push(`words: ${a.words.map((w) => w.replace(/^(\d)(drawer|shutter|flap)$/, '$1 $2')).join(', ')}`);
+    return out.join(' · ');
+  }
+  function renderChat() {
+    const box = $('#chatlog'); if (!box) return;
+    box.innerHTML = chat.map((t, i) => `<div class="turn"><div class="you">${esc(t.q)}</div><div class="ans">${t.error ? `<p class="note">${esc(t.error)}</p>` : !t.r ? '<p class="note">Looking…</p>' : `
+      <div class="read">Read as: ${esc(readLine(t.r.ask))}. ${t.r.total ? `${num(t.r.total)} modules match; the best ${t.r.rows.length}, most homes first among equals.` : 'No module matches all of that. Try fewer words, the other brand, or "old" to include modules no longer live.'}</div>
+      ${t.r.rows.map((x) => `<button class="hit" data-id="${x.id}">${thumb(x.id)}<div style="min-width:0"><div class="hname">${esc(x.name)} <span class="pill ${x.group}">${x.group}</span> <span class="pill ${x.status}">${x.status}</span></div><div class="mmeta">${esc(x.type)} · ${mm(x.w)} × ${mm(x.h)} × ${mm(x.d)} mm${x.homes ? ` · ${num(x.homes)} homes last year` : ''}${x.missing.length ? ` · no match for: ${esc(x.missing.join(', '))}` : ''}</div><div class="desc">${esc(x.description)}</div></div></button>`).join('')}`}</div></div>`).join('');
+    box.querySelectorAll('button.hit').forEach((b) => b.addEventListener('click', () => detail(b.dataset.id)));
+    observeThumbs(box);
+  }
+  async function ask(text) {
+    const q = String(text ?? '').trim(); if (!q) return;
+    const t = { q, r: null }; chat.unshift(t); renderChat();
+    try { t.r = await api(`/api/search?q=${encodeURIComponent(q)}&limit=12`); } catch (e) { t.error = e.message; }
+    renderChat();
+  }
+  async function find() {
+    state.view ??= '2D';
+    $('#main').innerHTML = `<div class="chat">
+      <p class="note">Ask for a module the way you would describe it: what it is, how it opens, how many drawers or doors, the brand, a size. Every module in the Nucleus dump has a description written from its own data (what Nucleus, its construction, last year's quotes and the build check say), and the answer is the modules that fit best. Nothing is sent outside this tool.</p>
+      <form class="ask" id="askf"><input id="askq" placeholder="For example: 3 drawer Gola base unit, 600 wide" autocomplete="off" aria-label="Ask for a module"><button>Find</button></form>
+      <div class="tries">${TRIES.map((x) => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <div id="chatlog"></div>
+      ${srcline('module descriptions written by code from each module\'s Nucleus row, its construction, last year\'s quotes and its build check (src/describe.mjs); search over the code, Nucleus remarks, type, uses and description (src/search.mjs)')}</div>`;
+    $('#askf').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#askq').value; $('#askq').value = ''; ask(v); });
+    document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => ask(b.dataset.try)));
+    renderChat();
+    $('#askq').focus();
+  }
+
   // a module opens in a panel that slides in from the side, over the list, so nothing needs scrolling to reach it
   function openDrawer() {
     if (!$('#scrim')) {
@@ -644,5 +681,5 @@
   }
 
   const start = location.hash.slice(1);
-  setTab((start === 'families' ? 'modules' : start === 'likes' ? 'twins' : ['overview', 'compare', 'modules', 'twins', 'structures', 'utilisation', 'qc'].includes(start) ? start : 'overview'));
+  setTab((start === 'families' ? 'modules' : start === 'likes' ? 'twins' : ['overview', 'find', 'compare', 'modules', 'twins', 'structures', 'utilisation', 'qc'].includes(start) ? start : 'overview'));
 })();

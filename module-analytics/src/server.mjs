@@ -1,6 +1,6 @@
 // Module Analytics: the server, on 127.0.0.1 only. Reads .data/modules.json (npm run snapshot), and the modules built and
 // read (npm run construct, read, merge: construction.json, readings.json, merged.json), and serves the screen and its
-// API. It never calls Claude and writes nothing.
+// API, with every module in words and a search over them (src/describe.mjs, src/search.mjs). It never calls Claude and writes nothing.
 //   npm start            http://127.0.0.1:5286
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -16,6 +16,8 @@ import { familiesOf } from './families.mjs';
 import { sameness } from './sameness.mjs';
 import { structures } from './structures.mjs';
 import { utilisation } from './utilisation.mjs';
+import { describeAll } from './describe.mjs';
+import { buildIndex, search } from './search.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 export const PORT = Number(process.env.MA_PORT ?? 5286);
@@ -69,6 +71,17 @@ function famState(mods) {
   return famCache;
 }
 
+// every module in words (src/describe.mjs) and the search over them (src/search.mjs), made again when the data changes
+let words = null;
+function wordState(mods) {
+  const c = file('construction.json'), u = file('utilisation.json'), q = file('deconstruct.json');
+  if (words && words.mods === mods && words.c === c && words.u === u && words.q === q) return words;
+  const d = describeAll(mods, c?.modules ?? {}, u, q);
+  const homes = (m) => { const x = u?.brands?.[m.group]?.modules?.[m.id]; return x?.homes?.length ? x.homes[x.homes.length - 1] : 0; };
+  words = { mods, c, u, q, d, homes, index: buildIndex(mods, d, homes) };
+  return words;
+}
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const send = (res, status, body, type = 'application/json') => {
   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:" });
@@ -98,6 +111,11 @@ export async function handle(req, res) {
       if (p === '/api/health') return send(res, 200, { ok: true, snapshot: fs.existsSync(OUT), signedIn: GATED });
       const d = load(), mods = d.modules;
       if (p === '/api/summary') return send(res, 200, { source: d.source, dumped: d.dumped, made: d.made, ...summary(mods) });
+      // find a module by asking in plain words: the modules that answer, each with its description
+      if (p === '/api/search') {
+        const w = wordState(mods), r = search(w.index, q.q ?? '', { limit: Math.min(Number(q.limit ?? 12), 50) });
+        return send(res, 200, { ask: r.ask, total: r.total, rows: r.rows.map(({ m, missing }) => ({ ...brief(m), type: m.type, homes: w.homes(m), description: w.d.get(m.id), missing })) });
+      }
       if (p === '/api/dimensions') return send(res, 200, DIMENSIONS.map(({ key, label }) => ({ key, label })));
       if (p === '/api/breakdown') return send(res, 200, breakdown(pick(mods, { status: q.status ?? 'live' }), q.dim ?? 'type'));
       if (p === '/api/twins') return send(res, 200, twins(mods));
@@ -186,7 +204,7 @@ export async function handle(req, res) {
       if (mm) {
         const m = mods.find((x) => x.id === Number(mm[1]));
         if (!m) return send(res, 404, { error: `no module ${mm[1]}` });
-        return send(res, 200, { ...m, twins: m.twin.map((id) => mods.find((x) => x.id === id)).filter(Boolean).map((t) => ({ id: t.id, name: t.name, group: t.group, status: t.status })) });
+        return send(res, 200, { ...m, description: wordState(mods).d.get(m.id), twins: m.twin.map((id) => mods.find((x) => x.id === id)).filter(Boolean).map((t) => ({ id: t.id, name: t.name, group: t.group, status: t.status })) });
       }
       return send(res, 404, { error: 'not found' });
     } catch (e) { return send(res, e.status ?? 400, { error: e.message }); }
