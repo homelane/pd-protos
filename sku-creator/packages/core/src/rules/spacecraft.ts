@@ -24,8 +24,12 @@ export const SPACE_RULES = {
   // nearFt: a sofa with the dining set behind it comes this near the TV's face, sofa front to screen, as far as unitMinFt and
   // the clearances allow (PD, 11 Dec 2026: "Move the sofa further closer to the TV ... It can even be like 7 ft"; Sony's 4K
   // guide puts a 43-inch TV's everyday distance at 6.1 ft from the eyes, which sit about 1.5 ft behind the sofa's front)
-  tv: { unitMinFt: 6, minFt: 5, maxFt: 11, bigFromFt: 7.5, nearFt: 7 },
-  dining: { compactMaxSeats: 4, sets: [['w_dining', 6], ['hlf_dining_4', 4], ['hlf_dining_2', 2]] },
+  // unitMinSmallFt: in a small living space (the whole space under 300 sq ft) the sofa's front comes to this from the TV
+  // unit's front (PD, 13 Dec 2026, on the compact 2 BHK: the sofa "can be in front", the dining set behind it)
+  tv: { unitMinFt: 6, unitMinSmallFt: 5, minFt: 5, maxFt: 11, bigFromFt: 7.5, nearFt: 7 },
+  // the dining set is a 6-seater in every home, compact ones too, never a 4- or 2-seater (PD, 13 Dec 2026: "4 should not
+  // even be an option. Should always be 6"); where no 6-seater stands with its 2 ft round it, the space gets none
+  dining: { compactMaxSeats: 6, sets: [['w_dining', 6]] },
   storage: { pujaFromDiningFt: 3, crockeryFromDiningFt: [2.5, 8], displayFromDiningFt: 3 },
   optionalOrder: ['plantTall', 'accentChair', 'hlf_side_table', 'hlf_coffee_small', 'coffeeRound', 'hlf_coffee_round', 'w_island'],
   small: {
@@ -123,7 +127,7 @@ export interface SpaceCraftRule { id: string; title: string; why: string; domain
 const DOC = 'SpaceCraft docs/07_space_rules.md';
 export const SPACECRAFT_REGISTER: SpaceCraftRule[] = [
   { id: 'sc.space.compact', domain: 'Space planning', title: 'Compact homes', source: `${DOC}, section 1`,
-    why: 'A home under this carpet area is compact: no crockery or display unit, dining up to 4 seats, the small-kitchen rules. It still has a TV unit in its living room (PD, 21 Oct 2026).',
+    why: 'A home under this carpet area is compact: no crockery or display unit, the small-kitchen rules; its dining set a 6-seater as in every home (PD, 13 Dec 2026). It still has a TV unit in its living room (PD, 21 Oct 2026).',
     values: { compactHomeSqft: SPACE_RULES.compactHomeSqft, diningSeats: SPACE_RULES.dining.compactMaxSeats } },
   { id: 'sc.space.living', domain: 'Space planning', title: 'Living room layout', source: `${DOC}, sections 2 to 4`,
     why: 'The standard living layout only in a living room this deep both ways; any other is planned by zones, the sofa, table and TV sized to the sitting zone.',
