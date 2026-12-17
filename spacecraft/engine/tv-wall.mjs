@@ -76,13 +76,17 @@ export async function translate(wall, room, catalogue) {
   const from = flip ? full - U.from - clear : U.from, tvAt = room.tv_centre_mm != null ? (flip ? full - room.tv_centre_mm : room.tv_centre_mm) : from + clear / 2;
   const tvMid = (g.tv.x0 + g.tv.x1) / 2, off = from + Math.max(0, Math.min(clear - W, tvAt - from - tvMid)), at = (x) => R0(flip ? full - (off + x) : off + x);
   const layers = [], notes = [], drawn = [], shades = {}, laidAs = [];
+  // modular or not (PD, 16 Dec 2026: "the storage drawer, etc." and "the back panel is also modular, so it should go as part of
+  // the modular itself"; "all the beads and flutes are non-modular, so they should sit separately"; the teapoy and the rest of
+  // the design with it non-modular): each part laid says which, and the result lists both (split)
+  const GROUP = (k) => (k === 'fluted_panel' ? 'non-modular' : 'modular'), parts = [], lining = [];
   const code = (mat) => { if (!mat) return null; const n = nearest(X, mat); if (!n) return null; shades[T.matName(mat)] = n.name + (n.finish_name || n.finish ? ` (${n.finish_name || n.finish})` : ''); return n.code; };
   // what the catalogue makes each kind at: a part wider than its kind is made is a run side by side when each is still at
   // least the kind's narrowest (a long console is a run of consoles), else the widest; said either way
   const widest = (k) => { const e = K[k]; if (!e || e.join) return Infinity; return e.max || (e.widths && e.widths.length ? Math.max(...e.widths) : Infinity); };
   const nearestW = (k, w) => { const e = K[k]; if (!e || e.join || e.max) return w; const ws = (e.widths || []).filter((x) => x <= w + 1); return ws.length ? Math.max(...ws) : w; };
   const least = (k) => { const e = K[k]; if (!e) return 0; return e.min || (e.widths && e.widths.length ? Math.min(...e.widths) : 0); };
-  const put = (l, what) => { laidAs.push(what); const top = widest(l.kind), who = what.replace(/ as .*/, '');
+  const put = (l, what) => { l = Object.assign({ group: GROUP(l.kind) }, l); laidAs.push(what); parts.push({ what, group: l.group }); const top = widest(l.kind), who = what.replace(/ as .*/, '');
     if (!K[l.kind]) { notes.push(`${who}: this catalogue has no ${l.kind.replace(/_/g, ' ')}, so it is not laid`); return; }
     if (l.width_mm > top + 25 && !l.height_mm) { const n = Math.ceil(l.width_mm / top), pw = R0(l.width_mm / n);
       if (pw >= least(l.kind)) { for (let i = 0; i < n; i++) layers.push(Object.assign({}, l, { width_mm: pw, at_mm: R0(l.at_mm - l.width_mm / 2 + (i + 0.5) * pw) }));
@@ -130,12 +134,14 @@ export async function translate(wall, room, catalogue) {
     if (lined && full) put({ kind: 'fluted_panel', width_mm: w, at_mm: mid, code: code(p.material) }, 'the panel behind the TV as fluted panelling, floor to ceiling');
     else { put({ kind: 'backdrop_panel', width_mm: w, at_mm: mid, height_mm: R0(g.panel.y1 - g.panel.y0), mount_mm: R0(g.panel.y0), code: code(p.material), back: T.backOf('panel', s) }, 'the panel behind the TV as a backdrop panel');
       if (lined) notes.push(`the panel's ${sf.kind} are made to order from the drawing: laid as a backdrop panel in the shade, priced as a custom back (an estimate)`);
+      if (lined) lining.push(`the ${sf.kind} on the panel behind the TV (made to order, priced with the panel as a custom back: an estimate)`);
       if (g.panel.y0 < (g.consoleTop || 0)) notes.push('the backdrop starts over the console, as the catalogue makes it'); }
     if (p.shape && !/^(rect|rounded)$/.test(p.shape)) notes.push(`the panel's ${p.shape === 'halfround' ? 'half-round' : p.shape} outline is laid straight-edged: the shape is cut on site from the drawing`);
     if (p.frame && p.frame !== 'none') drawn.push('the frame round the panel');
     // a panel on the panel (PD, 14 Dec 2026): a second backdrop panel laid on the first, standing proud of it
     if (g.overlay) { const o = s.overlay;
       put({ kind: 'backdrop_panel', width_mm: R0(g.overlay.x1 - g.overlay.x0), at_mm: at((g.overlay.x0 + g.overlay.x1) / 2), height_mm: R0(g.overlay.y1 - g.overlay.y0), mount_mm: R0(g.overlay.y0), proud_mm: Math.max(10, +o.raised || 20), code: code(o.material), back: T.backOf('overlay', s) }, 'the panel on the panel as a second backdrop panel, laid on the first');
+      if (o.surface && o.surface !== 'plain') lining.push(`the ${o.surface} on the panel on the panel (made to order, priced with it as a custom back: an estimate)`);
       if (o.surface && o.surface !== 'plain') notes.push(`the panel on the panel's ${o.surface} are made to order from the drawing, priced as a custom back (an estimate)`);
       if (o.shape && o.shape !== 'rect' && o.shape !== 'rounded') notes.push(`the panel on the panel's ${o.shape} outline is laid straight-edged`); }
     // open wall shelves hang where the wall has them (PD, 14 Dec 2026: "the shelf placements can be moved"), their bottom at the shelf's
@@ -151,6 +157,10 @@ export async function translate(wall, room, catalogue) {
 
   if (g.band) drawn.push('the band joining the flanks over the panel');
   if (fk.kind === 'onyx') notes.push('the onyx column is laid as a panel in the nearest shade: its stone and the light behind it are drawn in the builder only');
+  if (s.panel && s.panel.surface && s.panel.surface.kind === 'inlay') lining.push(`the ${s.panel.surface.inlayMat || 'brass'} inlay lines on the panel (by the metre with the panel: an estimate)`);
+  if (g.panel && s.light && s.light.cove) lining.push('the LED cove round the panel (by the metre with the panel: an estimate)');
+  if (fk.kind === 'cane') lining.push('the cane on the flanks (drawn in the builder only)');
+  if (st && /archniche|beadpole|rodshelves/.test(st.kind) && g.storage.length) lining.push(`the storage's ${st.kind === 'archniche' ? 'arched niches' : st.kind === 'beadpole' ? 'bead pole' : 'rods'} (drawn in the builder only)`);
   if (s.panel && s.panel.surface && s.panel.surface.kind === 'inlay') notes.push(`the panel's ${s.panel.surface.inlayMat || 'brass'} inlay lines are priced by the metre with the panel (an estimate)`);
   if (g.panel && s.light && s.light.cove) notes.push('the LED cove round the panel is priced by the metre with the panel (an estimate)');
   if (fk.kind === 'onyx') notes.push('the onyx column is priced as a custom back at the onyx figure (an estimate)');
@@ -169,5 +179,7 @@ export async function translate(wall, room, catalogue) {
     comp: { tv_wall: { start_mm: Math.min(at(g.tv.x0), at(g.tv.x1)), columns: [{ role: 'tv', width_mm: R0(g.tv.x1 - g.tv.x0), layers }] } },
     fitted: [W, Hh], fittedSpec: s, wasSize: [wall.spec.wall && wall.spec.wall.w, wall.spec.wall && wall.spec.wall.h],
     changes: f.changes || [], fitNotes: f.notes || [], laidAs, notes: [...new Set(notes)], drawn: [...new Set(drawn)], shades, clear, ceil };
+  out.split = { modular: parts.filter((p) => p.group === 'modular').map((p) => p.what),
+    nonModular: [...parts.filter((p) => p.group !== 'modular').map((p) => p.what), ...new Set(lining), ...[...new Set(drawn)].map((d) => `${d} (design, drawn in the builder, not in the quote)`)] };
   return JSON.parse(JSON.stringify(out));   // out of the engine's realm
 }

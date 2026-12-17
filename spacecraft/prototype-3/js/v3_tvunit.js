@@ -281,7 +281,7 @@
     const n=placeModAt(ID[mount], room, side, at, ft(r.W));
     n.setAttrs({ wft:ft(r.W), finish:g.getAttr('finish'), grade:g.getAttr('grade')||n.getAttr('grade'), scid:g.getAttr('scid'),
       tvu:JSON.stringify({ state:r.state, drawn:r.drawn, bays:r.bays, warnings:r.warnings, label:r.label }) });
-    ['composed'].forEach(k=>{ if(g.getAttr(k)!=null) n.setAttr(k, g.getAttr(k)); });
+    ['composed', 'tvGroup'].forEach(k=>{ if(g.getAttr(k)!=null) n.setAttr(k, g.getAttr(k)); });
     g.destroy(); if(window.HL_SIDES) HL_SIDES('edit', room); redrawModule(n); repriceModule(n); after();
     toast(`TV unit in ${r.bays.length} bays in its place: ${Math.round((n.getAttr('price')||0)-before)>=0 ? '+' : '−'}₹${Math.abs(Math.round((n.getAttr('price')||0)-before)).toLocaleString('en-IN')} (V3 by material, assumed rates: an estimate)`, 5000);
     selected=n; if(typeof renderProps==='function') renderProps();
@@ -298,11 +298,30 @@
     const n=placeModAt(ID[mount], room, side, at, ft(r.W));
     n.setAttrs({ wft:ft(r.W), finish:g.getAttr('finish'), grade:g.getAttr('grade')||n.getAttr('grade'), scid:g.getAttr('scid'),
       tvu:JSON.stringify({ state:r.state, drawn:r.drawn, bays:r.bays, warnings:r.warnings, label:r.label }) });
-    ['composed'].forEach(k=>{ if(g.getAttr(k)!=null) n.setAttr(k, g.getAttr(k)); });
+    ['composed', 'tvGroup'].forEach(k=>{ if(g.getAttr(k)!=null) n.setAttr(k, g.getAttr(k)); });
+    g.destroy(); if(window.HL_SIDES) HL_SIDES('edit', room); redrawModule(n); repriceModule(n);
+    return n;
+  }
+  // a laid catalogue piece into V3's piece of its kind, in its place, at its width and height (PD, 16 Dec 2026: "use the
+  // available variability in the existing modules to plug the modular units"): the wall cabinet over the TV (tvWallUnit) as
+  // V3's wall cabinet in bays, the open wall shelves (OW-UNIT) as V3's open shelving; hung where the catalogue piece hung, as
+  // tall as V3's 32 mm grid allows under its height. Returns the new unit, or { why } (the catalogue piece stays)
+  async function intoPiece(g, piece){
+    const P=PIECE[piece], room=typeof roomOf==='function' ? roomOf(g) : null, d=MODULES[g.getAttr('modType')];
+    if(!P || !MODULES[P.id] || !room || !d) return { why:['nothing to build'] };
+    const side=modSide(g), at=(side==='T'||side==='B') ? g.x()-room.x() : g.y()-room.y();
+    const W=Math.min(LIMIT.max, Math.max(LIMIT.min, Math.round(mm(g.getAttr('wft')||d.wFt))));
+    const want=mm(g.getAttr('hft')||d.heightFt||ft(P.H)), H=GRID.filter(h=>h<=Math.max(208, want)).pop();
+    const mountAt=Math.max(0, mm(d.mountFt||ft(P.at)));
+    const r=await build({ mount:'wall', W, H, D:P.D, fill:P.fill, mountAt, piece }); if(!r.ok) return { why:r.why||['V3 refused it'] };
+    const n=placeModAt(P.id, room, side, at, ft(r.W));
+    n.setAttrs({ wft:ft(r.W), finish:g.getAttr('finish'), grade:g.getAttr('grade')||n.getAttr('grade'), scid:g.getAttr('scid'),
+      tvu:JSON.stringify({ state:r.state, drawn:r.drawn, bays:r.bays, warnings:r.warnings, label:r.label }) });
+    ['composed', 'tvGroup'].forEach(k=>{ if(g.getAttr(k)!=null) n.setAttr(k, g.getAttr(k)); });
     g.destroy(); if(window.HL_SIDES) HL_SIDES('edit', room); redrawModule(n); repriceModule(n);
     return n;
   }
   const _rp=window.renderProps;
   if(typeof _rp==='function') window.renderProps=function(){ const r=_rp.apply(this, arguments); try{ box(); }catch(e){ console.warn('[tv unit bays]', e); } return r; };
-  window.SCTvUnit={ build, rebuild, makeBays, intoBays, addOn, saved, isTv, ID, PIECE };
+  window.SCTvUnit={ build, rebuild, makeBays, intoBays, intoPiece, addOn, saved, isTv, ID, PIECE };
 })();
