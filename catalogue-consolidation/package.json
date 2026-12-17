@@ -37,6 +37,7 @@
     "details": "node --no-warnings src/details.mjs",
     "carcass": "node --no-warnings src/carcass.mjs && python3 -I scripts/carcass-rules.py",
     "budget-split": "node --no-warnings --max-old-space-size=8000 scripts/budget-split.mjs",
-    "home-profiles": "node --no-warnings --max-old-space-size=8000 scripts/home-profiles.mjs"
+    "home-profiles": "node --no-warnings --max-old-space-size=8000 scripts/home-profiles.mjs",
+    "city-report": "node scripts/city-report.mjs && node scripts/city-report-page.mjs"
   }
 }
