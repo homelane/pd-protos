@@ -11,9 +11,16 @@ test('a description says only what the data says, and reads no price', () => {
   const m = mod({ pricedCities: 12 });
   const d = describe(m, { 1: built([['1st Drawer Facia', 'DF'], ['2nd Drawer Facia', 'DF']]) }, null, null);
   assert.match(d, /two drawer fronts, opened by handle/);
-  assert.match(d, /300 to 900 mm wide/);
+  assert.match(d, /Space: Kitchen, on the floor, under the counter\./);
+  assert.match(d, /Carcass: a base box[^.]*, on legs/);
+  assert.match(d, /Sizes: Width 300 to 900 mm: made to measure in 1 mm steps\. Height 550 to 750 mm, standard sizes only/);
   assert.doesNotMatch(d, /₹|price|markup|cost/i);
   assert.doesNotMatch(d, /Last year/); // no quote counts, so nothing said about them
+});
+
+test('standard widths are given with the step between them; a fixed size is said to be fixed', () => {
+  const d = describe(mod({ size: { w: [300, 600], h: [720, 720], d: [560, 560], free: { w: true }, step: { w: 25 }, widths: [300, 400, 500, 600], widthCount: 4 } }), {});
+  assert.match(d, /Width 300 to 600 mm: 4 standard widths, 300 to 600 mm every 100 mm; made to measure in 25 mm steps\. Height 720 mm, fixed\. Depth 560 mm, fixed/);
 });
 
 test('fronts and openings are read from Nucleus\'s front names', () => {

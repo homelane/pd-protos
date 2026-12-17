@@ -60,6 +60,9 @@
   .pill.live { color: #2f7a43; border-color: currentColor; }
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
   dt { color: var(--muted); } dd { margin: 0; }
+  .fit-list { margin: 6px 0 0; padding-left: 18px; } .fit-list li { margin: 4px 0; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 8px; border: 1px solid var(--line); margin-left: 6px; white-space: nowrap; }
+  .tag.kit { background: var(--built-bg, #e8f3ea); } .tag.acc { background: #eaf1fb; } .tag.rule { background: #fbf3e6; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
   a { color: inherit; }
@@ -156,7 +159,7 @@
 <body>
 <header>
   <div class="top"><h1>Homevista Module Analytics</h1><span class="src" id="src"></span><a class="link toplink" href="/principles" target="_blank" rel="noopener">Construction principles</a><button class="link" id="go-qc" style="font-size:12px" title="Every module built, drilled and checked by SKU Creator V2's generator">Build checks (taken apart)</button></div>
-  <nav id="tabs"><button data-t="overview" class="on">Overview</button><button data-t="find">Find a module</button><button data-t="compare">Compare</button><button data-t="modules">Modules</button><button data-t="twins">Like for like</button><button data-t="structures">Extended like for like</button><button data-t="utilisation">Utilisation</button></nav>
+  <nav id="tabs"><button data-t="overview" class="on">Overview</button><button data-t="find">Find a module</button><button data-t="compare">Compare</button><button data-t="modules">Modules</button><button data-t="twins">Like for like</button><button data-t="structures">Extended like for like</button><button data-t="utilisation">Utilisation</button><button data-t="accessories">Accessories</button><button data-t="dump">Nucleus data</button></nav>
 </header>
 <main id="main">Loading…</main>
 <footer class="foot">Copyright (c) Homevista Decor and Furnishings Private Limited</footer>

@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { fittingsFor, fittingsLine } from './fittings.mjs';
 
 const num = (n) => Number(n || 0).toLocaleString('en-IN');
 const range = (a, unit = ' mm') => (a?.[0] === a?.[1] ? `${num(a?.[0])}${unit}` : `${num(a?.[0])} to ${num(a?.[1])}${unit}`);
@@ -72,35 +73,161 @@ export function boxOf(panels) {
   return { box: list(box), inside: list(inside) };
 }
 
-const KIND = { Base: 'base', Wall: 'wall', Tall: 'tall', Suspended: 'suspended', Loft: 'loft' };
 const usesWords = (u) => [...new Set(u.flatMap((x) => String(x).split(',')).map((x) => x.trim().toLowerCase()).filter(Boolean))];
 
-/** one module in words: a short first sentence, then the facts, each from the data */
-export function describe(m, built, util, qc) {
-  const b = built?.[m.id], kind = KIND[m.kind] ?? lc(m.kind).toLowerCase();
-  const type = lc(m.type).replace(/-DC$/, '').replace(/\s+/g, ' ');
+// where a unit goes, from what Nucleus calls it: its type first, then the rooms it is priced for, then its own name
+const ROOM_OF = [ // [what Nucleus says, the room in short, the room and the job]
+  [/tv wall panel|tv wall horizontal|tv wall vertical/i, 'living room', 'the living room, as panelling on the TV wall'],
+  [/entertainment|tv unit|\btv\b|media unit|storio m/i, 'living room', 'the living room, as a TV unit'],
+  [/crockery/i, 'dining', 'the dining area, as a crockery unit'],
+  [/\bbar\b|bottle rack/i, 'bar', 'the dining or living area, as a bar unit'],
+  [/book ?shelf|\bshelf\b/i, 'living room or study', 'the living room or study, as a book shelf'],
+  [/study|work from home|pedest/i, 'study', 'the study, as a study unit'],
+  [/pooja|puja|prayer|pantheon|teerth/i, 'puja', 'the puja space'],
+  [/foyer|shoe/i, 'foyer', 'the foyer, as a shoe or foyer unit'],
+  [/bedside/i, 'bedroom', 'the bedroom, as a bedside table'],
+  [/side ?table/i, 'living room', 'the living room, as a side table'],
+  [/chest of drawer|ottoman|dresser/i, 'bedroom', 'the bedroom, as a chest of drawers, dresser or ottoman'],
+  [/seating|window seat/i, 'window seat', 'by a window, as a seating unit'],
+  [/ms frame/i, 'feature wall', 'a feature wall, as a metal frame with open shelves'],
+  [/wall decor|wall panel|panelling|paneling|mondrian|salvis|arch/i, 'feature wall', 'a feature wall, as wall decor or panelling'],
+  [/room divider|partition|jaali|jalli|shoji/i, 'partition', 'between two spaces, as a partition or room divider'],
+  [/mirror/i, 'mirror wall', 'a wall, as a mirror'],
+  [/\bpet\b/i, 'anywhere', 'anywhere at home, as a pet unit'],
+];
+const cap = (x) => `${x[0].toUpperCase()}${x.slice(1)}`;
+export function spaceOf(m, b) {
+  const type = lc(m.type).replace(/-DC$/, ''), kind = lc(m.kind).toLowerCase(), name = `${m.remarks ?? ''} ${m.name ?? ''}`;
+  const uses = usesWords(m.uses ?? []).join(' ');
+  const where = { base: 'on the floor, under the counter', wall: 'hung on the wall above the counter', tall: 'as a tall unit standing on the floor', loft: 'as a loft above the wall units', suspended: 'hung off the floor' }[kind];
+  const isPart = /panel|filler|skirting|rafter|end panel|grab rail|display/i.test(type) || /filler|skirting|end panel|panel$/i.test(uses);
+  const part = isPart ? ' (a part, not a unit)' : '';
+  if (/kitchen|semi modular|chimney|breakfast|midway/i.test(type) || (/sink|hob/i.test(uses) && !/vanity/i.test(type))) {
+    const at = /float/i.test(type) ? 'hung off the floor as a floating base unit' : /chimney/i.test(type) ? 'around the chimney' : /breakfast/i.test(type) ? 'as a breakfast table' : /midway/i.test(type) ? 'in the midway between counter and wall units' : /open shel/i.test(type) ? 'as open shelves on the wall' : where;
+    const job = /sink/i.test(uses) ? ', under the sink' : /hob/i.test(uses) ? ', under the hob' : /corner/i.test(`${name} ${uses}`) || b?.flags?.corner ? ', at a corner of the run' : '';
+    return `Kitchen${part}, ${at}${job}`;
+  }
+  if (/vanity/i.test(type)) return `Bathroom, as a vanity unit ${{ wall: 'hung on the wall', suspended: 'hung off the floor', base: 'standing on the floor' }[kind] ?? ''}`.trim();
+  if (/junior/i.test(type)) return 'The kids\' bedroom (HL Junior)';
+  if (/bed/i.test(type)) return `The bedroom, as a bed${/space saving/i.test(type) ? ' that folds away to save space' : ''}`;
+  if (/loft/i.test(type)) return /kitchen/i.test(`${name} ${m.subcategory ?? ''} ${(m.pricedBy ?? []).join(' ')}`) ? 'Kitchen, as a loft above the wall units' : 'Above a wardrobe or the kitchen wall units, as a loft';
+  if (/wardrobe|floor to ceiling|armadio/i.test(type) || /wardrobe/i.test(name)) return `The bedroom, as a ${/sliding|slide/i.test(type) ? 'sliding' : /folding/i.test(type) ? 'sliding-folding' : 'hinged'} wardrobe${/wardrobe/i.test(type) ? '' : ' part'}`;
+  for (const src of [type, name]) { const r = ROOM_OF.find(([re]) => re.test(src)); if (r) return `${cap(r[2])}${part}`; }
+  const hits = (m.pricedBy ?? []).map((p) => ROOM_OF.find(([re]) => re.test(p))).filter(Boolean);
+  const rooms = [...new Set(hits.flatMap((r) => r[1].split(' or ')))];
+  if (new Set(hits.map((r) => r[2])).size === 1) return `${cap(hits[0][2])}${part}`;
+  if (rooms.length) return `${isPart ? 'A part, not a unit, for' : 'Storage for'} the ${list(rooms)} (Nucleus offers it in each)`;
+  const job = { base: 'a floor unit', wall: 'a wall unit', tall: 'a tall unit', suspended: 'a suspended unit', loft: 'a loft' }[kind] ?? 'a unit';
+  return isPart ? 'A part used beside other units (Nucleus names no room)' : `Outside the kitchen and wardrobe, as ${job} for the living room, dining, study, foyer or bedroom (Nucleus names no room)`;
+}
+
+/** the carcass: the kind of box, how it is made, what it stands on, what is inside */
+export function carcassOf(m, b) {
+  const kind = lc(m.kind).toLowerCase(), con = lc(b?.construction).replace(/-DC$/, '');
+  if (b?.shutterOnly || /^no cabinet$/i.test(con)) return 'none: the front only, fixed to a wall or another unit';
+  const p = b?.panels ?? [];
+  if (!p.length) return con ? `${con} (Nucleus lists no panels for it)` : 'not stated in Nucleus';
+  const t = p.map((x) => String(x[1] ?? '')), has = (re) => t.some((x) => re.test(x));
+  let box;
+  if (/frame (and|&) shutter|frame and \d? ?shutter/i.test(con)) box = 'a frame with shutters, no full box';
+  else if (/ms frame/i.test(con)) box = 'a metal frame with shelves, no box';
+  else if (!has(/Side|Box (Left|Right)/)) box = /panel|frame|patti/i.test(con) ? 'a panel or panel frame, no box' : 'a single panel, no box';
+  else {
+    const noBottom = !has(/^Bottom$|^L Bottom|Bottom Ripper|HL-Bed Bottom/), noBack = !has(/^Back Panel|Back Ripper|Box Back/);
+    const top = has(/^Top$|^L Top/) ? 'a full top' : has(/Top Ripper|Front Ripper/) ? 'top rails under the counter' : null;
+    box = `${{ base: 'a base box', wall: 'a wall box', tall: 'a tall box', loft: 'a loft box', suspended: 'a suspended box' }[kind] ?? 'a box'}${has(/^L Bottom|^L Top/) ? ', L-shaped' : ''}${top ? ` with ${top}` : ''}${noBottom ? ', no bottom' : ''}${noBack ? ', no back' : ''}`;
+  }
+  const stand = b.legs ? ', on legs' : b.skirt || m.skirt ? ', on a skirting' : '';
+  const bx = boxOf(p);
+  return `${box}${stand}${con ? ` (Nucleus: ${con})` : ''}${bx.inside ? `; inside, ${bx.inside}` : ''}`;
+}
+
+/** the front type in words */
+export function frontTypeOf(m, b) {
+  const fr = b?.fronts ?? [];
+  const sides = (b?.panels ?? []).some((x) => /Side|Box (Left|Right)/.test(String(x[1])));
+  if (!(b?.fronts ?? []).length && (b?.panels ?? []).length && !sides) return 'none, it is a panel';
+  if (b?.cabinetOnly) return 'none: the box only, its front chosen separately';
+  const f = frontsOf(fr), op = openingOf(fr), n = fr.map((x) => x[0]).join(' '), con = lc(b?.construction);
+  if (!f.text) return m.shutters && !/no shutter/i.test(m.shutters) ? lc(m.shutters).toLowerCase() : 'open, no shutters';
+  const how = [];
+  if (/lift up/i.test(con)) how.push('lifting up');
+  if (b?.construction?.sliding || /sliding/i.test(`${m.type} ${con}`)) how.push('sliding');
+  if (/fold/i.test(`${m.type} ${n}`)) how.push('folding');
+  if (/pullout/i.test(n)) how.push('pulling out');
+  if (/flap down/i.test(`${m.remarks} ${n}`)) how.push('flapping down');
+  const made = f.made.length ? f.made : /plain shutter/i.test(n) ? ['plain board'] : [];
+  return `${f.text}${made.length ? `, ${list(made)}` : ''}${how.length ? `, ${list(how)}` : ''}${op.length ? `, opened by ${list(op)}` : ''}${/open/i.test(m.remarks ?? '') && !/push to open|push open/i.test(m.remarks) ? ', with open space' : ''}`;
+}
+
+/** the steps between standard widths: one gap, or the sizes themselves */
+function widthSteps(ws, total) {
+  if (!ws?.length) return null;
+  if (ws.length === 1) return `one standard width, ${num(ws[0])} mm`;
+  const gaps = new Set(ws.slice(1).map((w, i) => w - ws[i]));
+  if (gaps.size === 1 && ws.length === total && total > 2) return `${num(total)} standard widths, ${num(ws[0])} to ${num(ws[ws.length - 1])} mm every ${num([...gaps][0])} mm`;
+  if (total <= 10) return `${num(total)} standard widths: ${list(ws.map((w) => num(w)))} mm`;
+  return `${num(total)} standard widths from ${num(ws[0])} to ${num(ws[ws.length - 1])} mm, mostly ${num([...gaps].sort((a, b) => ws.slice(1).filter((w, i) => w - ws[i] === b).length - ws.slice(1).filter((w, i) => w - ws[i] === a).length)[0])} mm apart`;
+}
+/** each axis: its range and how it changes within it */
+export function sizesOf(m) {
+  const sz = m.size;
+  if (!sz?.w) return null;
+  const axis = (k, word) => {
+    const r = sz[k], st = sz.step?.[k], free = sz.free?.[k];
+    if (r[0] === r[1] && !free) return `${word} ${num(r[0])} mm, fixed`;
+    const custom = free ? (st > 0 ? `made to measure in ${num(st)} mm steps` : 'made to measure (Nucleus states no step)') : null;
+    if (k === 'w') {
+      const std = widthSteps(sz.widths, sz.widthCount);
+      return `${word} ${range(r)}: ${[std, custom ?? 'standard widths only'].filter(Boolean).join('; ')}`;
+    }
+    return `${word} ${range(r)}${custom ? `, ${custom}` : ', standard sizes only'}`;
+  };
+  return [axis('w', 'Width'), axis('h', 'Height'), axis('d', 'Depth')].join('. ');
+}
+
+/** what Nucleus lists for a module: its kit's parts (opened one level), its accessories, its handles */
+export function nucleusFor(id, acc) {
+  const r = acc?.modules?.[id]; if (!r) return { kit: [], accessories: [], handles: [] };
+  const flat = (list) => (list ?? []).flatMap((h) => (h.parts?.length ? h.parts : [h]));
+  const byId = acc._byId ??= new Map(acc.accessories.map((a) => [a.id, a]));
+  return { kit: [...flat(acc.kits?.[r.kit]), ...flat(acc.shutterKits?.[r.shutterKit])], accessories: r.accessories.map((x) => byId.get(x)).filter(Boolean), handles: acc.handleSets?.[r.handles] ?? [] };
+}
+/** the accessories a module may take, by kind with their makes */
+export function accessoriesLine(list) {
+  const live = list.filter((a) => a.enabled);
+  if (!live.length) return null;
+  const by = new Map();
+  for (const a of live) { const k = by.get(a.kind) ?? { names: new Set(), makes: new Set() }; k.names.add(a.name.replace(/[-\s]*(dc|v\d)$/i, '')); if (a.make) k.makes.add(a.make); by.set(a.kind, k); }
+  const kinds = [...by].sort((x, y) => y[1].names.size - x[1].names.size).map(([k, v]) => `${k.toLowerCase()} (${v.names.size}${v.makes.size ? `; ${[...v.makes].slice(0, 4).join(', ')}` : ''})`);
+  return `${live.length} it can take in Nucleus: ${list.length > live.length ? '' : ''}${kinds.join(', ')}`;
+}
+
+/** one module in words: what it is, then the five things a person needs (space, carcass, front, sizes, steps), then the rest */
+export function describe(m, built, util, qc, acc) {
+  const b = built?.[m.id];
   const s = [];
   const more = /\w/.test(m.more ?? '') ? `; ${lc(m.more)}` : '';
   const title = `${m.name}${m.remarks && m.remarks !== m.name ? ` (${lc(m.remarks)}${more})` : ''}`;
-  s.push(`${title}: a ${m.group === 'Other' ? '' : `${m.group} `}module, ${type || (kind ? `a ${kind} unit` : 'no type')}, ${m.status === 'live' ? 'live in Nucleus' : m.status === 'ended' ? 'past its end date in Nucleus' : 'disabled in Nucleus'}.`);
-  if (m.brands?.length) s.push(`Sold under ${list(m.brands)}.`);
-  if (b) {
-    const f = frontsOf(b.fronts ?? []), op = openingOf(b.fronts ?? []), bx = boxOf(b.panels ?? []);
-    if (f.text) s.push(`Front: ${f.text}${f.made.length ? `, ${list(f.made)}` : ''}${op.length ? `, opened by ${list(op)}` : ''}.`);
-    else if (m.shutters && !/no shutter/i.test(m.shutters)) s.push(`Front: ${lc(m.shutters).toLowerCase()}.`);
-    else s.push('No front of its own (open, or a panel or frame).');
-    if (bx.box) s.push(`Box: ${b.construction ? `${lc(b.construction)}; ` : ''}${bx.box}${b.legs ? ', on legs' : ''}${b.skirt ? ', on a skirting' : ''}.`);
-    if (bx.inside) s.push(`Inside: ${bx.inside}.`);
-    const fl = b.flags ?? {};
-    const also = [fl.corner && 'a corner unit', fl.countertop && 'with a counter top', fl.alu_frame && 'an aluminium frame', fl.no_hinge_holes && 'no hinge holes'].filter(Boolean);
-    if (also.length) s.push(`Also: ${list(also)}.`);
-  } else if (m.shutters) s.push(`Front: ${lc(m.shutters).toLowerCase()}.`);
-  const sz = m.size;
-  if (sz?.w) s.push(`Sizes: ${range(sz.w)} wide${sz.free?.w && sz.step?.w > 0 ? ` (any width in ${sz.step.w} mm steps)` : ''}, ${range(sz.h)} high, ${range(sz.d)} deep.`);
+  s.push(`${title}: a ${m.group === 'Other' ? '' : `${m.group} `}module, ${m.status === 'live' ? 'live in Nucleus' : m.status === 'ended' ? 'past its end date in Nucleus' : 'disabled in Nucleus'}; Nucleus type ${lc(m.type).replace(/-DC$/, '')}.`);
+  s.push(`Space: ${spaceOf(m, b)}.`);
+  s.push(`Carcass: ${carcassOf(m, b)}.`);
+  s.push(`Front: ${frontTypeOf(m, b)}.`);
+  const sizes = sizesOf(m);
+  if (sizes) s.push(`Sizes: ${sizes}.`);
+  const have = nucleusFor(m.id, acc);
+  const fits = fittingsFor(m, b, have);
+  if (fits.length) s.push(`Fittings: ${fittingsLine(fits)}.`);
+  const al = accessoriesLine(have.accessories);
+  if (al) s.push(`Accessories: ${al}.`);
+  else if (acc) s.push(`Accessories: none linked in Nucleus${m.accessories?.max ? ` (though it allows ${m.accessories.min} to ${m.accessories.max})` : ''}.`);
+  const fl = b?.flags ?? {};
+  const also = [fl.corner && 'a corner unit', fl.countertop && 'with a counter top', fl.alu_frame && 'an aluminium frame', fl.no_hinge_holes && 'no hinge holes'].filter(Boolean);
+  if (also.length) s.push(`Also: ${list(also)}.`);
   const uses = usesWords(m.uses ?? []);
   if (uses.length) s.push(`Used as: ${list(uses)}.`);
-  if (m.features?.length) s.push(`Nucleus lists it with: ${list(m.features.map((x) => x.toLowerCase()))}.`);
-  if (m.category) s.push(`Category: ${lc(m.category)}${m.subcategory ? `, ${lc(m.subcategory)}` : ''}.`);
+  if (m.features?.length) s.push(`Options in Nucleus: ${list(m.features.map((x) => x.toLowerCase()))}.`);
+  if (m.brands?.length) s.push(`Sold under ${list(m.brands)}.`);
   if (m.twinNames?.length) s.push(`${m.group === 'DesignCafe' ? 'HomeLane' : 'DesignCafe'} twin by name: ${list([...new Set(m.twinNames)])}.`);
   // last year's homes, for the module's own brand (Snowflake's quotes, utilisation.json)
   const ub = util?.brands?.[m.group], um = ub?.modules?.[m.id];
@@ -114,10 +241,10 @@ export function describe(m, built, util, qc) {
 }
 
 /** every module's description, keyed by id */
-export function describeAll(mods, built, util, qc) {
+export function describeAll(mods, built, util, qc, acc) {
   const byId = new Map(mods.map((m) => [m.id, m]));
   const out = new Map();
-  for (const m of mods) out.set(m.id, describe({ ...m, twinNames: (m.twin ?? []).map((id) => byId.get(id)?.name).filter(Boolean) }, built, util, qc));
+  for (const m of mods) out.set(m.id, describe({ ...m, twinNames: (m.twin ?? []).map((id) => byId.get(id)?.name).filter(Boolean) }, built, util, qc, acc));
   return out;
 }
 
@@ -125,7 +252,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const DATA = process.env.MA_DATA ?? path.resolve(import.meta.dirname, '../.data');
   const read = (f) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')) : null);
   const mods = read('modules.json').modules;
-  const d = describeAll(mods, read('construction.json')?.modules, read('utilisation.json'), read('deconstruct.json'));
+  const d = describeAll(mods, read('construction.json')?.modules, read('utilisation.json'), read('deconstruct.json'), read('accessories.json'));
   const q = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   const rows = [['Nucleus id', 'Module', 'Brand', 'Status', 'Description'], ...mods.map((m) => [m.id, m.name, m.group, m.status, d.get(m.id)])];
   fs.writeFileSync(path.join(DATA, 'descriptions.csv'), `﻿${rows.map((r) => r.map(q).join(',')).join('\n')}\n`);
