@@ -7,7 +7,7 @@
 <meta name="description" content="The catalogue built from the ground up: standard boxes, fronts and fittings, makers' profiles and rules, every module worked out at runtime.">
 <meta name="spec-project" content="SKU Creator V3">
 <meta name="spec-state" content="active">
-<meta name="spec-updated" content="2026-12-15">
+<meta name="spec-updated" content="2026-12-16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style id="spec-css">
@@ -186,6 +186,7 @@ footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--l
 <section id="log">
   <h2>Build log</h2>
   <ul class="log">
+    <li data-date="2026-12-16">Loop W6, the back panel (PD: "full ply back panels as part of the modular furniture"; "every module SKU should essentially be the smallest unit ... the size range adherence must always be there"): one full ply board faced and edged on ply battens, 200 to 2,100 each way with the shorter side at most 1,200, in 1 mm steps; Nucleus's vertical and horizontal panels are one panel turned; a wider wall is a run of panels (runOf). 91 of 91 configurations hold every must, the regression is clean, 14 of the 21 panelling modules covered with a difference (many homes; frames, beading and grooves non-modular, apart). Built, not live. W5 now also covers Nucleus's hung open boxes, the box shelves (BSOP, the Salvis open boxes, a drawer and open space, the tall hung open units as two shells one over the other), its sample adding open-only and drawer-and-open shells: 4,700 configurations, every must held, 12 modules (many homes).</li>
     <li data-date="2026-12-15">Loop L2, the loose pieces beyond the sofas, one each to start (PD: "a very nicely light-coloured queen bed in V3, as well as a glass dining table"): the Ivy queen bed (ivory linen, channelled headboard, light oak plinth, made up) and the Clara glass dining sets of 2, 4 and 6 (toughened glass on light oak trestles, oat chairs), from one rulebook (src/rules/pieces.mjs) checked before release, drawn by web/pieces3d.js and released into SpaceCraft by scripts/spacecraft-pieces.mjs as the bedrooms' and the dining's defaults; not priced, styling only.</li>
     <li data-date="2026-12-15">The Capria, Martha and Verdant (loop L1, in cloth) released into SpaceCraft as each living room's default pieces on Catalogue V3 (<code>node scripts/spacecraft-sofas.mjs</code>: the models into <code>prototype-3/data/v3/sofas/</code>, <code>data/v3_sofas.js</code>); the Cassidy stays out. The Verdant quoted at the store's price, the other two styling only (PD: discontinued in the store).</li>
     <li data-date="2026-12-15">Price by material, assumed (PD, 15 Dec 2026: "a random variable price for the different kinds of input SKUs we use and put a multiplier on it"): <code>src/rules/pricing.mjs</code> holds a rate per board, front finish, edge band, hardware item, labour and transport, and a x3.0 multiplier; released to SpaceCraft, which prices every V3 unit by it (its <code>js/v3_price.js</code>). Every rate is Claude's assumption, not a buying price.</li>
