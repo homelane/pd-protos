@@ -45,6 +45,15 @@
   const UNIT_TAGS=h=>[h.glass ? 'glass' : '', /^gola/.test(h.role||'') ? 'handleless gola' : '', /Lift/.test(h.role||'') ? 'lift up' : '', /Sliding/.test(h.role||'') ? 'sliding' : '',
     /Drawer/.test(h.role||'') ? 'drawers' : '', /Corner|Blind/.test(h.role||'') ? 'corner' : '', h.own_top ? 'own top' : '', h.basin ? 'basin' : ''].join(' ');
   let INDEX=[], NEW=new Set();
+  // a kit box's unit with the front homes chose most on it, in an opening (Handle, G-profile, Gola), V3's when V3 makes it
+  const looksOfJob=job=>((window.SC_KITCHEN_KIT||{}).looks||[]).filter(l=>l.job ? l.job===job : ['base','sink','hob'].includes(job));
+  function boxUnit(job, grip){ const KK=window.SC_KITCHEN_KIT; if(!KK) return null;
+    const l=looksOfJob(job).find(x=>KK.pick[`${job}::${grip}::${x.key}`]); if(!l) return null; const id=KK.pick[`${job}::${grip}::${l.key}`];
+    const v=window.SCV3 && SCV3.on && SCV3.idFor ? SCV3.idFor(id) : id; return v && MODULES[v] ? v : (MODULES[id] ? id : null); }
+  // the opening most of a kitchen's units are in
+  function gripOf(room){ const KK=window.SC_KITCHEN_KIT; if(!KK || !room) return 'Handle'; const n={};
+    layer.find('.modular').filter(g=>roomOf(g)===room).forEach(g=>{ const m=MODULES[g.getAttr('modType')]||{}, it=KK.items[(m.v3 && m.v3.of) || (m.hl && m.hl.id) || g.getAttr('modType')]; if(it) n[it[1]]=(n[it[1]]||0)+1; });
+    return Object.keys(n).sort((a,b)=>n[b]-n[a])[0] || 'Handle'; }
   function build(){
     const out=[], rel=(window.SCCatalogue && SCCatalogue.release && SCCatalogue.release()) || null;
     NEW=new Set(((rel && rel.added) || []).map(a=>a.code));
@@ -62,12 +71,42 @@
         isNew:!!(h && NEW.has(h.code)), mat:h ? (h.materials||'') : (m.mat||''),
         text:[h&&h.name, m.n, h&&h.code, h&&h.group, h&&h.role, room, appl ? 'appliance '+m.d2 : 'unit cabinet', h ? UNIT_TAGS(h) : '', h&&h.materials].join(' ') });
     });
+    // SKU Creator V3's units (js/v3_units.js) with V3 picked: each stands in for the code it makes, whose own entry is
+    // kept off the list (PD, 12 Dec 2026: "I don't think it is showing V3. It's still showing V2, so it's hard to get started")
+    // One entry a V3 unit (one box and front layout stands for several of the old codes: B3DR, DW-B3DR, B3DR-REGULAR ...),
+    // shown by the plainest of its codes and named by what it is
+    if(window.SCV3 && SCV3.on && SCV3.ids){ const twins=new Set(), byU={};
+      SCV3.ids().forEach(id=>{ const m=MODULES[id], h=m && m.hl; if(!h || !m.v3) return; if(m.v3.of) twins.add(m.v3.of); (byU[m.v3.u]=byU[m.v3.u]||[]).push(id); });
+      const plain=id=>{ const c=String(MODULES[id].hl.code||''); return (/^(GP-)?DW-/.test(c) ? 4 : 0)+(/REGULAR/.test(c) ? 2 : 0)+(/-V\d|-SE|-WB/.test(c) ? 1 : 0)+c.length/100; };
+      Object.values(byU).forEach(ids=>{ const id=ids.slice().sort((p,q)=>plain(p)-plain(q))[0], m=MODULES[id], h=m.hl, gola=/^G/i.test(m.v3.opening||'');
+        const price=m.price || (typeof unitPrice==='function' ? unitPrice(m, m.wFt, m.heightFt, m.depthFt, 'premium', {}) : 0);
+        const what=m.v3.label.charAt(0).toUpperCase()+m.v3.label.slice(1), codes=ids.map(x=>MODULES[x].hl.code);
+        out.push({ key:'m:'+id, id, kind:'unit', v3:m.v3, gola, name:`${what}${gola ? ', G-profile' : m.v3.opening==='None' ? '' : ', handle'}`, about:`${h.code}${codes.length>1 ? ` and ${codes.length-1} more code${codes.length>2?'s':''}` : ''}`,
+          room:h.room, group:h.group, code:h.code, codes, w:h.w_mm, d:h.d_mm, h:h.h_mm,
+          price, pk:'unit', basis:h.price_basis||'', status:'live', isNew:false, mat:h.materials||'',
+          text:[h.name, ...codes, h.group, h.role, h.room, m.v3.label, m.v3.opening, m.v3.loop, 'v3 unit cabinet', UNIT_TAGS(h)].join(' ') }); });
+      out.forEach(e=>{ if(e.kind==='unit' && !e.v3 && twins.has(e.id)) e.twin=true; });
+    }
+    // the kitchen's boxes (data/kitchen_kit.js): one entry a box, placed with the front homes chose most on it, its
+    // front, opening and colour then picked on the unit (PD, 12 Dec 2026: "our entire set of units should just be the
+    // base unit, the fundamental piece. We should be able to build out all the different facades and fascia after
+    // selecting it. Similarly, for the corner, L corner, it's just about placing that piece and then figuring it out")
+    const KK=window.SC_KITCHEN_KIT;
+    if(KK && KK.boxes && KK.pick){ let n=0;
+      Object.entries(KK.boxes).forEach(([job, name])=>{ const ls=looksOfJob(job), on=ls.filter(l=>KK.pick[`${job}::Handle::${l.key}`]); if(!on.length) return;
+        const id=boxUnit(job, 'Handle'), m=id && MODULES[id], h=m && m.hl; if(!h) return;
+        const price=m.price || (typeof unitPrice==='function' ? unitPrice(m, m.wFt, m.heightFt, m.depthFt, 'premium', {}) : 0), fr=on.map(l=>l.label);
+        out.push({ key:'b:'+job, id, job, box:true, boxN:n++, kind:'unit', v3:m.v3||null, name, about:fr.length>1 ? `${fr.length} fronts to pick after: ${fr.slice(0, 3).join(', ')}${fr.length>3 ? ' ...' : ''}` : fr[0],
+          room:'Kitchen', group:h.group, code:'', w:h.w_mm, d:h.d_mm, h:h.h_mm, price, pk:'unit', basis:'', status:'live', isNew:false, mat:h.materials||'',
+          text:[name, 'box', job.replace(/-/g, ' '), ...fr, h.group, h.role, 'kitchen unit cabinet'].join(' ') }); });
+    }
     // ready-made pieces, appliances and props (one entry a piece: the reveal may point one id at another)
     const seen=new Set();
     const META=typeof SKU_META!=='undefined' ? SKU_META : (window.SKU_META||{});
     Object.keys(META).forEach(k=>{ const s=META[k], c=String(s.c||''); if(c.startsWith('_')) return;
       const o=SKUS[k]; if(!o) return; const id=o.id||k; if(id!==k && SKUS[id]) return; if(seen.has(id)) return; seen.add(id);
       const hl=s.hl||{}, kind=c==='Props' ? 'prop' : c==='Appliances' ? 'appliance' : 'furniture';
+      if(hl.notV3) return;   // on Catalogue V3 only V3's furniture is offered (js/v3_sofas.js; PD, 15 Dec 2026: "Just V3 stays here")
       // an appliance goes where SKU Creator says it is used (a geyser the bathroom, a washing machine the utility)
       const room=kind==='prop' ? (roomOfZone[hl.zone] || 'Living') : (kind==='appliance' && hl.room) || roomOfCat[c] || 'Living';
       const live=!!(hl.live && hl.price);
@@ -148,7 +187,14 @@
   const band=d=>{ const lo=d.mountFt||d.baseFt||0; return [lo, lo+(d.heightFt||0)]; };
   // the units in a room, by wall, with the height each takes (measured once a render: roomOf is not cheap)
   const unitsIn=room=>layer.find('.modular').filter(g=>roomOf(g)===room).map(g=>{ const side=modSide(g), [a,b]=band(MODULES[g.getAttr('modType')]||{});
-    const c=(side==='T'||side==='B') ? g.x()-room.x() : g.y()-room.y(), h=g.getAttr('wft')*FT/2; return { side, a, b, s:[c-h, c+h] }; });
+    const c=(side==='T'||side==='B') ? g.x()-room.x() : g.y()-room.y(), h=g.getAttr('wft')*FT/2; return { side, a, b, s:[c-h, c+h] }; })
+    // and loose furniture within a unit's depth (2 ft) of a wall takes that stretch of it from the floor up (a bed's head on
+    // the wall: a dresser is never laid into it; PD, 14 Dec 2026)
+    .concat(layer.find('.sku').filter(n=>!n.getAttr('prop') && roomOf(n)===room).flatMap(n=>{ const b=n.getClientRect({ relativeTo:layer }), x0=room.x(), y0=room.y(), W=room.width(), H=room.height(), near=2*FT;
+      const S=SKUS[n.getAttr('skuId')]||{}, top=S.h||3, out=[];
+      if(b.y-y0<near) out.push({ side:'T', a:0, b:top, s:[b.x-x0, b.x+b.width-x0] }); if(y0+H-(b.y+b.height)<near) out.push({ side:'B', a:0, b:top, s:[b.x-x0, b.x+b.width-x0] });
+      if(b.x-x0<near) out.push({ side:'L', a:0, b:top, s:[b.y-y0, b.y+b.height-y0] }); if(x0+W-(b.x+b.width)<near) out.push({ side:'R', a:0, b:top, s:[b.y-y0, b.y+b.height-y0] });
+      return out; }));
   function wallGaps(room, id, units){
     const def=MODULES[id], [lo,hi]=band(def), out=[]; units=units || unitsIn(room);
     ['T','B','L','R'].forEach(side=>{ const [c0,c1]=longestClearOnSide(room, side, { ignoreWindows:hi<3.2 });
@@ -276,7 +322,10 @@
       if(e.key[0]==='p' && window.hlSetPaint) hlSetPaint(e.id); else if(window.hlSetWallpaper) hlSetWallpaper(e.id);
       return { node:room };
     }
-    if(e.key[0]==='m') r=addUnit(e.id, room, T.at);
+    if(e.box) r=addUnit((room && boxUnit(e.job, gripOf(room))) || e.id, room, T.at);
+    else if(e.key[0]==='m') r=addUnit(e.id, room, T.at);
+    // a corner unit into a free corner (js/editor.js seatModule)
+    if(r && r.node && room && !T.at && typeof cornerEnd==='function' && cornerEnd(r.node) && typeof seatModule==='function') seatModule(r.node);
     else if(e.kind==='prop') r=addProp(e.id, room, T.host || null, T.at);
     else r=addPiece(e.id, room, T.inQuote, T.at);
     if(!r) return null;
@@ -316,7 +365,7 @@
     if(e.kind==='surface') return ['Walls', e.group==='Paint' ? 'Paint' : 'Wallpaper'];
     if(e.kind==='prop') return PROP_FOLDER[e.zone] || ['Living','Styling props'];
     if(e.kind==='appliance') return APPL_FOLDER[e.room] || ['Kitchen','Appliances'];
-    if(e.key[0]==='m'){ const h=(MODULES[e.id]||{}).hl||{}; return UNIT_FOLDER[`${h.room}/${h.group}`] || [/^living$/i.test(e.room) ? 'Living' : (e.room || 'Living'), h.group || 'Units']; }
+    if(e.key[0]==='m' || e.box){ const h=(MODULES[e.id]||{}).hl||{}; return UNIT_FOLDER[`${h.room}/${h.group}`] || [/^living$/i.test(e.room) ? 'Living' : (e.room || 'Living'), h.group || 'Units']; }
     if(e.group==='Electrical'){ const f=window.HL_FIXTURE && HL_FIXTURE(e.id); return ['Electrical', f && f.role==='wallLight' ? 'Wall lights' : f && /Light$/.test(f.role||'') ? 'Ceiling lights' : 'AC and fans']; }   // js/hl_complete.js; ceiling and track lights (25 Oct 2026)
     return PIECE_FOLDER[e.group] || ['Living','Plants and decor'];
   }
@@ -333,7 +382,36 @@
     'TV units and panels':'tv', 'Storage and display':'shoe', 'Puja units':'puja', 'Plants and decor':'plant', 'Dining sets':'dining', 'Crockery units':'tall', 'Beds':'bed', 'Wardrobes':'robe',
     'Bedside, dresser and study':'cab', 'Vanities':'vanity', 'Shoe racks and foyer units':'shoe', 'Wall panelling':'panel', 'Partitions':'panel', 'Wall art':'art', 'Wardrobe styles':'robe', 'TV unit styles':'tv' };
   const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.cab}</svg>`;
+  // a V3 unit's front view, from V3's fronts at its width (PD, 12 Dec 2026: "with the images we have of the units, it's
+  // hard to understand what unit is where"): shutters with their handle on the opening side, drawers with a bar,
+  // a pull-out, fillers shaded, a blind corner's blind part hatched, on its legs
+  let elevN=0;
+  function elev(e){
+    const U=window.SCV3 && SCV3.unitOf && SCV3.unitOf(e.id), a=U && SCV3.at(U, e.w); const m=a && a.m; if(!m || !m.f) return '';
+    const W=m.W, H=m.H, L=m.lift||0, T=H+L, sw=Math.max(W, T)/40, y=(y0, fh)=>H-y0-fh, pid='bl'+(++elevN);
+    let out=`<rect x="0" y="0" width="${W}" height="${H}" fill="#e9edf5" stroke="#3a4560" stroke-width="${sw}"/>`;
+    const covered=[]; m.f.forEach(([k,, x0,, fw])=>covered.push([x0, x0+fw])); covered.sort((p,q)=>p[0]-q[0]);
+    // a part with no front: a blind corner's blind part (hatched: it goes behind the next run) or an open unit's shelves
+    const blind=/^B/.test(String((e.v3||{}).layout||'')), gap=(x, w, y0, h)=>blind ? `<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="url(#${pid})"/>`
+      : `<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="#fbfcfe"/><line x1="${x}" y1="${y0+h/2}" x2="${x+w}" y2="${y0+h/2}" stroke="#3a4560" stroke-width="${sw}"/>`;
+    let at=0; covered.forEach(([p,q])=>{ if(p-at>W*0.08) out+=gap(at, p-at, 0, H); at=Math.max(at, q); });
+    if(W-at>W*0.08) out+=gap(at, W-at, 0, H);
+    // a drawer over open (or open over a drawer): the open part's shelf
+    if(!blind && m.f.length){ const top=Math.max(...m.f.map(f=>f[3]+f[5])), bot=Math.min(...m.f.map(f=>f[3]));
+      if(H-top>H*0.15) out+=gap(0, W, 0, H-top); if(bot>H*0.15) out+=gap(0, W, H-bot, bot); }
+    m.f.forEach(([k, glass, x0, y0, fw, fh], i)=>{ const Y=y(y0, fh), name=String((m.fn||[])[i]||'');
+      const fill=k==='f' || k==='R' ? '#c9cfdb' : glass ? '#d8e8f3' : '#3d5a9e';
+      out+=`<rect x="${x0}" y="${Y}" width="${fw}" height="${fh}" fill="${fill}" stroke="#fff" stroke-width="${sw*0.8}"/>`;
+      const hw=sw*1.6, hc='#f2f4f8';
+      if(k==='r' || k==='p') out+=`<rect x="${x0+fw*0.3}" y="${Y+Math.min(fh*0.12, 70)}" width="${fw*0.4}" height="${hw}" rx="${hw/2}" fill="${hc}"/>`;
+      else if(k==='d'){ const right=/left/i.test(name) || (!/right/i.test(name) && x0+fw/2<W/2); const hx=right ? x0+fw-fw*0.1-hw : x0+fw*0.1;
+        out+=`<rect x="${hx}" y="${Y+fh*0.06}" width="${hw}" height="${Math.min(fh*0.22, 160)}" rx="${hw/2}" fill="${hc}"/>`; } });
+    if(L) out+=`<rect x="${W*0.06}" y="${H}" width="${W*0.06}" height="${L}" fill="#3a4560"/><rect x="${W*0.88}" y="${H}" width="${W*0.06}" height="${L}" fill="#3a4560"/>`;
+    const pad=sw*2;
+    return `<svg viewBox="${-pad} ${-pad} ${W+2*pad} ${T+2*pad}" preserveAspectRatio="xMidYMid meet"><defs><pattern id="${pid}" width="${sw*6}" height="${sw*6}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${sw*6}" height="${sw*6}" fill="#f6f7fa"/><line x1="0" y1="0" x2="0" y2="${sw*6}" stroke="#aab2c3" stroke-width="${sw}"/></pattern></defs>${out}</svg>`;
+  }
   function icon(e){
+    if(e.v3){ const v=elev(e); if(v) return `<span class="fx-ic el">${v}</span>`; }
     if(e.kind==='style' && window.SCStyles) return `<span class="fx-ic sw">${SCStyles.swatch(e.style)}</span>`;
     if(e.kind==='surface') return `<span class="fx-ic sw" style="background:${e.wp ? `url(${e.wp}) center/60px` : e.hex}"></span>`;
     return `<span class="fx-ic">${svg(SUB_ICON[e.path[1]] || (e.kind==='prop' ? 'prop' : 'cab'))}</span>`;
@@ -425,7 +503,7 @@
   #lib .fx-h{ font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#646363; margin:12px 2px 4px; display:flex; justify-content:space-between; }
   #lib .fx-h a{ text-transform:none; letter-spacing:0; color:#284180; cursor:pointer; font-weight:700; }
   #lib .fx-ic{ width:30px; height:30px; flex:none; border-radius:8px; background:#f3f4f7; color:#4a4f59; display:grid; place-items:center; overflow:hidden; }
-  #lib .fx-ic svg{ width:18px; height:18px; } #lib .fx-ic.sw{ background-size:cover; } #lib .fx-ic.sw .ks-sw{ height:30px !important; border-radius:0 !important; }
+  #lib .fx-ic svg{ width:18px; height:18px; } #lib .fx-ic.el{ width:40px; height:40px; background:#fff; border:1px solid #e3e7ef; } #lib .fx-ic.el svg{ width:36px; height:36px; } #lib .sku-sw:has(.v3el){ position:relative; } #lib .sku-sw .v3el{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:6px; box-sizing:border-box; background:#fff; } #lib .sku-sw .v3el svg{ height:100%; width:auto; max-width:100%; } #lib .fx-v3{ font-size:10px; font-weight:700; color:#284180; background:#EAF4FB; border-radius:4px; padding:1px 5px; margin-left:6px; } #lib .fx-ic.sw{ background-size:cover; } #lib .fx-ic.sw .ks-sw{ height:30px !important; border-radius:0 !important; }
   #lib .fx-row{ display:flex; align-items:center; gap:9px; width:100%; text-align:left; border:none; border-bottom:1px solid #f0f1f4; background:#fff; padding:8px 4px 8px 6px; cursor:pointer; font-family:inherit; color:#1b2230; }
   #lib .fx-row:hover, #lib .fx-row.kb{ background:#f5f8fe; } #lib .fx-row.gone{ cursor:not-allowed; opacity:.6; }
   #lib .fx-main{ flex:1; min-width:0; } #lib .fx-main b{ display:block; font-size:12.5px; font-weight:700; line-height:1.3; }
@@ -486,7 +564,8 @@
     lib.addEventListener('click', e=>{
       const a=e.target.closest('[data-act]'); if(!a) return; e.preventDefault(); const v=a.dataset.v, act=a.dataset.act;
       if(act==='add'){ if(!a.classList.contains('gone')) add(v); return; }
-      if(act==='go'){ F.path=v ? v.split('/') : []; F.tab='catalogue'; F.more=null; render(); lib.scrollTop=0; return; }
+      if(act==='go'){ F.path=v ? v.split('/') : []; F.wide=!v; F.tab='catalogue'; F.more=null; render(); lib.scrollTop=0; return; }
+      if(act==='v2more'){ F.v2more=!F.v2more; render(); return; }
       if(act==='tab'){ F.tab=v; F.more=null; render(); return; }
       if(act==='view'){ F.view=v; pref('view', v); render(); return; }
       if(act==='chip'){ F.drop.has(v) ? F.drop.delete(v) : F.drop.add(v); render(); return; }
@@ -539,7 +618,7 @@
   function row(e, fit){
     const [sc, st]=status(e, fit), more=F.more===e.key;
     const r=`<div class="fx-row ${e.status==='gone'?'gone':''}" data-act="add" data-add="${esc(e.key)}" data-v="${esc(e.key)}" draggable="${e.status==='gone'?'false':'true'}" title="Click to add${e.status==='gone'?'':', or drag onto the plan'}">${icon(e)}
-      <span class="fx-main"><b>${esc(e.name)}${e.isNew?'<span class="fx-new">NEW</span>':''}</b><small>${esc(sizeOf(e))}</small></span>
+      <span class="fx-main"><b>${esc(e.name)}${e.v3?'<span class="fx-v3">V3</span>':''}${e.isNew?'<span class="fx-new">NEW</span>':''}</b><small>${esc([e.about, sizeOf(e)].filter(Boolean).join(' · '))}</small></span>
       <span class="fx-p">${esc(priceOf(e))}<small class="fx-s ${sc}">${esc(st)}</small></span><button class="fx-i" data-act="more" data-v="${esc(e.key)}" title="Details">ⓘ</button></div>`;
     if(!more) return r;
     const s=e.kind==='style' ? e.style : null;
@@ -556,7 +635,7 @@
   function card(e, fit){
     const tip=[e.name, sizeOf(e), status(e, fit)[1]].filter(Boolean).join(' · ');
     const sw=e.kind==='surface' ? ` style="background:${e.wp ? `url(${e.wp}) center/110px` : e.hex}"` : '';
-    const pic=e.kind==='style' && window.SCStyles ? SCStyles.swatch(e.style) : e.img ? `<img src="${e.img}" alt="" loading="lazy">` : (e.kind==='surface' ? '' : (()=>{ const m=MODULES[e.id]; try{ return m && typeof moduleSvgIcon==='function' ? moduleSvgIcon(m, m.finish||'white') : ''; }catch(err){ return ''; } })());
+    const pic=e.v3 && elev(e) ? `<span class="v3el">${elev(e)}</span>` : e.kind==='style' && window.SCStyles ? SCStyles.swatch(e.style) : e.img ? `<img src="${e.img}" alt="" loading="lazy">` : (e.kind==='surface' ? '' : (()=>{ const m=MODULES[e.id]; try{ return m && typeof moduleSvgIcon==='function' ? moduleSvgIcon(m, m.finish||'white') : ''; }catch(err){ return ''; } })());
     return `<button class="sku-btn ${e.status==='gone'?'gone':''}" data-act="add" data-add="${esc(e.key)}" data-v="${esc(e.key)}" draggable="${e.status==='gone'?'false':'true'}" title="${esc(tip)}">
       <div class="sku-sw"${sw}>${pic}</div><div class="sku-n">${esc(e.name)}${e.isNew?'<span class="fx-new">NEW</span>':''}</div><div class="sku-d">${esc([priceOf(e), status(e, fit)[1]].filter(Boolean).join(' · '))}</div></button>`;
   }
@@ -569,7 +648,7 @@
     if(!fitCache.map.has(e.key)) fitCache.map.set(e.key, fits(e, room, fitCache.cx));
     return fitCache.map.get(e.key);
   }
-  const live=()=>INDEX.filter(e=>e.status!=='gone');
+  const live=()=>INDEX.filter(e=>e.status!=='gone' && !e.twin);
   // a folder in a line: its sizes and prices from and to (what a designer weighs), not a list of names
   function range(l){
     if(l[0] && l[0].kind==='style'){ const two=l.filter(e=>e.two).length; return `${two} two-tone, ${l.length-two} one colour`; }
@@ -633,7 +712,10 @@
       html=l.length ? `<div class="fx-sum">What you added lately, newest first</div>${items(l, room)}` : `<div class="fx-none">Nothing added yet in this browser. What you add shows here.</div>`;
     } else {
       // the catalogue, folder by folder, with the path back up
-      const [r0, s0]=F.path;
+      // with a room selected, its own folder; Catalogue (the crumb) shows every room until another room is selected
+      if(F.roomKey!==rn){ F.roomKey=rn; F.wide=false; }
+      let [r0, s0]=F.path;
+      if(!r0 && rk[0] && !F.wide && TREE.some(t=>t[0]===rk[0])) r0=rk[0];
       const crumbs=`<div class="fx-path"><a data-act="go" data-v="">Catalogue</a>${r0 ? `<span>›</span>${s0 ? `<a data-act="go" data-v="${esc(r0)}">${esc(r0)}</a><span>›</span><b>${esc(s0)}</b>` : `<b>${esc(r0)}</b>`}` : ''}</div>`;
       if(!r0){
         const news=live().filter(e=>e.isNew);
@@ -648,7 +730,16 @@
         let l=live().filter(e=>e.path[0]===r0 && e.path[1]===s0);
         if(F.fitOnly && room) l=l.filter(e=>fitOf(e, room)!==false);
         l=l.slice().sort((a,b)=>(a.w||0)-(b.w||0) || a.name.localeCompare(b.name));
-        html=crumbs + (l.length ? `<div class="fx-sum">${l.length} item${l.length>1?'s':''}, narrowest first</div>${items(l, room)}` : `<div class="fx-none">Nothing here fits ${esc(rn)} as it stands.</div>`);
+        // the kitchen's own opening first (a Gola kitchen's G-profile units, else the handle ones)
+        const golaK=!!(room && layer.find('.modular').some(g=>roomOf(g)===room && /^gola/.test((((MODULES[g.getAttr('modType')]||{}).hl)||{}).role||'')));
+        const v3l=l.filter(e=>e.v3).sort((p,q)=>((p.gola===golaK) ? 0 : 1)-((q.gola===golaK) ? 0 : 1) || (p.w||0)-(q.w||0)), rest=l.filter(e=>!e.v3);
+        // the boxes first: place one, then its front on the right; every made unit one click away
+        const boxes=l.filter(e=>e.box).sort((p,q)=>p.boxN-q.boxN), made=v3l.filter(e=>!e.box), old=rest.filter(e=>!e.box);
+        if(boxes.length) html=crumbs + `<div class="fx-sum"><b>${boxes.length}</b> box${boxes.length>1?'es':''}: place one, then pick its front, opening and colour on the right</div>${items(boxes, room)}`
+          + `<button class="fx-ask" data-act="v2more">${F.v2more ? 'Hide' : 'Show'} every made unit (${made.length+old.length})</button>${F.v2more ? items(made, room)+items(old, room) : ''}`;
+        else if(v3l.length) html=crumbs + `<div class="fx-sum"><b>${v3l.length}</b> V3 unit${v3l.length>1?'s':''}, ${golaK ? 'G-profile' : 'handle'} ones first, each with its front</div>${items(v3l, room)}`
+          + (rest.length ? `<button class="fx-ask" data-act="v2more">${F.v2more ? 'Hide' : 'Show'} ${rest.length} more from V2 (units V3 doesn't make yet)</button>${F.v2more ? items(rest, room) : ''}` : '');
+        else html=crumbs + (l.length ? `<div class="fx-sum">${l.length} item${l.length>1?'s':''}, narrowest first</div>${items(l, room)}` : `<div class="fx-none">Nothing here fits ${esc(rn)} as it stands.</div>`);
       }
     }
     grid.innerHTML=html;

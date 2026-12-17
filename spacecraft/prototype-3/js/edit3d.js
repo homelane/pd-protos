@@ -33,19 +33,32 @@
     const el=R() && R().domElement, sc=SC(); if(!el || !sc || !cam) return null;
     const b=el.getBoundingClientRect(), rc=new THREE.Raycaster();
     rc.setFromCamera(new THREE.Vector2(((cx-b.left)/b.width)*2-1, -((cy-b.top)/b.height)*2+1), cam);
+    let glass=null;
     for(const h of rc.intersectObjects(sc.children, true)){
       const o=h.object; if(!shown(o) || o.userData.ui) continue;
-      const m=Array.isArray(o.material) ? o.material[0] : o.material; if(m && m.transparent && m.opacity<0.5) continue;   // glass: look through it
+      const m=Array.isArray(o.material) ? o.material[0] : o.material; if(m && m.transparent && m.opacity<0.5){ if(!glass) glass=o; continue; }   // glass: look through it (but a glass shutter is still a part)
       let n=o; while(n && !n.userData.node && !n.userData.room) n=n.parent;
       if(!n) return null;                                                                // something else stands in front
-      return { node:n.userData.node || null, room:n.userData.room || null };
+      return { node:n.userData.node || null, room:n.userData.room || null, obj:o, glass };
     }
     return null;
   }
   // a click in 3D: true when it selected something (the walk then doesn't walk)
   function click(cx, cy, cam, inWalk){
-    if(!on3D()) return false; const h=hitAt(cx, cy, cam || CAM());
-    if(h && h.node && h.node.getLayer()){ choose(h.node); return true; }
+    if(!on3D()) return false;
+    if(window.SCOpen && SCOpen.click(cx, cy, cam || CAM())) return true;            // Click to open is on: a front opens or closes (js/open3d.js)
+    const h=hitAt(cx, cy, cam || CAM());
+    if(window.SCTvEdit3D) try{ SCTvEdit3D.pick(h && h.obj); }catch(e){}                  // a part of a laid TV wall (js/tv_wall_edit3d.js)
+    if(h && h.node && h.node.getLayer()){
+      if(h.node===sel() && window.SCSelect && window.SCOpen && SCOpen.frontOf){                 // the selected unit again: one drawer or shutter of it
+        const f=(h.glass && SCOpen.frontOf(h.glass)) || SCOpen.frontOf(h.obj);
+        if(f){ open=null; SCSelect.setPart(h.node, f); show(); return true; }
+        if(SCSelect.part()){ SCSelect.clear(); show(); return true; }                          // its body: back to the whole unit
+      }
+      choose(h.node); return true; }
+    // a column, beam or wall step (js/structure.js): picked, its figures on the card, in the walk too
+    if(h && h.room && h.room.getLayer() && h.obj.userData.structId && window.SCStructure && !locked()){ SCStructure.pick(h.room, h.obj.userData.structId); choose(h.room); return true; }
+    if(window.SCStructure && SCStructure.picked()) SCStructure.pick(SCStructure.picked().room, null);
     if(inWalk) return false;
     if(h && h.room && h.room.getLayer()){ choose(h.room); return true; }
     selectNode(null); return true;
@@ -67,12 +80,12 @@
   let anchor=null;
   function highlight(){
     clearMarks(); anchor=null; const sc=SC(), n=sel(); if(!sc || !n) return;
-    const g=groupOf(n); if(!g) return;
+    const po=window.SCSelect && SCSelect.obj(), g=po || groupOf(n); if(!g) return;
     const bb=new THREE.Box3().setFromObject(g); if(bb.isEmpty()) return;
     if(isRoom(n)){ bb.min.y=0; bb.max.y=0.06; }
     const size=bb.getSize(new THREE.Vector3()), c=bb.getCenter(new THREE.Vector3()), grp=new THREE.Group(); grp.userData.ui=true;
-    const pad=isRoom(n) ? 0 : 0.06, geo=new THREE.BoxGeometry(size.x+pad, size.y+pad, size.z+pad);
-    const fill=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:0x284180, transparent:true, opacity:isRoom(n) ? 0.12 : 0.07, depthWrite:false }));
+    const pad=isRoom(n) ? 0 : po ? 0.02 : 0.06, geo=new THREE.BoxGeometry(size.x+pad, size.y+pad, size.z+pad);
+    const fill=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:0x284180, transparent:true, opacity:isRoom(n) ? 0.12 : po ? 0.16 : 0.07, depthWrite:false }));
     const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color:0xE71C24, depthTest:false, transparent:true }));
     edge.renderOrder=999; fill.position.copy(c); edge.position.copy(c); grp.add(fill, edge);
     grp.traverse(o=>{ o.layers.enable(1); o.userData.ui=true; }); sc.add(grp);                   // seen by the walk's camera too
@@ -82,6 +95,7 @@
   /* ---------------- the card beside it ---------------- */
   let card=null, open=null;
   const CSS=`
+  #e3Card.e3-docked{ position:static !important; width:auto !important; max-height:none !important; box-shadow:none; border:none; border-bottom:1px solid #e3e6ec; border-radius:0; margin:-2px -4px 10px; }
   #e3Card{ position:absolute; z-index:6; width:286px; background:#fff; border:1px solid #e3e6ec; border-radius:13px; box-shadow:0 16px 40px -14px rgba(20,30,60,.5); font:13px Lato,Arial; color:#1b2230; display:none; }
   #e3Card .e3-h{ display:flex; gap:8px; align-items:flex-start; padding:10px 11px 8px; }
   #e3Card .e3-h b{ display:block; font-size:13px; line-height:1.3; } #e3Card .e3-h small{ display:block; color:#4a4f59; font-size:11.5px; margin-top:2px; }
@@ -104,10 +118,15 @@
   #e3Card .e3-more span{ font-size:11.5px; color:#646363; }
   #e3Card .e3-more button{ border:1px solid #284180; background:#284180; color:#fff; border-radius:9px; padding:8px 10px; font:700 12.5px Lato,Arial; cursor:pointer; text-align:left; }
   #e3Card .e3-more button small{ display:block; font-weight:400; font-size:11px; opacity:.85; margin-top:2px; }`;
+  // with the design chat open, the card sits at the top of what is selected, in the chat's column (js/lean_side.js), not
+  // over the 3D: one place for what you click (PD, 15 Dec 2026)
+  const slot=()=>document.querySelector('#scChatDock #scSelCard');
   function mount(){
-    const box=BOX(); if(!box) return null; if(card && box.contains(card)) return card;
+    const box=BOX(); if(!box) return null; const sl=slot(), host=sl || box;
+    if(card && host.contains(card)){ card.classList.toggle('e3-docked', !!sl); return card; }
+    if(card){ if(sl) sl.prepend(card); else box.appendChild(card); card.classList.toggle('e3-docked', !!sl); return card; }
     if(!document.getElementById('e3Css')){ const st=document.createElement('style'); st.id='e3Css'; st.textContent=CSS; document.head.appendChild(st); }
-    card=document.createElement('div'); card.id='e3Card'; box.appendChild(card);
+    card=document.createElement('div'); card.id='e3Card'; if(sl) sl.prepend(card); else box.appendChild(card); card.classList.toggle('e3-docked', !!sl);
     ['pointerdown','pointerup','wheel','keydown','click'].forEach(t=>card.addEventListener(t, e=>e.stopPropagation()));
     card.addEventListener('click', e=>{ const b=e.target.closest('[data-e3]'); if(!b || b.disabled) return; act(b.dataset.e3, b.dataset.v); });
     return card;
@@ -116,13 +135,28 @@
   function nameOf(n){ if(isMod(n)){ const d=MODULES[n.getAttr('modType')]||{}; return (d.hl && d.hl.name) || d.n || 'Unit'; } if(isSku(n)) return n.getAttr('skuName') || 'Piece'; return n.getAttr('roomLabel') || 'Room'; }
   function lineOf(n){
     if(isRoom(n)) return `${Math.round(n.width()/FT*n.height()/FT)} sq ft · paint and services in the panel`;
-    const w=isMod(n) ? MM(n.getAttr('wft')) : MM((SKUS[n.getAttr('skuId')]||{}).w), d=isMod(n) ? MM(n.getAttr('dft')) : MM((SKUS[n.getAttr('skuId')]||{}).d);
+    const w=isMod(n) ? MM(n.getAttr('wft')) : MM((SKUS[n.getAttr('skuId')]||{}).w), d=isMod(n) ? MM(n.getAttr('dft'))-(n.getAttr('dft') && !(MODULES[n.getAttr('modType')]||{}).v3 && ((MODULES[n.getAttr('modType')]||{}).hl||{}).counter_top && window.SCV3_FRONT_GAP && window.SCV3 && SCV3.on ? SCV3_FRONT_GAP(MODULES[n.getAttr('modType')]) : 0) : MM((SKUS[n.getAttr('skuId')]||{}).d);   // a V2 base unit's depth to its front, as V3's (js/v3_units.js)
     const p=n.getAttr('prop') && !n.getAttr('accepted') ? 'styling, not quoted' : (n.getAttr('price') ? inr(n.getAttr('price')) : '');
     return [w ? `${w} × ${d} mm` : '', p, isSku(n) && !n.getAttr('prop') && !n.getAttr('accepted') ? 'an option, not in the price' : isSku(n) && n.getAttr('accepted') ? 'in the quote' : ''].filter(Boolean).join(' · ');
   }
   function show(){
-    const n=sel(); if(!on3D() || !n){ if(card) card.style.display='none'; return; }
+    if(window.SCSelect) SCSelect.render();
+    const n=sel(); if(!on3D() || !n){ if(card) card.style.display='none'; clearMarks(); return; }
     if(!mount()) return; highlight();
+    const pi=window.SCSelect && SCSelect.info();
+    if(pi){ showPart(n, pi); return; }
+    // a part of a TV wall laid from the builder: that part's edits, checked and laid again (js/tv_wall_edit3d.js)
+    if(window.SCTvEdit3D && SCTvEdit3D.covers(n)){ card.classList.remove('uc-wide'); card.innerHTML=SCTvEdit3D.html(n); card.style.display='block'; follow(); return; }
+    // a kitchen unit: every control for it on this card (js/unit_card.js; PD, 11 Dec 2026: "Either I get all the controls
+    // at the side, or I would rather get all the controls here itself")
+    card.classList.toggle('uc-wide', !!(window.SCUnitCard && SCUnitCard.covers(n)));
+    // with the selection card (js/lean_side.js) the unit's card is there, whole: one card, never two
+    if(window.SCLean && window.SCUnitCard && SCUnitCard.covers(n)){ card.style.display='none'; return; }
+    if(window.SCUnitCard && SCUnitCard.covers(n)){
+      card.innerHTML=`<div class="e3-h"><span><b>${esc(nameOf(n))}</b><small>${esc(lineOf(n))}</small></span><button class="e3-x" data-e3="close" title="Let go (Esc)">×</button></div><div class="e3-uc"></div>`;
+      SCUnitCard.mount(card.querySelector('.e3-uc'), n, {});
+      card.style.display='block'; follow(); return;
+    }
     const lk=locked(), alt=(isMod(n) || isSku(n)) && window.SCUnitTools ? SCUnitTools.alternates(n) : { list:[] }, na=alt.list.length;
     const fin=isMod(n) && !['hob','sink','chimney','hlslab','hlcurtain'].includes((MODULES[n.getAttr('modType')]||{}).d2);
     // a curtain: its fabric (the store's designs for it) or another curtain at this width (js/room_finish.js)
@@ -141,6 +175,8 @@
     const lib=fin && window.SCFinishes ? SCFinishes.library().length : 0, curF=FINISHES[n.getAttr('finish')]||{};
     if(open==='fin' && fin) body=`<div class="e3-sw">${FINISH_ORDER.map(k=>`<button data-e3="fin" data-v="${k}" class="${n.getAttr('finish')===k?'on':''}" title="${esc(FINISHES[k].n)}" style="background:${FINISHES[k].col}"></button>`).join('')}</div>`
       + (lib ? `<div class="e3-more">${curF.lib ? `<span>Now: ${esc(curF.n)}${curF.code ? ' · '+esc(curF.code) : ''}</span>` : ''}<button data-e3="lib">All finishes · ${lib.toLocaleString('en-IN')}<small>laminate, PU, membrane, acrylic, glass, stainless</small></button></div>` : '');
+    const piece=isRoom(n) && window.SCStructure ? SCStructure.card3D(n) : '';
+    if(piece){ card.innerHTML=`<div class="e3-h"><span><b>${esc(nameOf(n))}</b><small>Change a figure and the units re-fit</small></span><button class="e3-x" data-e3="close" title="Let go (Esc)">×</button></div>${piece}`; card.style.display='block'; follow(); return; }
     if(isRoom(n)){
       const surf=window.SCFinder ? SCFinder.index().filter(e=>e.kind==='surface') : [], paints=surf.filter(e=>e.group==='Paint'), wps=surf.filter(e=>e.group==='Wallpaper');
       body=(paints.length ? `<div class="e3-note" style="border:none;padding-bottom:0">Paint</div><div class="e3-sw">${paints.map(e=>`<button data-e3="surf" data-v="${esc(e.key)}" title="${esc(e.name)}" class="${n.getAttr('hlPaint')===e.id?'on':''}" style="background:${e.hex}"></button>`).join('')}</div>` : '')
@@ -158,16 +194,30 @@
     card.style.display='block'; follow();
     if(window.SC_LIST_SEARCH) card.querySelectorAll('.e3-l').forEach(l=>SC_LIST_SEARCH(l, { rows:'.e3-r', key:'e3:'+open, outside:true }));   // a long list takes a search box (js/unit_tools.js)
   }
+  // one drawer, shutter or other front of the selected unit (js/select_trail.js)
+  function showPart(n, p){
+    const line=[p.w && p.h ? `${p.w} × ${p.h} mm` : '', p.hinge, p.where && p.of>1 ? `the ${p.where} of ${p.of} ${p.plural}` : ''].filter(Boolean).join(' · ');
+    card.innerHTML=`<div class="e3-h"><span><b>${esc(p.name)}</b><small>${esc(line)}</small></span><button class="e3-x" data-e3="close" title="Back to the whole unit (Esc)">×</button></div>
+      <div class="e3-a"><button data-e3="ptog">${p.open ? 'Close it' : 'Open it'}</button><button data-e3="punit">The whole unit</button></div>
+      <div class="e3-note">In ${esc(nameOf(n))}. Click another front of it to move to that one, or the unit's side to go back to the whole unit.</div>`;
+    card.style.display='block'; follow();
+  }
   // the card stays beside the item as the view moves
   function follow(){
-    if(!card || card.style.display==='none' || !anchor || !CAM()) return;
-    const box=BOX(), W=box.clientWidth, H=box.clientHeight, v=anchor.clone().project(CAM()), cw=card.offsetWidth||286, ch=card.offsetHeight||120;
-    let x, y; if(v.z>1 || v.z<-1){ x=16; y=60; } else { x=(v.x+1)/2*W+18; y=(1-v.y)/2*H-ch/2; if(x+cw>W-12) x=(v.x+1)/2*W-cw-18; }
-    card.style.left=Math.max(12, Math.min(W-cw-12, x))+'px'; card.style.top=Math.max(56, Math.min(H-ch-64, y))+'px';
+    if(!card || card.style.display==='none' || !anchor || !CAM() || card.classList.contains('e3-docked')) return;
+    const box=BOX(), W=box.clientWidth, H=box.clientHeight, v=anchor.clone().project(CAM()), cw=card.offsetWidth||286;
+    // below the selection trail (js/select_trail.js) and the view's own controls; a tall card (a kitchen unit's, js/unit_card.js) scrolls
+    const tr=document.getElementById('scTrail'), bt=box.getBoundingClientRect(), tb=tr && tr.offsetParent ? tr.getBoundingClientRect().bottom-bt.top+8 : 0, top0=Math.max(56, tb);
+    card.style.maxHeight=Math.max(160, H-top0-16)+'px'; card.style.overflowY='auto';
+    const ch=Math.min(card.offsetHeight||120, H-top0-16);
+    let x, y; if(v.z>1 || v.z<-1){ x=16; y=top0; } else { x=(v.x+1)/2*W+18; y=(1-v.y)/2*H-ch/2; if(x+cw>W-12) x=(v.x+1)/2*W-cw-18; }
+    card.style.left=Math.max(12, Math.min(W-cw-12, x))+'px'; card.style.top=Math.max(top0, Math.min(H-ch-16, y))+'px';
   }
   function act(a, v){
     const n=sel(); if(!n) return;
-    if(a==='close'){ selectNode(null); return; }
+    if(a==='close'){ if(window.SCSelect && SCSelect.part()){ SCSelect.clear(); show(); return; } selectNode(null); return; }
+    if(a==='punit'){ if(window.SCSelect) SCSelect.clear(); show(); return; }
+    if(a==='ptog'){ const o=window.SCSelect && SCSelect.obj(); if(o && window.SCOpen) SCOpen.toggle(o); show(); setTimeout(show, 750); return; }   // the outline follows it once it has moved
     if(a==='open'){ open=open===v ? null : v; show(); return; }
     if(locked()) return;
     if(a==='swap'){ SCUnitTools.replace(n, +v); open='rep'; refresh(); return; }
@@ -210,8 +260,15 @@
   if(typeof _loop==='function') window.loop3D=function(){ const r=_loop.apply(this, arguments); try{ follow(); }catch(e){} return r; };
   // the plan's selection is the 3D's: selecting in 2D outlines it in 3D, and letting go hides the card
   const _sel=window.selectNode;
-  window.selectNode=function(n){ const r=_sel.apply(this, arguments); try{ if(on3D()){ if(!n) open=null; show(); } }catch(e){} return r; };
-  window.addEventListener('keydown', e=>{ if(e.key==='Escape' && on3D() && sel() && !(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) selectNode(null); });
+  window.selectNode=function(n){ const p=window.SCSelect && SCSelect.part(); if(p && p.node!==n) SCSelect.clear();
+    const r=_sel.apply(this, arguments); try{ if(on3D()){ if(!n) open=null; show(); } }catch(e){} return r; };
+  // in 3D, Esc goes up one level (one drawer to its unit, the unit to its room, the room to the home: js/select_trail.js),
+  // ahead of the plan's own Esc, which lets go of everything; Delete on one drawer does nothing (it would take the unit)
+  window.addEventListener('keydown', e=>{
+    if(!on3D() || !sel() || (e.target && (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable))) return;
+    if(e.key==='Escape'){ e.stopImmediatePropagation(); e.preventDefault(); open=null; if(window.SCSelect) SCSelect.up(); else selectNode(null); }
+    else if((e.key==='Delete' || e.key==='Backspace') && window.SCSelect && SCSelect.part()){ e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
 
-  window.SC3DEdit={ click, refresh, show, highlight, hitAt };
+  window.SC3DEdit={ click, refresh, show, highlight, hitAt, nameOf };
 })();

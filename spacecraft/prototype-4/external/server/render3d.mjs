@@ -114,7 +114,7 @@ export function createRenderer({ dir = process.env.SC4X_SCENES || path.join(home
       const key = item.key.slice(4)
       try {
         const skus = [...new Set((((job.home || {}).design || {}).skus || []).map((x) => x && (x.id || x.skuId || x.sku)).filter(Boolean))]
-        const out = await page().eval(`SC4X_GLB(${JSON.stringify({ id, looks: job.looks || null, skus })})`, { timeoutMs })
+        const out = await page().eval(`SC4X_GLB(${JSON.stringify({ id, looks: job.looks || null, walls: job.walls || null, skus })})`, { timeoutMs })   // (walls: the whole-home look's, server.mjs homeGlb)
         const bin = Buffer.from(out.glb, 'base64'); if (bin.length < 20 || bin.toString('latin1', 0, 4) !== 'glTF') throw new Error('the GLB came back empty')
         const tmp = fileOf(key, `tmp${process.pid}`); writeFileSync(tmp, bin); renameSync(tmp, fileOf(key, 'glb'))
         writeFileSync(fileOf(key, 'glb.json'), JSON.stringify({ ...out.meta, bytes: bin.length, at: new Date().toISOString() }))

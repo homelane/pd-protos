@@ -1,0 +1,875 @@
+{
+ "run": "sofas-2026-11-09-05-36",
+ "at": "2026-11-09T05:36:13.326Z",
+ "rounds": 1,
+ "designs": [
+  {
+   "id": "royal_chester",
+   "name": "Royal Chester",
+   "design": "Royal Chester",
+   "range": "old",
+   "config": "3s",
+   "asked": {
+    "w": 2134,
+    "d": 813,
+    "h": 711
+   },
+   "fabrics": [
+    {
+     "id": "tan_brown_pu",
+     "name": "Tan Brown PU",
+     "collection": "Gold",
+     "hex": "#2f2422",
+     "kind": "leather"
+    },
+    {
+     "id": "azure_blue",
+     "name": "Azure Blue",
+     "collection": "Gold",
+     "hex": "#3e85b0",
+     "kind": "linen"
+    },
+    {
+     "id": "pastel_green",
+     "name": "Pastel Green",
+     "collection": "Gold",
+     "hex": "#3a5a5f",
+     "kind": "chenille"
+    },
+    {
+     "id": "rose_floral",
+     "name": "Rose Floral",
+     "collection": "Diamond",
+     "hex": "#e2caad",
+     "kind": "linen"
+    },
+    {
+     "id": "pink_floral",
+     "name": "Pink Floral",
+     "collection": "Diamond",
+     "hex": "#d4beb9",
+     "kind": "linen"
+    },
+    {
+     "id": "grey_floral",
+     "name": "Grey Floral",
+     "collection": "Diamond",
+     "hex": "#c2c0bd",
+     "kind": "linen"
+    },
+    {
+     "id": "sunset_purple_pu",
+     "name": "Sunset Purple PU",
+     "collection": "Diamond",
+     "hex": "#6c4a5b",
+     "kind": "leather"
+    },
+    {
+     "id": "ivory_tusk_pu",
+     "name": "Ivory Tusk PU",
+     "collection": "Diamond",
+     "hex": "#837b71",
+     "kind": "leather"
+    },
+    {
+     "id": "camel_pu",
+     "name": "Camel PU",
+     "collection": "Diamond",
+     "hex": "#ae7d4b",
+     "kind": "leather"
+    },
+    {
+     "id": "aqua_blue",
+     "name": "Aqua Blue",
+     "collection": "Diamond",
+     "hex": "#3e7596",
+     "kind": "velvet"
+    },
+    {
+     "id": "mustard",
+     "name": "Mustard",
+     "collection": "Diamond",
+     "hex": "#c27b34",
+     "kind": "velvet"
+    },
+    {
+     "id": "pale_pink",
+     "name": "Pale Pink",
+     "collection": "Diamond",
+     "hex": "#b0656c",
+     "kind": "velvet"
+    },
+    {
+     "id": "velvet_blue",
+     "name": "Velvet Blue",
+     "collection": "Diamond",
+     "hex": "#162c5d",
+     "kind": "velvet"
+    },
+    {
+     "id": "velvet_mocha",
+     "name": "Velvet Mocha",
+     "collection": "Diamond",
+     "hex": "#724e3b",
+     "kind": "velvet"
+    },
+    {
+     "id": "velvet_grey",
+     "name": "Velvet Grey",
+     "collection": "Diamond",
+     "hex": "#6d7069",
+     "kind": "velvet"
+    },
+    {
+     "id": "velvet_emerald_green",
+     "name": "Velvet Emerald Green",
+     "collection": "Diamond",
+     "hex": "#1d372e",
+     "kind": "velvet"
+    },
+    {
+     "id": "velvet_camel_beige",
+     "name": "Velvet Camel Beige",
+     "collection": "Diamond",
+     "hex": "#bcac9a",
+     "kind": "velvet"
+    },
+    {
+     "id": "velvet_berry_wine",
+     "name": "Velvet Berry Wine",
+     "collection": "Diamond",
+     "hex": "#7a5454",
+     "kind": "velvet"
+    },
+    {
+     "id": "ash_grey",
+     "name": "Ash Grey",
+     "collection": "Diamond",
+     "hex": "#5c6063",
+     "kind": "linen"
+    },
+    {
+     "id": "bliss_beige",
+     "name": "Bliss Beige",
+     "collection": "Diamond",
+     "hex": "#736352",
+     "kind": "linen"
+    },
+    {
+     "id": "pine_green",
+     "name": "Pine Green",
+     "collection": "Ruby",
+     "hex": "#4f5a5c",
+     "kind": "chenille"
+    },
+    {
+     "id": "sand_brown",
+     "name": "Sand Brown",
+     "collection": "Ruby",
+     "hex": "#8e847a",
+     "kind": "linen"
+    },
+    {
+     "id": "chocolate",
+     "name": "Chocolate",
+     "collection": "Ruby",
+     "hex": "#86715e",
+     "kind": "boucle"
+    }
+   ],
+   "results": [
+    {
+     "by": "v1",
+     "label": "V1's live design",
+     "ok": true,
+     "error": null,
+     "cost": 0,
+     "parts": 73,
+     "bounds": {
+      "w": 2133.6790702636345,
+      "h": 711,
+      "d": 813
+     },
+     "rounds": []
+    },
+    {
+     "by": "opus",
+     "label": "Opus 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.237,
+     "parts": 54,
+     "bounds": {
+      "w": 2134,
+      "h": 711,
+      "d": 808
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 54,
+       "bounds": {
+        "w": 2147,
+        "h": 717.5,
+        "d": 809
+       },
+       "cost": 0.1158,
+       "out_tokens": 4318
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 54,
+       "bounds": {
+        "w": 2134,
+        "h": 711,
+        "d": 808
+       },
+       "cost": 0.1212,
+       "out_tokens": 3319
+      }
+     ]
+    },
+    {
+     "by": "sonnet",
+     "label": "Sonnet 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.0948,
+     "parts": 70,
+     "bounds": {
+      "w": 2134,
+      "h": 711,
+      "d": 813
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 74,
+       "bounds": {
+        "w": 2134,
+        "h": 711,
+        "d": 823
+       },
+       "cost": 0.0418,
+       "out_tokens": 2707
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 70,
+       "bounds": {
+        "w": 2134,
+        "h": 711,
+        "d": 813
+       },
+       "cost": 0.053,
+       "out_tokens": 2878
+      }
+     ]
+    },
+    {
+     "by": "haiku",
+     "label": "Haiku 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.0078,
+     "parts": 56,
+     "bounds": {
+      "w": 2134,
+      "h": 711,
+      "d": 813
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": false,
+       "error": "missing ) after argument list",
+       "parts": 0,
+       "bounds": null,
+       "cost": 0.0053,
+       "out_tokens": 9165
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 56,
+       "bounds": {
+        "w": 2134,
+        "h": 711,
+        "d": 813
+       },
+       "cost": 0.0025,
+       "out_tokens": 1624
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elara",
+   "name": "Elara",
+   "design": "Marco",
+   "range": "new",
+   "config": "3s",
+   "asked": {
+    "w": 2057,
+    "d": 787,
+    "h": 813
+   },
+   "fabrics": [
+    {
+     "id": "jb_purple",
+     "name": "JB purple",
+     "collection": "JB",
+     "hex": "#7e4751",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_blue",
+     "name": "JB Blue",
+     "collection": "JB",
+     "hex": "#485c80",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_maroon",
+     "name": "JB Maroon",
+     "collection": "JB",
+     "hex": "#882e2e",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_oak",
+     "name": "JB Oak",
+     "collection": "JB",
+     "hex": "#a47c5f",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_rust",
+     "name": "JB Rust",
+     "collection": "JB",
+     "hex": "#cb5331",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_ash",
+     "name": "JB Ash",
+     "collection": "JB",
+     "hex": "#675e58",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_tabasco",
+     "name": "JB Tabasco",
+     "collection": "JB",
+     "hex": "#922a23",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_bone",
+     "name": "JB Bone",
+     "collection": "JB",
+     "hex": "#c2bbb3",
+     "kind": "linen"
+    },
+    {
+     "id": "magic_mesa_biege",
+     "name": "Magic Mesa Biege",
+     "collection": "Magic",
+     "hex": "#d0c9c3",
+     "kind": "chenille"
+    },
+    {
+     "id": "magic_healing_aloe",
+     "name": "Magic Healing Aloe",
+     "collection": "Magic",
+     "hex": "#b2bdc1",
+     "kind": "chenille"
+    },
+    {
+     "id": "napoli_dovetail",
+     "name": "Napoli Dovetail",
+     "collection": "Napoli",
+     "hex": "#ddccc0",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_daffodil",
+     "name": "Napoli Daffodil",
+     "collection": "Napoli",
+     "hex": "#d29743",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_wine",
+     "name": "Napoli wine",
+     "collection": "Napoli",
+     "hex": "#854c59",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_cedar",
+     "name": "Napoli cedar",
+     "collection": "Napoli",
+     "hex": "#a87f62",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_persian",
+     "name": "Napoli persian",
+     "collection": "Napoli",
+     "hex": "#354a65",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_flamingo",
+     "name": "Napoli flamingo",
+     "collection": "Napoli",
+     "hex": "#9b6d67",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_pine",
+     "name": "Napoli pine",
+     "collection": "Napoli",
+     "hex": "#2a4632",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_trout",
+     "name": "Napoli Trout",
+     "collection": "Napoli",
+     "hex": "#525254",
+     "kind": "velvet"
+    }
+   ],
+   "results": [
+    {
+     "by": "v1",
+     "label": "V1's live design",
+     "ok": true,
+     "error": null,
+     "cost": 0,
+     "parts": 30,
+     "bounds": {
+      "w": 2057,
+      "h": 813,
+      "d": 786.6991714658711
+     },
+     "rounds": []
+    },
+    {
+     "by": "opus",
+     "label": "Opus 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.2139,
+     "parts": 27,
+     "bounds": {
+      "w": 2053.694760528699,
+      "h": 790.0855994108166,
+      "d": 785
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 27,
+       "bounds": {
+        "w": 2049.6271408839393,
+        "h": 815.6402333000195,
+        "d": 785
+       },
+       "cost": 0.1076,
+       "out_tokens": 3907
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 27,
+       "bounds": {
+        "w": 2053.694760528699,
+        "h": 790.0855994108166,
+        "d": 785
+       },
+       "cost": 0.1064,
+       "out_tokens": 2657
+      }
+     ]
+    },
+    {
+     "by": "sonnet",
+     "label": "Sonnet 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.1019,
+     "parts": 24,
+     "bounds": {
+      "w": 2048.844525651699,
+      "h": 813.2654624382465,
+      "d": 787
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 24,
+       "bounds": {
+        "w": 2057,
+        "h": 829.0041412800774,
+        "d": 747
+       },
+       "cost": 0.0469,
+       "out_tokens": 3214
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 24,
+       "bounds": {
+        "w": 2048.844525651699,
+        "h": 813.2654624382465,
+        "d": 787
+       },
+       "cost": 0.0551,
+       "out_tokens": 2984
+      }
+     ]
+    },
+    {
+     "by": "haiku",
+     "label": "Haiku 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.0123,
+     "parts": 24,
+     "bounds": {
+      "w": 2057,
+      "h": 789.7389552485647,
+      "d": 787
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 24,
+       "bounds": {
+        "w": 2056,
+        "h": 813.7389552485647,
+        "d": 787
+       },
+       "cost": 0.004,
+       "out_tokens": 6465
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 24,
+       "bounds": {
+        "w": 2057,
+        "h": 789.7389552485647,
+        "d": 787
+       },
+       "cost": 0.0083,
+       "out_tokens": 13414
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mavaro",
+   "name": "Mavaro",
+   "design": "Liam",
+   "range": "new",
+   "config": "3s",
+   "asked": {
+    "w": 2286,
+    "d": 940,
+    "h": 813
+   },
+   "fabrics": [
+    {
+     "id": "jb_purple",
+     "name": "JB purple",
+     "collection": "JB",
+     "hex": "#7e4751",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_blue",
+     "name": "JB Blue",
+     "collection": "JB",
+     "hex": "#485c80",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_maroon",
+     "name": "JB Maroon",
+     "collection": "JB",
+     "hex": "#882e2e",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_oak",
+     "name": "JB Oak",
+     "collection": "JB",
+     "hex": "#a47c5f",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_rust",
+     "name": "JB Rust",
+     "collection": "JB",
+     "hex": "#cb5331",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_ash",
+     "name": "JB Ash",
+     "collection": "JB",
+     "hex": "#675e58",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_tabasco",
+     "name": "JB Tabasco",
+     "collection": "JB",
+     "hex": "#922a23",
+     "kind": "linen"
+    },
+    {
+     "id": "jb_bone",
+     "name": "JB Bone",
+     "collection": "JB",
+     "hex": "#c2bbb3",
+     "kind": "linen"
+    },
+    {
+     "id": "magic_mesa_biege",
+     "name": "Magic Mesa Biege",
+     "collection": "Magic",
+     "hex": "#d0c9c3",
+     "kind": "chenille"
+    },
+    {
+     "id": "magic_healing_aloe",
+     "name": "Magic Healing Aloe",
+     "collection": "Magic",
+     "hex": "#b2bdc1",
+     "kind": "chenille"
+    },
+    {
+     "id": "napoli_dovetail",
+     "name": "Napoli Dovetail",
+     "collection": "Napoli",
+     "hex": "#ddccc0",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_daffodil",
+     "name": "Napoli Daffodil",
+     "collection": "Napoli",
+     "hex": "#d29743",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_wine",
+     "name": "Napoli wine",
+     "collection": "Napoli",
+     "hex": "#854c59",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_cedar",
+     "name": "Napoli cedar",
+     "collection": "Napoli",
+     "hex": "#a87f62",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_persian",
+     "name": "Napoli persian",
+     "collection": "Napoli",
+     "hex": "#354a65",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_flamingo",
+     "name": "Napoli flamingo",
+     "collection": "Napoli",
+     "hex": "#9b6d67",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_pine",
+     "name": "Napoli pine",
+     "collection": "Napoli",
+     "hex": "#2a4632",
+     "kind": "velvet"
+    },
+    {
+     "id": "napoli_trout",
+     "name": "Napoli Trout",
+     "collection": "Napoli",
+     "hex": "#525254",
+     "kind": "velvet"
+    }
+   ],
+   "results": [
+    {
+     "by": "v1",
+     "label": "V1's live design",
+     "ok": true,
+     "error": null,
+     "cost": 0,
+     "parts": 12,
+     "bounds": {
+      "w": 2286,
+      "h": 813,
+      "d": 940
+     },
+     "rounds": []
+    },
+    {
+     "by": "opus",
+     "label": "Opus 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.1891,
+     "parts": 13,
+     "bounds": {
+      "w": 2286,
+      "h": 815.3624306558312,
+      "d": 940
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 13,
+       "bounds": {
+        "w": 2286,
+        "h": 892.4599542988176,
+        "d": 935
+       },
+       "cost": 0.0898,
+       "out_tokens": 3019
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 13,
+       "bounds": {
+        "w": 2286,
+        "h": 815.3624306558312,
+        "d": 940
+       },
+       "cost": 0.0993,
+       "out_tokens": 2483
+      }
+     ]
+    },
+    {
+     "by": "sonnet",
+     "label": "Sonnet 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.0705,
+     "parts": 21,
+     "bounds": {
+      "w": 2286,
+      "h": 813,
+      "d": 940
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 18,
+       "bounds": {
+        "w": 2286,
+        "h": 813,
+        "d": 930
+       },
+       "cost": 0.0259,
+       "out_tokens": 1119
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 21,
+       "bounds": {
+        "w": 2286,
+        "h": 813,
+        "d": 940
+       },
+       "cost": 0.0446,
+       "out_tokens": 2362
+      }
+     ]
+    },
+    {
+     "by": "haiku",
+     "label": "Haiku 5.5",
+     "ok": true,
+     "error": null,
+     "cost": 0.0084,
+     "parts": 14,
+     "bounds": {
+      "w": 2286,
+      "h": 813,
+      "d": 940.5
+     },
+     "rounds": [
+      {
+       "round": 0,
+       "ok": true,
+       "error": null,
+       "parts": 14,
+       "bounds": {
+        "w": 2286,
+        "h": 813,
+        "d": 942.5
+       },
+       "cost": 0.0039,
+       "out_tokens": 6399
+      },
+      {
+       "round": 1,
+       "ok": true,
+       "error": null,
+       "parts": 14,
+       "bounds": {
+        "w": 2286,
+        "h": 813,
+        "d": 940.5
+       },
+       "cost": 0.0045,
+       "out_tokens": 5836
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

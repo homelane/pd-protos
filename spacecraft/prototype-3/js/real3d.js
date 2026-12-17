@@ -186,6 +186,18 @@
   /* ---------------- build ---------------- */
   function build(scene){
     const P=plan(), { HT, rooms, at }=P, H=WALL_H; if(!rooms.length) return;
+    // the wall mass as js/view3d.js builds it (each room's edge widened by half a wall, less every room's inside, an open
+    // way cut only as wide as its clear way), for the cornice and skirting to find a wall's real end: where a wall ends at an
+    // open way it stands half a wall past its room's edge, an outside corner the cornice turns (PD, 14 Dec 2026: "There is
+    // no continuity in the top thing, and there's simply a cutout gap", the Dining to Living corner by the passage)
+    const inR=(r, x, y, e)=>x>r.x-e && x<r.x+r.w+e && y>r.y-e && y<r.y+r.h+e, home=rooms.filter(r=>r.rtype!=='balcony');
+    const clearWays=[]; rooms.forEach(r=>r.ops.forEach(o=>{ if(!o.open) return;
+      const hz=o.side==='T'||o.side==='B', L=hz ? r.w : r.h, start=hz ? r.x : r.y, line=o.side==='T' ? r.y : o.side==='B' ? r.y+r.h : o.side==='L' ? r.x : r.x+r.w;
+      let a=Math.max(o.c-o.w/2, HT), b=Math.min(o.c+o.w/2, L-HT);
+      rooms.forEach(q=>{ if(q===r) return; const os=OPP[o.side], ql=os==='T' ? q.y : os==='B' ? q.y+q.h : os==='L' ? q.x : q.x+q.w; if(Math.abs(ql-line)>0.05) return;
+        const qa=(hz ? q.x : q.y)-start+HT, qb=(hz ? q.x+q.w : q.y+q.h)-start-HT; if(qb<=a || qa>=b) return; a=Math.max(a, qa); b=Math.min(b, qb); });
+      if(b-a>0.05) clearWays.push(hz ? { x0:start+a, x1:start+b, y0:line-HT, y1:line+HT } : { x0:line-HT, x1:line+HT, y0:start+a, y1:start+b }); }));
+    const wallAt=(x, y)=>home.some(r=>inR(r, x, y, HT)) && !rooms.some(r=>inR(r, x, y, -HT)) && !clearWays.some(k=>x>k.x0 && x<k.x1 && y>k.y0 && y<k.y1);
     const walls=scene.userData.walls || (scene.userData.walls=[]), leaves=scene.userData.realLeaves=[];
     const tileF=mat({ map:tileTex(), roughness:0.34, metalness:0 }, 0.4), wetF=mat({ map:smallTileTex('wet', [176,170,160]), roughness:0.7 }, 0.45), outF=mat({ map:smallTileTex('out', [168,150,128]), roughness:0.8 }, 0.4);
     const skirtTile=mat({ color:0xc4b394, roughness:0.34 }, 0.4), skirtWood=mat({ color:0x6e5039, roughness:0.55 }, 0.5);
@@ -233,18 +245,48 @@
         const cuts=ops.filter(o=>o.type==='door' || o.sill<0.3).map(o=>[o.c-o.w/2, o.c+o.w/2]).sort((p,q)=>p[0]-q[0]);
         const runs=[]; let cur=a0; cuts.forEach(([p,q])=>{ if(p>cur) runs.push([cur, Math.min(p, b0)]); cur=Math.max(cur, q); }); if(cur<b0) runs.push([cur, b0]);
         const solid=runs.filter(([p,q])=>q-p>0.05);
+        // a run that ends at an open way, or at a side's end where the side across is open, where the wall stands on half a
+        // wall past the room's edge and then turns: an outside corner. The cornice and the skirting run to it and round it,
+        // each past the corner by as far as it stands off the wall, so the two walls' pieces meet (where the wall runs on
+        // straight, the next room's run meets this one and nothing is added)
+        const openEnds=ops.filter(o=>o.open).flatMap(o=>[o.c-o.w/2, o.c+o.w/2]), near=(u, v)=>Math.abs(u-v)<0.03;
+        const wallP=(t, s)=>{ const q=at(R, side, t, s); return wallAt(q.x+P.C.ctrX, q.z+P.C.ctrZ); };
+        const turns=(e, dir)=>((near(e, 0) && !meets[0]) || (near(e, L) && !meets[1]) || openEnds.some(v=>near(v, e))) && wallP(e+dir*HT/2, HT/2) && !wallP(e+dir*(HT+0.06), HT/2);
+        const wrap=(p, q, off)=>[turns(p, -1) ? p-HT-off : p, turns(q, 1) ? q+HT+off : q];
+        // a wall that ends at an open way (it stops there, the open way beyond): its end face is the corner. The cornice and
+        // the skirting turn across it, and the face is one finish, this room's wall's, not half each room's (PD, 14 Dec 2026:
+        // the Dining wall ending at the open way into the kitchen, its cornice stopping short of a bare strip)
+        const ends=(e, dir)=>openEnds.some(v=>near(v, e)) && wallP(e-dir*0.08, 0) && !wallP(e+dir*0.06, 0);
+        const ret=(B, e, dir, off, y0, y1)=>sbox(B, R, side, Math.min(e, e+dir*off), Math.max(e, e+dir*off), -HT-off, HT+off, y0, y1);
+        const reveal=(e, dir)=>{ const q=at(R, side, e-dir*0.1, HT/2), pt=new THREE.Vector3(q.x, H/2, q.z);
+          const src=(scene.userData.faces||[]).find(o=>o.userData.room===R.node && new THREE.Box3().setFromObject(o).expandByScalar(0.01).containsPoint(pt)); if(!src) return;
+          const c=at(R, side, e+dir*0.003, 0); if(scene.userData.faces.some(o=>o.userData.reveal && Math.abs(o.position.x-c.x)<0.05 && Math.abs(o.position.z-c.z)<0.05)) return;   // the room beyond made it: one finish, never two in one place
+          const m=new THREE.Mesh(own(new THREE.BoxGeometry(hz ? 0.006 : 2*HT+0.004, H, hz ? 2*HT+0.004 : 0.006)), src.material);
+          m.position.set(c.x, H/2, c.z); m.receiveShadow=true; Object.assign(m.userData, { room:R.node, paint:src.userData.paint, reveal:true, temp:true }); scene.add(m); scene.userData.faces.push(m); };
         const sk=kind==='wood' ? skirtWood : skirtTile;
         solid.forEach(([p,q])=>{
-          sbox(onFace(R, side, sk), R, side, p, q, HT+0.003, HT+0.04, 0.002, 0.33);                             // the skirting
+          [[p, -1], [q, 1]].forEach(([e, dir])=>{ if(!ends(e, dir)) return; reveal(e, dir); ret(onFace(R, side, sk), e, dir, 0.04, 0.002, 0.33); });
+          const [sp, sq]=wrap(p, q, 0.04);
+          sbox(onFace(R, side, sk), R, side, sp, sq, HT+0.003, HT+0.04, 0.002, 0.33);                           // the skirting
           const f0=at(R, side, p, HT+0.04), f1=at(R, side, q, HT+0.04), g0=at(R, side, p, HT+0.95), g1=at(R, side, q, HT+0.95);
           loose(aoFloor).quad(V(f0, 0.004), V(f1, 0.004), V(g1, 0.004), V(g0, 0.004));                         // the floor darkens toward the wall
           const w0=at(R, side, p, HT+0.045), w1=at(R, side, q, HT+0.045);
           onFace(R, side, aoWall).quad(V(w0, 0), V(w1, 0), V(w1, 0.75), V(w0, 0.75));                           // and the wall toward the floor
-          up(aoCeil).quad(V(w0, H), V(w1, H), V(w1, H-0.75), V(w0, H-0.75));                                   // and toward the ceiling
+        });
+        // at the ceiling the wall runs on over doors, sliding doors and windows (their lintels): the cornice and the ceiling's
+        // shade stop only where no wall reaches the ceiling, an open edge or a full-height opening (PD, 13 Dec 2026: the
+        // cornice broke over every door and window, and the wall above a sliding door showed as a lighter band)
+        const topCuts=ops.filter(o=>(o.open && !o.passage) || (o.type==='door' ? (o.dh||7)>=H-0.3 : (o.head||0)>=H-0.3)).map(o=>[o.c-o.w/2, o.c+o.w/2]).sort((p,q)=>p[0]-q[0]);
+        const tops=[]; let tc=a0; topCuts.forEach(([p,q])=>{ if(p>tc) tops.push([tc, Math.min(p, b0)]); tc=Math.max(tc, q); }); if(tc<b0) tops.push([tc, b0]);
+        tops.filter(([p,q])=>q-p>0.05).forEach(([p,q])=>{
+          const w0=at(R, side, p, HT+0.045), w1=at(R, side, q, HT+0.045);
+          up(aoCeil).quad(V(w0, H), V(w1, H), V(w1, H-0.75), V(w0, H-0.75));                                   // the wall darkens toward the ceiling
           up(aoCeil).quad(V(at(R, side, p, HT), H-0.005), V(at(R, side, q, HT), H-0.005), V(at(R, side, q, HT+0.9), H-0.005), V(at(R, side, p, HT+0.9), H-0.005));
           // the cornice: two steps where the wall meets the ceiling
-          sbox(up(cornice()), R, side, p, q, HT+0.003, HT+0.12, H-0.26, H-0.004);
-          sbox(up(cornice()), R, side, p, q, HT+0.003, HT+0.22, H-0.08, H-0.004);
+          const [c1p, c1q]=wrap(p, q, 0.12), [c2p, c2q]=wrap(p, q, 0.22);
+          sbox(up(cornice()), R, side, c1p, c1q, HT+0.003, HT+0.12, H-0.26, H-0.004);
+          sbox(up(cornice()), R, side, c2p, c2q, HT+0.003, HT+0.22, H-0.08, H-0.004);
+          [[p, -1], [q, 1]].forEach(([e, dir])=>{ if(!ends(e, dir)) return; ret(up(cornice()), e, dir, 0.12, H-0.26, H-0.004); ret(up(cornice()), e, dir, 0.22, H-0.08, H-0.004); });
         });
         // a corner of the room in soft shadow, on this wall, where the wall it meets stands
         [[a0, 1, meets[0]], [b0, -1, meets[1]]].forEach(([e, dir, wall])=>{ if(!wall || !solid.some(([p,q])=>Math.abs(p-e)<0.1 || Math.abs(q-e)<0.1)) return;
@@ -569,24 +611,43 @@
     const len=Math.abs(pillowFront-footE)-0.05; if(len<2) return;
     const hang=Math.min(0.9, Math.max(0.35, top-(M.min.y)+0.15)), th=0.16;              // over the sides, to about the mattress's foot
     const ca=alongX ? (M.min.z+M.max.z)/2 : (M.min.x+M.max.x)/2;
-    const nu=60, nv=70, U=2*(hw+hang), V=len+hang, gg=new THREE.PlaneGeometry(1, 1, nu, nv), P=gg.attributes.position;
-    const q=0.75, fold=(a, k)=>0.035*Math.sin(a*7.3+k)+0.02*Math.sin(a*13.1+2*k);
-    for(let i=0;i<P.count;i++){ const u=(P.getX(i)+0.5)*U-(hw+hang), v=(P.getY(i)+0.5)*V-hang;   // u across, v from the foot's edge (v<0: over the foot)
-      const du=Math.max(0, Math.abs(u)-hw), dv=Math.max(0, -v), d=Math.max(du, dv), onTop=d===0;
-      const quilt=onTop ? 0.06*(1+Math.cos(2*Math.PI*u/q))*(1+Math.cos(2*Math.PI*v/q))/4+0.03 : 0;
+    // a point of the cloth: u across, v from the foot's edge (v<0: over the foot). Past the mattress's edge (d) it rolls
+    // over a soft edge and falls, its folds deepening as it falls; round the foot's corners it falls as a cone, not as a
+    // mitred box; what is left past its hem lies out a little. off: a layer over it (the throw), that much higher and out
+    // (PD, 11 Dec 2026: the blankets "running flat on top of the bed instead of just laying down and forming that natural
+    // texturized flow")
+    const q=0.75, r0=0.12, fold=(a, k)=>0.045*Math.sin(a*3.7+k)+0.02*Math.sin(a*8.3+2*k);   // a few broad folds, not a frill
+    const cloth=(u, v, off, hem, ph)=>{ const du=Math.max(0, Math.abs(u)-hw), dv=Math.max(0, -v), d=Math.hypot(du, dv), r=r0+off;
+      const quilt=d===0 ? 0.06*(1+Math.cos(2*Math.PI*u/q))*(1+Math.cos(2*Math.PI*v/q))/4+0.03 : 0.03*Math.max(0, 1-d/0.15);
       const turn=v>len-0.9 ? 0.03 : 0;                                                       // the turned-down band, a little higher
-      let a=Math.sign(u)*Math.min(Math.abs(u), hw), b=Math.max(v, 0), y=top+th*0.5+quilt+turn-d*0.98;
-      if(du>0) a+=Math.sign(u)*(0.04*du+fold(v, u>0 ? 1 : 2)*du);
-      if(dv>0) b-=0.04*dv+fold(u, 3)*dv;
-      const along=footE+headSign*b, across=ca+a;
-      P.setXYZ(i, alongX ? along : across, y, alongX ? across : along); }
+      let out, drop; const R2=r*Math.PI/2; if(d<=R2){ out=r*Math.sin(d/r); drop=r*(1-Math.cos(d/r)); } else { out=r+0.05*(d-R2); drop=r+(d-R2)*0.98; }
+      if(drop>hem){ out+=(drop-hem)*0.85; drop=hem+(drop-hem)*0.15; }
+      const fd=d>0 ? Math.min(1, drop/0.35) : 0;                                            // folds: none on top, deepening as it falls
+      out+=fd*(du>=dv ? fold(v, ph) : fold(u, ph+2))*1.3; drop+=fd*0.012*Math.sin((du>=dv ? v : u)*4.3+ph);   // and the hem a little uneven
+      const nx=d>0 ? du/d : 0, nz=d>0 ? dv/d : 0;
+      const a=Math.sign(u)*(Math.min(Math.abs(u), hw)+out*nx), b=Math.max(v, 0)-out*nz, y=top+th*0.5+quilt+turn+off*(d===0 ? 1 : 0.4)-drop;
+      return [footE+headSign*b, y, ca+a]; };
+    const put=(P, i, [along, y, across])=>P.setXYZ(i, alongX ? along : across, y, alongX ? across : along);
+    const nu=60, nv=70, U=2*(hw+hang), V=len+hang, gg=new THREE.PlaneGeometry(1, 1, nu, nv), P=gg.attributes.position;
+    for(let i=0;i<P.count;i++) put(P, i, cloth((P.getX(i)+0.5)*U-(hw+hang), (P.getY(i)+0.5)*V-hang, 0, hang, 1));
     gg.computeVertexNormals();
     const geo=plainGeo(gg);
     const base=new THREE.Color('#e7ddcf'), tintC=hex ? new THREE.Color(hex) : base, c=base.clone().lerp(tintC, 0.28).convertSRGBToLinear();
     const m=mat({ color:c, roughness:0.92, side:THREE.DoubleSide }, 0.4); m.userData.dressed=true;
     const mesh=new THREE.Mesh(geo, m); own(geo); mesh.castShadow=true; mesh.receiveShadow=true; mesh.userData.styling='comforter'; g.add(mesh);
-    // the throw lies on it
-    const gs=g.getWorldScale(new THREE.Vector3()); throws.forEach(o=>{ const ps=o.parent ? o.parent.getWorldScale(new THREE.Vector3()) : gs; o.position.y+=(th+0.04)*gs.y/(ps.y||1); });
+    // the throw: a runner across the bed where the model has its own flat one, laid over the comforter and falling over both
+    // sides in soft folds (the model's own, a stiff slab, goes)
+    // One cloth per bed, by the look (docs/31_wall_treatments.md, part 3, 35 beds): a runner in the warm and Indian looks,
+    // about 500 mm wide, its near edge 300 mm from the foot, 300 to 400 mm over each side; a throw folded across the foot
+    // in the calm looks (japandi, minimal, modern), 600 mm deep from the foot's edge, softer and a little thicker
+    const look=(window.SCStyle3D && SCStyle3D.current && SCStyle3D.current()) || '', calm=/japandi|minimal|modern/.test(look), MM=1/304.8;
+    throws.forEach((o, k)=>{ if(k>0){ o.visible=false; return; }
+      const dep=calm ? 600*MM : 500*MM, vc=calm ? dep/2+0.05 : 300*MM+dep/2, hr=Math.min(calm ? 300*MM : 380*MM, hang);
+      const rg=new THREE.PlaneGeometry(1, 1, 50, 18), R=rg.attributes.position, RU=2*(hw+hr);
+      for(let i=0;i<R.count;i++) put(R, i, cloth((R.getX(i)+0.5)*RU-(hw+hr), vc+R.getY(i)*dep, calm ? 0.06 : 0.035, hr, 4+k));
+      rg.computeVertexNormals(); const rgeo=plainGeo(rg);
+      const rm=o.material.clone(); rm.side=THREE.DoubleSide; rm.userData=Object.assign({}, o.material.userData, { dressed:true });
+      const rmesh=new THREE.Mesh(rgeo, own(rm)); own(rgeo); rmesh.castShadow=true; rmesh.receiveShadow=true; g.add(rmesh); o.visible=false; });
   }
   let _cornice=null, _down=null, _bezel=null;
   function cornice(){ return _cornice || (_cornice=mat({ color:0xefeae2, roughness:0.9 }, 0.5)); }

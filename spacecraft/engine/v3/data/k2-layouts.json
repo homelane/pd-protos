@@ -1,0 +1,359 @@
+{
+ "made": "2026-12-10",
+ "box": "Base box: full top, back, on legs",
+ "source": "Nucleus's front formulas, read with SKU Creator V2's reader from the Nucleus dump of 6 Nov 2026 (the most sold HomeLane module of each layout, opening and hand); the set-width blind corner door written as E",
+ "layouts": [
+  {
+   "key": "P",
+   "label": "Bottle pull-out",
+   "openings": {
+    "Handle": {
+     "code": "B1SPO",
+     "fronts": [
+      {
+       "name": "Pullout Plain Shutter",
+       "type": "PPS",
+       "kind": "pullout",
+       "w": "W-2",
+       "h": "H-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B1SPO",
+     "fronts": [
+      {
+       "name": "G Profile Pullout Plain Shutter",
+       "type": "GPRPPS",
+       "kind": "pullout",
+       "w": "W-2",
+       "h": "H-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "B:S",
+   "label": "Blind corner, 1 shutter",
+   "openings": {
+    "Handle": {
+     "hands": {
+      "L": {
+       "code": "BBC1S-Left",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92+T",
+         "z": "1"
+        },
+        {
+         "name": "Plain Shutter Left",
+         "type": "PS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-2",
+         "x": "W-(W-D-92)-1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "BBC1S-Right",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "(W-D-90)",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "(W-D-90)+90",
+         "z": "1"
+        },
+        {
+         "name": "Plain Shutter Right",
+         "type": "PS",
+         "kind": "door",
+         "w": "(W-D-92)",
+         "h": "H-2",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     },
+     "fitted": {
+      "L": {
+       "code": "BBC1S-Left-450W-S",
+       "fronts": [
+        {
+         "name": "Blind Corner Panel",
+         "type": "PL",
+         "kind": "panel",
+         "w": "W-E",
+         "h": "H",
+         "x": "0",
+         "z": "0"
+        },
+        {
+         "name": "Filler",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "W-E",
+         "z": "1"
+        },
+        {
+         "name": "Plain Shutter Left",
+         "type": "PS",
+         "kind": "door",
+         "w": "E-2",
+         "h": "H-2",
+         "x": "W-E+1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "BBC1S-Right-450W-S",
+       "fronts": [
+        {
+         "name": "Blind Corner Panel",
+         "type": "PL",
+         "kind": "panel",
+         "w": "W-E",
+         "h": "H",
+         "x": "E",
+         "z": "0"
+        },
+        {
+         "name": "Filler",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "E+T",
+         "z": "1"
+        },
+        {
+         "name": "Plain Shutter Right",
+         "type": "PS",
+         "kind": "door",
+         "w": "E-2",
+         "h": "H-2",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     }
+    },
+    "G-profile": {
+     "hands": {
+      "L": {
+       "code": "GP-BBC1S-Left",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92+18",
+         "z": "1"
+        },
+        {
+         "name": "G Profile Plain Shutter Left",
+         "type": "GPRPS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-36-2",
+         "x": "W-(W-D-92)-1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "GP-BBC1S-Right",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "(W-D-90)",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "(W-D-90)+90",
+         "z": "1"
+        },
+        {
+         "name": "G Profile Plain Shutter Right",
+         "type": "GPRPS",
+         "kind": "door",
+         "w": "(W-D-92)",
+         "h": "H-36-2",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     },
+     "fitted": {
+      "L": {
+       "code": "GP-BBC1S-Left-450W-S",
+       "fronts": [
+        {
+         "name": "Blind Corner Panel",
+         "type": "PL",
+         "kind": "panel",
+         "w": "W-E",
+         "h": "H",
+         "x": "0",
+         "z": "0"
+        },
+        {
+         "name": "Filler",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "W-E",
+         "z": "1"
+        },
+        {
+         "name": "G Profile Plain Shutter Left",
+         "type": "GPRPS",
+         "kind": "door",
+         "w": "E-2",
+         "h": "H-36-2",
+         "x": "W-E+1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "GP-BBC1S-Right-450W-S",
+       "fronts": [
+        {
+         "name": "Blind Corner Panel",
+         "type": "PL",
+         "kind": "panel",
+         "w": "W-E",
+         "h": "H",
+         "x": "E",
+         "z": "0"
+        },
+        {
+         "name": "Filler",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "E+18",
+         "z": "1"
+        },
+        {
+         "name": "G Profile Plain Shutter Right",
+         "type": "GPRPS",
+         "kind": "door",
+         "w": "E-2",
+         "h": "H-36-2",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "O",
+   "label": "Open",
+   "openings": {
+    "None": {
+     "code": "OB-WB",
+     "fronts": []
+    }
+   }
+  },
+  {
+   "key": "[O/D]",
+   "label": "Open over a drawer",
+   "openings": {
+    "Handle": {
+     "code": "OB-WB-1BD",
+     "fronts": [
+      {
+       "name": "DFB",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-OB-WB-1BD",
+     "fronts": [
+      {
+       "name": "G Profile Drawer Facia Bottom",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SpaceCraft · the layer lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f5f3ef; --panel:#fff; --ink:#22262b; --muted:#646363; --line:#e4e0d8; --soft:#efece6; --accent:#284180; --warn:#8a5a00; --ok:#1a7f37; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 Lato, Arial, Helvetica, sans-serif; }
+  .app { display:grid; grid-template-columns: 1fr 340px; grid-template-rows: auto 1fr; height:100vh; }
+  header { grid-column:1/3; display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+  header b { font-size:16px; } header .sub { color:var(--muted); font-size:12px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; background:transparent; padding:6px 12px; cursor:pointer; border-right:1px solid var(--line); font:inherit; }
+  .seg button:last-child { border-right:0; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  #view { position:relative; min-width:0; }
+  #view canvas { display:block; }
+  #hint { position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px; color:var(--muted); }
+  aside { border-left:1px solid var(--line); background:var(--panel); overflow-y:auto; padding:14px 16px; }
+  aside h2 { font-size:16px; margin:0 0 2px; } aside .meta { color:var(--muted); font-size:12px; margin-bottom:8px; }
+  h3 { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 10px; cursor:pointer; font:inherit; font-size:12.5px; }
+  .chips button[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .chips button:disabled { color:#aaa; cursor:not-allowed; text-decoration:line-through; }
+  .sw { display:grid; grid-template-columns:repeat(auto-fill, minmax(34px, 1fr)); gap:6px; }
+  .sw button { aspect-ratio:1; border:1px solid var(--line); border-radius:6px; cursor:pointer; background-size:cover; padding:0; }
+  .sw button[aria-pressed="true"] { outline:2px solid var(--ink); outline-offset:1px; }
+  .row { display:flex; gap:10px; align-items:center; } .row input[type=range] { flex:1; }
+  .num { font-variant-numeric:tabular-nums; min-width:64px; text-align:right; font-weight:700; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 8px; font-size:11px; border:1px solid var(--line); }
+  .pill.live { background:#e3f3e7; color:var(--ok); border-color:#b7dfc2; } .pill.not { background:#fff1cf; color:var(--warn); border-color:#ecd9a6; }
+  .note { font-size:12px; color:var(--muted); margin-top:10px; }
+  .why { font-size:12px; color:var(--warn); margin-top:6px; min-height:1em; }
+  .empty { color:var(--muted); }
+  .layer { border-top:1px solid var(--line); margin-top:12px; padding-top:2px; }
+  .layer h3 { display:flex; align-items:center; gap:8px; }
+  .layer h3 .n { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--accent); color:#fff; font-size:11px; letter-spacing:0; }
+  .layer .sub { font-size:12px; color:var(--muted); margin:8px 0 4px; }
+  .drawer { font-size:12.5px; margin:4px 0; } .drawer span { min-width:64px; } .drawer select { flex:1; font:inherit; font-size:12.5px; }
+  .list { margin:0; padding:0; list-style:none; font-size:12.5px; }
+  .list li { padding:5px 0; border-bottom:1px solid var(--soft); cursor:pointer; display:flex; justify-content:space-between; gap:8px; }
+  .list li:hover { color:var(--accent); }
+  .step{min-width:28px;padding:4px 0}
+  .chips button .cnt{margin-left:6px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+  button.link{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit;font:inherit}
+</style>
+</head><body>
+<div class="app">
+  <header>
+    <div><b>The layer lab</b><div class="sub">Each unit built up from its layers by SpaceCraft with SKU Creator V3's builder (/api/layers). Not priced yet.</div></div>
+    <div class="seg" id="rooms"></div>
+    <span class="sub" id="status"></span>
+  </header>
+  <div id="view"><div id="hint">Click a unit, then change it layer by layer: carcass, facade, accessories, front type, finish. Drag to turn, scroll to zoom.</div></div>
+  <aside id="side"></aside>
+</div>
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/OrbitControls.js"></script>
+<script src="js/v3_layer3d.js"></script>
+<script src="js/layer_lab.js"></script>
+</body></html>

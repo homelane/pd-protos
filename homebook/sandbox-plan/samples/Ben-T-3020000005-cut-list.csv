@@ -1,0 +1,102 @@
+panel_id,module_id,room,module,part,length_mm,width_mm,thickness_mm,board,edge_band,qty
+0005-P001,KI-01,"Kitchen","Base Cabinet 2 Shutter, 800 wide","Side",820,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P002,KI-01,"Kitchen","Base Cabinet 2 Shutter, 800 wide","Top",764,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P003,KI-01,"Kitchen","Base Cabinet 2 Shutter, 800 wide","Bottom",764,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P004,KI-01,"Kitchen","Base Cabinet 2 Shutter, 800 wide","Shelf",762,583,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P005,KI-01,"Kitchen","Base Cabinet 2 Shutter, 800 wide","Back",816,796,6,"HDHMR back panel, 6 mm","none",1
+0005-P006,KI-01,"Kitchen","Base Cabinet 2 Shutter, 800 wide","Shutter",817,397,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P007,KI-02,"Kitchen","Base Cabinet 3 Drawer, 600 wide","Side",820,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P008,KI-02,"Kitchen","Base Cabinet 3 Drawer, 600 wide","Top",603,564,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P009,KI-02,"Kitchen","Base Cabinet 3 Drawer, 600 wide","Bottom",603,564,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P010,KI-02,"Kitchen","Base Cabinet 3 Drawer, 600 wide","Back",816,596,6,"HDHMR back panel, 6 mm","none",1
+0005-P011,KI-02,"Kitchen","Base Cabinet 3 Drawer, 600 wide","Drawer front",597,270,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",3
+0005-P012,KI-03,"Kitchen","Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide","Side",850,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P013,KI-03,"Kitchen","Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide","Top",964,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P014,KI-03,"Kitchen","Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide","Bottom",964,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P015,KI-03,"Kitchen","Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide","Shelf",962,583,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P016,KI-03,"Kitchen","Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide","Back",996,846,6,"HDHMR back panel, 6 mm","none",1
+0005-P017,KI-03,"Kitchen","Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide","Shutter",847,497,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P018,KI-04,"Kitchen","Hob Cabinet 3 Drawer, 900 wide","Side",820,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P019,KI-04,"Kitchen","Hob Cabinet 3 Drawer, 900 wide","Top",864,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P020,KI-04,"Kitchen","Hob Cabinet 3 Drawer, 900 wide","Bottom",864,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P021,KI-04,"Kitchen","Hob Cabinet 3 Drawer, 900 wide","Back",896,816,6,"HDHMR back panel, 6 mm","none",1
+0005-P022,KI-04,"Kitchen","Hob Cabinet 3 Drawer, 900 wide","Drawer front",897,270,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",3
+0005-P023,KI-05,"Kitchen","Base Cabinet L Corner Module 2 Shutter, 950 wide","Side",950,820,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P024,KI-05,"Kitchen","Base Cabinet L Corner Module 2 Shutter, 950 wide","Top",950,914,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P025,KI-05,"Kitchen","Base Cabinet L Corner Module 2 Shutter, 950 wide","Bottom",950,914,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P026,KI-05,"Kitchen","Base Cabinet L Corner Module 2 Shutter, 950 wide","Shelf",930,912,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P027,KI-05,"Kitchen","Base Cabinet L Corner Module 2 Shutter, 950 wide","Back",946,816,6,"HDHMR back panel, 6 mm","none",1
+0005-P028,KI-05,"Kitchen","Base Cabinet L Corner Module 2 Shutter, 950 wide","Shutter",817,472,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P029,KI-06,"Kitchen","Wall Cabinet 2 Shutter, 900 wide","Side",600,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",4
+0005-P030,KI-06,"Kitchen","Wall Cabinet 2 Shutter, 900 wide","Top",864,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P031,KI-06,"Kitchen","Wall Cabinet 2 Shutter, 900 wide","Bottom",864,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P032,KI-06,"Kitchen","Wall Cabinet 2 Shutter, 900 wide","Shelf",862,353,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P033,KI-06,"Kitchen","Wall Cabinet 2 Shutter, 900 wide","Back",896,596,6,"HDHMR back panel, 6 mm","none",2
+0005-P034,KI-06,"Kitchen","Wall Cabinet 2 Shutter, 900 wide","Shutter",597,447,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",4
+0005-P035,KI-07,"Kitchen","Wall Cabinet 1 Shutter Top Lift Up, 600 wide","Side",600,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P036,KI-07,"Kitchen","Wall Cabinet 1 Shutter Top Lift Up, 600 wide","Top",564,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P037,KI-07,"Kitchen","Wall Cabinet 1 Shutter Top Lift Up, 600 wide","Bottom",564,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P038,KI-07,"Kitchen","Wall Cabinet 1 Shutter Top Lift Up, 600 wide","Shelf",562,353,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P039,KI-07,"Kitchen","Wall Cabinet 1 Shutter Top Lift Up, 600 wide","Back",596,596,6,"HDHMR back panel, 6 mm","none",1
+0005-P040,KI-07,"Kitchen","Wall Cabinet 1 Shutter Top Lift Up, 600 wide","Lift‑up shutter",597,597,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",1
+0005-P041,KI-08,"Kitchen","Wall Cabinet L Corner 2 Shutter, 650 wide","Side",650,600,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P042,KI-08,"Kitchen","Wall Cabinet L Corner 2 Shutter, 650 wide","Top",650,614,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P043,KI-08,"Kitchen","Wall Cabinet L Corner 2 Shutter, 650 wide","Bottom",650,614,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P044,KI-08,"Kitchen","Wall Cabinet L Corner 2 Shutter, 650 wide","Shelf",630,612,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P045,KI-08,"Kitchen","Wall Cabinet L Corner 2 Shutter, 650 wide","Back",646,596,6,"HDHMR back panel, 6 mm","none",1
+0005-P046,KI-08,"Kitchen","Wall Cabinet L Corner 2 Shutter, 650 wide","Shutter",597,322,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P047,KI-09,"Kitchen","Loft Frame and Shutter-2S, 750 wide","Side",660,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",6
+0005-P048,KI-09,"Kitchen","Loft Frame and Shutter-2S, 750 wide","Top",714,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",3
+0005-P049,KI-09,"Kitchen","Loft Frame and Shutter-2S, 750 wide","Bottom",714,373,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",3
+0005-P050,KI-09,"Kitchen","Loft Frame and Shutter-2S, 750 wide","Back",746,656,6,"HDHMR back panel, 6 mm","none",3
+0005-P051,KI-09,"Kitchen","Loft Frame and Shutter-2S, 750 wide","Shutter",657,372,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",6
+0005-P052,KI-10,"Kitchen","Tall Cabinet 2 Shutter, 900 wide","Side",2020,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P053,KI-10,"Kitchen","Tall Cabinet 2 Shutter, 900 wide","Top",864,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P054,KI-10,"Kitchen","Tall Cabinet 2 Shutter, 900 wide","Bottom",864,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P055,KI-10,"Kitchen","Tall Cabinet 2 Shutter, 900 wide","Shelf",862,583,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",4
+0005-P056,KI-10,"Kitchen","Tall Cabinet 2 Shutter, 900 wide","Back",2016,896,6,"HDHMR back panel, 6 mm","none",1
+0005-P057,KI-10,"Kitchen","Tall Cabinet 2 Shutter, 900 wide","Shutter",2017,447,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P058,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Side",2100,643,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",4
+0005-P059,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Top",1464,643,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P060,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Bottom",1464,643,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P061,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Shelf",721,623,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",4
+0005-P062,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Partition",2064,623,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P063,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Back",2096,746,6,"HDHMR back panel, 6 mm","none",4
+0005-P064,M.-11,"M. Bedroom","Inset Sliding Wardrobe - 2 Door, 1500 wide","Sliding door",2080,775,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",4
+0005-P065,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Side",2100,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P066,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Top",603,564,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P067,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Bottom",603,564,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P068,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Shelf",583,562,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P069,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Back",2096,596,6,"HDHMR back panel, 6 mm","none",1
+0005-P070,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Drawer front",597,180,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P071,M.-12,"M. Bedroom","Hinged Wardrobe Dresser 1 Shutter, 600 wide","Shutter",1731,597,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",1
+0005-P072,PA-13,"Parents Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Side",2250,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",4
+0005-P073,PA-13,"Parents Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Top",964,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P074,PA-13,"Parents Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Bottom",964,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P075,PA-13,"Parents Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Shelf",962,583,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P076,PA-13,"Parents Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Back",2246,996,6,"HDHMR back panel, 6 mm","none",2
+0005-P077,PA-13,"Parents Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Shutter",2247,497,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",4
+0005-P078,KI-14,"Kids Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Side",2250,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P079,KI-14,"Kids Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Top",964,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P080,KI-14,"Kids Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Bottom",964,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P081,KI-14,"Kids Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Shelf",962,583,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P082,KI-14,"Kids Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Back",2246,996,6,"HDHMR back panel, 6 mm","none",1
+0005-P083,KI-14,"Kids Bedroom","Hinged Wardrobe With 2 Shutter, 1000 wide","Shutter",2247,497,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",2
+0005-P084,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Side",1312,623,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P085,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Top",1164,623,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P086,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Bottom",1164,623,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P087,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Shelf",1162,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P088,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Back",1308,1196,6,"HDHMR back panel, 6 mm","none",1
+0005-P089,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Drawer front",897,180,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",1
+0005-P090,KI-15,"Kids Bedroom","Study Table Pencile Drawer, 1200 wide","Shutter",1197,1126,18,"BWR plywood, pre‑laminated, 18 mm","all four, 2 mm",1
+0005-P091,LI-16,"Living","Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide","Side",2100,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P092,LI-16,"Living","Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide","Top",864,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P093,LI-16,"Living","Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide","Bottom",864,603,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P094,LI-16,"Living","Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide","Shelf",862,583,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",1
+0005-P095,LI-16,"Living","Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide","Back",2096,896,6,"HDHMR back panel, 6 mm","none",1
+0005-P096,LI-16,"Living","Tall Cabinet 2 Aluminium Glass Shutter-S, 900 wide","Shutter",2097,447,5,"Glass in aluminium profile","all four, 2 mm",2
+0005-P097,PO-17,"Pooja","Open Wall Cabinet 1 Removable Shelf, 300 wide","Side",600,330,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",4
+0005-P098,PO-17,"Pooja","Open Wall Cabinet 1 Removable Shelf, 300 wide","Top",330,264,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P099,PO-17,"Pooja","Open Wall Cabinet 1 Removable Shelf, 300 wide","Bottom",330,264,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P100,PO-17,"Pooja","Open Wall Cabinet 1 Removable Shelf, 300 wide","Shelf",310,262,18,"BWR plywood, pre‑laminated, 18 mm","front edge, 0.8 mm",2
+0005-P101,PO-17,"Pooja","Open Wall Cabinet 1 Removable Shelf, 300 wide","Back",596,296,6,"HDHMR back panel, 6 mm","none",2

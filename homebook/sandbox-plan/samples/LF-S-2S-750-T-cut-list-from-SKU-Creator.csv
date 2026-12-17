@@ -1,0 +1,20 @@
+LF-S-2S-750-T v1
+Group,Part,Qty,Length mm,Width mm,Thickness mm,Material,Finish,Edge band long,Edge band short,Grain
+carcass,Frame top rail,1,714,100,18,BWR Plywood,Frosty White (Prelam),1,0,none
+carcass,Frame bottom rail,1,714,100,18,BWR Plywood,Frosty White (Prelam),1,0,none
+carcass,Frame stile,2,560,100,18,BWR Plywood,Frosty White (Prelam),1,0,none
+front,Plain Shutter Left,1,558,373,18,Substrate not stated,Chalk Board (Laminate),2,2,length
+front,Plain Shutter Right,1,558,373,18,Substrate not stated,Chalk Board (Laminate),2,2,length
+
+Profile,Pieces,Metres,Cut lengths mm
+
+Hardware,Qty,Unit
+Bar handle 160 mm,2,no.
+
+Board,Thickness mm,Finish,Pieces,Area m2,Share of a sheet,Sheets if cut alone
+Substrate not stated,18,Chalk Board (Laminate),2,0.42,0.14,1
+BWR Plywood,18,Frosty White (Prelam),4,0.25,0.09,1
+
+Board material not stated for fronts. Set a substrate on the finish slot.
+"Board thicknesses and clearances are the generator's typical conventions, not taken from a CID. Check against the CID before production."
+"Sheets are a shelf-packing estimate on 2440 x 1220 mm boards with 4 mm kerf and 10 mm trim, not an optimised nest. Edge band lengths exclude wastage."

@@ -162,7 +162,7 @@
     else if(window.SCTemplates){ await SCTemplates.loadPlan(M.id, { design:false, confirm:false }); window.SC_PLAN_ID=M.id; }
     match=null;
     if(window.PlanStage) PlanStage.close();
-    if(window.SCAhead) setTimeout(()=>SCAhead.lay({ say:`${esc(M.name)} in place, as checked before.` }), 300);
+    if(window.SCAhead && SCAhead.nextStep) setTimeout(()=>SCAhead.nextStep(), 300);              // a plan made final waits for Design this home (PD, 13 Dec 2026)
   }
   document.addEventListener('sc:traced', ()=>setTimeout(async()=>{ try{ await matchRooms(); if(window.PlanStage && PlanStage.render) PlanStage.render(); }catch(e){ console.warn('[planlib] match', e); } }, 400));
   document.addEventListener('sc:home', ()=>{ match=null; });
@@ -371,6 +371,9 @@
   // a home saved: the plan learns the rooms the designer changed, and counts the home
   async function learn(homeRec){
     if(practice() || !SC_PLAN || !SC_PLAN.id) return;
+    // designers and admins teach the plans; a sales person or a FOCO partner in simple mode never does (PD, 11 Dec 2026:
+    // one person's try-out became the next home's first design; js/mode.js)
+    if(window.SCMode && !SCMode.canTeach()) return;
     const p=current && current.id===SC_PLAN.id ? current : await get(SC_PLAN.id);
     // the deployed build learns only from a locked quotation (PD, 21 Oct 2026): many designers share its plans, and one
     // home's unfinished design taught the plan two beds and a removed loft. A design someone locked teaches the next one;

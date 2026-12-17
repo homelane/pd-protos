@@ -1,0 +1,16 @@
+{
+  "name": "customer-360-alterego",
+  "private": true,
+  "description": "A customer 360 platform: every conversation logged for every customer, an episodic memory and a persona built from them, seen by the people who manage the customer, asked by leaders. Stands alone: its own synthetic store, no runtime link to the other Protos projects.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "snapshot": "node scripts/snapshot-homebook.mjs",
+    "generate": "node src/generate.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --test test/c360.test.mjs",
+    "docs": "node scripts/build-flow.mjs"
+  }
+}

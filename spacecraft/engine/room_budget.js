@@ -82,7 +82,7 @@
         : outlier === 'low' ? `${lakh(b)} is rare for ${who}: only ${pc < 1 ? 'under 1' : pc}% ordered less (the cheapest ${lakh(sp.min)}; most ${lakh(sp.p25)} to ${lakh(sp.p75)}, ${(local || kind).homes.toLocaleString('en-IN')} homes).`
         : pc >= 90 ? `${lakh(b)} is high for ${who}: only ${100 - pc}% ordered more (most ${lakh(sp.p25)} to ${lakh(sp.p75)}; the dearest ${lakh(sp.max)}, ${(local || kind).homes.toLocaleString('en-IN')} homes).`
         : pc <= 10 ? `${lakh(b)} is low for ${who}: only ${pc}% ordered less (most ${lakh(sp.p25)} to ${lakh(sp.p75)}; the cheapest ${lakh(sp.min)}, ${(local || kind).homes.toLocaleString('en-IN')} homes).`
-        : `${lakh(b)} is at the ${pc}th percentile of ${who} (most ${lakh(sp.p25)} to ${lakh(sp.p75)}; ${lakh(sp.min)} to ${lakh(sp.max)} in all, ${(local || kind).homes.toLocaleString('en-IN')} homes).` });
+        : `${lakh(b)} is at the ${pc}${pc%100>=11 && pc%100<=13 ? 'th' : ({1:'st', 2:'nd', 3:'rd'})[pc%10]||'th'} percentile of ${who} (most ${lakh(sp.p25)} to ${lakh(sp.p75)}; ${lakh(sp.min)} to ${lakh(sp.max)} in all, ${(local || kind).homes.toLocaleString('en-IN')} homes).` });
     if (tier) out.contains = containsWords(tier);
     return out;
   }

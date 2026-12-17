@@ -12,12 +12,17 @@
    one page. The catalogue is read once, as the page opens, so a switch saves the open home and opens it again on the
    other. A saved design keeps the prices it was quoted at either way (js/kept_prices.js), except a unit the other
    catalogue makes at another size (V2's are Nucleus's: a base unit 820 high, not 830), which takes that size and its
-   price; what is changed or added, or designed afresh, is priced on the catalogue picked. */
+   price; what is changed or added, or designed afresh, is priced on the catalogue picked.
+     V3  (PD, 11 Dec 2026: "pass V3 catalogue as a separate catalogue altogether", to test V3 on its own before the team
+         gets it) SKU Creator V3's units where it makes them (data/v3_catalogue.js, npm run v3-catalogue: its live
+         loops), placed in fresh designs by js/v3_units.js; V2's catalogue for everything V3 doesn't make. On V1 and V2
+         nothing of V3 is offered. */
 (function(){
   if(window.SC_HEADLESS || typeof document==='undefined' || !window.SC_CATALOGUE_PICK) return;   // off this Mac, in the deployed build, headless
   const KEY='spacecraft.catalogue', V2_HOME='http://127.0.0.1:4192';
   const cat=window.HL_CATALOGUE || {}, rel=cat.release || {}, v2=cat.v2 || null;
-  const picked=window.SC_CATALOGUE_PICK, on=v2 ? 'v2' : 'v1', down=picked==='v2' && !v2;   // V2 asked for, but its patch didn't load
+  const picked=window.SC_CATALOGUE_PICK, on=v2 ? (picked==='v3' && window.SCV3 && SCV3.on ? 'v3' : 'v2') : 'v1', down=(picked==='v2' || picked==='v3') && !v2;
+  const V3=window.V3_CATALOGUE || null, v3Loops=V3 && V3.loops ? Object.keys(V3.loops).sort() : [], v3Units=window.SCV3 && SCV3.ids ? SCV3.ids().length : 0;   // V2 asked for, but its patch didn't load
   const base=window.SC_V2 || V2_HOME;
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const day=s=>{ const d=s ? new Date(s) : null; return d && !isNaN(d) ? d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : ''; };
@@ -57,9 +62,10 @@
   const v1Label=`release ${rel.id!=null ? rel.id : '?'}${rel.at ? ` (${day(rel.at)})` : ''}`;
   const wrap=document.createElement('div'); wrap.className='sc-cat';
   const btn=document.createElement('button'); btn.type='button'; btn.id='scCatBtn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
-  btn.className='sc-cat-btn'+(on==='v2' ? ' v2' : '')+(down ? ' down' : '');
+  btn.className='sc-cat-btn'+(on!=='v1' ? ' v2' : '')+(down ? ' down' : '');
   btn.title=on==='v2' ? `Pricing on SKU Creator V2 (price version ${v2.version}) over ${v1Label}` : down ? `V2 was picked, but it is not answering on ${base}: this page is on V1` : `Pricing on SKU Creator ${v1Label}`;
-  btn.innerHTML=on==='v2' ? `Catalogue V2 <small>${esc(v2.version)}</small> &#9662;` : down ? `Catalogue V1 <small>V2 not answering</small> &#9662;` : `Catalogue V1 <small>${esc(v1Label)}</small> &#9662;`;
+  if(on==='v3') btn.title=`V3's units (${v3Loops.join(', ')}) in fresh designs, SKU Creator V2 (price version ${v2.version}) for the rest`;
+  btn.innerHTML=on==='v3' ? `Catalogue V3 <small>${esc(v3Loops.join(' ')||'')} + V2</small> &#9662;` : on==='v2' ? `Catalogue V2 <small>${esc(v2.version)}</small> &#9662;` : down ? `Catalogue V1 <small>V2 not answering</small> &#9662;` : `Catalogue V1 <small>${esc(v1Label)}</small> &#9662;`;
   wrap.appendChild(btn);
   let pop=null, health=null;
 
@@ -80,12 +86,15 @@
         <span class="d">${esc(v1Label)}. What Homebook, the website and the deployed SpaceCraft price on.</span></button>
       <button type="button" class="sc-cat-opt${on==='v2' ? ' on' : ''}" data-pick="v2"><span class="dot"></span><b>V2: SKU Creator V2</b>
         <span class="d">Its own store on this Mac: Nucleus's modules priced by its engine. A unit V2 closed or doesn't hold goes in no fresh design, and each design's profit is worked out in V2.</span>
-        <span class="st" id="scCatV2">${on==='v2' ? `On price version ${esc(R.version)}, over release ${esc(R.base)}` : 'Checking V2…'}</span></button>
-      ${on==='v2' ? `<div class="sc-cat-nums"><div><b>${n(R.items)}</b><span>units from V2</span></div><div><b>${n((V.gone||[]).length)}</b><span>canvas units it closed or lacks</span></div><div><b>${n(notSent.length)}</b><span>V2 items not sent</span></div></div>` : ''}
+        <span class="st" id="scCatV2">${on!=='v1' ? `On price version ${esc(R.version)}, over release ${esc(R.base)}` : 'Checking V2…'}</span></button>
+      <button type="button" class="sc-cat-opt${on==='v3' ? ' on' : ''}" data-pick="v3"><span class="dot"></span><b>V3: SKU Creator V3</b>
+        <span class="d">For testing V3 on its own. A fresh design (Design reveal, Redesign, the palette, the kitchen kit) places V3's own units where V3 makes them${v3Loops.length ? ` (live loops: ${esc(v3Loops.join(', '))})` : ''}, drawn, cut and listed from V3's parts. Everything V3 doesn't make yet comes from V2. V3 has no prices of its own: its units are priced as the V2 unit each stands for.</span>
+        <span class="st ${V3 ? 'ok' : 'bad'}">${V3 ? `${n(v3Units || Object.keys(V3.units||{}).length)} V3 units for ${n(Object.keys(V3.codes||{}).length)} catalogue codes${V3.made ? `, made ${esc(day(V3.made))}` : ''}` : 'Not on this Mac: make it with npm run v3-catalogue at the Protos root.'}</span></button>
+      ${on!=='v1' ? `<div class="sc-cat-nums"><div><b>${n(R.items)}</b><span>units from V2</span></div><div><b>${n((V.gone||[]).length)}</b><span>canvas units it closed or lacks</span></div><div><b>${n(notSent.length)}</b><span>V2 items not sent</span></div></div>` : ''}
       <div id="scCatSay"></div>
       <div class="sc-cat-note">Switching saves this home and opens it again on the other. A saved design keeps its prices, except a unit the other makes at another size, which takes its size and price. For the other's prices throughout, design it afresh (Design reveal or Redesign).${on==='v2' && store ? ` The HomeLane Store's ${n(parseInt(store.code, 10))} items are not in V2's patch yet.` : ''} <a href="${esc(V2_HOME)}/" target="_blank" rel="noopener">Open V2</a></div>`;
     pop.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
-    if(on!=='v2') peek().then(h=>{ const el=pop && pop.querySelector('#scCatV2'); if(!el) return;
+    if(on==='v1') peek().then(h=>{ const el=pop && pop.querySelector('#scCatV2'); if(!el) return;
       el.className='st '+(h ? 'ok' : 'bad');
       el.textContent=h ? `Running: price version ${h.latest}` : `Not running on ${base.replace(/^https?:\/\//, '')}. Start it with npm start in SKU Creator V2.`; });
   }
@@ -101,7 +110,8 @@
   async function pick(c, anyway){
     if(switching) return;
     if(c===on && !down) return close();
-    if(c==='v2' && !(await fetch('data/v2/hl_catalogue.js', { method:'HEAD' }).then(r=>r.ok).catch(()=>false))){ say('V2\'s catalogue file is not here yet. Make it with <b>npm run spacecraft:export</b> in SKU Creator V2, then pick V2 again.'); return; }
+    if(c==='v3' && !(await fetch('data/v3_catalogue.js', { method:'HEAD' }).then(r=>r.ok).catch(()=>false))){ say('V3\'s catalogue file is not here yet. Make it with <b>npm run v3-catalogue</b> at the Protos root, then pick V3 again.'); return; }
+    if((c==='v2' || c==='v3') && !(await fetch('data/v2/hl_catalogue.js', { method:'HEAD' }).then(r=>r.ok).catch(()=>false))){ say('V2\'s catalogue file is not here yet. Make it with <b>npm run spacecraft:export</b> in SKU Creator V2, then pick V2 again.'); return; }
     switching=true; say('Saving this home…', true);
     let home=null, lost=false;
     try{

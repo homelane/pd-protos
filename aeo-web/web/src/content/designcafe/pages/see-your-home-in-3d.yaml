@@ -1,0 +1,19 @@
+path: /see-your-home-in-3d
+title: See your home in 3D | DesignCafe
+description: See a floor plan as a 3D model, with every door and window in place, then shape it with your designer.
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: See your home in 3D, href: /see-your-home-in-3d }
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: dollhouse
+    heading: See your home in 3D
+    sub: Open a floor plan in 3D and walk around it, every door and window in place.
+  - type: answer
+    question: Will I see my own design in 3D?
+    answer: Yes. You review your home design in 3D before any work begins, with the proposed layouts, furniture, colours and finishes, so you can ask for changes before you sign it off.
+  - type: answer
+    question: What happens after I see my home in 3D?
+    answer: Your designer shapes the rooms with you, at a studio or in an online meeting, and prepares a personalised design proposal for your home.

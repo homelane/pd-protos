@@ -1,0 +1,475 @@
+{
+ "name": "TV unit styles from homelane.com designs",
+ "source": "https://www.homelane.com/interior-design/living-room-design?page=2",
+ "read": "2026-10-11",
+ "basis": "17 TV and entertainment units on page 2 of HomeLane's living room gallery (Scandinavian and Chic, HLKT00000791, is left out: it shows no TV unit; the two study tables are not TV units). Most colours are ones the kitchen and wardrobe styles already added; the five new ones are read off the photos, approximate, codes pending until the Core Finish Sheet is digitised. A style sets colours only. Each style cites its design.",
+ "shades": [
+  {
+   "code": "laminate-stone-grey",
+   "finish_code": "laminate",
+   "name": "Stone Grey (textured)",
+   "preview_hex": "#7d7567",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/the-grand-millennial-style-living-room-cid-HLKT00000762",
+   "seen_in": [
+    "HLKT00000762 The Grand Millennial Style Living Room"
+   ]
+  },
+  {
+   "code": "laminate-wenge",
+   "finish_code": "laminate",
+   "name": "Wenge",
+   "preview_hex": "#45362a",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/aphrodite-small-entertainment-unit-with-open-shelves-cid-HLKT00000449",
+   "seen_in": [
+    "HLKT00000449 Aphrodite Small Entertainment Unit with Open Shelves",
+    "HLKT00000454 Cronos TV Unit for Bedroom"
+   ]
+  },
+  {
+   "code": "laminate-linen",
+   "finish_code": "laminate",
+   "name": "Linen (textured)",
+   "preview_hex": "#d9d0bd",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/flex-entertainment-unit-with-a-modern-study-corner-cid-HLKT00000450",
+   "seen_in": [
+    "HLKT00000450 Flex Entertainment Unit with a Modern Study Corner"
+   ]
+  },
+  {
+   "code": "laminate-ash-grey",
+   "finish_code": "laminate",
+   "name": "Ash Grey",
+   "preview_hex": "#707270",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/calypso-full-length-entertainment-unit-with-a-tall-storage-unit-cid-HLKT00000447",
+   "seen_in": [
+    "HLKT00000447 Calypso Full-Length Entertainment Unit with a Tall Storage Unit"
+   ]
+  },
+  {
+   "code": "high-gloss-tangerine",
+   "finish_code": "high-gloss",
+   "name": "Tangerine",
+   "preview_hex": "#c9521f",
+   "source": "homelane.com designs (code pending)",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/rhea-minimal-entertainment-unit-with-storage-cid-HLKT00000456",
+   "seen_in": [
+    "HLKT00000456 Rhea Minimal Entertainment Unit with Storage"
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "code": "tv-grey-matter",
+   "room": "tv",
+   "name": "White gloss with Walnut shelves",
+   "description": "A floating white gloss console under walnut wall shelves, against a textured wall.",
+   "base_shade": "high-gloss-silken-white",
+   "wall_shade": null,
+   "tall_shade": null,
+   "accent_shade": "laminate-dark-walnut",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "white",
+    "modern",
+    "minimal"
+   ],
+   "source_title": "It's All About Grey Matter Living Room",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/it-s-all-about-grey-matter-living-room-cid-HLKT00000763",
+   "source_ref": "HLKT00000763"
+  },
+  {
+   "code": "tv-grand-millennial",
+   "room": "tv",
+   "name": "Stone Grey panel with a Champagne gloss console",
+   "description": "A grooved stone-grey back panel over a floating champagne gloss console, with a walnut shelf unit beside it.",
+   "base_shade": "high-gloss-champagne",
+   "wall_shade": "laminate-stone-grey",
+   "tall_shade": null,
+   "accent_shade": "laminate-dark-walnut",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "classic",
+    "warm",
+    "rich"
+   ],
+   "source_title": "The Grand Millennial Style Living Room",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/the-grand-millennial-style-living-room-cid-HLKT00000762",
+   "source_ref": "HLKT00000762"
+  },
+  {
+   "code": "tv-tinge-of-earth",
+   "room": "tv",
+   "name": "Walnut wall with a glass display",
+   "description": "A full walnut back panel and low walnut console, with a tall side unit of open shelves and a glass display.",
+   "base_shade": "laminate-dark-walnut",
+   "wall_shade": "laminate-dark-walnut",
+   "tall_shade": "laminate-blonde-wood",
+   "accent_shade": null,
+   "insert_shade": "glass-clear-glass",
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "warm",
+    "wood",
+    "nature",
+    "glass"
+   ],
+   "source_title": "A Tinge of Earth Living Room",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/a-tinge-of-earth-living-room-cid-HLKT00000761",
+   "source_ref": "HLKT00000761"
+  },
+  {
+   "code": "tv-poseidon",
+   "room": "tv",
+   "name": "Whitewash Wood with a white console",
+   "description": "A whitewashed wood back panel and cube bookcase with a floating white console.",
+   "base_shade": "laminate-pristine-white",
+   "wall_shade": "laminate-whitewash-wood",
+   "tall_shade": "laminate-whitewash-wood",
+   "accent_shade": null,
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "white",
+    "minimal",
+    "scandinavian"
+   ],
+   "source_title": "Poseidon Modern Entertainment Unit with Display Space",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/poseidon-modern-entertainment-unit-with-display-space-cid-HLKT00000459",
+   "source_ref": "HLKT00000459"
+  },
+  {
+   "code": "tv-zeus",
+   "room": "tv",
+   "name": "Honey Oak panel with white gloss",
+   "description": "A honey oak back panel with a white gloss console, drawers and wall cabinet, and a white shelf.",
+   "base_shade": "high-gloss-silken-white",
+   "wall_shade": "laminate-honey-oak",
+   "tall_shade": null,
+   "accent_shade": "laminate-pristine-white",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "wood",
+    "modern"
+   ],
+   "source_title": "Zeus Compact TV Unit With Storage Drawers",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/zeus-compact-tv-unit-with-storage-drawers-cid-HLKT00000457",
+   "source_ref": "HLKT00000457"
+  },
+  {
+   "code": "tv-plutus",
+   "room": "tv",
+   "name": "Cream gloss with Walnut tops and boxes",
+   "description": "Cream gloss shutters and wall cabinets with a walnut top, open walnut boxes and a long walnut shelf.",
+   "base_shade": "high-gloss-cream",
+   "wall_shade": null,
+   "tall_shade": "high-gloss-cream",
+   "accent_shade": "laminate-dark-walnut",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "classic",
+    "warm"
+   ],
+   "source_title": "Plutus Contemporary Entertainment Wall Unit",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/plutus-contemporary-entertainment-wall-unit-cid-HLKT00000460",
+   "source_ref": "HLKT00000460"
+  },
+  {
+   "code": "tv-prometheus",
+   "room": "tv",
+   "name": "Teak floating console and shelves",
+   "description": "A floating teak console and open teak shelves, with a white top and a white tall wall cabinet.",
+   "base_shade": "laminate-warm-teak",
+   "wall_shade": null,
+   "tall_shade": "laminate-pristine-white",
+   "accent_shade": "laminate-warm-teak",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "wood",
+    "warm",
+    "modern"
+   ],
+   "source_title": "Prometheus Wall-Mounted TV Unit",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/prometheus-wall-mounted-tv-unit-cid-HLKT00000458",
+   "source_ref": "HLKT00000458"
+  },
+  {
+   "code": "tv-heracles",
+   "room": "tv",
+   "name": "White gloss with Driftwood cubes",
+   "description": "A floating white gloss console under a cluster of open driftwood cubes, on a white wall.",
+   "base_shade": "high-gloss-silken-white",
+   "wall_shade": "laminate-pristine-white",
+   "tall_shade": null,
+   "accent_shade": "laminate-driftwood",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "white",
+    "minimal",
+    "modern"
+   ],
+   "source_title": "Heracles Wall-Mounted TV Unit",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/heracles-wall-mounted-tv-unit-cid-HLKT00000452",
+   "source_ref": "HLKT00000452"
+  },
+  {
+   "code": "tv-oceanus",
+   "room": "tv",
+   "name": "Blackcurrant gloss and Ash",
+   "description": "Blackcurrant gloss tall cabinets and drawers set in an ash back panel and open ash shelves.",
+   "base_shade": "high-gloss-blackcurrant",
+   "wall_shade": "laminate-whitewash-wood",
+   "tall_shade": "high-gloss-blackcurrant",
+   "accent_shade": "laminate-whitewash-wood",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "bold",
+    "rich",
+    "modern"
+   ],
+   "source_title": "Oceanus Wall-Mounted TV Unit with Storage",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/oceanus-wall-mounted-tv-unit-with-storage-cid-HLKT00000451",
+   "source_ref": "HLKT00000451"
+  },
+  {
+   "code": "tv-hades",
+   "room": "tv",
+   "name": "Cream with Oak shelves",
+   "description": "A cream back panel and console with an oak top, oak shelves and a cream wall cabinet.",
+   "base_shade": "laminate-champagne",
+   "wall_shade": "laminate-champagne",
+   "tall_shade": null,
+   "accent_shade": "laminate-honey-oak",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "soft",
+    "classic"
+   ],
+   "source_title": "Hades TV Unit for Bedroom",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/hades-tv-unit-for-bedroom-cid-HLKT00000453",
+   "source_ref": "HLKT00000453"
+  },
+  {
+   "code": "tv-cronos",
+   "room": "tv",
+   "name": "Linen White with a Wenge cube",
+   "description": "Floating linen-white drawers and shelves that run into a dresser, with a wenge box above.",
+   "base_shade": "laminate-soft-greige",
+   "wall_shade": null,
+   "tall_shade": null,
+   "accent_shade": "laminate-wenge",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "soft",
+    "minimal",
+    "compact"
+   ],
+   "source_title": "Cronos TV Unit for Bedroom",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/cronos-tv-unit-for-bedroom-cid-HLKT00000454",
+   "source_ref": "HLKT00000454"
+  },
+  {
+   "code": "tv-attis",
+   "room": "tv",
+   "name": "Blonde Wood",
+   "description": "A blonde wood console, open shelves and a matching bookcase.",
+   "base_shade": "laminate-blonde-wood",
+   "wall_shade": null,
+   "tall_shade": "laminate-blonde-wood",
+   "accent_shade": "laminate-blonde-wood",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "scandinavian",
+    "wood",
+    "minimal"
+   ],
+   "source_title": "Attis TV Unit with Storage",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/attis-tv-unit-with-storage-cid-HLKT00000455",
+   "source_ref": "HLKT00000455"
+  },
+  {
+   "code": "tv-rhea",
+   "room": "tv",
+   "name": "Smoked Walnut and Tangerine gloss",
+   "description": "A smoked walnut console with open bays and tangerine gloss drawer fronts.",
+   "base_shade": "laminate-smoked-walnut",
+   "wall_shade": null,
+   "tall_shade": null,
+   "accent_shade": "high-gloss-tangerine",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "warm",
+    "bold",
+    "eclectic"
+   ],
+   "source_title": "Rhea Minimal Entertainment Unit with Storage",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/rhea-minimal-entertainment-unit-with-storage-cid-HLKT00000456",
+   "source_ref": "HLKT00000456"
+  },
+  {
+   "code": "tv-flex",
+   "room": "tv",
+   "name": "Slate Grey and Linen",
+   "description": "An open slate grey floating console and box, with linen-textured fronts on the wall cabinet and the desk beside it.",
+   "base_shade": "laminate-slate-grey",
+   "wall_shade": null,
+   "tall_shade": "laminate-linen",
+   "accent_shade": "laminate-slate-grey",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "modern",
+    "minimal",
+    "scandinavian"
+   ],
+   "source_title": "Flex Entertainment Unit with a Modern Study Corner",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/flex-entertainment-unit-with-a-modern-study-corner-cid-HLKT00000450",
+   "source_ref": "HLKT00000450"
+  },
+  {
+   "code": "tv-aphrodite",
+   "room": "tv",
+   "name": "Natural Oak and Wenge",
+   "description": "Natural oak drawers and open shelves framed by a wenge back panel and tall bookcase.",
+   "base_shade": "laminate-natural-oak",
+   "wall_shade": "laminate-wenge",
+   "tall_shade": "laminate-wenge",
+   "accent_shade": "laminate-natural-oak",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "wood",
+    "warm",
+    "modern"
+   ],
+   "source_title": "Aphrodite Small Entertainment Unit with Open Shelves",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/aphrodite-small-entertainment-unit-with-open-shelves-cid-HLKT00000449",
+   "source_ref": "HLKT00000449"
+  },
+  {
+   "code": "tv-artemis",
+   "room": "tv",
+   "name": "Champagne and Taupe",
+   "description": "Champagne shutters and drawers with taupe stone-look tops, sides and open boxes.",
+   "base_shade": "laminate-champagne",
+   "wall_shade": null,
+   "tall_shade": "laminate-champagne",
+   "accent_shade": "laminate-taupe",
+   "insert_shade": null,
+   "profile_shade": null,
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": false,
+   "moods": [
+    "soft",
+    "warm",
+    "modern"
+   ],
+   "source_title": "Artemis Compact Entertainment Unit",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/artemis-compact-entertainment-unit-cid-HLKT00000448",
+   "source_ref": "HLKT00000448"
+  },
+  {
+   "code": "tv-calypso",
+   "room": "tv",
+   "name": "Blonde Oak with Ash Grey drawers and a glass display",
+   "description": "A blonde oak back panel and tall unit with a framed glass display, ash grey drawers and black open boxes.",
+   "base_shade": "laminate-ash-grey",
+   "wall_shade": "laminate-blonde-wood",
+   "tall_shade": "laminate-blonde-wood",
+   "accent_shade": "laminate-matte-black",
+   "insert_shade": "glass-clear-glass",
+   "profile_shade": "metal-brushed-steel",
+   "pattern": "plain",
+   "handles": "handleless",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "scandinavian",
+    "wood",
+    "modern",
+    "glass"
+   ],
+   "source_title": "Calypso Full-Length Entertainment Unit with a Tall Storage Unit",
+   "source_url": "https://www.homelane.com/interior-design/living-room-design/calypso-full-length-entertainment-unit-with-a-tall-storage-unit-cid-HLKT00000447",
+   "source_ref": "HLKT00000447"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+---
+import Rich from '../Rich.astro';
+import { anchor } from '../../lib/anchor';
+const { b } = Astro.props;
+---
+<section class="section">
+  <div class="wrap faq measure" style="max-width:860px">
+    <h2><Rich text={b.heading} /></h2>
+    {b.items.map((it: { q: string; a: string }) => (
+      <details id={anchor(it.q)}>
+        <summary><Rich text={it.q} /></summary>
+        <p><Rich text={it.a} /></p>
+      </details>
+    ))}
+  </div>
+</section>

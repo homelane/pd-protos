@@ -1,0 +1,14 @@
+{
+  "name": "@v2/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.ts",
+  "dependencies": {
+    "@v2/engine": "0.1.0",
+    "@v2/store": "0.1.0",
+    "@v2/geometry": "0.1.0",
+    "@gltf-transform/core": "4.5.1",
+    "@v2/agents": "0.1.0"
+  }
+}

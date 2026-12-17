@@ -1,0 +1,10 @@
+---
+import Rich from '../Rich.astro';
+const { b } = Astro.props;
+---
+<section class="section">
+  <div class="wrap measure">
+    {b.heading && <h2><Rich text={b.heading} /></h2>}
+    {b.body.map((p: string) => <p><Rich text={p} /></p>)}
+  </div>
+</section>

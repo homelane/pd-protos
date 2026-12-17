@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Unit Lab</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Base Unit Lab</b><span>The standard kitchen base unit: one box, the fronts homes chose on it, and the rules that make them</span></div>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-tab="unit" aria-pressed="true">The unit in 3D</button>
+    <button type="button" data-tab="system" aria-pressed="false">Can one box make them all?</button>
+  </nav>
+</header>
+<main id="unit" class="tab">
+  <aside class="ctl" id="ctl" aria-label="Configuration"></aside>
+  <section class="stage">
+    <div class="viewbar" id="viewbar"></div>
+    <div class="canvas" id="canvas"><div class="labels" id="labels"></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <aside class="info" id="info" aria-label="Side panels"></aside>
+</main>
+<main id="system" class="tab sys" hidden><p class="muted">Working it out…</p></main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

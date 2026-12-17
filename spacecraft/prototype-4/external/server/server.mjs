@@ -7,6 +7,7 @@
 // a builder's drawing or SpaceCraft's own names. For this Mac only (/admin, /lab, /api/admin/*, /api/lab/*): the
 // societies' layouts, their builder sheets, Claude's first cut and v5's plan lab to correct it. SC4X_PUBLIC=1 turns the
 // second half off. Localhost only. Run: node server/server.mjs [port]   (default 5212)
+import './egress.mjs'   // first of all: the one door out (this Mac, Claude's API, the image model's vendor only while it is on)
 import './catalogue-pick.mjs'   // first: V2's catalogue or V1's, before anything reads one (PD, 15 Nov 2026)
 import './secret.mjs'   // first: the tokens' secret, kept across restarts, before looks.mjs reads it
 import http from 'node:http'
@@ -33,6 +34,7 @@ import * as Dir from './directory.mjs'
 import * as Cuts from './firstcuts.mjs'
 import * as Auth from './auth.mjs'
 import { placeStairs } from './stairs.mjs'
+import { createRenders } from './renders.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const WEB = path.resolve(HERE, '../web')
@@ -44,10 +46,16 @@ const LOGO = path.resolve(HERE, '../../../prototype-5/web/assets/HomeLane_Gem_Fu
 const PORT = Number(process.argv[2] || process.env.PORT || 5212)
 const PUBLIC = process.env.SC4X_PUBLIC === '1'
 const DESIGN_LIMIT = Number(process.env.SC4X_DESIGN_LIMIT) || 12, TALK_LIMIT = Number(process.env.SC4X_TALK_LIMIT) || 20, PREVIEW_LIMIT = Number(process.env.SC4X_PREVIEW_LIMIT) || 40
+const RENDER_LIMIT = Number(process.env.SC4X_RENDER_LIMIT) || 10   // (asks for a room's view a minute, by address; credits are the real limit)
+let RENDERS = null
+// the rooms a view is made of (a toilet, a balcony or a utility has nothing designed in it to show; web/app.js offers it the same)
+export const REAL_ROOMS = ['living', 'dining', 'livingDining', 'bedroom', 'kitchen', 'study', 'dressing', 'puja', 'foyer']
+export const renders = () => (RENDERS ||= createRenders({ prepare: renderPrep }))
+export const useRenders = (r) => { RENDERS = r }   // (the tests: a queue on stand-ins)
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' }
 const IMG = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' }
 // the pages and files each half serves: a name, never a path from the request
-const PAGES = { '/': [WEB, 'index.html'], '/app.js': [WEB, 'app.js'], '/style.css': [WEB, 'style.css'], '/house3d.js': [WEB, 'house3d.js'], '/logo.svg': [null, LOGO],
+const PAGES = { '/': [WEB, 'index.html'], '/app.js': [WEB, 'app.js'], '/style.css': [WEB, 'style.css'], '/house3d.js': [WEB, 'house3d.js'], '/pano.js': [WEB, 'pano.js'], '/logo.svg': [null, LOGO],
   '/assets/HomeLane_Gem_FullColor.svg': [WEB, 'assets/HomeLane_Gem_FullColor.svg'], '/assets/HomeLane_Logo_Primary_FullColor.svg': [WEB, 'assets/HomeLane_Logo_Primary_FullColor.svg'] }
 const ADMIN_PAGES = { '/admin': [WEB, 'admin.html'], '/admin.js': [WEB, 'admin.js'], '/lab': [V5WEB, 'lab.html'], '/lab.js': [V5WEB, 'lab.js'], '/tracedplan.mjs': [V5WEB, 'tracedplan.mjs'] }
 // a page loaded from this server, or none (a direct call): no other site may call the API
@@ -271,8 +279,46 @@ export async function homeGlb(slug, id, flip = false, looks = null, r0 = null) {
   let r = r0; if (!r) { const cut = Cuts.read(slug, id, flip); if (!cut || !cut.r) return null; r = Cuts.unpack(cut.r) }
   if (!r.home || !r.labels) return null
   const own = r.tier ? { tier: r.tier, design: r.design, labels: r.labels, styles: r.roomStyles || null } : null, L = looks ? cleanLooks(looks) : firstLooks()
-  const v3 = v3Looks(L, r.labels, own), key = `render-${sceneKey(r.home, { v3 })}`
-  return { ...(await R.glb(key, { home: r.home, looks: v3 })), key }
+  // the walls in the whole-home look shown (its theme's body and feature colours), as the viewer paints them (stylesOf)
+  const t = own && themeOfCombo(comboOf(L), own.tier), walls = t ? wallsOf(t, own) : null
+  const v3 = v3Looks(L, r.labels, own), key = `render-${sceneKey(r.home, walls ? { v3, walls } : { v3 })}`
+  return { ...(await R.glb(key, { home: r.home, looks: v3, walls })), key }
+}
+/** What a photoreal view of a visitor's room needs (server/renders.mjs): their design as it is now (its looks and changes,
+ *  not the first draft), its 3D as one GLB, the design's pieces where the 3D has them, and the room's parts (a living space's
+ *  living and dining parts each), by the 3D's own names (they stay on this Mac) and the public room ids. b: the page's home,
+ *  as /api/home/design takes it. */
+export async function renderPrep(b, roomId) {
+  const slug = String(b.society || ''), lid = String(b.layout || ''), flip = b.flip === true, info = Soc.planOf(slug, lid, flip)
+  if (!/^r\d{1,3}$/.test(String(roomId))) throw Object.assign(new Error('No such room.'), { status: 400 })
+  let r = null
+  if (firstOpen(b)) { const cut = Cuts.read(slug, lid, flip); if (cut && cut.r) r = Cuts.unpack(cut.r) }   // nothing changed: the draft they see
+  if (!r) r = await designLayout(info, homeOf(info.society, info.layout, flip), { layouts: sealedLayouts(b.layouts) }, cleanUses(b.uses), designAnswers(b.answers, info))
+  // a villa's floor (each is drawn on its own): the one the room is on
+  const n = Number(String(roomId).slice(1)), f = r.floors ? r.floors.find((x) => n > x.base && n <= x.base + x.design.rooms.length) : null
+  if (r.floors && !f) throw Object.assign(new Error('No such room.'), { status: 404 })
+  const part = f ? { home: f.home, labels: f.labels, design: f.design, tier: r.tier, roomStyles: r.roomStyles, base: f.base, level: f.level } : { home: r.home, labels: r.labels, design: r.design, tier: r.tier, roomStyles: r.roomStyles, base: 0, level: 0 }
+  const local = `r${n - part.base}`, pub = (id) => `r${Number(id.slice(1)) + part.base}`
+  if (!part.design.rooms.some((x) => x.id === local)) throw Object.assign(new Error('No such room.'), { status: 404 })
+  const g = await homeGlb(slug, lid, flip, b.looks, part)
+  if (!g || !g.glb) throw Object.assign(new Error('The 3D could not be drawn just now.'), { status: 503 })
+  // the design (mm from the plan's corner) on the 3D's plan (feet on the canvas): the offset from a room both have
+  const meta = g.meta, dr = part.design.rooms, labelOf = part.labels
+  let off = null
+  for (const a of dr) { const b3 = meta.rooms.find((q) => q.label === labelOf.get(a.id)); if (b3) { off = [b3.x - a.x / MM, b3.y - a.y / MM]; break } }
+  if (!off) throw Object.assign(new Error('The 3D does not match the design.'), { status: 500 })
+  const pieces = part.design.items.filter((i) => labelOf.get(i.room)).map((i) => ({ kind: i.kind, room: labelOf.get(i.room), x: i.x / MM + off[0], y: i.y / MM + off[1], z: (i.z || 0) / 1000, w: i.w / 1000, d: i.d / 1000, h: i.h / 1000, rot: i.rot || 0 }))
+  const parts = roomSlice(part.design, local).rooms.map((x) => ({ label: labelOf.get(x.id), id: pub(x.id), name: x.name, type: x.type })).filter((x) => x.label)
+  // each room of the 3D by its public id and name, for joining the views at their doors (a strip of a room, "Bedroom 1 (2)",
+  // is its room's)
+  const byLabel = new Map(dr.map((x) => [labelOf.get(x.id), x])), main = (l) => String(l).replace(/ \(\d+\)$/, '')
+  const geo = meta.rooms.map((q) => { const x = byLabel.get(q.label) || byLabel.get(main(q.label))
+    return { id: x ? pub(x.id) : null, name: x ? x.name : null, type: x ? x.type : null, space: x && Number.isInteger(x.joins) ? x.joins : null, x: q.x, y: q.y, w: q.w, h: q.h,
+      ops: (q.ops || []).map((o) => ({ side: o.side, c: o.c, w: o.w, type: o.type === 'window' ? 'window' : 'door' })) } })
+  // what the room holds, for the image model's instructions and Claude's check (Engine B): its pieces by kind and size only
+  const holds = part.design.items.filter((i) => parts.some((p) => labelOf.get(i.room) === p.label) && !/^(light|fan|ac)$/.test(i.kind))
+    .map((i) => ({ kind: i.kind, room: part.design.rooms.find((x) => x.id === i.room)?.name || null, w: i.w, d: i.d, h: i.h, z: i.z || 0 }))
+  return { home: `${slug}/${lid}${flip ? '/flip' : ''}`, level: part.level, glb: g.glb, glbMeta: `${g.glb}.json`, pieces, parts, geo, holds }
 }
 async function sendScene(req, res, key, part) {
   const R = r3(); if (!R) return sendJson(req, res, 404, { error: 'No 3D here.' })
@@ -741,6 +787,27 @@ export function handler() {
         const made = _home || _floors ? { home: _home, labels: _labels, design: _design, floors: _floors, tier: homeTier(here) } : null
         const scenes = made ? scenesFor(made, out.looks) : null   // a villa's homes are its floors'
         return send(200, { ...said, ...(made ? { picked: pickedLooks(made, out.looks) } : {}), scene: scenes ? scenes[0].key : null, scenes })
+      }
+      // a room made real (PD, 10 Dec 2026): 5 credits a visitor, one a room; the queue; each view only to the account that asked
+      if (url.pathname === '/api/renders' || url.pathname.startsWith('/api/renders/')) {
+        const acct = Auth.accountOf(req), R = renders()   // (signed in: /api/renders is gated)
+        const home = (q) => ({ society: String(q.society || '').slice(0, 48), layout: String(q.layout || '').slice(0, 24), flip: q.flip === true || q.flip === '1' || q.flip === 'true' })
+        if (req.method === 'GET' && url.pathname === '/api/renders') return send(200, R.state(acct, home(Object.fromEntries(url.searchParams))))
+        if (req.method === 'POST' && url.pathname === '/api/renders') {
+          if (limited(ip, 'render', RENDER_LIMIT)) return send(429, { error: 'Lots of asks at once. Give it a minute.' })
+          const b = await readBody(req, 64_000), h = home(b), room = String(b.room || '')
+          if (!/^r\d{1,3}$/.test(room)) return send(400, { error: 'Pick a room first.' })
+          const plan = Soc.planOf(h.society, h.layout, h.flip), pr = ((plan.plan || {}).rooms || [])[Number(room.slice(1)) - 1]   // (a public home, or a 404; its rooms are r1, r2 … in the plan's order)
+          if (pr && !REAL_ROOMS.includes(pr.type)) return send(400, { error: 'Room views are for the rooms we design: the living, the kitchen, the bedrooms and the like.' })
+          const s = { ...h, uses: b.uses && typeof b.uses === 'object' ? b.uses : {}, layouts: b.layouts && typeof b.layouts === 'object' ? b.layouts : {}, looks: b.looks && typeof b.looks === 'object' ? b.looks : {},
+            answers: b.answers && typeof b.answers === 'object' ? b.answers : {}, roomName: String(b.roomName || '').replace(/[^\p{L}\p{N} '&-]/gu, '').slice(0, 40) || null }
+          const out = R.ask(acct, s, room)
+          return out.error ? send(out.status || 400, { error: out.error, credits: R.credits(acct) }) : send(200, { ...out, credits: R.credits(acct) })
+        }
+        const rf = url.pathname.match(/^\/api\/renders\/([0-9a-f]{16})\/(r\d{1,3})$/), f = rf && R.file(acct, rf[1], rf[2])
+        if (!f) return send(404, { error: 'No such view.' })
+        res.writeHead(200, { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'private, max-age=86400', 'content-length': statSync(f).size })
+        return createReadStream(f).pipe(res)
       }
       const hm = url.pathname.match(/^\/api\/home\/model\/(m[A-Za-z0-9_-]{12})$/)
       if (hm) {

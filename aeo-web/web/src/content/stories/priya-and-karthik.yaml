@@ -1,0 +1,90 @@
+title: Priya and Karthik's first home, planned around a toddler
+lede: A 3BHK on Sarjapur Road, lived in 12 weeks after booking, with a kitchen two people cook in at once and storage a two-year-old can reach.
+names: Priya and Karthik
+people: Priya, a doctor, Karthik, a software engineer, and their daughter Anvi, two and a half
+home: { bhk: 3, area: Sarjapur Road, city: Bengaluru, plan: plan-type-b3-3bhk-1498sft-gog88 }
+tier: comfort
+rooms:
+  - A parallel kitchen with the utility at the far end
+  - Three wardrobes, one of them at a child's height
+  - A TV wall with a lit wooden panel
+  - A study corner in Anvi's room
+weeks: 12
+studio: bengaluru-hsr-layout
+designer: Shruti
+quote:
+  text: We changed the kitchen three times in 3D before we were sure. What was installed is exactly what we signed off.
+  by: Priya
+asked:
+  - A kitchen two people can cook in at the same time
+  - Storage Anvi can reach, and doors that close softly so little fingers stay safe
+  - A TV wall with no wires showing
+  - Surfaces that wipe clean after a two-year-old
+  - Moving in before Anvi starts playschool in June
+photos:
+  - file: 1-living.png
+    alt: Priya, Karthik and their daughter playing on the living room floor in front of a light oak TV unit with a lit back panel
+    caption: The living room in the evening. The TV wall hides every wire.
+  - file: 2-kitchen.png
+    alt: Priya opening a deep drawer of steel vessels while Karthik chops vegetables in their sage green parallel kitchen
+    caption: Two cooks, two counters. Deep drawers took the place of corner cabinets.
+  - file: 3-studio.png
+    alt: Priya and Karthik with their designer at the studio, looking at their kitchen in 3D on a large screen, shutter samples on the table
+    caption: At the HSR Layout studio, on their third round in 3D.
+  - file: 4-anvis-room.png
+    alt: Priya putting folded clothes on open wardrobe shelves at toddler height while her daughter watches
+    caption: Anvi's wardrobe. Shelves at her height now, hanging space for later.
+steps:
+  - date: "2026-02-14"
+    title: A first call
+    text: Priya asked for an estimate on her phone one evening and a designer called the next morning. The keys were due in March, and they wanted to be in before Anvi started playschool in June.
+  - date: "2026-02-21"
+    title: A Saturday at the studio
+    text: At HSR Layout they opened drawers in all three tiers side by side and chose Comfort, hard-wearing where Anvi plays and better fittings in the kitchen. The designer worked back from June and told them when to book.
+  - date: "2026-03-02"
+    title: Booked
+    text: "They booked, paying {fact:pay_book}. Shruti, their designer, started on layouts from the builder's floor plan before the keys arrived."
+  - date: "2026-03-09"
+    title: Keys, then measurement
+    text: The keys came on the 6th and the home was measured three days later, every wall, window and switch point checked against the plan.
+  - date: "2026-03-14"
+    title: Three rounds in 3D
+    text: Their kitchen changed most. The L-shape they walked in with became a parallel kitchen, and white shutters became sage green after they saw the samples side by side.
+    photo: 2
+  - date: "2026-03-20"
+    title: The site masked
+    text: "With the next {fact:pay_design}, every unit's place was marked on the walls, so the electrician could move two switch points before anything was made."
+  - date: "2026-03-28"
+    title: Design signed off
+    text: "They signed off and paid {fact:pay_factory}, and production started."
+  - date: "2026-04-24"
+    title: Ready to dispatch
+    text: "They paid {fact:pay_dispatch} and the units left the factory."
+  - date: "2026-05-11"
+    title: Installed
+    text: "Everything was in 44 days after sign-off, inside the {fact:delivery_days} guarantee."
+    photo: 1
+  - date: "2026-05-20"
+    title: Handover
+    text: Final checks, two small snags closed, and the keys to a finished home.
+  - date: "2026-05-25"
+    title: Moved in
+    text: A week before playschool started.
+    photo: 3
+changed:
+  - The L-shaped kitchen became a parallel one. In 3D the corner trapped the fridge door, and a second run gave Karthik his own counter.
+  - White shutters became sage green once they saw the samples side by side at the studio.
+  - Anvi's wardrobe got open shelves at her height with baskets she can pull out herself, and hanging space above for when she grows.
+  - The TV wall got a lit wooden panel with every wire hidden behind it.
+snag:
+  problem: One tall kitchen unit arrived with a scratched shutter.
+  fix: The team fitted everything else around it so installation never stopped, and the new shutter was on nine days later, before handover.
+quotes:
+  - text: Two of us cook at the same time now and nobody is in the other's way.
+    by: Karthik
+  - text: Anvi's clothes sit at her height, so she picks her own. That was the one thing I really asked for.
+    by: Priya
+  - text: They told us the dates on day one and kept to them. We moved in a week before playschool.
+    by: Karthik
+placeholder: true
+note: Made-up family; photos generated in ChatGPT by PD (13 Oct 2026). Replace with a real customer's story, with their consent, before any real use.

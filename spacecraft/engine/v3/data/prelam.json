@@ -1,0 +1,490 @@
+{
+ "made": "2026-12-13",
+ "rule": "the 12 prelam colours most cut into outside faces (shutters, facias, panels) on R2P quotes in the 12 months to 28 Nov 2026, from Project Atom's Prelam page; each one SKU, the board and its finish, its edge band a SKU of its own",
+ "src": "Catalogue Consolidation Alterego/.data (atom.json, inputs.json, pictures.json, maker-catalogues/merino), read-only",
+ "skus": [
+  {
+   "id": "PL-peanut",
+   "rank": 1,
+   "name": "Peanut",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Peanut, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10267",
+    "others": 0
+   },
+   "maker": {
+    "name": "Merino",
+    "code": "21061",
+    "src": "Merino's Play e-catalogue 2025, page 29 (Peanut, FLT)"
+   },
+   "codes": [
+    "21061"
+   ],
+   "hex": "#edcc9b",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Peanut.jpg)",
+   "band": {
+    "key": "phys:REHAU|110163|2|22",
+    "name": "Uni - Peanut (110163)",
+    "size": "2 x 22 mm",
+    "homes": 2813,
+    "src": "the band Nucleus names for this colour, the one most homes chose"
+   },
+   "bandSrc": "the band Nucleus names for this colour, the one most homes chose",
+   "homes": {
+    "HL": 3895,
+    "DC": 0
+   },
+   "outside": 1127378,
+   "outsideShare": 0.81,
+   "side": "outside"
+  },
+  {
+   "id": "PL-snow-white",
+   "rank": 2,
+   "name": "Snow White",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Snow White, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10309",
+    "others": 1
+   },
+   "maker": {
+    "name": null,
+    "code": "21141",
+    "src": "not recorded in Nucleus"
+   },
+   "codes": [
+    "21141"
+   ],
+   "hex": "#e2e2da",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Snow White.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 1705,
+    "DC": 0
+   },
+   "outside": 310967,
+   "outsideShare": 0.63,
+   "side": "outside"
+  },
+  {
+   "id": "PL-lucent-acacia",
+   "rank": 3,
+   "name": "Lucent Acacia",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "woodgrain",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Lucent Acacia, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10111",
+    "others": 0
+   },
+   "maker": {
+    "name": null,
+    "code": "1130",
+    "src": "not recorded in Nucleus"
+   },
+   "codes": [
+    "1130",
+    "1130_Matt_BSL"
+   ],
+   "hex": "#f9f0df",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Greenpanel/Lucent Acacia.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 5042,
+    "DC": 0
+   },
+   "outside": 211666,
+   "outsideShare": 0.35,
+   "side": "both"
+  },
+  {
+   "id": "PL-ivory",
+   "rank": 4,
+   "name": "Ivory",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Ivory, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10157",
+    "others": 2
+   },
+   "maker": {
+    "name": "Heritage",
+    "code": "HLEF-01",
+    "src": "Nucleus lists the maker on this listing"
+   },
+   "codes": [
+    "121",
+    "HLEF-01"
+   ],
+   "hex": null,
+   "hexSrc": null,
+   "band": {
+    "key": "phys:REHAU|75713|2|22",
+    "name": "Uni - Ivory (75713)",
+    "size": "2 x 22 mm",
+    "homes": 1138,
+    "src": "the band Nucleus names for this colour, the one most homes chose"
+   },
+   "bandSrc": "the band Nucleus names for this colour, the one most homes chose",
+   "homes": {
+    "HL": 823,
+    "DC": 0
+   },
+   "outside": 210237,
+   "outsideShare": 0.83,
+   "side": "outside"
+  },
+  {
+   "id": "PL-pale-grey",
+   "rank": 5,
+   "name": "Pale Grey",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Pale Grey, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10313",
+    "others": 1
+   },
+   "maker": {
+    "name": null,
+    "code": "22169",
+    "src": "not recorded in Nucleus"
+   },
+   "codes": [
+    "22169"
+   ],
+   "hex": "#b8b5b2",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Pale Grey.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 804,
+    "DC": 0
+   },
+   "outside": 202963,
+   "outsideShare": 0.7,
+   "side": "outside"
+  },
+  {
+   "id": "PL-rosa-walnut",
+   "rank": 6,
+   "name": "Rosa Walnut",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "woodgrain",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Rosa Walnut, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10122",
+    "others": 0
+   },
+   "maker": {
+    "name": null,
+    "code": "1133_Matt_BSL",
+    "src": "not recorded in Nucleus"
+   },
+   "codes": [
+    "1133_Matt_BSL"
+   ],
+   "hex": "#97694c",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Greenpanel/Rosa Walnut.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 1082,
+    "DC": 0
+   },
+   "outside": 185131,
+   "outsideShare": 0.63,
+   "side": "outside"
+  },
+  {
+   "id": "PL-toned-blue",
+   "rank": 7,
+   "name": "Toned Blue",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Toned Blue, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10277",
+    "others": 0
+   },
+   "maker": {
+    "name": "Merino",
+    "code": "22212",
+    "src": "Merino's Play e-catalogue 2025, page 41 (Toned Blue, MR+)"
+   },
+   "codes": [
+    "22212"
+   ],
+   "hex": "#bdccd4",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Toned Blue.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 775,
+    "DC": 0
+   },
+   "outside": 180869,
+   "outsideShare": 0.83,
+   "side": "outside"
+  },
+  {
+   "id": "PL-tan",
+   "rank": 8,
+   "name": "Tan",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Tan, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10273",
+    "others": 0
+   },
+   "maker": {
+    "name": "Merino",
+    "code": "21127",
+    "src": "Merino's Play e-catalogue 2025, page 32 (Tan, NL)"
+   },
+   "codes": [
+    "21127"
+   ],
+   "hex": "#cb845a",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Tan.jpg)",
+   "band": {
+    "key": "phys:REHAU|75635|2|22",
+    "name": "Uni - Tan (75635)",
+    "size": "2 x 22 mm",
+    "homes": 1004,
+    "src": "the band Nucleus names for this colour, the one most homes chose"
+   },
+   "bandSrc": "the band Nucleus names for this colour, the one most homes chose",
+   "homes": {
+    "HL": 938,
+    "DC": 0
+   },
+   "outside": 180152,
+   "outsideShare": 0.78,
+   "side": "outside"
+  },
+  {
+   "id": "PL-desert-maple-light",
+   "rank": 9,
+   "name": "Desert Maple Light",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "woodgrain",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Desert Maple Light, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10120",
+    "others": 0
+   },
+   "maker": {
+    "name": null,
+    "code": "1128_Matt_BSL",
+    "src": "not recorded in Nucleus"
+   },
+   "codes": [
+    "1128_Matt_BSL"
+   ],
+   "hex": "#e3dbc8",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Greenpanel/Desert Maple Light.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 708,
+    "DC": 0
+   },
+   "outside": 147573,
+   "outsideShare": 0.77,
+   "side": "outside"
+  },
+  {
+   "id": "PL-autumn-leaf",
+   "rank": 10,
+   "name": "Autumn Leaf",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Autumn Leaf, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10304",
+    "others": 0
+   },
+   "maker": {
+    "name": "Merino",
+    "code": "22119",
+    "src": "Merino's Play e-catalogue 2025, page 31 (Autumn Leaf, CMT)"
+   },
+   "codes": [
+    "22119"
+   ],
+   "hex": "#a1845e",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Autumn Leaf.jpg)",
+   "band": {
+    "key": "phys:REHAU|110161|1.3|22",
+    "name": "Uni-Autumn leaf HGL (110161)",
+    "size": "1.3 x 22 mm",
+    "homes": 240,
+    "src": "the band Nucleus names for this colour, the one most homes chose"
+   },
+   "bandSrc": "the band Nucleus names for this colour, the one most homes chose",
+   "homes": {
+    "HL": 670,
+    "DC": 0
+   },
+   "outside": 132333,
+   "outsideShare": 0.78,
+   "side": "outside"
+  },
+  {
+   "id": "PL-silver-grey",
+   "rank": 11,
+   "name": "Silver Grey",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Silver Grey, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10119",
+    "others": 2
+   },
+   "maker": {
+    "name": "Heritage",
+    "code": "1124 SD",
+    "src": "Nucleus lists the maker on this listing"
+   },
+   "codes": [
+    "270_Matt_BSL",
+    "1124 SD"
+   ],
+   "hex": "#d0d1d5",
+   "hexSrc": "measured from its picture (Heritage's website: https://heritagesurfaces.com/wp-content/uploads/2022/11/Silver-Grey-1124-L.jpg)",
+   "band": {
+    "key": "phys:REHAU|75703|2|22",
+    "name": "Uni - Silver Grey (75703)",
+    "size": "2 x 22 mm",
+    "homes": 752,
+    "src": "the band Nucleus names for this colour, the one most homes chose"
+   },
+   "bandSrc": "the band Nucleus names for this colour, the one most homes chose",
+   "homes": {
+    "HL": 473,
+    "DC": 0
+   },
+   "outside": 113616,
+   "outsideShare": 0.83,
+   "side": "outside"
+  },
+  {
+   "id": "PL-loto-green",
+   "rank": 12,
+   "name": "Loto Green",
+   "family": "prelam",
+   "surface": "matt",
+   "pattern": "solid colour",
+   "board": {
+    "name": "Prelam Aqua Shield-MDF-Clr-BSL, Loto Green, 18 mm, BSL, 8X4",
+    "core": "MDF",
+    "type": "Prelam Aqua Shield-MDF-Clr-BSL",
+    "t": 18,
+    "sheet": "8x4",
+    "key": "boards:10275",
+    "others": 0
+   },
+   "maker": {
+    "name": null,
+    "code": "22133",
+    "src": "not recorded in Nucleus"
+   },
+   "codes": [
+    "22133"
+   ],
+   "hex": "#e7d87f",
+   "hexSrc": "measured from its picture (HLCatalog: Decko: PLMDF finishes/Merino /Loto Green.jpg)",
+   "band": null,
+   "bandSrc": "no band named for this colour in Nucleus: to be matched",
+   "homes": {
+    "HL": 603,
+    "DC": 0
+   },
+   "outside": 107893,
+   "outsideShare": 0.85,
+   "side": "outside"
+  }
+ ],
+ "next": [
+  {
+   "name": "Blush",
+   "outside": 105549
+  },
+  {
+   "name": "Lavender",
+   "outside": 94959
+  },
+  {
+   "name": "Midnight Blue",
+   "outside": 93169
+  },
+  {
+   "name": "Canterbury Oak",
+   "outside": 84250
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceCraft for anybody: a review of v3 and the front end it needs</title>
+<!-- PD's working prototype, a proposal (11 Dec 2026). Nothing here is built. The screenshots are from a walk of v3 on
+     this Mac (the 2 BHK, 1,180 sq ft test plan at a 12L budget); the test home was deleted and the plan's learned room put
+     back after the walk. Images in 32_anybody/. -->
+<style>
+  :root{ --red:#E71C24; --royal:#284180; --curious:#3777B6; --grey:#646363; --warm:#FAF9F5; --tint:#EAF4FB; --line:#E4E2DC; --ok:#2E7D4F; --bad:#B3261E; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font:15px/1.55 Lato, "Helvetica Neue", Arial, sans-serif; color:#111; background:#fff; }
+  main{ max-width:1080px; margin:0 auto; padding:48px 28px 80px; }
+  header{ border-bottom:1px solid var(--line); padding-bottom:22px; margin-bottom:28px; }
+  .kicker{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); font-weight:700; }
+  h1{ font-size:34px; line-height:1.15; margin:8px 0 10px; color:var(--royal); font-weight:900; }
+  h2{ font-size:24px; color:var(--royal); margin:44px 0 10px; font-weight:900; }
+  h3{ font-size:17px; margin:26px 0 6px; }
+  .lead{ font-size:18px; max-width:70ch; }
+  .sub{ color:var(--grey); font-size:13px; }
+  ul{ padding-left:20px; } li{ margin:4px 0; }
+  .box{ background:var(--warm); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+  .box.blue{ background:var(--tint); border-color:#cfe3f3; }
+  figure{ margin:16px 0 22px; }
+  figure img{ width:100%; border:1px solid var(--line); border-radius:10px; display:block; }
+  figcaption{ font-size:13px; color:var(--grey); margin-top:6px; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:800px){ .two{ grid-template-columns:1fr; } }
+  table{ border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:14px; }
+  th,td{ text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--grey); }
+  .tag{ display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:100px; }
+  .t-stall{ background:#FFF1D6; color:#8A5A00; } .t-wrong{ background:#FDE4E2; color:var(--bad); } .t-match{ background:#E6ECF8; color:var(--royal); } .t-good{ background:#E3F3E9; color:var(--ok); }
+  ol.steps{ counter-reset:s; list-style:none; padding:0; }
+  ol.steps>li{ counter-increment:s; position:relative; padding:14px 16px 14px 58px; border:1px solid var(--line); border-radius:12px; margin:10px 0; }
+  ol.steps>li::before{ content:counter(s); position:absolute; left:16px; top:14px; width:28px; height:28px; border-radius:50%; background:var(--royal); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .rank td:first-child{ font-weight:900; color:var(--royal); width:34px; }
+  code{ font-size:12.5px; background:#f3f2ee; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">SpaceCraft v3 · a proposal, with PD&#39;s decisions · 11 Dec 2026</div>
+  <h1>SpaceCraft for anybody: what stops a non-designer today, and the front end that would let them design a whole home</h1>
+  <p class="lead">The engine is nearly there: a home opens designed, on its budget, and passes the design check without anyone touching it. What stops anybody is the screen. It shows a designer's and a factory's workings everywhere, and the choices that look most inviting (the 3D looks and the kitchen choices in the Style menu) change the picture but not the price.</p>
+  <p class="sub">A working prototype, PD's. Nothing in this page is built yet; PD's decisions are below. Walked on this Mac on the 2 BHK, 1,180 sq ft test plan at ₹12L, as someone who is not a designer would. The test home was deleted afterwards and what the plan learned from it was put back.</p>
+</header>
+
+<div class="box blue">
+  <b>PD's decisions, 11 Dec 2026</b>
+  <ul>
+    <li><b>Who:</b> "anybody" is a sales person or a FOCO partner dealer, on v3. The customer always lives on v4 for visitors.</li>
+    <li><b>How:</b> super light. The interface is the conversation and nothing else; the canvas stays whole behind a designer switch.</li>
+    <li><b>Price:</b> nothing built is shown without its price. Only decor props, there for styling, are unpriced.</li>
+    <li><b>Budget:</b> the whole order, home decor services and the rest included (in place of "woodwork only" of 6 Dec).</li>
+    <li><b>Names:</b> fronts are named by what you see, never by material.</li>
+    <li><b>Plans:</b> designers and admins teach the plans; sales and FOCO never do.</li>
+    <li><b>Rules:</b> every new "looks right" rule starts as a good-to-have; PD reviews the set, then decides which become musts.</li>
+  </ul>
+  <p class="sub" style="margin:6px 0 0">Sections 1 and 2 are the walk as it was. Sections 3 to 5 are rewritten to these decisions. What is built so far is just below.</p>
+</div>
+
+<h2>Built, 11 Dec 2026</h2>
+<p>Changes 1 to 5 of section 4, in part, tried on a real plan: Meridian Park&#39;s 3 Bed Classic, from v4&#39;s societies.</p>
+<ul>
+  <li><b>Simple mode</b> (<code>js/mode.js</code>, <code>js/simple.js</code>): the home and a conversation. The whole-order budget, how they live and the look come first, as chips. Then the home is designed, with the price all in always on show. Tapping a room opens its layouts as priced pictures. Words go to design chat, which prices each change before Apply. The new price is said after every change. A Designer view switch on the top bar brings the canvas back. The canvas still opens as a designer&#39;s.</li>
+  <li><b>The budget is the whole order</b> (<code>js/budget_fit.js</code>). The room shares divide its woodwork part: the budget less services, appliances, curtains and the design fee, the fee kept in step with the woodwork it is charged on.</li>
+  <li><b>Only designers and admins teach plans</b>: nothing done in simple mode is learned.</li>
+  <li><b>Four looks-right rules, all good-to-haves</b> (<code>js/looks_right.js</code>): no black unless asked, no white unless asked, one wood to a room, each room near its share. On Meridian Park they found three things: two woods in the master bedroom, a living room at 7% of the woodwork where homes like it give 15%, and no puja unit.</li>
+  <li><b>Not built yet:</b> the front picker from V3, a plain customer quotation, photo cards, and a design that fills the budget. On Meridian Park, ₹18L came to ₹…: the fit only takes away, it never adds.</li>
+</ul>
+<div class="two">
+  <figure><img src="32_anybody/17-simple-mode.jpg" alt="Simple mode on Meridian Park"><figcaption>Simple mode on Meridian Park&#39;s 3 Bed Classic: ₹18L, how they live, a warm wood look, designed to ₹… all in.</figcaption></figure>
+  <figure><img src="32_anybody/18-simple-room.jpg" alt="A room's layouts"><figcaption>A room tapped: its layouts as pictures, each priced against the room now.</figcaption></figure>
+</div>
+<h3>The kitchen and the wardrobes, laid again (PD, 11 Dec 2026)</h3>
+<p>On this plan the hob and chimney stood under the kitchen&#39;s window, and the wardrobes left bare wall beside them. Now the sink goes under the window, the hob goes on the other run against solid wall, and a wardrobe wall has wardrobes and lofts across every clear stretch (<code>js/hl_reveal.js</code>, design case 28).</p>
+<div class="two">
+  <figure><img src="32_anybody/meridian-kitchen/12-kitchen-sink-under-the-window.jpg" alt="The sink under the window"><figcaption>The sink under the window.</figcaption></figure>
+  <figure><img src="32_anybody/meridian-kitchen/13-kitchen-hob-on-the-solid-wall.jpg" alt="The hob on solid wall"><figcaption>The hob and chimney on the other run, on solid wall.</figcaption></figure>
+  <figure><img src="32_anybody/meridian-kitchen/14-master-bedroom-wardrobe-wall.jpg" alt="Master bedroom wardrobes"><figcaption>M. Bedroom (2): three wardrobes across the 11.6 ft wall, a loft on each.</figcaption></figure>
+  <figure><img src="32_anybody/meridian-kitchen/15-bedroom-2-wardrobe-wall.jpg" alt="Bedroom 2 wardrobes"><figcaption>Bedroom 2: wardrobes on both sides of the door, gaps only where the door is.</figcaption></figure>
+</div>
+
+<h2>1. The walk, screen by screen</h2>
+<p>Tags: <span class="tag t-stall">stalls</span> a word or step a non-designer can't get past · <span class="tag t-wrong">wrong, untold</span> a design that is wrong without a warning · <span class="tag t-match">preview ≠ quote</span> · <span class="tag t-good">works</span></p>
+
+<h3>Start and budget</h3>
+<div class="two">
+  <figure><img src="32_anybody/01-start.jpg" alt="Start"><figcaption>Start: a conversation with five ways in, and test plans that open designed.</figcaption></figure>
+  <figure><img src="32_anybody/02-budget.jpg" alt="Budget chips"><figcaption>A test plan asks the budget first, with chips ("₹9L, its usual").</figcaption></figure>
+</div>
+<ul>
+  <li><span class="tag t-good">works</span> The conversational Start (<code>js/front_door.js</code>) is the right front door: plain choices, rules first, Claude only for words the rules can't place. Budget chips with "its usual" are exactly what anybody needs.</li>
+  <li><span class="tag t-stall">stalls</span> "Needs attention" under the test plans lists home ids and parts by maker and code ("new-kitchen-2-2l · Discontinued: AO Smith X5+ NEO UTC 5ltrs storage water purifier"). That is for a designer or the Category team.</li>
+  <li><span class="tag t-stall">stalls</span> "A new floor plan" needs the builder's drawing; anybody may not have one. The society directory in v4 for visitors (pick your society, tower and flat) is the better way in.</li>
+</ul>
+
+<h3>The home, opened designed</h3>
+<figure><img src="32_anybody/03-opened.jpg" alt="The canvas with the first design"><figcaption>Opens designed: 60 units, ₹…. The top bar carries 12 controls, the left rail 11 drafting tools, the right panel 51 space plan notes and a percentile.</figcaption></figure>
+<ul>
+  <li><span class="tag t-good">works</span> No blank canvas: the first design is laid on the budget and fixed by the design check as it opens.</li>
+  <li><span class="tag t-stall">stalls</span> The top bar says "Final plan ✓ confirmed v2", "Design checked", "Option A", "Lock quote", "Catalogue V2 pv-2026-11-15-2". The left rail is drafting: Select, Pan, Room, Door, Window, Opening, Plan, Furniture, Paint, Delete. None of it is how anybody thinks about a home.</li>
+  <li><span class="tag t-stall">stalls</span> The budget panel reads "₹12L is at the 86th percentile of full 2 BHK homes ... First cut: woodwork ₹…, within the ₹12L budget ... The budget is the woodwork. With the appliances, services and design fee, the order comes to ₹…." Two meanings of the budget in one paragraph (see decision 3).</li>
+  <li><span class="tag t-wrong">wrong, untold</span> One home, three sizes: 865 sq ft (brief and quotation), 1,041 sq ft (This home), 1,180 sq ft (the plan's name).</li>
+</ul>
+
+<h3>The brief</h3>
+<figure><img src="32_anybody/04-brief.jpg" alt="The brief"><figcaption>The brief comes after the design is laid, and opens with a persona score.</figcaption></figure>
+<ul>
+  <li><span class="tag t-good">works</span> "Tell SpaceCraft about the family": paste notes or a chat, add photos, Claude writes the brief (<code>js/brief_ai.js</code>).</li>
+  <li><span class="tag t-stall">stalls</span> The order is backwards for anybody: the home is designed first, the brief asked second. Below it: "Analyst-led · Analyst 40% · Saver 40% · Sprinter 20%", and "Materials and finish: Walnut wood finish, quartz counter, Standard grade". Materials by name, which customers never pick.</li>
+  <li><span class="tag t-stall">stalls</span> Escape doesn't close the brief, or the 3D menus (small, but a stuck panel loses people).</li>
+</ul>
+
+<h3>Design reveal and a unit</h3>
+<div class="two">
+  <figure><img src="32_anybody/06-reveal-end.jpg" alt="Reveal end"><figcaption>The reveal's end card: one number, the quotation, a walk in 3D.</figcaption></figure>
+  <figure><img src="32_anybody/16-unit.jpg" alt="A unit's panel"><figcaption>A unit's panel: the catalogue's raw name, millimetres, grade, materials and codes.</figcaption></figure>
+</div>
+<ul>
+  <li><span class="tag t-good">works</span> The reveal plays the home room by room ("Kitchen first: the anchor of the home") and ends on "Your home, designed around you ₹…" with See your quotation and Walk through in 3D. This is the moment that sells.</li>
+  <li><span class="tag t-stall">stalls</span> The end card also prints "price version: release v2-pv-2026-11-15-2 (23 Nov 2026) with SKU Creator V2's price version pv-2026-11-15-2".</li>
+  <li><span class="tag t-stall">stalls</span> A unit's panel reads "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink", then width, height and depth in mm, "Grade: Standard", "Carcass: BWP Plywood, Frosty White · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm ... VSSB2S-V1", "Finish: Reserve Wood (Laminate) · LF-TX-RT-1745", and Replace · 38. During the reveal it showed "Price ₹…: 800 wide (catalogue 900): -7.8% by its cut-list cost".</li>
+  <li><span class="tag t-wrong">wrong, untold</span> The finish chips under every unit start with White; no brief and no SpaceCraft design carries white (PD, 15 Oct 2026). A non-designer will press it.</li>
+</ul>
+
+<h3>The 3D view and its menus</h3>
+<div class="two">
+  <figure><img src="32_anybody/08-style-menu.jpg" alt="Style menu"><figcaption>The Style menu: five looks, two photos, and kitchen choices marked "A preview: the quote keeps the design's".</figcaption></figure>
+  <figure><img src="32_anybody/09-v3-menu.jpg" alt="V3 kitchen menu"><figcaption>The V3 kitchen menu: K1 to W1 "loops", live and not live, drawn only.</figcaption></figure>
+</div>
+<ul>
+  <li><span class="tag t-good">works</span> Dollhouse and Walk through, and the five looks, make the home feel real; the Photo of the seating and of the kitchen are what anybody would want to send home.</li>
+  <li><span class="tag t-match">preview ≠ quote</span> The Style menu says "Styling, drawn only: never in the quote", and under it offers The kitchen: wall units to the ceiling or not, glass shutters in aluminium (beside the hood, at the ends, the whole row), clear, tinted, fluted or frosted glass, a steel or quartz sink, five chimney kinds and finishes, a lit open niche. Each is "A preview: the quote keeps the design's" ("Franke Tectonite ... ₹… (the design's ₹…)"). A non-designer will pick a fluted glass kitchen with a quartz sink, see it in 3D, and pay for something else. The Photo of the kitchen shows "Artisan Oak below, Light Ivory above" while the design and its quote are imperial blue and reserve wood.</li>
+  <li><span class="tag t-match">preview ≠ quote</span> The V3 kitchen menu draws SKU Creator V3's units in place of the design's, unpriced, with build loop names ("K4 base unit, upright rails: sink and hob · not live"). V3's base stands 852 mm to its top against SpaceCraft's counter at about 820, so its rails show above the counter (the V3 preview's own hand-over note).</li>
+  <li><span class="tag t-stall">stalls</span> "Drag to orbit · scroll to zoom · right-drag to pan · view only": in 3D you can't tap a room and change it. Anybody will try.</li>
+</ul>
+
+<h3>Changing the kitchen: fronts and layouts</h3>
+<div class="two">
+  <figure><img src="32_anybody/10-kitchen-kit.jpg" alt="Kitchen kit"><figcaption>Tapping the kitchen: 22 rows, each a box with its code and a dropdown of fronts.</figcaption></figure>
+  <figure><img src="32_anybody/12-layouts.jpg" alt="Kitchen layouts"><figcaption>Layouts and colours: pictures, and each price against now. The best screen for anybody.</figcaption></figure>
+</div>
+<ul>
+  <li><span class="tag t-good">works</span> The kitchen kit's words are plain ("3 drawers, graduated", "2 shutters", "Bottle pull-out") and the opening (Handle, G-profile, Gola) is one choice for the whole kitchen (<code>js/kitchen_kit.js</code>). The layout picker shows each layout built in the home's colours with "₹… less than now".</li>
+  <li><span class="tag t-stall">stalls</span> Each kit row is labelled by box and code ("Base box · 800 · B2S", "Sink box · 1000 · SB2S-V1"), with no picture and no price until after the change (a toast: "₹…. Ctrl+Z undoes it").</li>
+  <li><span class="tag t-match">preview ≠ quote</span> In the layout picker the colour ringed as current is "Jet Black and Wine Red"; the pictures above it show light wood and cream.</li>
+  <li><span class="tag t-wrong">wrong, untold</span> My one front change taught the plan for everybody: "2 BHK, 1,180 sq.ft learned: Kitchen. The next design on this plan lays it this way." A non-designer's experiment becomes the next customer's first design. (SPEC lists "a review step and a revert for learned rooms" as planned.)</li>
+</ul>
+<figure style="max-width:520px"><img src="32_anybody/11-learned.jpg" alt="Learned toast"><figcaption>The toast after one front change.</figcaption></figure>
+
+<h3>The price that doesn't move</h3>
+<ul>
+  <li><span class="tag t-match">preview ≠ quote</span> After the ₹… change the customer still pays ₹… to the rupee. The quote steers the woodwork discount to land the payable on the budget (<code>engine/quote.js</code> <code>totals</code>: "The modular % is steered to land the payable at the customer's budget"), so the saving line moves instead of the total. That is right for a first design; for someone changing things it hides what each change costs until the band runs out, and then the total jumps.</li>
+</ul>
+
+<h3>The quotation</h3>
+<figure><img src="32_anybody/13-quote.jpg" alt="Quotation"><figcaption>The customer quotation: a strong page, with a few internal words left in.</figcaption></figure>
+<ul>
+  <li><span class="tag t-good">works</span> One number all in, the home in 3D, room by room what you get, recommended extras kept outside the price, what happens next.</li>
+  <li><span class="tag t-stall">stalls</span> The customer sees "Nucleus · made-to-measure cabinetry and storage" and "Nucleus · appliances" (an internal system's name), the price version line, makers' codes ("(534.84.513)", "(BH1095SQDBTR)") and a garbled "1300mÂ³/h". Customer pages show only what a live customer would see.</li>
+  <li><span class="tag t-wrong">wrong, untold</span> Read as a customer: the living cum dining is ₹… (a 0.9 m TV unit on a 1.9 m TV wall, a panel, a storage unit); the sofa, TV and dining set are suggestions, as the rules say. The design check doesn't flag that the living room got 6% of the budget against about 15% in homes like it.</li>
+</ul>
+
+<h3>Lock and Send</h3>
+<div class="two">
+  <figure><img src="32_anybody/14-bom.jpg" alt="BOM"><figcaption>Lock goes straight to the BOM and cut list: sheets, edge band, HDHMR, "10 lines with no code yet".</figcaption></figure>
+  <figure><img src="32_anybody/15-check.jpg" alt="Design check"><figcaption>"Nothing to fix: the design passes the 78 rules checked."</figcaption></figure>
+</div>
+<ul>
+  <li><span class="tag t-stall">stalls</span> Lock quote locks at once, with no summary of what is being held, and opens a factory screen. Unlock asks a browser yes or no. Send on a test home says "not a Homebook home: start it from its Homebook customer ID" (right, but anybody won't know what that means). The Homebook sandbox was down for this walk, so Send to a real journey was not tried.</li>
+  <li><span class="tag t-wrong">wrong, untold</span> The check passed a design with Bedroom 2's wardrobe in black laminate (PD, 11 Dec 2026: no black unless picked), and a different pairing in every room: kitchen imperial blue under reserve wood, master natural oak under wenge lofts, Bedroom 2 black under rustic beige lofts, a walnut vanity. The 78 rules are construction and space; nothing measures whether the home looks like one home.</li>
+</ul>
+
+<h2>2. What already exists for non-designers</h2>
+<table>
+  <tr><th>Piece</th><th>What it gives anybody</th><th>What it lacks</th></tr>
+  <tr><td>Start (<code>js/front_door.js</code>)</td><td>Chat with chips; rules first, Claude second; test plans that open designed</td><td>No society directory; "Needs attention" codes shown to all</td></tr>
+  <tr><td>Practice home and tour (<code>js/practice.js</code>)</td><td>A safe home that never reaches a customer, nor teaches the plans; a 15-step tour</td><td>The tour teaches the designer's canvas as it is, all of it</td></tr>
+  <tr><td>Brief from notes (<code>js/brief_ai.js</code>)</td><td>Paste notes or photos, Claude fills the fields the rules read</td><td>Asked after the design; free text only, no questions or photos to say yes to</td></tr>
+  <tr><td>Design chat (<code>js/chat.js</code>)</td><td>Every edit validated, dry-run priced, Apply or Discard, undoable</td><td>Reads like a designer's tool (unit ids, codes in its snapshot); no wait-for-yes rules as v4 has</td></tr>
+  <tr><td>Ideas (<code>js/ideas.js</code>)</td><td>Add back what the fit took out, pieces they said yes to, TV walls that fit, each tried as an option with its cost</td><td>Text cards with catalogue names; no pictures</td></tr>
+  <tr><td>Kitchen kit (<code>js/kitchen_kit.js</code>) and layouts</td><td>Plain front words; one opening for the kitchen; layouts as pictures priced against now</td><td>Codes on every row; no price before a change; only the kitchen</td></tr>
+  <tr><td>Room styles (<code>js/room_styles.js</code>)</td><td>Finished rooms by type (bed, sofa set, shades, paint, rug, curtains), drafted for PD to keep 15 of each</td><td>Not offered anywhere on v3's canvas; used by the Showroom</td></tr>
+  <tr><td>Design check and quality checker (<code>js/design_check.js</code>, <code>js/quality_agent.js</code>)</td><td>78 rules after every change, one-click fixes, DQC rules, a reviewer that explains</td><td>No rule for colour, coherence, room shares or black</td></tr>
+  <tr><td>v4 for visitors (<code>prototype-4/external</code>)</td><td>Society, tower and flat; "how you live" in 8 steps while the home designs; photo yes for sofa, dining and bed; a room card with layouts as small plans; confirm cards built from the engine's difference, never from Claude's words; a trail with Undo; one ballpark; every response scanned for prices and codes</td><td>Built for a visitor alone with a ballpark, not a priced quote a store can lock</td></tr>
+  <tr><td>Showroom (<code>showroom/</code>)</td><td>Swipe a few looks per room, keep one, see the home</td><td>Pictures made ahead; no plan, no price</td></tr>
+</table>
+
+<h2>3. The proposal: v3 for sales and FOCO, a conversation over the home</h2>
+<p>One screen: the home on one side (the plan or the 3D, view only, the walk as today) and the conversation on the other. Nothing else is on screen: no rail, no top bar, no right panel. The <b>designer switch</b> brings back today's canvas whole, for designers and admins. Same engine, same quote, same rules underneath.</p>
+<p>The conversation works as Start does today (<code>js/front_door.js</code>): rules first, Claude only for words the rules can't place. It answers with words, chips to tap, and cards: pictures to pick from, and a card for every change with its price, made only on a tap. Those cards are v4 for visitors' (<code>server/talk.mjs</code>: changes proposed through a fixed set of tools, checked on a copy of the design, the card built from the engine's difference and never from Claude's words), here with the real price in place of a ballpark.</p>
+
+<ol class="steps">
+  <li><b>Whose home.</b> "Ben-P-…" opens the customer's home; a society, tower and flat finds the plan in the directory (v4's); a dropped drawing goes to the plan reader and comes back as "Is this the master bedroom?" chips. A test plan for a demo. <span class="sub">The conversation asks; the home appears beside it.</span></li>
+  <li><b>The budget and how they live.</b> Chips for the budget ("₹9L, usual for this flat"); then v4's questions as chips (who lives here, how they cook, the bedroom at night, how finished) and photo cards to say yes to for the sofa, dining set and bed. "Or paste what they told you" stays (<code>js/brief_ai.js</code>). All before any design. <span class="sub">No personas, grades or material names.</span></li>
+  <li><b>The home, designed.</b> The reveal plays beside the conversation and ends on one line: "Your home: ₹…, all in, of your ₹12L." The budget is the whole order, services and design fee included; what they said yes to is in it, suggestions are not until a yes. <span class="sub">Every reply that changes the price says the new total and what is left.</span></li>
+  <li><b>Changes, by asking or tapping.</b> "Show me other kitchens" brings the layouts as picture cards, each priced against now (today's layout picker, inside the conversation). "Warmer bedrooms" brings room styles (<code>js/room_styles.js</code>). "Change the wardrobe doors" brings the front picker (below). Tapping a room in the 3D says its name into the conversation. One room's change is made at once with Undo; a change to the whole home, several at once, anything taken out, or one that goes over the budget waits for a yes (v4's rule). <span class="sub">Never a code, a millimetre, a box or a grade.</span></li>
+  <li><b>Hold the price and send.</b> "Hold this price" shows what is being agreed (the total, each room in a line, what is a suggestion, the good-to-haves the check found, in words) and locks on a yes. Send says where it goes. The BOM and cut list stay with designers. <span class="sub">A sales person or dealer never sees the factory screen.</span></li>
+</ol>
+
+<h3>What the system decides, and how they change it</h3>
+<table>
+  <tr><th>The system decides</th><th>They change it by</th></tr>
+  <tr><td>Which units, sizes, boxes, fillers, lofts, internals, hardware, board and grade</td><td>Nothing directly: a layout, a look or a front picks a different set; sizes follow the room</td></tr>
+  <tr><td>Each room's layout</td><td>Picking from picture cards, priced against now</td></tr>
+  <tr><td>Each room's look: shades, paint, feature wall, rug, curtains</td><td>A room style from pictures; colours as pairs named by mood ("warm wood and ivory"), never a shade code</td></tr>
+  <tr><td>The kitchen's opening</td><td>Two pictures: with handles, handle-free</td></tr>
+  <tr><td>Fronts on built-ins</td><td>The front picker: only what that run takes, refusals greyed with a plain why</td></tr>
+  <tr><td>Fitting the whole order to the budget</td><td>"Make it fit": a card saying what it takes out and what the total becomes</td></tr>
+  <tr><td>Loose furniture, appliances, AC, TV as suggestions</td><td>Yes on a photo card moves one into the order and the budget</td></tr>
+</table>
+
+<h3>V3's units and the front picker</h3>
+<ul>
+  <li><b>V3's units are never named.</b> A sales person sees a kitchen or a wardrobe, never a loop, a box or "live". The V3 kitchen menu goes behind the designer switch; a V3 unit reaches simple mode only once it is in the quote at sizes that meet the counter (V3's base stands 852 mm to its top against about 820 today).</li>
+  <li><b>The picker reads SKU Creator V3's <code>data/fronts-offer.json</code></b> (or <code>GET /api/fronts</code>), per run in a room: a front shows for the base row if every base unit takes it, the same for the wall row, so "no glass on base units" holds on screen (PD, 11 Dec 2026). A front some units refuse is greyed with V3's reason said plainly ("Membrane takes no G-profile" becomes "This finish can't go handle-free").</li>
+  <li><b>Named by what you see</b> (PD, 11 Dec 2026), as picture tiles. A first cut for PD to change: Matte (laminate, prelam), High gloss (acrylic), Smooth painted (PU), Soft moulded (membrane), Glass in a slim frame (clear, frosted, tinted, fluted, coloured), Mirror. Then the shade, as swatches the look suggests first. The material name appears only in the detailed quotation.</li>
+  <li><b>Each tile is priced.</b> A front changes the units in the quote, so the picture and the price move together.</li>
+</ul>
+
+<h3>Behind the designer switch, or removed</h3>
+<table>
+  <tr><th>Behind the switch (designers and admins, unchanged)</th><th>Removed or changed for everyone</th></tr>
+  <tr><td>
+    <ul>
+      <li>The whole canvas: the top bar, the drafting rail, the right panel, Replace, the finish library, the Catalogue menu</li>
+      <li>Space plan notes, percentiles, fit and reset buttons</li>
+      <li>3D: the V3 kitchen and Open units menus, light presets</li>
+      <li>Lock's BOM, cut list and factory tabs; 2D drawings; material deck; photoreal renders; the quality checker</li>
+      <li>"Needs attention" on Start</li>
+      <li>Teaching the plans (PD, 11 Dec 2026: designers and admins)</li>
+    </ul>
+  </td><td>
+    <ul>
+      <li>The Style menu's kitchen choices (glass, sink, chimney, niche, uppers): quoted, as the looks-as-styles session is doing, or out of the menu. Decor props stay, unpriced, said as decor</li>
+      <li>White as the first finish chip (and black unless picked)</li>
+      <li>"The budget is the woodwork" wherever it is said or measured</li>
+      <li>"Nucleus", the price version, makers' codes and garbled units on the customer quotation</li>
+      <li>One floor area per home</li>
+      <li>Escape closes every panel and menu</li>
+    </ul>
+  </td></tr>
+</table>
+
+<h2>4. The changes, in order</h2>
+<table class="rank">
+  <tr><th>#</th><th>Change</th><th>Why in this order</th><th>Where</th></tr>
+  <tr><td>1</td><td><b>Nothing built unpriced.</b> The Style menu's kitchen choices quoted or gone; the V3 preview behind the designer switch; decor said as decor.</td><td>PD's rule, and every later screen relies on it.</td><td>Mostly in hand in the looks-as-styles session (<code>js/style3d.js</code>); the switch here</td></tr>
+  <tr><td>2</td><td><b>The budget is the whole order.</b> The fit, the room shares and every line that says woodwork.</td><td>The number every reply quotes. The quote already lands the whole order on the budget; the fit and the panel still measure woodwork.</td><td><code>js/budget_fit.js</code>, <code>engine/room_budget.js</code> (Atom's shares stay on woodwork, applied to the budget less services, appliances and fee), CLAUDE.md's product rule, <code>docs/27</code></td></tr>
+  <tr><td>3</td><td><b>Who teaches the plans.</b> Designers and admins only; a sales person's or dealer's change never does.</td><td>Small, and it stops one person's experiment becoming everyone's first design.</td><td><code>js/planlib.js</code> <code>learn</code>, by role (admins as <code>js/test_plans.js</code> knows them)</td></tr>
+  <tr><td>4</td><td><b>The "looks right" rules, as good-to-haves.</b> No black unless picked; one colour story; each room's share within the band homes like it gave; the living room's main piece. Then PD's review of the set.</td><td>Says what is wrong today in words a sales person can act on, without blocking anything until PD decides.</td><td><code>js/rules.js</code> with their checks; the design check shows them</td></tr>
+  <tr><td>5</td><td><b>The conversation-only mode.</b> The home and the conversation; the designer switch; the brief first as chips and photo cards; changes as priced cards with v4's wait-for-yes rules.</td><td>The main build. It rests on 1 to 4.</td><td>A new mode over <code>js/front_door.js</code> and <code>js/chat.js</code>, taking v4's tool set and cards</td></tr>
+  <tr><td>6</td><td><b>Picture cards in the conversation:</b> layouts for every room, room styles, then the front picker from V3.</td><td>Layouts and styles exist; the fronts wait on V3's units in the core.</td><td>The kitchen's layout picker generalised; <code>js/room_styles.js</code>; V3's <code>fronts-offer.json</code></td></tr>
+  <tr><td>7</td><td><b>Hold the price and a plain quotation.</b></td><td>The end of the journey.</td><td><code>js/lock.js</code>, <code>js/editor.js</code> quotation</td></tr>
+</table>
+<p class="sub">Two sessions are in this code now: V3's units into SpaceCraft's core, and the five kitchen looks into quoted styles. Change 1 leans on the second, the front picker on the first. Changes 2, 3 and 4 touch other files and can start now.</p>
+
+<h2>5. Still open</h2>
+<ul>
+  <li><b>The room shares under a whole-order budget.</b> Atom's model gives each room its share of the woodwork in delivered homes. Proposed: take the services, appliances and design fee off the budget first, then share what is left as today. PD to confirm when change 2 is built.</li>
+  <li><b>The front names</b> in section 3 are a first cut for PD to rename.</li>
+  <li><b>What the dealer sees of price:</b> the total and each change's price, as a sales person does; no discount bands or margins. Assumed, not yet said.</li>
+</ul>
+
+<p class="sub" style="margin-top:40px">Walked 11 Dec 2026 on this Mac, SpaceCraft v3 on localhost:5199, SKU Creator V2 prices (pv-2026-11-15-2). Homebook's sandbox was down, so Send into a journey was not tried. Not walked: a new floor plan from a drawing, options compare, drawings, the practice tour end to end.</p>
+</main>
+</body>
+</html>

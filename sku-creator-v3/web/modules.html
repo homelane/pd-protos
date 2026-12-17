@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SKU Creator V3 · HomeLane and DesignCafe modules</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .wrap { padding: 14px 16px 40px; max-width: 1500px; }
+  .lead { max-width: 900px; margin: 4px 0 12px; }
+  .counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .counts button { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 10px; cursor: pointer; font: inherit; }
+  .counts button b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .counts button span { font-size: 12px; color: var(--muted); }
+  .counts button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+  .filters input[type=search] { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; min-width: 260px; font: inherit; }
+  .filters select { padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; font: inherit; background: var(--panel); }
+  .tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--soft); font-size: 11.5px; letter-spacing: .03em; color: var(--muted); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td code { font-family: var(--mono); font-size: 12px; }
+  .v3 a { color: var(--accent); font-weight: 600; text-decoration: none; } .v3 a:hover { text-decoration: underline; }
+  .st { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 11px; white-space: nowrap; border: 1px solid var(--line); }
+  .st.built { background: var(--ok-soft); color: var(--ok); border-color: #b7dfc2; }
+  .st.diff { background: #eef4ea; color: #3d6b2a; border-color: #cfe0c4; }
+  .st.dep { background: var(--soft); color: var(--muted); }
+  .st.yet { background: var(--warn-soft); color: var(--warn); border-color: #ecd9a6; }
+  .why { color: var(--muted); max-width: 520px; }
+  .more { margin: 10px 0; }
+</style>
+</head><body>
+<header class="top">
+  <div class="brand"><b>SKU Creator V3</b><span>HomeLane and DesignCafe modules, and the V3 module closest to each</span></div>
+  <nav class="tabs" aria-label="Views">
+    <a class="navlink" href="/">The unit in 3D</a>
+    <a class="navlink" href="/switches.html">Availability</a>
+    <a class="navlink" href="/hardware.html">Hardware</a>
+    <a class="navlink" href="/studio.html">CAD studio</a>
+  </nav>
+</header>
+<div class="wrap">
+  <p class="lead small muted">Every module in the Nucleus dump, both brands. A module V3 builds links to the V3 unit closest to it, opened in 3D (a stated difference says how they differ). A module 9 or fewer homes chose last year is deprecated in V3's design; switching one off in Nucleus is the Category team's call. Counts of homes and pieces are last year's R2P quotes. Made by <code>node scripts/catalogue-map.mjs</code>; <span id="made"></span></p>
+  <div class="counts" id="counts"></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search a code or name" aria-label="Search a code or name">
+    <label class="small">Brand <select id="brand"><option value="">Both</option><option value="HL">HomeLane</option><option value="DC">DesignCafe</option></select></label>
+    <label class="small">Room <select id="room"><option value="">Every room</option></select></label>
+    <span class="small muted" id="shown"></span>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Brand</th><th>Module</th><th>Name</th><th>Room</th><th class="n">Homes</th><th class="n">Pieces</th><th>In V3</th><th>Closest V3 module</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="more"><button type="button" id="more" hidden>Show more</button></div>
+</div>
+<script type="module" src="/modules.js"></script>
+</body></html>

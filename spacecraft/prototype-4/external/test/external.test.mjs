@@ -24,7 +24,8 @@ process.env.SC4X_AHEAD = '0'
 process.env.SC4X_FIRST_CUTS_MAKE = '0'
 mkdirSync(process.env.SC4X_PHOTOS); writeFileSync(path.join(process.env.SC4X_PHOTOS, 'meridian-park.jpg'), Buffer.from('ffd8ffe000104a46494600010100000100010000ffd9', 'hex'))
 const Soc = await import('../server/societies.mjs')
-const { handler, designLayout, visitorAnswers } = await import('../server/server.mjs')
+const { handler, designLayout, visitorAnswers, useRenders } = await import('../server/server.mjs')
+const { createRenders, arrowsOf } = await import('../server/renders.mjs')
 const { talk, safeReply, homeText } = await import('../server/talk.mjs')
 const { scaleOf, lineUp, measure } = await import('../server/firstcut.mjs')
 const { compareTraces } = await import('../server/compare.mjs')
@@ -833,4 +834,133 @@ test('a home takes its city\'s trend: the market by city, the national trend out
     if (L.kitchen) assert.ok(!L.wardrobes.includes(L.kitchen), 'a wardrobe in the kitchen\'s shade')
     const mine = L.wardrobes.filter(Boolean); assert.equal(new Set(mine).size, mine.length, 'each bedroom its own') }
   assert.equal(T.trendLook({ society: { slug: 'x' }, layout: { id: 'a', carpetSqft: 1000 } }, themeById('japandi')), null, 'no city, no trend')
+})
+
+// ---------------------------------------------------------------- a room made real (server/renders.mjs, web/pano.js)
+// Blender is a stand-in here (it writes a tiny picture per room and says so as render.py does), and so is the design step
+// (renderPrep needs Chrome's 3D): the credits, the queue, the routes, the doors' arrows and what a visitor is sent are real
+const JPG = Buffer.from('ffd8ffe000104a46494600010100000100010000ffd9', 'hex')
+function fakeBlender() {
+  const f = path.join(DATA, 'fake-blender')
+  writeFileSync(f, `#!/usr/bin/env node
+const fs = require('fs'), path = require('path'), a = process.argv.slice(process.argv.indexOf('--') + 1)
+if (a.length === 2) { fs.copyFileSync(a[0], a[1]); process.exit(0) }   // (grade.py: the mock image model)
+const req = JSON.parse(fs.readFileSync(a[2], 'utf8')); fs.mkdirSync(req.out, { recursive: true })
+const images = req.rooms.map((label, i) => { const name = (req.kind === 'pano' ? '360-' : '') + label.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  console.log((req.kind === 'pano' ? 'PANO ' : 'CAMERA ') + label); fs.writeFileSync(path.join(req.out, name + '.jpg'), Buffer.from('${JPG.toString('hex')}', 'hex')); console.log('RENDERED ' + name + ' 0.1')
+  return { name, file: name + '.jpg', label, at: [10 + i * 2, 10], eye: 1.5, face: 90, s: 0.1 } })
+fs.writeFileSync(path.join(req.out, 'done.json'), JSON.stringify({ kind: req.kind, images }))
+`, { mode: 0o755 })
+  return f
+}
+// a living room (r4) and a bedroom (r8) with a door between them, and a bedroom (r10) off a passage (r5) the living room opens on
+const GEO = [
+  { id: 'r4', name: 'Living', type: 'livingDining', space: 0, x: 0, y: 0, w: 20, h: 15, ops: [{ side: 'R', c: 5, w: 3, type: 'door' }, { side: 'B', c: 10, w: 3, type: 'door' }, { side: 'T', c: 8, w: 5, type: 'window' }] },
+  { id: 'r8', name: 'Bedroom 2', type: 'bedroom', space: null, x: 20, y: 0, w: 12, h: 12, ops: [{ side: 'L', c: 5, w: 3, type: 'door' }] },
+  { id: 'r5', name: 'Passage', type: 'passage', space: null, x: 6, y: 15, w: 8, h: 4, ops: [{ side: 'B', c: 4, w: 3, type: 'door' }] },
+  { id: 'r10', name: 'Bedroom 3', type: 'bedroom', space: null, x: 4, y: 19, w: 12, h: 12, ops: [{ side: 'T', c: 6, w: 3, type: 'door' }] },
+]
+const standInPrep = (calls = []) => async (s, room) => {
+  calls.push(room); const g = GEO.find((x) => x.id === room) || { id: room, name: 'Study', type: 'study' }
+  return { home: `${s.society}/${s.layout}`, glb: '/nowhere.glb', glbMeta: '/nowhere.glb.json', pieces: [], parts: [{ label: g.name, id: g.id, name: g.name, type: g.type }], geo: GEO,
+    holds: [{ kind: g.type === 'bedroom' ? 'bed' : 'sofa', room: g.name, w: 2000, d: 900, h: 800, z: 0 }] }
+}
+const settle = async (R) => { for (let i = 0; i < 400 && !R.idle(); i++) await new Promise((r) => setTimeout(r, 25)) }
+
+test('a room made real: 5 views a visitor, one a room; the queue; each view only to whoever asked; arrows at the doors; the 6th refused kindly', async () => {
+  const blender = fakeBlender(), root = path.join(DATA, 'renders'), prep = []
+  const R = createRenders({ prepare: standInPrep(prep), root, blender, engine: () => 'blender', log: { warn() {} } }); useRenders(R)
+  const { server, get, post, raw } = await serve()
+  const other = await serve({}, { signedIn: false }); const ok = await other.post('/api/auth/verify', { phone: '9876500002', otp: '1234' }); const cookie2 = String(ok.headers.get('set-cookie')).split(';')[0]
+  const as2 = (p) => other.raw(p, { headers: { cookie: cookie2 } })
+  try {
+    const home = { society: 'meridian-park', layout: PUBLIC_MERIDIAN[0] }, q = `society=${home.society}&layout=${home.layout}`
+    // signed out: nothing
+    const out = await serve({}, { signedIn: false }); try { assert.equal((await out.get(`/api/renders?${q}`)).status, 401); assert.equal((await out.post('/api/renders', { ...home, room: 'r4' })).status, 401) } finally { out.server.close() }
+    let st = (await get(`/api/renders?${q}`)).body
+    assert.equal(st.credits, 5); assert.equal(st.start, 5); assert.deepEqual(st.views, [])
+    assert.equal((await post('/api/renders', { ...home, room: 'kitchen' })).status, 400)
+    assert.equal((await post('/api/renders', { society: 'no-such-place', layout: 'x', room: 'r4' })).status, 404)
+    const loo = await post('/api/renders', { ...home, room: 'r7' }); assert.equal(loo.status, 400, 'a bathroom has nothing designed to show')
+    assert.equal((await get(`/api/renders?${q}`)).body.credits, 5, 'and no credit taken')
+    const a1 = await post('/api/renders', { ...home, room: 'r4', roomName: 'Living and dining' })
+    assert.equal(a1.status, 200); assert.equal(a1.body.credits, 4); assert.ok(['queued', 'working'].includes(a1.body.job.status))
+    await settle(R)
+    const again = await post('/api/renders', { ...home, room: 'r4', roomName: 'Living and dining' })   // the same design: no credit
+    assert.equal(again.body.again, true); assert.equal(again.body.credits, 4)
+    await post('/api/renders', { ...home, room: 'r8' }); await settle(R)
+    await post('/api/renders', { ...home, room: 'r10' }); await settle(R)
+    st = (await get(`/api/renders?${q}`)).body
+    assert.equal(st.credits, 2); assert.equal(st.views.length, 3); assert.deepEqual(st.jobs, [])
+    const v = Object.fromEntries(st.views.map((x) => [x.room, x]))
+    assert.equal(v.r4.kind, 'pano'); assert.equal(v.r4.name, 'Living'); assert.equal(v.r4.face, 90)
+    // the living room's arrows: to the bedroom through its own door, and to the bedroom off the passage at the passage door
+    const to5 = v.r4.links.find((l) => l.to === v.r8.id), to7 = v.r4.links.find((l) => l.to === v.r10.id)
+    assert.ok(to5 && to7, JSON.stringify(v.r4.links))
+    assert.ok(Math.abs(to5.yaw - 63.4) < 0.2, `door to its right and up the plan: ${to5.yaw}`); assert.ok(to5.pitch < 0 && to5.pitch >= -40)
+    assert.ok(Math.abs(to7.yaw - 180) < 0.2, `the passage door straight down the plan: ${to7.yaw}`)
+    assert.ok(!to5.open && !to7.open, 'through a door: the next view opens facing its own room')
+    assert.deepEqual(v.r8.links.map((l) => l.to), [v.r4.id]); assert.deepEqual(v.r10.links.map((l) => l.to), [v.r4.id], 'through the passage, by the living room\'s own door onto it')
+    // what a visitor is sent: no code, price, catalogue name, file or 3D label
+    assert.deepEqual(scan(st), []); assert.deepEqual(scan(a1.body), []); assert.deepEqual(scan(again.body), [])
+    assert.ok(!JSON.stringify(st).match(/nowhere|glb|label|acct|state|design|\.jpg/), JSON.stringify(st).slice(0, 300))
+    // the picture: for this visitor only
+    const pic = await raw(v.r4.src)
+    assert.equal(pic.status, 200); assert.equal(pic.headers.get('content-type'), 'image/jpeg'); assert.match(pic.headers.get('cache-control'), /^private/)
+    assert.deepEqual(Buffer.from(await pic.arrayBuffer()), JPG)
+    assert.equal((await as2(v.r4.src)).status, 404)
+    assert.equal((await raw(v.r4.src.replace(/r4$/, 'r12'))).status, 404); assert.equal((await raw('/api/renders/../../credits.json')).status, 404)
+    const st2 = await (await as2(`/api/renders?${q}`)).json()
+    assert.equal(st2.credits, 5); assert.deepEqual(st2.views, [])
+    // two left, then none: the 6th room is refused kindly, and the credits say 0
+    await post('/api/renders', { ...home, room: 'r11' }); await settle(R); await post('/api/renders', { ...home, room: 'r12' }); await settle(R)
+    const sixth = await post('/api/renders', { ...home, room: 'r3' })
+    assert.equal(sixth.status, 402); assert.equal(sixth.body.credits, 0); assert.match(sixth.body.error, /^You have used your 5 room views\. Talk to a designer/)
+    assert.equal((await get(`/api/renders?${q}`)).body.credits, 0)
+    assert.equal(prep.length, 5, 'six asks, five made: the same design once, the 6th refused')
+  } finally { server.close(); other.server.close(); useRenders(null) }
+})
+
+test('a room made real: a render that fails or is cut short gives its credit back; Engine B on the mock image model, and a picture Claude refuses is not used', async () => {
+  const blender = fakeBlender(), root = path.join(DATA, 'renders-b'), acct = 'a'.repeat(24), s = { society: 'meridian-park', layout: 'd2' }
+  // a failure: the credit back, and the visitor told plainly
+  let R = createRenders({ prepare: async () => { throw new Error('no 3D') }, root, blender, log: { warn() {} } })
+  R.ask(acct, s, 'r4'); await settle(R)
+  let st = R.state(acct, s); assert.equal(st.credits, 5); assert.equal(st.jobs[0].status, 'failed'); assert.match(st.jobs[0].error, /credit is back/)
+  // Engine B: our still, the mock image model (a grade on this Mac), checked; the view a still, said to be a preview
+  const seen = []
+  const look = { instructions: async ({ room, holds }) => ({ prompt: `a photo of the ${room.name}`, keep: holds.map((h) => h.kind), by: 'test' }),
+    check: async ({ mock, keep }) => { seen.push({ mock, keep }); return { ok: true, problems: [], by: 'test' } } }
+  R = createRenders({ prepare: standInPrep(), root, blender, engine: () => 'ai', look, log: { warn() {} } })
+  const a = R.ask(acct, { ...s, roomName: 'Living' }, 'r4'); assert.equal(a.job.engine, 'ai'); await settle(R)
+  st = R.state(acct, s)
+  assert.equal(st.engine, 'ai'); assert.equal(st.credits, 4); assert.equal(st.views.length, 1)
+  assert.equal(st.views[0].kind, 'still'); assert.equal(st.views[0].mock, true); assert.equal(st.views[0].links, undefined)
+  assert.deepEqual(seen, [{ mock: true, keep: ['sofa'] }])
+  assert.ok(existsSync(R.file(acct, st.views[0].src.split('/')[3], 'r4')))
+  // a picture Claude refuses each time: tried twice, not used, the credit back
+  const strict = { ...look, check: async () => ({ ok: false, problems: ['a plant was added'], by: 'test' }) }
+  R = createRenders({ prepare: standInPrep(), root, blender, engine: () => 'ai', look: strict, log: { warn() {} } })
+  R.ask(acct, s, 'r8'); await settle(R)
+  st = R.state(acct, s); assert.equal(st.credits, 4); assert.match(st.jobs.find((j) => j.room === 'r8').error, /did not match your design/)
+  // cut short by a restart: on the next start it is marked failed and its credit given back
+  const id = 'f'.repeat(16); mkdirSync(path.join(root, acct, id), { recursive: true })
+  writeFileSync(path.join(root, acct, id, 'job.json'), JSON.stringify({ id, acct, home: 'meridian-park/d2', design: 'x', room: 'r10', engine: 'blender', status: 'working', progress: 0.4, at: new Date().toISOString() }))
+  const before = JSON.parse(readFileSync(path.join(root, 'credits.json'), 'utf8')).accounts[acct].left
+  R = createRenders({ prepare: standInPrep(), root, blender, log: { warn() {} } })
+  assert.equal(R.credits(acct), before + 1); assert.match(R.state(acct, s).jobs.find((j) => j.id === id).error, /cut short/)
+  R.forget(acct); assert.ok(!existsSync(path.join(root, acct)))
+})
+
+test('the doors\' arrows: an opening between the parts of one living space; never through a window', () => {
+  const geo = [
+    { id: 'r1', name: 'Living', type: 'living', space: 3, x: 0, y: 0, w: 14, h: 12, ops: [{ side: 'L', c: 6, w: 4, type: 'window' }] },
+    { id: 'r3', name: 'Dining', type: 'dining', space: 3, x: 14, y: 0, w: 10, h: 12, ops: [] },
+    { id: 'r4', name: 'Balcony', type: 'balcony', space: null, x: -6, y: 0, w: 6, h: 12, ops: [] },
+  ]
+  const others = new Map([['r1', 'v1'], ['r3', 'v3'], ['r4', 'v4']])
+  const a = arrowsOf(geo, { room: 'r1', at: [7, 6], eye: 1.5 }, others)
+  assert.deepEqual(a.map((x) => x.to), ['v3'])
+  assert.ok(Math.abs(a[0].yaw - 90) < 0.1, `the open edge straight to the right: ${a[0].yaw}`)
+  assert.equal(a[0].open, true, 'an open edge, so the walk keeps its heading')
 })

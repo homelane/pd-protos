@@ -1,0 +1,16 @@
+{
+  "name": "@v2/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SKU Creator V2's screens: every layer, for people (and agents, through the same API), with undo",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1"
+  }
+}

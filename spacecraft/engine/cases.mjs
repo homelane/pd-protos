@@ -20,7 +20,17 @@ fs.mkdirSync(PLANS); fs.mkdirSync(HOMES)
 for (const dir of [path.join(HERE, '..', 'spacecraft-plans'), path.join(HERE, 'case-plans')])
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : []) fs.copyFileSync(path.join(dir, f), path.join(PLANS, f))
 process.on('exit', () => { try { fs.rmSync(LIB, { recursive: true, force: true }) } catch {} })
-const E = await createEngine({ plansDir: PLANS, homesDir: HOMES }), run = E.run
+const E1 = await createEngine({ plansDir: PLANS, homesDir: HOMES })
+let E = E1, run = E.run, E3 = null
+// a case on V3's units ("catalogue": "v3"): the canvas as a designer has it on this Mac, V3 with V2's whole catalogue (the
+// units only a designer adds too, the cylinder units among them), in an engine of its own made the first time one asks
+const V2_FULL = path.join(HERE, '..', 'prototype-3', 'data', 'v2', 'hl_catalogue.js')
+async function engineFor(c) {
+  if (c.catalogue !== 'v3') { E = E1; run = E.run; return }
+  if (!fs.existsSync(V2_FULL)) throw new Error('V2\'s whole catalogue (prototype-3/data/v2/hl_catalogue.js) is not here')
+  E3 = E3 || await createEngine({ plansDir: PLANS, homesDir: HOMES, search: '?ui=classic&catalogue=v3', catalogue: V2_FULL })
+  E = E3; run = E.run
+}
 
 // a fresh home's first design on the plan, for a temporary home (temp:<id>), no brief (baseline) or a sample brief
 async function design(plan, who) {
@@ -230,10 +240,11 @@ const CHECKS = {
     return { ok:!bad.length && ok.length>0, found:bad.length ? bad.join('; ') : ok.length ? ok.length+' wall units, each under a loft edge both sides, the lofts at one height' : 'no wall unit under a loft' }; })`)(x),
   // a loft's closures to the ceiling (case 13, 7 Nov 2026): each side panel, and a loft base's vertical, up to the ceiling
   // within 1 mm, no top filler past it, and a wardrobe wall's top fillers at one height (one shutter line over the run)
-  loftsToCeiling: (x) => run(`(x => { const H=(typeof WALL_H==='number' ? WALL_H : 9)*304.8, SIDE={0:'T',180:'B',270:'L',90:'R'}, sideOf=g=>SIDE[((Math.round(g.rotation())%360)+360)%360];
+  // (the ceiling is a false ceiling's underside where the room has one: it goes in first, PD 14 Dec 2026, HL_JOINERY_CEIL)
+  loftsToCeiling: (x) => run(`(x => { const H0=(typeof WALL_H==='number' ? WALL_H : 9)*304.8, CE=r=>window.HL_JOINERY_CEIL ? HL_JOINERY_CEIL(r)*304.8 : H0, SIDE={0:'T',180:'B',270:'L',90:'R'}, sideOf=g=>SIDE[((Math.round(g.rotation())%360)+360)%360];
     const defOf=g=>MODULES[g.getAttr('modType')]||{}, role=g=>((defOf(g).hl)||{}).role||'', bad=[], tops={}; let n=0;
     layer.find('.modular').filter(g=>roomOf(g) && /^loftSide|^loftBaseKV|^loftTopFiller/.test(role(g))).forEach(g=>{ const d=defOf(g), m=(d.mountFt||0)*304.8, top=m+(g.getAttr('hft')||d.heightFt)*304.8;
-      const r=roomOf(g), where=(d.hl||{}).code+' in '+r.getAttr('roomLabel')+' wall '+sideOf(g)+' up to '+Math.round(top)+' mm, the ceiling at '+Math.round(H); n++;
+      const L=MODULES[d.closureOf]||{}, r=roomOf(g), H=window.HL_LOFT_CEIL_FOR ? HL_LOFT_CEIL_FOR(r, L, L.mountFt)*304.8 : CE(r), where=(d.hl||{}).code+' in '+r.getAttr('roomLabel')+' wall '+sideOf(g)+' up to '+Math.round(top)+' mm, the ceiling at '+Math.round(H); n++;
       if(/^loftTopFiller/.test(role(g))){ if(top>H+1) bad.push(where);
         if(r.getAttr('rtype')!=='kitchen'){ const k=r.getAttr('roomLabel')+' wall '+sideOf(g); (tops[k]=tops[k]||new Set()).add(Math.round(m)); } }
       else if(Math.abs(top-H)>1) bad.push(where); });
@@ -267,15 +278,15 @@ const CHECKS = {
   // one line in every room (case 15, PD 8 Nov 2026: "We can't have differential height of wardrobe shutters and loft
   // shutters anywhere in any room"): its wardrobes and their fillers one height, its lofts one height on one line, up to
   // the ceiling, every loft top filler the Loft CID's 100 mm of filler space
-  oneLine: (x) => run(`(x => { const C=Math.round((typeof WALL_H==='number' ? WALL_H : 9)*304.8), defOf=g=>MODULES[g.getAttr('modType')]||{}, role=g=>((defOf(g).hl)||{}).role||'';
+  oneLine: (x) => run(`(x => { const C0=Math.round((typeof WALL_H==='number' ? WALL_H : 9)*304.8), defOf=g=>MODULES[g.getAttr('modType')]||{}, role=g=>((defOf(g).hl)||{}).role||'';
     const mm=v=>Math.round(v*304.8), hOf=g=>mm(g.getAttr('hft')||defOf(g).heightFt||0), at=g=>mm(defOf(g).mountFt||0), set=a=>[...new Set(a)], bad=[], ok=[];
-    layer.find('.room').forEach(r=>{ const lab=r.getAttr('roomLabel'), mine=layer.find('.modular').filter(g=>roomOf(g)===r);
+    layer.find('.room').forEach(r=>{ const lab=r.getAttr('roomLabel'), mine=layer.find('.modular').filter(g=>roomOf(g)===r), C=window.HL_JOINERY_CEIL ? Math.round(HL_JOINERY_CEIL(r)*304.8) : C0;
       const wd=mine.filter(g=>(defOf(g).hl||{}).group==='Wardrobe' && !/Loft$|^wardrobeLoft|^loft|Panel$/.test(role(g)) && (defOf(g).mountFt||0)<1);
       // (a loft over the chimney comes down to its hood, its top on the line: PD, 22 Nov 2026)
       const hood=g=>{ const b=g.getClientRect({ relativeTo:layer }); return mine.some(c=>defOf(c).d2==='chimney' && Math.abs(at(c)+hOf(c)-at(g))<=10 && (q=>q.x<b.x+b.width-1 && q.x+q.width>b.x+1 && q.y<b.y+b.height-1 && q.y+q.height>b.y+1)(c.getClientRect({ relativeTo:layer }))); };
       const lofts=mine.filter(g=>((window.HL_KITCHEN_LOFT_BOX && HL_KITCHEN_LOFT_BOX(g)) || (defOf(g).toWidth && /^loft|Loft$/.test(role(g)) && !defOf(g).closureOf && !/^loft(Side|Base|Top)/.test(role(g)))) && !hood(g));
       const tf=mine.filter(g=>/^loftTopFiller/.test(role(g))); if(!wd.length && !lofts.length) return;
-      const why=[], wh=set(wd.map(hOf)), lm=set(lofts.map(at)), lh=set(lofts.map(hOf)), short=lofts.filter(g=>Math.abs(at(g)+hOf(g)-C)>1).map(g=>at(g)+hOf(g)), th=set(tf.map(hOf));
+      const why=[], wh=set(wd.map(hOf)), lm=set(lofts.map(at)), lh=set(lofts.map(hOf)), short=lofts.filter(g=>Math.abs(at(g)+hOf(g)-(window.HL_LOFT_CEIL ? Math.round(HL_LOFT_CEIL(g)*304.8) : C))>1).map(g=>at(g)+hOf(g)), th=set(tf.map(hOf));
       if(wh.length>1) why.push('wardrobes '+wh.join(', ')+' mm high');
       if(lm.length>1) why.push('lofts sitting at '+lm.join(', '));
       if(lh.length>1) why.push('lofts '+lh.join(', ')+' mm high');
@@ -308,10 +319,10 @@ const CHECKS = {
         else if(!win && !x.wcMayBeBare) bad.push(name+': no cabinet or shelves over the inset WC'); } });
     return { ok:!bad.length && good.length>0, found:bad.length ? bad.join('; ') : good.join(', ') || 'no washroom with fixtures' }; })`)(x),
   fcDoors: (x) => run(`(x => { const H=(typeof WALL_H==='number' ? WALL_H : 9), F=FT, SIDE={0:'T',180:'B',270:'L',90:'R'}, sideOf=g=>SIDE[((Math.round(g.rotation())%360)+360)%360];
-    const defOf=g=>MODULES[g.getAttr('modType')]||{}, bad=[], clear=[], upTo=[];
+    const defOf=g=>MODULES[g.getAttr('modType')]||{}, bad=[], clear=[], upTo=[]; let below=0;
     layer.find('.room').filter(r=>HL_FC_ROOM(r) && (!x.rooms || x.rooms.includes(r.getAttr('roomLabel')))).forEach(r=>{
       const c=HL_CEILING_OF(r.getAttr('ceilingSku')), under=H-(c.drop_mm||300)/304.8;
-      layer.find('.modular').filter(g=>roomOf(g)===r && sideOf(g)).forEach(g=>{ const D=defOf(g), top=(D.mountFt||0)+(g.getAttr('hft')||D.heightFt||0); if(top<under-0.05) return;
+      layer.find('.modular').filter(g=>roomOf(g)===r && sideOf(g)).forEach(g=>{ const D=defOf(g), top=(D.mountFt||0)+(g.getAttr('hft')||D.heightFt||0); if(top<=under+3/304.8){ if(D.toWidth || (D.hl||{}).group==='Wardrobe') below++; return; }
         // its doors and their swing, read here, not from the rule it checks: none on a closure, a filler or a panel; a loft's
         // stop 100 mm under its top (the Loft CID's filler space); the widest door its width over its number of shutters
         const h=D.hl||{}, role=h.role||'', loft=!!D.toWidth && /^loft|Loft$/.test(role), doors=!D.closureOf && D.d2!=='hlfill' && !/^loft(Side|Base|Top)|Filler$|Panel$/.test(role);
@@ -323,8 +334,10 @@ const CHECKS = {
         if(sw>0){ const low=[0.05, sw/2, sw-0.02].flatMap(o=>at(o, [0.15, 0.5, 0.85])).map(([px, py])=>HL_CEILING_AT(px, py, H)).filter(h=>h<H-0.01);
           if(low.length) bad.push(where+': its doors over '+Math.round(under*304.8)+' mm, a false ceiling at '+Math.round(Math.min(...low)*304.8)+' mm within their swing'); else clear.push(where); }
         else if(x.upToFace){ if(at(0.1, [0.5]).some(([px, py])=>Math.abs(HL_CEILING_AT(px, py, H)-under)>0.01)) bad.push(where+': its doors under the false ceiling, the ceiling short of its face'); else upTo.push(where); } }); });
-    return { ok:!bad.length && clear.length>0 && (!x.upToFace || upTo.length>0), found:bad.length ? bad.join('; ')
-      : (clear.length ? clear.length+' units with doors above the false ceiling, the ceiling clear of their swing' : 'no unit with doors above a false ceiling')+(x.upToFace ? (upTo.length ? ', '+upTo.length+' with doors under it, the ceiling up to their face' : ', none with doors under it') : '') }; })`)(x),
+    // since PD, 14 Dec 2026 ("The false ceiling needs to be built correctly, and the wardrobe needs to be below it") the
+    // joinery stands under the false ceiling: units under it pass as well as a ceiling cut clear of doors above it
+    return { ok:!bad.length && (clear.length>0 || below>0) && (!x.upToFace || upTo.length>0), found:bad.length ? bad.join('; ')
+      : (clear.length ? clear.length+' units with doors above the false ceiling, the ceiling clear of their swing' : 'no unit with doors above a false ceiling')+(below ? ', '+below+' lofts and wardrobes under it' : '')+(x.upToFace ? (upTo.length ? ', '+upTo.length+' with doors under it, the ceiling up to their face' : ', none with doors under it') : '') }; })`)(x),
   // a wardrobe's filler on the run's skirting (case 12, PD 7 Nov 2026: "shouldn't the filler also come above the skirting
   // ... The skirting covers end to end"): in the cut list a skirting shorter than the unit, with its own length of skirting
   fillerSkirting: (x) => run(`(x => { const B=SCBom.compute(SCHomes.snapshot()), bad=[], ok=[];
@@ -372,6 +385,26 @@ const CHECKS = {
       ok.push(where+' '+fw+' mm'); });
     return { ok:!bad.length && ok.length>0, found:bad.length ? bad.join('; ') : ok.length ? 'fillers under their panels: '+ok.join(', ') : 'no filler under a loft' }; })`)(x),
   // one dining set in the home: a set they said yes to takes the rules' place, never a second set beside it (case 19)
+  // the dining set in its bay (case 27): at least x.seats seats, its long side along the longer side of the part it stands in
+  // (a part within 5% of square takes either), its middle within x.within ft of the part's middle
+  diningBay: (x) => run(`(x => { const F=FT, box=g=>{ const b=g.getClientRect({ relativeTo:layer }); return { x:b.x/F, y:b.y/F, w:b.width/F, h:b.height/F }; };
+    const d=layer.find('.sku').find(g=>!g.getAttr('prop') && /dining/i.test((g.getAttr('skuId')||'')+' '+((((typeof SKU_META!=='undefined' && SKU_META[g.getAttr('skuId')])||{}).hl||{}).category||''))); if(!d) return { ok:false, found:'no dining set' };
+    const nm=(SKUS[d.getAttr('skuId')]||{}).name||d.getAttr('skuId'), seats=+((String(nm).match(/(\\d)[ -]?seater/i)||[])[1]) || (/^w_dining$/.test(d.getAttr('skuId')) ? 6 : 0);
+    const D=box(d), cx=D.x+D.w/2, cy=D.y+D.h/2, P=layer.find('.room').find(r=>{ const b=box(r); return cx>=b.x && cx<=b.x+b.w && cy>=b.y && cy<=b.y+b.h; }); if(!P) return { ok:false, found:nm+' in no room' };
+    const R=box(P), sq=Math.abs(R.w-R.h)<0.05*Math.max(R.w, R.h), along=sq || ((D.w>=D.h)===(R.w>=R.h)), off=Math.hypot(cx-(R.x+R.w/2), cy-(R.y+R.h/2));
+    const ok=seats>=(x.seats||0) && along && off<=(x.within||1)+0.05;
+    return { ok, found:nm+' ('+(seats||'?')+' seats) '+(along ? 'along' : 'across')+' its '+R.w.toFixed(1)+' x '+R.h.toFixed(1)+' ft part, '+off.toFixed(1)+' ft from its middle' }; })`)(x),
+  // the walkway behind the sofa, not in front of it (case 27): a sofa with the dining set behind it keeps at least x.ft
+  // between its back and the dining set
+  walkBehindSofa: (x) => run(`(x => { const F=FT, box=g=>{ const b=g.getClientRect({ relativeTo:layer }); return { x:b.x/F, y:b.y/F, w:b.width/F, h:b.height/F }; };
+    const sofas=layer.find('.sku').filter(g=>!g.getAttr('prop') && /sofa|sectional/i.test((g.getAttr('skuId')||'')+' '+((SKUS[g.getAttr('skuId')]||{}).name||'')) && !/bed/i.test(g.getAttr('skuId')||''));
+    const s=sofas.sort((a,b)=>{ const p=box(a), q=box(b); return q.w*q.h-p.w*p.h; })[0], d=layer.find('.sku').find(g=>!g.getAttr('prop') && /dining/i.test((g.getAttr('skuId')||'')+' '+((((typeof SKU_META!=='undefined' && SKU_META[g.getAttr('skuId')])||{}).hl||{}).category||'')));
+    if(!s || !d) return { ok:false, found:!s ? 'no sofa' : 'no dining set' };
+    const S=box(s), D=box(d), faces={ 0:'B', 90:'L', 180:'T', 270:'R' }[((Math.round(s.rotation())%360)+360)%360];
+    const gap=faces==='B' ? S.y-(D.y+D.h) : faces==='T' ? D.y-(S.y+S.h) : faces==='R' ? S.x-(D.x+D.w) : D.x-(S.x+S.w);
+    const across=faces==='B'||faces==='T' ? Math.min(S.x+S.w, D.x+D.w)-Math.max(S.x, D.x) : Math.min(S.y+S.h, D.y+D.h)-Math.max(S.y, D.y);
+    if(across<=0 || gap<0) return { ok:!x.behind, found:'the dining set is not behind the sofa' };
+    return { ok:gap>=(x.ft||3)-0.05, found:gap.toFixed(1)+' ft between the sofa\\'s back and the dining set' }; })`)(x),
   diningSets: (x) => run(`(x => { const isSet=n=>{ const id=n.getAttr('skuId')||'', m=(typeof SKU_META!=='undefined' && SKU_META[id]) || {}, h=m.hl||{};
       return !n.getAttr('prop') && (/^(w_dining|hlf_dining_\\d)$/.test(id) || /dining-tables/.test(String(h.category||''))); };
     const sets=layer.find('.sku').filter(isSet).map(n=>((SKUS[n.getAttr('skuId')]||{}).name||n.getAttr('skuId'))+' in '+((roomOf(n)||{ getAttr:()=>'no room' }).getAttr('roomLabel')));
@@ -415,6 +448,28 @@ const CHECKS = {
     if(x.cut && !cut) return { ok:false, found:'the budget took no kitchen loft: the case no longer tests what it was made for ('+out.join('; ')+')' };
     return { ok:!bad && out.length>0, found:(out.join('; ')||'no kitchen')+(cut ? '; the budget took the kitchen lofts' : '') }; })`)(x),
   // a couple of a kitchen's wall units in glass with aluminium frames (case 20: PD, "to break the monotony"); least: how many
+  // what every kitchen has (PD, 12 Dec 2026; docs/25_baseline_rules.md, rule kitchen.essentials): the home's main kitchen (its
+  // largest; a second kitchen is a wet kitchen, with no fridge)
+  kitchenEssentials: (x) => run(`(x => { const defOf=g=>MODULES[g.getAttr('modType')]||{}, hl=g=>defOf(g).hl||{}, miss=[], have=[];
+    const K=layer.find('.room').filter(r=>r.getAttr('rtype')==='kitchen').sort((p, q)=>q.width()*q.height()-p.width()*p.height())[0]; if(!K) return { ok:false, found:'no kitchen' };
+    const mine=layer.find('.modular').filter(g=>roomOf(g)===K), is=d2=>mine.find(g=>defOf(g).d2===d2), base=mine.filter(g=>hl(g).group==='Base');
+    const hob=is('hob'), R=hob && hob.getClientRect({ relativeTo:layer }), over=g=>{ const r=g.getClientRect({ relativeTo:layer }); return r.x<R.x+R.width-1 && r.x+r.width>R.x+1 && r.y<R.y+R.height-1 && r.y+r.height>R.y+1; };
+    const under=hob && base.find(g=>over(g)), wall=mine.filter(g=>hl(g).group==='Wall' && !/Filler$|^loft/.test(hl(g).role||'') && !defOf(g).closureOf && !(window.HL_KITCHEN_LOFT_BOX && HL_KITCHEN_LOFT_BOX(g)));   // (the lofts are wall boxes too)
+    const glass=wall.filter(g=>hl(g).glass || /AGS/.test(hl(g).code||'')), open=wall.filter(g=>!/Corner/.test(hl(g).role||''));
+    const counters=mine.filter(g=>defOf(g).d2==='hlslab'), stone=g=>(FINISHES[g.getAttr('finish')]||{}), dark=c=>{ const n=parseInt(String(c||'').slice(1),16); return !isNaN(n) && (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/2.55<30; };
+    const ck=(ok, what)=>(ok ? have : miss).push(what);
+    ck(!!hob, 'a hob'); ck(!!is('chimney'), 'a chimney'); ck(!!is('sink'), 'a sink');
+    ck(layer.find('.sku').some(n=>roomOf(n)===K && n.getAttr('fridgeBay')), 'a fridge');
+    ck(base.some(g=>/Pullout$/.test(hl(g).role||'') && !/Tall/.test(hl(g).role||'')), 'an oil pull-out');
+    const cyl=base.find(g=>/(^|-)G[12]S(-|$)/.test(hl(g).code||'') || /cylinder/i.test(defOf(g).n||'')); ck(!!cyl, 'a cylinder unit'+(cyl ? ' ('+hl(cyl).code+')' : ''));
+    ck(!!(under && /drawer|oven/i.test(defOf(under).n||'')), 'drawers or an oven under the hob'+(under ? ' ('+hl(under).code+')' : ''));
+    // (a wall unit counts where its line makes an aluminium glass unit at its width: the handle line has none under 600 mm, V3 no glass corner)
+    const pre=g=>((hl(g).code||'').match(/^(.*?)W\\d/)||[])[1], w=g=>Math.round((g.getAttr('wft')||defOf(g).wFt||0)*304.8);
+    const ags=Object.keys(MODULES).filter(id=>{ const d=MODULES[id]; return d.hl && d.hl.group==='Wall' && /W[12]AGS$/.test(d.hl.code||'') && !d.discontinued && !(window.SCV3_SUNSET && SCV3_SUNSET.old(id)); }).map(id=>MODULES[id]);
+    const can=g=>pre(g)!=null && ags.some(d=>d.hl.code.slice(0, -5)===pre(g) && ((d.hl.sizes||{}).w||{}).min<=w(g)+1 && ((d.hl.sizes||{}).w||{}).max>=w(g)-1);
+    const need=Math.min(x.glass||2, open.filter(g=>glass.includes(g) || can(g)).length); ck(glass.length>=need, glass.length+' of '+open.length+' wall units in glass (needs '+need+', what its line makes in glass at their widths)');
+    ck(counters.length>0 && counters.every(g=>/^(granite|quartz)$/.test(stone(g).stone||'') && !dark(stone(g).col)), 'a granite or quartz counter, not black ('+counters.map(g=>stone(g).n).join(', ')+')');
+    return { ok:!miss.length, found:miss.length ? 'missing: '+miss.join('; ')+' (has '+have.join('; ')+')' : have.join('; ') }; })`)(x),
   glassWall: (x) => run(`(x => { const defOf=g=>MODULES[g.getAttr('modType')]||{}, hl=g=>defOf(g).hl||{};
     const out=layer.find('.room').filter(r=>r.getAttr('rtype')==='kitchen').map(r=>{ const w=layer.find('.modular').filter(g=>roomOf(g)===r && hl(g).group==='Wall' && !/Filler$/.test(hl(g).role||''));
       const gl=w.filter(g=>hl(g).glass); return { room:r.getAttr('roomLabel'), n:gl.length, of:w.length, codes:gl.map(g=>hl(g).code) }; });
@@ -603,6 +658,54 @@ const CHECKS = {
       L.forEach((p,i)=>L.slice(i+1).forEach(q=>{ const ox=Math.min(p.b.x+p.b.width, q.b.x+q.b.width)-Math.max(p.b.x, q.b.x), oy=Math.min(p.b.y+p.b.height, q.b.y+q.b.height)-Math.max(p.b.y, q.b.y), oz=Math.min(p.z1, q.z1)-Math.max(p.z0, q.z0);
         if(ox>10*MM && oy>10*MM && oz>0.03) bad.push(p.n+' and '+q.n); })); });
     return { ok:!bad.length, found:bad.length ? 'overlapping: '+bad.join('; ') : 'apart' }; })`)(x),
+  // the sink under the kitchen's window and the hob on another run, on solid wall (case 28, PD 11 Dec 2026, Meridian Park d2:
+  // "the sink should be in front of the window generally. That is what we do, and the hob is to the other side")
+  // the kitchen's loft row closed over each wall filler (case 43, PD 12 Dec 2026: "in the loft, there is no filler, while it
+  // is there in the wall unit"): a wall filler with a loft box beside it on the wall row's top has a filler over it at the
+  // loft's height, as wide as it (within 3 mm)
+  loftFillers: (x) => run(`(x => { const MM=FT/304.8, defOf=g=>MODULES[g.getAttr('modType')]||{}, role=g=>(defOf(g).hl||{}).role||'', bad=[], ok=[];
+    const mount=g=>(defOf(g).mountFt||0)*304.8, top=g=>((defOf(g).mountFt||0)+(g.getAttr('hft')||defOf(g).heightFt||0))*304.8;
+    const ext=g=>{ const b=g.getClientRect({ relativeTo:layer }), s=modSide(g); return (s==='T'||s==='B') ? [b.x, b.x+b.width] : [b.y, b.y+b.height]; };
+    const box=g=>window.HL_KITCHEN_LOFT_BOX ? HL_KITCHEN_LOFT_BOX(g) : false;
+    layer.find('.room').filter(r=>r.getAttr('rtype')==='kitchen').forEach(K=>{ const lab=K.getAttr('roomLabel'), mine=layer.find('.modular').filter(g=>roomOf(g)===K);
+      mine.filter(f=>/WallFiller$/.test(role(f)) && mount(f)>=1200 && mount(f)<1900).forEach(f=>{ const s=modSide(f), [a,b]=ext(f);
+        const loft=mine.find(l=>box(l) && modSide(l)===s && Math.abs(mount(l)-top(f))<=30 && (Math.abs(ext(l)[1]-a)<=3*MM || Math.abs(ext(l)[0]-b)<=3*MM)); if(!loft) return;
+        const over=mine.find(q=>q!==f && /WallFiller$/.test(role(q)) && modSide(q)===s && mount(q)>=1900 && Math.abs(ext(q)[0]-a)<=3*MM && Math.abs(ext(q)[1]-b)<=3*MM);
+        const where=lab+' wall '+s+' at '+Math.round(a/MM)+' mm';
+        if(over) ok.push(where); else bad.push('no filler in the loft row over the wall filler, '+where); }); });
+    return { ok:!bad.length && ok.length>0, found:bad.length ? bad.join('; ') : ok.length ? 'a loft-row filler over each wall filler: '+ok.join(', ') : 'no wall filler beside a loft' }; })`)(x),
+  sinkWindow: (x) => run(`(x => { const F=FT, defOf=g=>MODULES[g.getAttr('modType')]||{}, bad=[], ok=[];
+    const along=(g, R)=>{ const s=modSide(g); return (s==='T'||s==='B') ? g.x()-R.x() : g.y()-R.y(); };
+    layer.find('.room').filter(r=>r.getAttr('rtype')==='kitchen').forEach(K=>{ const lab=K.getAttr('roomLabel');
+      const wins=(K.openings||[]).filter(o=>o.getAttr('openType')==='window').map(o=>({ side:o.getAttr('side'), a:o.getAttr('off')-o.getAttr('wpx')/2, b:o.getAttr('off')+o.getAttr('wpx')/2 }));
+      const mine=layer.find('.modular').filter(g=>roomOf(g)===K), sink=mine.find(g=>defOf(g).d2==='sink'), hob=mine.find(g=>defOf(g).d2==='hob');
+      if(!wins.length){ ok.push(lab+': no window'); return; }
+      if(!sink || !hob){ bad.push(lab+': '+(!sink ? 'no sink' : 'no hob')); return; }
+      const under=(g)=>{ const s=modSide(g), c=along(g, K); return wins.some(w=>w.side===s && c>=w.a-0.25*F && c<=w.b+0.25*F); };
+      if(!under(sink)) bad.push(lab+': the sink on wall '+modSide(sink)+' at '+(along(sink, K)/F).toFixed(1)+' ft, not under a window ('+wins.map(w=>w.side+' '+(w.a/F).toFixed(1)+'-'+(w.b/F).toFixed(1)).join(', ')+')');
+      if(under(hob)) bad.push(lab+': the hob under a window on wall '+modSide(hob));
+      if(x.otherRun && modSide(hob)===modSide(sink)) bad.push(lab+': the hob on the same run as the sink (wall '+modSide(sink)+')');
+      if(!bad.length) ok.push(lab+': the sink under the window on wall '+modSide(sink)+', the hob on wall '+modSide(hob)); });
+    return { ok:!bad.length && ok.length>0, found:bad.length ? bad.join('; ') : ok.join('; ')||'no kitchen' }; })`)(x),
+  // a bedroom wall with wardrobes has them across it, with a loft over each (case 28, PD 11 Dec 2026: "on a given wall, we
+  // should either have a wardrobe or not ... place wardrobes, like the top wall units, across the wall wherever space is
+  // available. If placing a loft, we should do that also across"): no stretch of that wall clear of doors, their swings and
+  // windows is left open for `openMm` or more, and the lofts run as wide as the wardrobes under them
+  wardrobesAcross: (x) => run(`(x => { const F=FT, MM=F/304.8, defOf=g=>MODULES[g.getAttr('modType')]||{}, hl=g=>defOf(g).hl||{}, bad=[], ok=[];
+    const mount=g=>(g.getAttr('mountFt')!=null ? g.getAttr('mountFt') : defOf(g).mountFt)||0, wOf=g=>(g.getAttr('wft')||defOf(g).wFt||0)*F;
+    const along=(g, R)=>{ const s=modSide(g); return (s==='T'||s==='B') ? g.x()-R.x() : g.y()-R.y(); };
+    const isLoft=g=>/loft/i.test((hl(g).role||'')+' '+(hl(g).group||'')) || /^LF-/.test(hl(g).code||'');
+    layer.find('.room').filter(r=>/^(bed|dress)$/.test(r.getAttr('rtype')||'') && (!x.of || x.of.includes(r.getAttr('roomLabel')))).forEach(R=>{ const lab=R.getAttr('roomLabel');
+      const ward=layer.find('.modular').filter(g=>roomOf(g)===R && hl(g).group==='Wardrobe' && !isLoft(g) && mount(g)<0.5);
+      [...new Set(ward.map(g=>modSide(g)))].forEach(s=>{ const on=ward.filter(g=>modSide(g)===s), spans=on.map(g=>[along(g, R)-wOf(g)/2, along(g, R)+wOf(g)/2]).sort((p,q)=>p[0]-q[0]);
+        const L=(s==='T'||s==='B') ? R.width() : R.height(), inset=WALL_PX+2, m=8, occ=openingSpans(R, s).concat(swingSpansOnSide(R, s, 2.3*F)).map(([a,b])=>[a-m, b+m]).sort((p,q)=>p[0]-q[0]);
+        const clear=[]; let cur=inset; occ.forEach(([a,b])=>{ if(a>cur) clear.push([cur, Math.min(a, L-inset)]); cur=Math.max(cur, b); }); if(cur<L-inset) clear.push([cur, L-inset]);
+        clear.forEach(([a,b])=>{ let p=a; spans.forEach(([u,v])=>{ if(v<=a || u>=b) return; if(u-p>=(x.openMm||600)*MM) bad.push(lab+' wall '+s+': '+Math.round((u-p)/MM)+' mm left open at '+(p/F).toFixed(1)+' ft'); p=Math.max(p, v); });
+          if(b-p>=(x.openMm||600)*MM) bad.push(lab+' wall '+s+': '+Math.round((b-p)/MM)+' mm left open at '+(p/F).toFixed(1)+' ft'); });
+        const body=on.filter(g=>!/Filler$|Panel$/.test(hl(g).role||'')).reduce((t,g)=>t+wOf(g),0), lofts=layer.find('.modular').filter(g=>roomOf(g)===R && isLoft(g) && modSide(g)===s && !/Filler$|Panel$|side/i.test(hl(g).role||'')).reduce((t,g)=>t+wOf(g),0);
+        if(x.lofts && lofts<body-60*MM) bad.push(lab+' wall '+s+': lofts '+Math.round(lofts/MM)+' mm over '+Math.round(body/MM)+' mm of wardrobe');
+        ok.push(lab+' wall '+s+': '+Math.round(body/MM)+' mm of wardrobe'+(x.lofts ? ', '+Math.round(lofts/MM)+' mm of loft' : '')); }); });
+    return { ok:!bad.length && ok.length>0, found:bad.length ? bad.slice(0, 8).join('; ') : ok.join('; ')||'no wardrobe' }; })`)(x),
   openEdges: (x) => run(`(x => { const defOf=g=>MODULES[g.getAttr('modType')]||{}, hl=g=>defOf(g).hl||{}, F=FT, out=[], bad=[];
     layer.find('.modular').filter(g=>roomOf(g) && /^(Wardrobe|Base|Tall)$/.test(hl(g).group||'') && (defOf(g).mountFt||0)<0.5 && !/Loft$|^wardrobeLoft|^loft/.test(hl(g).role||'')).forEach(g=>{
       const r=roomOf(g), turned=(Math.round(g.rotation())%180)!==0, w=(g.getAttr('wft')||defOf(g).wFt||0)*F, half=w/2, ax=Math.cos(g.rotation()*Math.PI/180), ay=Math.sin(g.rotation()*Math.PI/180);
@@ -626,6 +729,7 @@ for (const c of cases) {
   if (ONLY && !ONLY.includes(c.id)) continue
   for (const who of c.for || ['baseline']) {
     try {
+      await engineFor(c)
       await design(c.plan, who)
       const whoName = typeof who === 'object' ? who.id : who
       for (const st of c.do || []) for (const [k, s] of Object.entries(st)) { const err = STEPS[k] ? STEPS[k](s) : `no step ${k}`; if (err) throw new Error(err) }

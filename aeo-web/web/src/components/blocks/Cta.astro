@@ -1,0 +1,16 @@
+---
+import Rich from '../Rich.astro';
+import { flowFor } from '../../lib/assistant-links';
+const { b } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2><Rich text={b.heading} /></h2>
+        <p style="margin:0"><Rich text={b.body} /></p>
+      </div>
+      <a class="btn btn-primary" href={b.cta.href} data-assistant={flowFor(b.cta.href)}>{b.cta.label}</a>
+    </div>
+  </div>
+</section>

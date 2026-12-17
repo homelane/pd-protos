@@ -1,0 +1,147 @@
+{
+ "about": "Phase 5's 10 real cases: HomeLane's own drawings and product sheets (HLCatalog, read only), each an item V2 does not have yet. 5 made-to-measure modules for the Engineer, 5 fixed pieces for the Librarian. Each ask names the item only; 'expect' is what a person reading the same pages would get (read from them on 4 Nov 2026): the exit test scores each draft against it. In this public copy each MRP is null: the sheets' prices are left out. Pages are the PDF's own, from 1.",
+ "root": "HomeLane Designers_ Folder/1. HL- Design/Spacecraft-Pro",
+ "cases": [
+  {
+   "id": "bar-base-2",
+   "agent": "engineer",
+   "file": "1. (CID)-Construction and installation Document /3. Storage (Other Modules)/7. Bar Units/Rail profile Bar units.pdf",
+   "pages": "2-3,5-6",
+   "ask": "Draft the bar unit 'Base 2 shutter unit' of this CID as a new module family.",
+   "expect": {
+    "kind": "base",
+    "fronts": {
+     "glass": 2
+    },
+    "not": [
+     "drawer"
+    ]
+   }
+  },
+  {
+   "id": "bar-wall-2",
+   "agent": "engineer",
+   "file": "1. (CID)-Construction and installation Document /3. Storage (Other Modules)/7. Bar Units/Rail profile Bar units.pdf",
+   "pages": "2-3,9-10",
+   "ask": "Draft the bar unit 'Wall 2 Glass shutter unit' of this CID as a new module family.",
+   "expect": {
+    "kind": "wall",
+    "fronts": {
+     "glass": 2
+    },
+    "not": [
+     "drawer"
+    ]
+   }
+  },
+  {
+   "id": "bar-tall-2",
+   "agent": "engineer",
+   "file": "1. (CID)-Construction and installation Document /3. Storage (Other Modules)/7. Bar Units/Rail profile Bar units.pdf",
+   "pages": "2-3,13-14",
+   "ask": "Draft the bar unit 'Tall 2 Glass shutter unit' of this CID as a new module family.",
+   "expect": {
+    "kind": "tall",
+    "fronts": {
+     "glass": 2
+    }
+   }
+  },
+  {
+   "id": "float-suspended-3dr",
+   "agent": "engineer",
+   "file": "1. (CID)-Construction and installation Document /1. Kitchen/2. Float Kitchen/2_V3_Float_Kitchen_2024.pdf",
+   "pages": "21-25",
+   "ask": "Draft the float kitchen's 'Suspended Base Module with 3 Drawers' of this CID as a new module family.",
+   "expect": {
+    "kind": "base",
+    "suspended": true,
+    "fronts": {
+     "drawer": 3
+    }
+   }
+  },
+  {
+   "id": "aalaya-shutter-d3b",
+   "agent": "engineer",
+   "file": "1. (CID)-Construction and installation Document /3. Storage (Other Modules)/8. Pooja Units/Aalaya - CID - V1 - 10-06-2025.pdf",
+   "pages": "2-3,11-12",
+   "ask": "Draft the Aalaya puja 'Shutter unit' of this CID as one new module family across its widths, the D3B width by default.",
+   "expect": {
+    "width_mm": {
+     "min": 650,
+     "max": 950,
+     "default": 800
+    },
+    "height_mm": 635,
+    "depth_mm": 475,
+    "fronts": {
+     "shutter": 2
+    }
+   }
+  },
+  {
+   "id": "splendour-wing-chair",
+   "agent": "librarian",
+   "file": "5. HL Furniture/HL Furniture/HL Furniture - PID (V2).pdf",
+   "pages": "27-29",
+   "ask": "Draft the Splendour wing chair from this sheet, as a fixed item.",
+   "expect": {
+    "size_mm": [
+     690,
+     790,
+     1040
+    ],
+    "mrp": null
+   }
+  },
+  {
+   "id": "splendour-ottoman",
+   "agent": "librarian",
+   "file": "5. HL Furniture/HL Furniture/HL Furniture - PID (V2).pdf",
+   "pages": "27-29",
+   "ask": "Draft the Splendour ottoman from this sheet (sold on its own), as a fixed item.",
+   "expect": {
+    "size_mm": [
+     560,
+     520,
+     430
+    ],
+    "mrp": null
+   }
+  },
+  {
+   "id": "milan-wing-chair",
+   "agent": "librarian",
+   "file": "5. HL Furniture/HL Furniture/HL Furniture - PID (V2).pdf",
+   "pages": "30-31",
+   "ask": "Draft the Milan wing chair from this sheet, as a fixed item.",
+   "expect": {
+    "mrp": null,
+    "size_assumed": true
+   }
+  },
+  {
+   "id": "oasis-wing-chair",
+   "agent": "librarian",
+   "file": "5. HL Furniture/HL Furniture/HL Furniture - PID (V2).pdf",
+   "pages": "24-26",
+   "ask": "Draft the Oasis range's wing chair from this sheet, as a fixed item.",
+   "expect": {
+    "mrp": null,
+    "size_assumed": true
+   }
+  },
+  {
+   "id": "oasis-ottoman",
+   "agent": "librarian",
+   "file": "5. HL Furniture/HL Furniture/HL Furniture - PID (V2).pdf",
+   "pages": "24-26",
+   "ask": "Draft the Oasis range's ottoman from this sheet, as a fixed item.",
+   "expect": {
+    "mrp": null,
+    "size_assumed": true
+   }
+  }
+ ]
+}

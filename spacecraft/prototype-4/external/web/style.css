@@ -672,3 +672,37 @@ body.sheet-open { overflow: hidden; }
 #status-t.in { animation: nestLine .45s ease both; }
 @keyframes nestLine { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #status-t.in { animation: none; } }
+
+/* a room made real (pano.js): the room card's part, and the 360 viewer over the whole page */
+.rc-real { margin-top: 20px; padding: 14px 16px 16px; border-radius: var(--r); background: var(--tint); }
+.rc-realhead h3 { font-size: 1rem; }
+.rc-realbtn { margin-top: 12px; border: none; border-radius: 999px; padding: 11px 22px; background: var(--royal); color: var(--white); font-weight: 700; font-size: .9375rem; }
+.rc-realbtn:hover { background: var(--royal-hover); }
+.rc-again { border: none; background: none; padding: 0; color: var(--royal); font-weight: 700; font-size: .8125rem; text-decoration: underline; }
+.rc-warn { color: var(--black); }
+.rc-bar { margin-top: 10px; height: 6px; border-radius: 3px; background: var(--white); overflow: hidden; }
+.rc-bar span { display: block; height: 100%; background: var(--curious); transition: width .6s ease; }
+body.pano-open { overflow: hidden; }
+.pano { position: fixed; inset: 0; z-index: 80; background: #111; color: var(--white); touch-action: none; user-select: none; -webkit-user-select: none; }
+.pano-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.pano-gl:active { cursor: grabbing; }
+.pano-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pano-fade { position: absolute; inset: 0; background: #111; opacity: 0; pointer-events: none; transition: opacity .26s ease; }
+.pano-fade.on { opacity: 1; }
+.pano-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px 28px; background: linear-gradient(rgba(0, 0, 0, .55), transparent); pointer-events: none; }
+.pano-top b { display: block; font-size: 1.125rem; font-weight: 900; }
+.pano-top small { display: block; font-size: .8125rem; opacity: .85; }
+.pano-close { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255, 255, 255, .92); color: var(--black); font-size: 1.6rem; line-height: 1; }
+.pano-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0, 0, 0, .55)); display: grid; gap: 10px; justify-items: center; pointer-events: none; }
+.pano-rooms { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; pointer-events: auto; }
+.pano-rooms button { border: 1px solid rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .35); color: var(--white); border-radius: 999px; padding: 7px 14px; font-size: .8125rem; font-weight: 700; }
+.pano-rooms button[aria-pressed="true"] { background: var(--white); color: var(--black); }
+.pano-tools { display: flex; gap: 12px; align-items: center; font-size: .8125rem; }
+.pano-tilt { pointer-events: auto; border: none; border-radius: 999px; padding: 8px 14px; background: var(--white); color: var(--black); font-weight: 700; font-size: .8125rem; }
+.pano-hint { opacity: .85; }
+.pano-arrows { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pano-arrow { position: absolute; left: 0; top: 0; margin: -28px 0 0 -28px; width: 56px; pointer-events: auto; border: none; background: none; color: var(--white); display: grid; justify-items: center; gap: 4px; padding: 0; }
+.pano-chev { width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .9); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); position: relative; transition: transform .15s ease; }
+.pano-chev::after { content: ''; position: absolute; left: 50%; top: 56%; width: 14px; height: 14px; border: solid var(--royal); border-width: 4px 4px 0 0; transform: translate(-50%, -50%) rotate(-45deg); }
+.pano-arrow:hover .pano-chev, .pano-arrow:focus-visible .pano-chev { transform: scale(1.1); }
+.pano-to { white-space: nowrap; font-size: .8125rem; font-weight: 700; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }

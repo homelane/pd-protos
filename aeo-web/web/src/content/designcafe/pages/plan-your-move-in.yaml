@@ -1,0 +1,19 @@
+path: /plan-your-move-in
+title: When should we begin? Plan your move-in | DesignCafe
+description: "Work back from the day you want to move in: when to visit a studio, when to begin, and when the work happens. Delivery turnarounds start at {fact:delivery_days}."
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Plan your move-in, href: /plan-your-move-in }
+reviewedBy: project-lead
+reviewedOn: "2026-10-15"
+blocks:
+  - type: planner
+    heading: When should we begin?
+    sub: Tell us when you want to move in and when you get the keys. We work back to when you should visit a studio and when to begin.
+  - type: answer
+    question: How far ahead should I begin?
+    answer: "Earlier than most people expect. In DesignCafe's published process, meeting a designer takes {fact:visit_lead_days}, design {fact:design_days}, production at our factory {fact:dispatch_after_signoff_days} and installation {fact:handover_days}. Delivery turnarounds start at {fact:delivery_days} from the design you sign off."
+  - type: answer
+    question: What if my move-in date is close?
+    answer: Tell your designer at your first meeting. Your designer gives you a more accurate timeline then, and your project manager keeps you updated on every milestone.

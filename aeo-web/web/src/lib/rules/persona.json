@@ -1,0 +1,34 @@
+{
+  "types": {
+    "saver": "Saver",
+    "analyst": "Analyst",
+    "visionary": "Visionary",
+    "sprinter": "Sprinter"
+  },
+  "prior": { "saver": 0.25, "analyst": 0.25, "visionary": 0.25, "sprinter": 0.25 },
+  "signals": [
+    { "id": "page_cost", "when": "Reads a cost guide", "per": "visit", "max": 3, "add": { "saver": 0.15, "analyst": 0.1 } },
+    { "id": "page_guide", "when": "Reads a guide or comparison", "per": "visit", "max": 3, "add": { "analyst": 0.2 } },
+    { "id": "page_service", "when": "Reads a room page (kitchens, wardrobes)", "per": "visit", "max": 3, "add": { "visionary": 0.08, "analyst": 0.05 } },
+    { "id": "page_tool", "when": "Opens the planner or estimator page", "per": "visit", "max": 2, "add": { "sprinter": 0.12, "saver": 0.05 } },
+    { "id": "page_studio", "when": "Reads a studio page", "per": "visit", "max": 2, "add": { "visionary": 0.12, "sprinter": 0.05 } },
+    { "id": "deep_read", "when": "Scrolls to the end of a cost guide or guide", "per": "time", "max": 4, "add": { "analyst": 0.15 } },
+    { "id": "purpose_essential", "when": "Says they will rent it out", "per": "once", "add": { "saver": 0.45 } },
+    { "id": "purpose_comfort", "when": "Says they will live in it, practical first", "per": "once", "add": { "analyst": 0.2, "saver": 0.15 } },
+    { "id": "purpose_luxury", "when": "Says it should feel special", "per": "once", "add": { "visionary": 0.45 } },
+    { "id": "pick_luxury", "when": "Says yes to a Luxury design", "per": "time", "max": 4, "add": { "visionary": 0.12 } },
+    { "id": "pick_comfort", "when": "Says yes to a Comfort design", "per": "time", "max": 4, "add": { "analyst": 0.06, "saver": 0.04 } },
+    { "id": "pick_essential", "when": "Says yes to an Essential design", "per": "time", "max": 4, "add": { "saver": 0.12 } },
+    { "id": "move_soon", "when": "Wants to move in within 4 months, or as soon as possible", "per": "once", "add": { "sprinter": 0.5 } },
+    { "id": "move_mid", "when": "Wants to move in within 4 to 6 months", "per": "once", "add": { "sprinter": 0.2 } },
+    { "id": "keys_in_hand", "when": "Already has the keys", "per": "once", "add": { "sprinter": 0.2 } },
+    { "id": "kitchen_only", "when": "Only doing the kitchen", "per": "once", "add": { "saver": 0.15, "analyst": 0.1 } },
+    { "id": "walls_change", "when": "Moving walls or plumbing", "per": "once", "add": { "analyst": 0.08 } },
+    { "id": "furniture_too", "when": "Buying furniture from us too", "per": "once", "add": { "visionary": 0.08 } }
+  ],
+  "situations": {
+    "rent-out": "Renting it out",
+    "renovate": "Renovating a home they live in",
+    "first-home": "Setting up a new home"
+  }
+}

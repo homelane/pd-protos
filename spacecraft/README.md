@@ -24,19 +24,26 @@ SpaceCraft is a home-interiors design canvas. A floor plan is traced, rooms are 
 |---|---|
 | `prototype-3/` | v3, the designer canvas: plan tracing and editing, layouts, design checks, 3D, drawings, cut lists |
 | `prototype-3/data/` | The catalogue (list prices only), finishes, 3D models, thumbnails, sample briefs and plans, designs made ahead |
+| `prototype-3/data/v2/` | SKU Creator V2's own 3D models (GLB) and thumbnails, as its SpaceCraft export makes them; V2's catalogue file itself is not here |
 | `prototype-4/app/` | v4, the same canvas run by a design agent (most of its `js/` and `data/` link to v3's) |
 | `prototype-4/agent/` | A small server-side design agent |
 | `prototype-4/external/` | v4 for visitors: society and flat, a first design in 3D, a conversation to change it |
 | `engine/` | The shared engine: the canvas run headless in Node, the design brief format, design checks, room budgets |
+| `engine/v3/` | SKU Creator V3's rulebook and builder: each unit built at request time from its layers (carcass, facade, accessories, front type, shade, board), run by `engine/layers.mjs` |
+| `engine/planner/` | The space planner: Claude looks at a home's plan and first design and suggests changes |
 
 ## What is not here
 
 This is a public copy. It leaves out:
 - every cost, margin, markup and discount, the pricing and quote code (`engine/quote.js`, `js/materials.js`,
   `js/kept_prices.js`, `js/budget_fit.js`, `js/quote_summary.js`, `js/hl_grades.js`) and the pricing policy;
-- the figures from delivered homes (each room's budget share, the kitchen kit's usage), sales trends and the
-  SKU Creator V2 catalogue export;
-- makers' and vendors' photos and third-party 3D Warehouse models, which may not be republished;
+- the figures from delivered homes (each room's budget share, the kitchen kit's usage, how many homes and pieces chose
+  each V3 module, front, board or fitting: V3's `board-use.json`, `module-links.json` and `front-chosen.json` are left
+  out, its rules keep the sizes homes bought without the counts), sales trends and the SKU Creator V2 catalogue export;
+- SKU prices and quote totals in the design notes (shown as ₹…); budgets and the budget rule stay;
+- makers' and vendors' photos, third-party 3D Warehouse models, and the 35 V2 models textured from store photos, which may not be republished;
+- V3's assumed material rates and the code that prices with them (`engine/v3/src/rules/pricing.mjs`, `js/v3_price.js`), and
+  V3's sofa, bed and dining models (`data/v3/sofas/`, `data/v3/pieces/`);
 - customer homes, keys and the deployed build.
 
 So the canvas does not run as it is: it needs the pricing code and a catalogue release. The docs describe how pricing

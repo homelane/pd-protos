@@ -60,6 +60,9 @@
   // a kitchen style: the catalogue's HomeLane kitchen style (its worktop, splash and fronts), its fronts changed where a
   // design had white (never laid: PD, 15 Oct 2026)
   const kit = (id, name, from, words, ks, fronts) => ({ id, kind:'kitchen', name, from, words, ks, fronts:fronts || null });
+  // a kitchen built as one of the five looks from PD's boards (js/kitchen_build.js, 11 Dec 2026): its fronts, counter and
+  // backsplash, glass units, chimney, sink and upper tier made on the design as real lines
+  const built = (id, name, from, words, look) => ({ id, kind:'kitchen', name, from, words, ks:null, fronts:null, look });
 
   const HL = c => `HomeLane design ${c}`;
   const STYLES = [
@@ -129,7 +132,7 @@
     bed('kid-pastels', 'kids', 'Peppy pastels', HL("Peppy Pastels Kids' Bedroom, HLKT00000853"), ['kids', 'green', 'pink'], { bed:['texas'], wardrobe:['cfs-lf-hg-rt-1166', 'laminate-blush-pink'], walls:['paint-sage-green', 'paint-dusty-rose'], rug:'#c9b0a8', curtain:['blackout', '#c9b994'] }),
     bed('kid-cloud-nine', 'kids', 'Cloud nine', HL("Cloud Nine Kids' Bedroom, HLKT00000852"), ['kids', 'beige', 'books'], { bed:['boston'], wardrobe:['laminate-natural-oak', 'laminate-wenge'], walls:['paint-sand-beige', 'paint-sage-green'], rug:'#b9a27a', curtain:['blackout', '#c9b994'] }),
 
-    // ------------------------------------------------ kitchens (20): HomeLane's kitchen designs (the catalogue's styles)
+    // ------------------------------------------------ kitchens (21): HomeLane's kitchen designs (the catalogue's styles), then the five built from PD's boards
     kit('k-imperial', 'Imperial blue and oak', HL('Imperial Blue kitchen'), ['blue', 'oak'], 'ks_imperial_blue', { tall:'laminate-imperial-blue' }),
     kit('k-meadow', 'Meadow green and oak', HL('Green Meadow kitchen'), ['green', 'oak'], 'ks_green_meadow'),
     kit('k-phoenix', 'Black and wine', HL('Dark Phoenix kitchen'), ['black', 'wine'], 'ks_dark_phoenix'),
@@ -150,6 +153,8 @@
     kit('k-yellow', 'Chrome yellow and greige', HL('Soothing Summer kitchen, its white in greige'), ['yellow', 'greige'], 'ks_soothing_summer', { wall:'cfs-lf-su-rt-1177' }),
     kit('k-berry', 'Berry and walnut', HL('Purple Passion kitchen, its white shelves in walnut'), ['berry', 'walnut'], 'ks_purple_passion', { wall:'laminate-dark-walnut' }),
     kit('k-teal-sand', 'Petrol teal and sand', 'Our coastal theme kitchen', ['teal', 'sand'], 'ks_sky_blue', { base:'laminate-petrol-teal', wall:'laminate-rustic-beige-wood' }),
+    // ------------------------------------------------ the five from PD's kitchen boards (Pinterest reference study, docs/28)
+    built('k-japandi-in', 'Japandi Indian: oak and ivory', 'PD\'s kitchen boards (reference study K07)', ['oak', 'ivory', 'fluted glass'], 'japandi-in'),
   ];
   const byId = id => STYLES.find(s=>s.id===id) || null;
   const label = r => String(r.getAttr('roomLabel')||''), base = l => l.replace(/\s*\(\d+\)\s*$/, '');
@@ -229,7 +234,9 @@
       did.push(`${label(r)}: ${st.name}`); });
     const liv=rooms().map(r=>styleOn(r, s)).find(st=>st && st.kind==='living'); if(liv) did.push(`Living: ${liv.name}`);
     // the kitchen: the HomeLane kitchen style (its worktop, splash and fronts), then any front the style changes
-    rooms().forEach(r=>{ const st=styleOn(r, s); if(!st || st.kind!=='kitchen' || !window.SCStyles || !SCStyles.apply) return;
+    rooms().forEach(r=>{ const st=styleOn(r, s); if(!st || st.kind!=='kitchen') return;
+      if(st.look){ try{ if(window.SCKitchenBuild) SCKitchenBuild.apply(st.look, { quiet:true }); }catch(e){ console.warn('[room styles] kitchen build', e); } did.push(`${label(r)}: ${st.name}`); return; }
+      if(!window.SCStyles || !SCStyles.apply) return;
       try{ SCStyles.apply(st.ks, { quiet:true }); }catch(e){ console.warn('[room styles] kitchen', e); }
       const F=st.fronts||{}, units=layer.find('.modular').filter(g=>typeof roomOf==='function' && roomOf(g)===r), role=g=>SCStyles.roleOf ? SCStyles.roleOf(g) : null;
       [['base', F.base], ['wall', F.wall], ['tall', F.tall], ['loft', F.wall]].forEach(([p, code])=>{ const list=units.filter(g=>role(g)===p);
@@ -251,7 +258,7 @@
     }; }
 
   window.SCRoomStyles = {
-    list: kind => STYLES.filter(s=>!kind || s.kind===kind || s.for===kind).map(({ id, kind:k, name, from, words, for:f })=>({ id, kind:k, for:f || null, name, from, words })),
+    list: kind => STYLES.filter(s=>!kind || s.kind===kind || s.for===kind).map(({ id, kind:k, name, from, words, for:f, look })=>Object.assign({ id, kind:k, for:f || null, name, from, words }, look ? { look } : {})),
     style: id => { const s=byId(id); return s ? JSON.parse(JSON.stringify(s)) : null; },
     kindOf,
   };

@@ -1,0 +1,750 @@
+{
+ "box": {
+  "geometry": "8c12ef22d31483e5",
+  "normals": "cefc2d8ac3409ff4"
+ },
+ "cushion crown": {
+  "geometry": "fce9ee8fef347adf",
+  "normals": "099b3b99b06907bd"
+ },
+ "extrude plain": {
+  "geometry": "483962472e5911fe",
+  "normals": "975cb2a5d4cb441f"
+ },
+ "extrude bevel": {
+  "geometry": "b2ce9d5272a85c30",
+  "normals": "8fb78b7903c256e3"
+ },
+ "extrude hole": {
+  "geometry": "5b0fd438c091ac89",
+  "normals": "e8566ae857416b3a"
+ },
+ "extrude x crown": {
+  "geometry": "2e797dfdca6d9c2b",
+  "normals": "08146824ff3a2bef"
+ },
+ "extrude y crown": {
+  "geometry": "00a5b50897b02e0d",
+  "normals": "c3bc13da141512c7"
+ },
+ "extrude puff": {
+  "geometry": "679949619534dbd8",
+  "normals": "b1a60e9513d875df"
+ },
+ "extrude crown+puff": {
+  "geometry": "f276e29b90cb22c6",
+  "normals": "88283d1cb085e670"
+ },
+ "arm tall crown": {
+  "geometry": "0a4512948bae1776",
+  "normals": "8ec19164d39e19ed"
+ },
+ "arm tall puff": {
+  "geometry": "d69832f6233158ae",
+  "normals": "7425c8c54e9d1f80"
+ },
+ "extrude z crown": {
+  "geometry": "031efb28cfa78a71",
+  "normals": "e71f465cc7845220"
+ },
+ "yolo 3s #0": {
+  "geometry": "b6a3d328ce2fa1c1",
+  "normals": "cc03102c49194ce0"
+ },
+ "yolo 3s #1": {
+  "geometry": "b66283b5c1b7dbe9",
+  "normals": "2f2fa0e9653ee972"
+ },
+ "yolo 3s #2": {
+  "geometry": "cf88b613f363399c",
+  "normals": "46186447bc304a90"
+ },
+ "yolo 3s #3": {
+  "geometry": "6d68cdd368b1fb7e",
+  "normals": "778740bd95bcc157"
+ },
+ "yolo 3s #4": {
+  "geometry": "6d68cdd368b1fb7e",
+  "normals": "778740bd95bcc157"
+ },
+ "yolo 3s #5": {
+  "geometry": "6d68cdd368b1fb7e",
+  "normals": "778740bd95bcc157"
+ },
+ "yolo 3s #6": {
+  "geometry": "a32be71c67248728",
+  "normals": "a38d9c4c4f42847d"
+ },
+ "yolo 3s #7": {
+  "geometry": "a32be71c67248728",
+  "normals": "a38d9c4c4f42847d"
+ },
+ "yolo 3s #8": {
+  "geometry": "a32be71c67248728",
+  "normals": "a38d9c4c4f42847d"
+ },
+ "yolo 3s #9": {
+  "geometry": "914258491cecf92a",
+  "normals": "9dbce32c5d41a176"
+ },
+ "yolo 3s #10": {
+  "geometry": "914258491cecf92a",
+  "normals": "9dbce32c5d41a176"
+ },
+ "yolo 3s #11": {
+  "geometry": "914258491cecf92a",
+  "normals": "9dbce32c5d41a176"
+ },
+ "yolo 3s #12": {
+  "geometry": "914258491cecf92a",
+  "normals": "9dbce32c5d41a176"
+ },
+ "bae 1s #0": {
+  "geometry": "188e8f7f19c575f9",
+  "normals": "0b55536bac182c9d"
+ },
+ "bae 1s #1": {
+  "geometry": "9000e42ac1223576",
+  "normals": "29223f088d050328"
+ },
+ "bae 1s #2": {
+  "geometry": "e6ddab6f8d27b5e7",
+  "normals": "96fe40532559239f"
+ },
+ "bae 1s #3": {
+  "geometry": "bbb70ddaa3909252",
+  "normals": "64449bf86415aa78"
+ },
+ "bae 1s #4": {
+  "geometry": "a92ddd9e379f89ae",
+  "normals": "8aa652083a4206e8"
+ },
+ "bae 1s #5": {
+  "geometry": "a92ddd9e379f89ae",
+  "normals": "8aa652083a4206e8"
+ },
+ "bae 1s #6": {
+  "geometry": "a92ddd9e379f89ae",
+  "normals": "8aa652083a4206e8"
+ },
+ "bae 1s #7": {
+  "geometry": "a99cae834d909957",
+  "normals": "3d91e88435376472"
+ },
+ "bae 1s #8": {
+  "geometry": "21b350d0540dd6c5",
+  "normals": "121cc9d9947e64b0"
+ },
+ "bae 1s #9": {
+  "geometry": "a7adf2fa7364bd34",
+  "normals": "7b79700201248562"
+ },
+ "bae 1s #10": {
+  "geometry": "a7adf2fa7364bd34",
+  "normals": "7b79700201248562"
+ },
+ "bae 1s #11": {
+  "geometry": "a7adf2fa7364bd34",
+  "normals": "7b79700201248562"
+ },
+ "bae 1s #12": {
+  "geometry": "a7adf2fa7364bd34",
+  "normals": "7b79700201248562"
+ },
+ "bae 1s #13": {
+  "geometry": "cbf99b3e8a2e1abc",
+  "normals": "ab135254739af1c2"
+ },
+ "bae 1s #14": {
+  "geometry": "cbf99b3e8a2e1abc",
+  "normals": "ab135254739af1c2"
+ },
+ "bae 1s #15": {
+  "geometry": "cbf99b3e8a2e1abc",
+  "normals": "ab135254739af1c2"
+ },
+ "bae 1s #16": {
+  "geometry": "cbf99b3e8a2e1abc",
+  "normals": "ab135254739af1c2"
+ },
+ "johanna 3s #0": {
+  "geometry": "f2cc266c93fb3903",
+  "normals": "7294aa70fc40a0c0"
+ },
+ "johanna 3s #1": {
+  "geometry": "d3e364dbe2390349",
+  "normals": "91d940689c81e44e"
+ },
+ "johanna 3s #2": {
+  "geometry": "61c46c32660bd6c1",
+  "normals": "dbeb0a2bc5a14e8b"
+ },
+ "johanna 3s #3": {
+  "geometry": "2819a45f298b58f5",
+  "normals": "77e6906adec0aa42"
+ },
+ "johanna 3s #4": {
+  "geometry": "ae3c8c7ecb5c847d",
+  "normals": "bbd98a549b760782"
+ },
+ "johanna 3s #5": {
+  "geometry": "ce9bdef2e1d2badd",
+  "normals": "0291edd048a31c49"
+ },
+ "johanna 3s #6": {
+  "geometry": "86f653c3db96050e",
+  "normals": "c5a3d47892929112"
+ },
+ "johanna 3s #7": {
+  "geometry": "b9b1f3b7ccca5b32",
+  "normals": "7463890d45711dc9"
+ },
+ "johanna 3s #8": {
+  "geometry": "b5fa581304ca5c84",
+  "normals": "f76b7c67b12e6614"
+ },
+ "johanna 3s #9": {
+  "geometry": "9ad71d77a7f90bbe",
+  "normals": "0d71a8311997bef2"
+ },
+ "johanna 3s #10": {
+  "geometry": "b5fa581304ca5c84",
+  "normals": "f76b7c67b12e6614"
+ },
+ "johanna 3s #11": {
+  "geometry": "9ad71d77a7f90bbe",
+  "normals": "0d71a8311997bef2"
+ },
+ "johanna 3s #12": {
+  "geometry": "b5fa581304ca5c84",
+  "normals": "f76b7c67b12e6614"
+ },
+ "johanna 3s #13": {
+  "geometry": "9ad71d77a7f90bbe",
+  "normals": "0d71a8311997bef2"
+ },
+ "johanna 3s #14": {
+  "geometry": "50d5136176f3e79c",
+  "normals": "91c5318c7d114b65"
+ },
+ "johanna 3s #15": {
+  "geometry": "f512b3f673cf2fe4",
+  "normals": "5cd4e779a86d993a"
+ },
+ "johanna 3s #16": {
+  "geometry": "50d5136176f3e79c",
+  "normals": "91c5318c7d114b65"
+ },
+ "johanna 3s #17": {
+  "geometry": "b71d37d46f48c4d2",
+  "normals": "db85a84e9f67c36e"
+ },
+ "johanna 3s #18": {
+  "geometry": "50d5136176f3e79c",
+  "normals": "91c5318c7d114b65"
+ },
+ "johanna 3s #19": {
+  "geometry": "f512b3f673cf2fe4",
+  "normals": "5cd4e779a86d993a"
+ },
+ "johanna 3s #20": {
+  "geometry": "626d9c5efdb18e9b",
+  "normals": "31866d13ca9c1419"
+ },
+ "johanna 3s #21": {
+  "geometry": "b08f58937570bc57",
+  "normals": "d0267702ab318afa"
+ },
+ "johanna 3s #22": {
+  "geometry": "626d9c5efdb18e9b",
+  "normals": "31866d13ca9c1419"
+ },
+ "johanna 3s #23": {
+  "geometry": "dd792798a5b69cf7",
+  "normals": "52f9dacf2263f148"
+ },
+ "johanna 3s #24": {
+  "geometry": "011f7221ff412a09",
+  "normals": "97508a6b82f07664"
+ },
+ "johanna 3s #25": {
+  "geometry": "b08f58937570bc57",
+  "normals": "d0267702ab318afa"
+ },
+ "johanna 3s #26": {
+  "geometry": "011f7221ff412a09",
+  "normals": "97508a6b82f07664"
+ },
+ "johanna 3s #27": {
+  "geometry": "dd792798a5b69cf7",
+  "normals": "52f9dacf2263f148"
+ },
+ "johanna 3s #28": {
+  "geometry": "fbf087c39238efa8",
+  "normals": "64449bf86415aa78"
+ },
+ "tilt 2s #0": {
+  "geometry": "60552fc4975c43ad",
+  "normals": "32c242ea14d94fda"
+ },
+ "tilt 2s #1": {
+  "geometry": "12423c3688ff6ddb",
+  "normals": "394ab0857409fd44"
+ },
+ "tilt 2s #2": {
+  "geometry": "a44f8cd5be65063b",
+  "normals": "1a56076af5bb4fc4"
+ },
+ "tilt 2s #3": {
+  "geometry": "7ae8f6b82753c24c",
+  "normals": "bdb45c84ca2eb8d0"
+ },
+ "tilt 2s #4": {
+  "geometry": "c47738c5bd258e17",
+  "normals": "6b2f9cf79477b696"
+ },
+ "tilt 2s #5": {
+  "geometry": "c47738c5bd258e17",
+  "normals": "6b2f9cf79477b696"
+ },
+ "tilt 2s #6": {
+  "geometry": "5956baefc4d140d6",
+  "normals": "4d8a036ea5dfeefa"
+ },
+ "tilt 2s #7": {
+  "geometry": "5956baefc4d140d6",
+  "normals": "4d8a036ea5dfeefa"
+ },
+ "tilt 2s #8": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #9": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #10": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #11": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #12": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #13": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #14": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #15": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #16": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #17": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #18": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #19": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #20": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #21": {
+  "geometry": "5956baefc4d140d6",
+  "normals": "4d8a036ea5dfeefa"
+ },
+ "tilt 2s #22": {
+  "geometry": "5956baefc4d140d6",
+  "normals": "4d8a036ea5dfeefa"
+ },
+ "tilt 2s #23": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #24": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #25": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #26": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #27": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #28": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #29": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #30": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #31": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #32": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #33": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #34": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #35": {
+  "geometry": "2cd7161df4d5f3a6",
+  "normals": "4f8801ee231acb3c"
+ },
+ "tilt 2s #36": {
+  "geometry": "f995994355483033",
+  "normals": "7a2cb75db0638f40"
+ },
+ "tilt 2s #37": {
+  "geometry": "f995994355483033",
+  "normals": "7a2cb75db0638f40"
+ },
+ "tilt 2s #38": {
+  "geometry": "f995994355483033",
+  "normals": "7a2cb75db0638f40"
+ },
+ "tilt 2s #39": {
+  "geometry": "f995994355483033",
+  "normals": "7a2cb75db0638f40"
+ },
+ "wright 2s #0": {
+  "geometry": "99521337752a77bf",
+  "normals": "71775aed4fed18be"
+ },
+ "wright 2s #1": {
+  "geometry": "11252d23624fd26d",
+  "normals": "7346d30ef4a38b19"
+ },
+ "wright 2s #2": {
+  "geometry": "99521337752a77bf",
+  "normals": "71775aed4fed18be"
+ },
+ "wright 2s #3": {
+  "geometry": "11252d23624fd26d",
+  "normals": "7346d30ef4a38b19"
+ },
+ "wright 2s #4": {
+  "geometry": "82331428df46cbca",
+  "normals": "adcff0bbcd90b7ba"
+ },
+ "wright 2s #5": {
+  "geometry": "7e8613221ea96ee0",
+  "normals": "1af2777e5b3c9aa5"
+ },
+ "wright 2s #6": {
+  "geometry": "77187f8d4939026e",
+  "normals": "6746c6637f311ceb"
+ },
+ "wright 2s #7": {
+  "geometry": "c8384c17ff890b1c",
+  "normals": "b6a92912c6886b9d"
+ },
+ "wright 2s #8": {
+  "geometry": "77187f8d4939026e",
+  "normals": "6746c6637f311ceb"
+ },
+ "wright 2s #9": {
+  "geometry": "c8384c17ff890b1c",
+  "normals": "b6a92912c6886b9d"
+ },
+ "wright 2s #10": {
+  "geometry": "d74883724b1e8864",
+  "normals": "123d8aabcbbdf292"
+ },
+ "wright 2s #11": {
+  "geometry": "be3fac80a83df4dc",
+  "normals": "11971c4401d89206"
+ },
+ "wright 2s #12": {
+  "geometry": "d74883724b1e8864",
+  "normals": "123d8aabcbbdf292"
+ },
+ "wright 2s #13": {
+  "geometry": "be3fac80a83df4dc",
+  "normals": "11971c4401d89206"
+ },
+ "wright 2s #14": {
+  "geometry": "26c66f6df31a3046",
+  "normals": "a2af56facb0080d9"
+ },
+ "wright 2s #15": {
+  "geometry": "26c66f6df31a3046",
+  "normals": "a2af56facb0080d9"
+ },
+ "wright 2s #16": {
+  "geometry": "d1cd6b77c1b6733e",
+  "normals": "d8d724ad4cb0d84b"
+ },
+ "wright 2s #17": {
+  "geometry": "d1cd6b77c1b6733e",
+  "normals": "d8d724ad4cb0d84b"
+ },
+ "eden 2s_lounger_l #0": {
+  "geometry": "00781d57aebf867c",
+  "normals": "2a8bff8bde4635ae"
+ },
+ "eden 2s_lounger_l #1": {
+  "geometry": "88cc26ad9d015e50",
+  "normals": "1442345f51b7f993"
+ },
+ "eden 2s_lounger_l #2": {
+  "geometry": "77cd1c307cfbb6f7",
+  "normals": "164f0610b9ba8d52"
+ },
+ "eden 2s_lounger_l #3": {
+  "geometry": "e72e2e943ad813ac",
+  "normals": "65b4fd4fec902055"
+ },
+ "eden 2s_lounger_l #4": {
+  "geometry": "ca2251e14aaf3f97",
+  "normals": "a37ae2db76a24f88"
+ },
+ "eden 2s_lounger_l #5": {
+  "geometry": "74b3f222e52c2d3e",
+  "normals": "46fb7bfc82aa0cdc"
+ },
+ "eden 2s_lounger_l #6": {
+  "geometry": "56db16d8687bccc6",
+  "normals": "fa2cbabfd1048ddb"
+ },
+ "eden 2s_lounger_l #7": {
+  "geometry": "1c7008bdf6b4813f",
+  "normals": "f868a8423cec54e0"
+ },
+ "eden 2s_lounger_l #8": {
+  "geometry": "7059474cb792040f",
+  "normals": "d30940481fa167f5"
+ },
+ "eden 2s_lounger_l #9": {
+  "geometry": "fddb0fb118ea9fe4",
+  "normals": "3b7c3b2290abdda9"
+ },
+ "eden 2s_lounger_l #10": {
+  "geometry": "80572ad290ae3924",
+  "normals": "8e50c7f4189d2c5f"
+ },
+ "eden 2s_lounger_l #11": {
+  "geometry": "36740a93eaf9f1ab",
+  "normals": "b176478622eea58a"
+ },
+ "eden 2s_lounger_l #12": {
+  "geometry": "86f4de2bd5501e69",
+  "normals": "42ceae8521bf3a27"
+ },
+ "eden 2s_lounger_l #13": {
+  "geometry": "30241abd2fb201c8",
+  "normals": "2c0463e4a665f6a6"
+ },
+ "eden 2s_lounger_l #14": {
+  "geometry": "5f7722ebbe4e21a1",
+  "normals": "f2bbe9f8b850bb80"
+ },
+ "eden 2s_lounger_l #15": {
+  "geometry": "ce15e3d231bd033b",
+  "normals": "0434ab574e1aa6b5"
+ },
+ "eden 2s_lounger_l #16": {
+  "geometry": "5f7722ebbe4e21a1",
+  "normals": "f2bbe9f8b850bb80"
+ },
+ "eden 2s_lounger_l #17": {
+  "geometry": "ce15e3d231bd033b",
+  "normals": "0434ab574e1aa6b5"
+ },
+ "eden 2s_lounger_l #18": {
+  "geometry": "a6640d80c462e84c",
+  "normals": "6dee2708d4e5dcab"
+ },
+ "eden 2s_lounger_l #19": {
+  "geometry": "e3635d4cfa0ec6fd",
+  "normals": "682aa18c50c5a9db"
+ },
+ "eden 2s_lounger_l #20": {
+  "geometry": "8b7e4090ed060717",
+  "normals": "6b4a7a76e62a6a3e"
+ },
+ "eden 2s_lounger_l #21": {
+  "geometry": "892f60795f4eefe2",
+  "normals": "d6338093b5a9a9ab"
+ },
+ "eden 2s_lounger_l #22": {
+  "geometry": "22942f17695209e5",
+  "normals": "d231b605a2550506"
+ },
+ "eden 2s_lounger_l #23": {
+  "geometry": "7e9b4ae31c6a0acc",
+  "normals": "caf40971044c8782"
+ },
+ "eden 2s_lounger_l #24": {
+  "geometry": "99e117e2bd4f2ede",
+  "normals": "23a3c7e4a5ff646b"
+ },
+ "eden 2s_lounger_l #25": {
+  "geometry": "a6640d80c462e84c",
+  "normals": "6dee2708d4e5dcab"
+ },
+ "eden 2s_lounger_l #26": {
+  "geometry": "e3635d4cfa0ec6fd",
+  "normals": "682aa18c50c5a9db"
+ },
+ "eden 2s_lounger_l #27": {
+  "geometry": "8b7e4090ed060717",
+  "normals": "6b4a7a76e62a6a3e"
+ },
+ "eden 2s_lounger_l #28": {
+  "geometry": "892f60795f4eefe2",
+  "normals": "0894ff1bb09783d4"
+ },
+ "eden 2s_lounger_l #29": {
+  "geometry": "5478b90374559f0f",
+  "normals": "74198a02bcd504b9"
+ },
+ "eden 2s_lounger_l #30": {
+  "geometry": "7e9b4ae31c6a0acc",
+  "normals": "caf40971044c8782"
+ },
+ "eden 2s_lounger_l #31": {
+  "geometry": "99e117e2bd4f2ede",
+  "normals": "23a3c7e4a5ff646b"
+ },
+ "eden 2s_lounger_l #32": {
+  "geometry": "a6640d80c462e84c",
+  "normals": "6dee2708d4e5dcab"
+ },
+ "eden 2s_lounger_l #33": {
+  "geometry": "e3635d4cfa0ec6fd",
+  "normals": "682aa18c50c5a9db"
+ },
+ "eden 2s_lounger_l #34": {
+  "geometry": "8b7e4090ed060717",
+  "normals": "6b4a7a76e62a6a3e"
+ },
+ "eden 2s_lounger_l #35": {
+  "geometry": "892f60795f4eefe2",
+  "normals": "8d494b496e1078cd"
+ },
+ "eden 2s_lounger_l #36": {
+  "geometry": "a60eb9a8b2b617da",
+  "normals": "c50576bf583d452f"
+ },
+ "eden 2s_lounger_l #37": {
+  "geometry": "7e9b4ae31c6a0acc",
+  "normals": "caf40971044c8782"
+ },
+ "eden 2s_lounger_l #38": {
+  "geometry": "99e117e2bd4f2ede",
+  "normals": "23a3c7e4a5ff646b"
+ },
+ "eden 2s_lounger_l #39": {
+  "geometry": "7ba8eff47407275d",
+  "normals": "2585ba5512230069"
+ },
+ "eden 2s_lounger_l #40": {
+  "geometry": "cba2bd39441e22b6",
+  "normals": "bf45503694c893ff"
+ },
+ "eden 2s_lounger_l #41": {
+  "geometry": "7e38c3de6604ae99",
+  "normals": "b20f22891fbd1077"
+ },
+ "eden 2s_lounger_l #42": {
+  "geometry": "fbbeb6d9c742e12a",
+  "normals": "6084b6de32ed8592"
+ },
+ "eden 2s_lounger_l #43": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #44": {
+  "geometry": "b3a034be50b60b0c",
+  "normals": "75d18a55383862a3"
+ },
+ "eden 2s_lounger_l #45": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #46": {
+  "geometry": "816afba033d872b0",
+  "normals": "0cca4ff0e62be192"
+ },
+ "eden 2s_lounger_l #47": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #48": {
+  "geometry": "c9ffd16388ce8bf0",
+  "normals": "c17105be680f4d21"
+ },
+ "eden 2s_lounger_l #49": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #50": {
+  "geometry": "81c7bd34120939b8",
+  "normals": "a03708ec766e1fd0"
+ },
+ "eden 2s_lounger_l #51": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #52": {
+  "geometry": "36760906690fee0b",
+  "normals": "844876249d6ce4d1"
+ },
+ "eden 2s_lounger_l #53": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #54": {
+  "geometry": "9791b82cd096a7ba",
+  "normals": "82d02d2f214c07e7"
+ },
+ "eden 2s_lounger_l #55": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ },
+ "eden 2s_lounger_l #56": {
+  "geometry": "816afba033d872b0",
+  "normals": "0cca4ff0e62be192"
+ },
+ "eden 2s_lounger_l #57": {
+  "geometry": "11f44ab2679b3d02",
+  "normals": "64449bf86415aa78"
+ }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "design-lead-blr",
+    "name": "Meera Iyer",
+    "role": "Design Lead, HomeLane Bengaluru",
+    "years": 11,
+    "focus": [
+      "Whole-home design",
+      "Studio visits",
+      "Choosing a tier"
+    ],
+    "bio": "Leads the design team at the HSR Layout studio. Checks every answer on choosing a tier, studio visits and what happens first against how designers actually work.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer (PD, 11 Oct 2026). Replace with a real, named reviewer before any real use."
+  },
+  {
+    "id": "estimation-lead",
+    "name": "Vikram Shetty",
+    "role": "Estimation Lead, HomeLane",
+    "years": 9,
+    "focus": [
+      "Costs and estimates",
+      "Payments",
+      "What is not included"
+    ],
+    "bio": "Builds the price lists designers quote from. Reviews every cost guide and payment answer against current quotes.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer (PD, 11 Oct 2026). Replace with a real, named reviewer before any real use."
+  },
+  {
+    "id": "kitchen-specialist",
+    "name": "Rohan Kulkarni",
+    "role": "Kitchen Design Specialist, HomeLane",
+    "years": 8,
+    "focus": [
+      "Modular kitchens",
+      "Layouts and storage",
+      "Modular or carpenter-made"
+    ],
+    "bio": "Designs kitchens for a living, from compact straight kitchens to islands. Reviews the kitchen guides for what fits real Indian kitchens.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer (PD, 11 Oct 2026). Replace with a real, named reviewer before any real use."
+  },
+  {
+    "id": "project-manager",
+    "name": "Farah Siddiqui",
+    "role": "Project Manager, Installation, HomeLane",
+    "years": 10,
+    "focus": [
+      "Timelines",
+      "Getting the home ready",
+      "Installation and handover"
+    ],
+    "bio": "Runs installations from measurement to handover. Reviews every answer on dates, readiness and the order of work at the home.",
+    "status": "awaiting",
+    "placeholder": true,
+    "note": "Fictional placeholder reviewer (PD, 11 Oct 2026). Replace with a real, named reviewer before any real use."
+  }
+]

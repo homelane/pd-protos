@@ -1,0 +1,13 @@
+{
+  "name": "base-unit-lab-alterego",
+  "private": true,
+  "type": "module",
+  "description": "Base Unit Lab: the standard kitchen base unit alone, in high-definition 3D (16 mm sides, a 6 mm back in a groove), every front layout homes chose on it with its holes, cuts and hardware, and whether one box and a set of rules can make them all. Reads Project Atom and Module Analytics read-only. 127.0.0.1 only.",
+  "scripts": {
+    "catalogue": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/catalogue.mjs",
+    "analyse": "node --no-warnings src/analysis.mjs",
+    "start": "node src/server.mjs",
+    "export": "node --no-warnings scripts/export.mjs",
+    "test": "node --no-warnings --test test/*.test.mjs"
+  }
+}

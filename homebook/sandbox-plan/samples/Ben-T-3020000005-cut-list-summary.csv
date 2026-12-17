@@ -1,0 +1,24 @@
+# Ben-T-3020000005 · cut list summary · SpaceCraft design v4 · synthetic test data, rates assumed
+modules,23
+panels,186
+sheets,59
+yield_pct,67
+"BWR plywood, pre‑laminated, 18 mm",45 sheets,68% used,155250
+"HDHMR back panel, 6 mm",14 sheets,64% used,14700
+"Decorative laminate, 1 mm",11 sheets,,15950
+"Balancing laminate, 0.8 mm",11 sheets,,7150
+edge band front m,135
+edge band carcass m,117
+"Hinges",99
+"Minifix",184
+"Dowels",414
+"Shelf pins",52
+"Drawer channels",10
+"Bar handles",7
+"Legs",4
+"Lift‑up struts",1
+"Small handles",6
+"Glass, sq ft",20.3
+cost_total_ex_gst,501695
+sells_for_ex_gst,1103902
+gross_margin_pct,54.6

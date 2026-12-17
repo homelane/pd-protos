@@ -1,0 +1,418 @@
+{
+ "made": "2026-12-10",
+ "boxes": {
+  "sink": "Base box: upright top rails, no back, on legs",
+  "sinkGola": "Base box: upright top rails, no back, on legs, Gola channel",
+  "hob": "Base box: upright top rails, back, on legs",
+  "hobGola": "Base box: upright top rails, back, on legs, Gola channel"
+ },
+ "source": "Nucleus's front formulas, read with SKU Creator V2's reader from the Nucleus dump of 6 Nov 2026 (the most sold plain HomeLane module of each layout, opening and hand)",
+ "sink": [
+  {
+   "key": "S",
+   "label": "Sink unit, 1 shutter",
+   "openings": {
+    "Handle": {
+     "code": "SB1S-v1",
+     "fronts": [
+      {
+       "name": "Plain Shutter",
+       "type": "PS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "H-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-SB1S",
+     "fronts": [
+      {
+       "name": "G Profile Plain Shutter",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "H-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "Gola": {
+     "code": "Gola-SB1S-v1",
+     "fronts": [
+      {
+       "name": "Gola Plain Shutter",
+       "type": "GPS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "H-25",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "(S|S)",
+   "label": "Sink unit, 2 shutters",
+   "openings": {
+    "Handle": {
+     "code": "SB2S-v1",
+     "fronts": [
+      {
+       "name": "Plain Shutter Left",
+       "type": "PS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-2",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "Plain Shutter Right",
+       "type": "PS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-2",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-SB2S",
+     "fronts": [
+      {
+       "name": "G Profile Plain Shutter Left",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-36-2",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "G Profile Plain Shutter Right",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-36-2",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    },
+    "Gola": {
+     "code": "Gola-SB2S-v1",
+     "fronts": [
+      {
+       "name": "Gola Plain Shutter Left",
+       "type": "GPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-25",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "Gola Plain Shutter Right",
+       "type": "GPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-25",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "B:S",
+   "label": "Sink unit, blind corner",
+   "openings": {
+    "Handle": {
+     "hands": {
+      "L": {
+       "code": "SBBC1S- Left-v1",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92+T",
+         "z": "1"
+        },
+        {
+         "name": "Plain Shutter Left",
+         "type": "PS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-2",
+         "x": "W-(W-D-92)-1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "SBBC1S- Right-v1",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "(W-D-90)",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "(W-D-90)+90",
+         "z": "1"
+        },
+        {
+         "name": "Plain Shutter Right",
+         "type": "PS",
+         "kind": "door",
+         "w": "(W-D-92)",
+         "h": "H-2",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     }
+    },
+    "G-profile": {
+     "hands": {
+      "L": {
+       "code": "GP-SBBC1S- Left",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "W-(W-D-92)-92+18",
+         "z": "1"
+        },
+        {
+         "name": "G Profile Plain Shutter Left",
+         "type": "GPRPS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-36-2",
+         "x": "W-(W-D-92)-1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "GP-SBBC1S- Right",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-2",
+         "x": "(W-D-90)",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-2",
+         "x": "(W-D-90)+90",
+         "z": "1"
+        },
+        {
+         "name": "G Profile Plain Shutter Right",
+         "type": "GPRPS",
+         "kind": "door",
+         "w": "(W-D-92)",
+         "h": "H-36-2",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     }
+    },
+    "Gola": {
+     "hands": {
+      "L": {
+       "code": "Gola-SBBC1S- Left-v1",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-25",
+         "x": "W-(W-D-92)-92",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-25",
+         "x": "W-(W-D-92)-92+T",
+         "z": "1"
+        },
+        {
+         "name": "Gola Plain Shutter Left",
+         "type": "GPS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-25",
+         "x": "W-(W-D-92)-1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "Gola-SBBC1S- Right-v1",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-25",
+         "x": "(W-D-90)",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-25",
+         "x": "(W-D-90)+90",
+         "z": "1"
+        },
+        {
+         "name": "Gola Plain Shutter Right",
+         "type": "GPS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-25",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "hob": [
+  {
+   "key": "[D/D/D]g",
+   "label": "Hob unit, 3 drawers",
+   "openings": {
+    "Handle": {
+     "code": "H3DR",
+     "fronts": [
+      {
+       "name": "1st Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "((3*H)/4)+1"
+      },
+      {
+       "name": "2nd Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      },
+      {
+       "name": "3rd Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "Gola": {
+     "code": "Gola-H3DR",
+     "fronts": [
+      {
+       "name": "1st Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-32",
+       "x": "1",
+       "z": "H-24-((H/4)-32)"
+      },
+      {
+       "name": "2nd Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-32",
+       "x": "1",
+       "z": "(H/2)+14"
+      },
+      {
+       "name": "3rd Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-13",
+       "x": "1",
+       "z": "1"
+      }
+     ],
+     "changed": "a C channel under the top drawer (Nucleus: 2 mm), the top two fronts (H/4)-32 for Nucleus's (H/4)-20 (PD, 10 Dec 2026, loop K3)"
+    }
+   }
+  }
+ ]
+}

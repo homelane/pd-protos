@@ -1,0 +1,21 @@
+---
+import Rich from '../Rich.astro';
+import Fact from '../Fact.astro';
+import { fact } from '../../lib/facts';
+const { b } = Astro.props;
+const rows = await Promise.all(['pay_book', 'pay_design', 'pay_factory', 'pay_dispatch'].map(fact));
+---
+<section class="section">
+  <div class="wrap answer">
+    <h2><Rich text={b.heading} /></h2>
+    {b.intro && <p class="short"><Rich text={b.intro} /></p>}
+    <div class="table-wrap">
+      <table>
+        <caption>Payment schedule, as a share of the quote</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">You pay</th><th scope="col">What it starts</th></tr></thead>
+        <tbody>{rows.map((r) => <tr><td>{r.label}</td><td><Fact f={r} /></td><td>{r.note}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="meta">Amounts in rupees show in your estimate once you share your number.</p>
+  </div>
+</section>

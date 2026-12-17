@@ -123,7 +123,7 @@
   const kind=m=>m.transparent ? 'glass' : m.metalness>0.5 ? 'metal' : m.map ? (m.roughness<=0.2 ? 'highgloss' : m.roughness<=0.36 ? 'gloss' : 'matte') : 'plain';
 
   function surfaces(scene){
-    const walls=scene.userData.walls||[], floors=[];
+    const walls=(scene.userData.walls||[]).concat(scene.userData.faces||[]), floors=[];   // the strips over doors and windows too (js/view3d.js faces)
     scene.traverse(o=>{
       if(!o.isMesh || !o.material || Array.isArray(o.material)) return;
       const m=o.material; if(m.userData.gltf || m.userData.look || m.userData.glass || m.userData.mirror) return;

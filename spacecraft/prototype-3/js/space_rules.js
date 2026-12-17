@@ -48,8 +48,8 @@
       { size:'L',  underSqft:Infinity, sofa:['w_sofa3'],                table:'coffee',tv:true,   chair:true,  rug:true,  plant:true },
     ],
     sofaMinWallFt: { w_sofa3:8, hlf_sofa_2s:5.5 },   // clear wall a sofa needs against it
-    tv: { unitMinFt:6, minFt:5, maxFt:11, bigFromFt:7.5 },   // sofa front to the TV (unit front, or the wall for a wall-mounted TV)
-    dining: { compactMaxSeats:4, sets:[['w_dining',6],['hlf_dining_4',4],['hlf_dining_2',2]] },
+    tv: { unitMinFt:6, unitMinSmallFt:5, minFt:5, maxFt:11, bigFromFt:7.5, nearFt:7 },   // sofa front to the TV (unit front, or the wall for a wall-mounted TV)
+    dining: { compactMaxSeats:6, sets:[['w_dining',6]] },   // a 6-seater in every home (PD, 13 Dec 2026)
     storage: { pujaFromDiningFt:3, crockeryFromDiningFt:[2.5, 8], displayFromDiningFt:3 },
     optionalOrder: ['plantTall','accentChair','hlf_side_table','hlf_coffee_small','coffeeRound','hlf_coffee_round','w_island'],   // taken out first when a path is blocked
     // small homes and small rooms (docs/07, section 1a): a compact home (under compactHomeSqft) takes the living rules
@@ -75,8 +75,28 @@
   const isOpen = o => !!(o && o.getAttr && o.getAttr('open'));
   const isPassage = o => isOpen(o) && !!o.getAttr('passage');           // an opening placed in a wall between rooms (no door)
   const hlPick = role => (window.HL_ROLE && HL_ROLE[role] || [])[0];
+  // a plan with no bedroom and no kitchen is a room drawn on its own, not a home: never a compact home for its size (13 Dec
+  // 2026: a 527 sq ft living room drawn alone was taken for a compact home, its dining capped at 4 and no crockery unit)
   const homeCarpet = () => layer.find('.room').filter(r=>r.getAttr('rtype')!=='balcony')
     .reduce((s,r)=>s+Math.max(0,ft(r.width())-0.4)*Math.max(0,ft(r.height())-0.4), 0);
+  // the floor between a sofa and its TV: the sofa's width, from its front to the TV wall (the sofa against side s of the
+  // sitting S, facing across it); or, with the TV laid, to the TV's own box
+  const inset = (b, e) => ({ x:b.x+e, y:b.y+e, w:Math.max(0, b.w-2*e), h:Math.max(0, b.h-2*e) });
+  const viewBand = (b, s, S, tv) => {
+    if(tv){ const yo=Math.min(b.y+b.h, tv.y+tv.h)-Math.max(b.y, tv.y), xo=Math.min(b.x+b.w, tv.x+tv.w)-Math.max(b.x, tv.x);
+      if(xo>0 && yo<=0){ const top=b.y<tv.y; return { x:b.x, y:top ? b.y+b.h : tv.y+tv.h, w:b.w, h:top ? tv.y-(b.y+b.h) : b.y-(tv.y+tv.h) }; }
+      if(yo>0 && xo<=0){ const lft=b.x<tv.x; return { x:lft ? b.x+b.w : tv.x+tv.w, y:b.y, w:lft ? tv.x-(b.x+b.w) : b.x-(tv.x+tv.w), h:b.h }; }
+      return { x:0, y:0, w:0, h:0 }; }
+    return s==='T' ? { x:b.x, y:b.y+b.h, w:b.w, h:Math.max(0, S.y+S.h-(b.y+b.h)) } : s==='B' ? { x:b.x, y:S.y, w:b.w, h:Math.max(0, b.y-S.y) }
+      : s==='L' ? { x:b.x+b.w, y:b.y, w:Math.max(0, S.x+S.w-(b.x+b.w)), h:b.h } : { x:S.x, y:b.y, w:Math.max(0, b.x-S.x), h:b.h }; };
+  // the floor between the sofa laid in these parts and its TV (unit or TV), or null
+  const laidView = parts => { const inP=n=>parts.includes(roomOf(n));
+    const so=layer.find('.sku').find(n=>inP(n) && !n.getAttr('prop') && /sofa|sectional/i.test((n.getAttr('skuId')||'')+' '+((SKUS[n.getAttr('skuId')]||{}).name||'')) && !/bed/i.test(n.getAttr('skuId')||''));
+    const tv=layer.find('.modular').find(g=>inP(g) && /tvConsole|tvUnit/.test((((MODULES[g.getAttr('modType')]||{}).hl)||{}).role||''))
+      || layer.find('.sku').find(n=>inP(n) && /(^|_)tv(_|$)|\btv\b/i.test(n.getAttr('skuId')||'') && !n.getAttr('prop'));
+    if(!so || !tv) return null; const v=viewBand(boxOf(so), null, null, boxOf(tv)); return v.w*v.h>0 ? v : null; };
+  const drawnAlone = () => !layer.find('.room').some(r=>['bed','kitchen'].includes(r.getAttr('rtype')));
+  const compactAt = carpet => carpet<RULES.compactHomeSqft && !drawnAlone();
   const groupOf = LV => { const g=LV.getAttr('group'); return g ? layer.find('.room').filter(r=>r.getAttr('group')===g) : [LV]; };
 
   // ---------------- which rooms are one space (PD, 22 Oct 2026) ----------------
@@ -140,7 +160,7 @@
   const insideSqft = r => window.PlanEdit && PlanEdit.insideFt ? PlanEdit.insideFt(r).reduce((a,b)=>a*b, 1) : Math.max(0,ft(r.width())-0.4)*Math.max(0,ft(r.height())-0.4);
   const minSide = r => Math.min(ft(r.width()), ft(r.height()));
   const SMALL = {
-    home: () => homeCarpet() < RULES.compactHomeSqft,
+    home: () => compactAt(homeCarpet()),
     kitchen: K => !!K && (SMALL.home() || insideSqft(K) < RULES.small.kitchenSqft || minSide(K) < RULES.small.kitchenSideFt),
     bedroom: B => !!B && (insideSqft(B) < RULES.small.bedroomSqft || minSide(B) < RULES.small.bedroomSideFt),
   };
@@ -150,7 +170,7 @@
   if(window.SKUS_READY) window.SKUS_READY.then(()=>{ if(SKUS.w_dining && SKUS.w_dining.id==='w_dining') SIX=SKUS.w_dining; });
 
   function planSpace(LV){
-    const carpet=homeCarpet(), compact=carpet<RULES.compactHomeSqft;
+    const carpet=homeCarpet(), compact=compactAt(carpet);
     // the living space: every living or dining room this one opens into; the walkways run through its whole open part
     // (the foyer, the passage, the kitchen's side of it)
     const parts=isLivingType(LV) ? spaceOf(LV) : [LV];
@@ -321,6 +341,12 @@
     // both: Southern Star's D10, 7 Nov 2026)
     const fracIn=(Z, role)=>parts.reduce((t,p)=>t+(roleOf(p)===role ? overlapArea(rectOf(p), Z) : 0), 0)/Math.max(1, Z.w*Z.h);
     const tableOf=D=>{ const a=RULES.clear.aroundDining*FT; return { x:D.x+a, y:D.y+a, w:Math.max(1, D.w-2*a), h:Math.max(1, D.h-2*a) }; };
+    // with no kitchen and no part named for dining, the set in a part of its own: an L's leg or an alcove off the main floor,
+    // not the main floor the sitting needs (13 Dec 2026: a living room drawn alone, an L, had its set in the middle of the
+    // main floor and the leg empty)
+    const mainPart=parts.slice().sort((a,b)=>b.width()*b.height()-a.width()*a.height())[0];
+    const ownPart=Z=>{ if(parts.length<2 || roles.has('dine') || roles.has('both') || base.rooms.some(r=>r.getAttr('rtype')==='kitchen')) return 0;
+      const p=parts.filter(q=>q!==mainPart && ['living','dining'].includes(q.getAttr('rtype'))).find(q=>overlapArea(rectOf(q), Z)>=0.85*Z.w*Z.h); return p ? 10 : 0; };
     const roleFit=(Z, want)=>!keepRoles ? 0 : want==='dining' ? 12*(fracIn(tableOf(Z), 'dine')-fracIn(tableOf(Z), 'sit')) : -12*fracIn(Z, 'dine');
     // where the sofa of a candidate stands, near enough (against the wall of its stretch, or free with the walkway behind it)
     const sofaBox=c=>{ const s=sku(c.o.id), S=c.S, sw=s.w*FT, sd=s.d*FT, k=c.o.mode==='float' ? (0.3+(c.o.back||0))*FT : 0, m=c.o.center-sw/2;
@@ -337,6 +363,7 @@
     // 300 sq ft, the whole space; the numbers go to SKU Creator's rules (sc.space) once PD confirms them
     const SMALL_LV={ underSqft:300, nearFt:[5.2, 5.5, 6, 6.5, 7, 7.5] };   // 5.2: the TV 5 ft from the sofa, the least (tvChoice reads 0.2 less)
     const small=STD && base.parts.reduce((a, r)=>a+r.width()*r.height(), 0)/(FT*FT) < SMALL_LV.underSqft;
+    base.smallLv=base.parts.reduce((a, r)=>a+r.width()*r.height(), 0)/(FT*FT) < SMALL_LV.underSqft;   // the TV unit's nearest view (unitMin), with or without the standard
     // the dining: each set (the largest first) with 2 ft round it, slid a foot at a time through each open rectangle
     const cap=base.compact ? RULES.dining.compactMaxSeats : 6, around=RULES.clear.aroundDining*FT, dins=[];
     RULES.dining.sets.forEach(([id,n])=>{
@@ -358,7 +385,7 @@
             // near the kitchen only as a tie-break, and kept off the openings into a passage or kitchen (PD, 24 Oct 2026: the
             // 6-seater stood by the Wide Passage's opening on 02's plan, the floor behind the sofa empty)
             const nearWay=(base.mouthZones||[]).concat(base.wayZones||[]).some(z=>dist(core, z)<3*FT);
-            dins.push({ id, n, rot, D, Z, score:n*10 - (K && !STD ? ft(dist(D, rectOf(K))) : 0)*0.3 - walked(core)*0.6 + named(D, 'dining') + roleFit(D, 'dining') - (nearWay ? 6 : 0) }); } }); }); });
+            dins.push({ id, n, rot, D, Z, score:n*10 + ownPart(core) - (K && !STD ? ft(dist(D, rectOf(K))) : 0)*0.3 - walked(core)*0.6 + named(D, 'dining') + roleFit(D, 'dining') - (nearWay ? 6 : 0) }); } }); }); });
     // each place tried with its set standing there: one that narrows a walkway below the minimum, or the way in below the aim,
     // drops behind the rest (22 Oct 2026: a 6-seater's first place, by the passage, cost the bedrooms their walkway)
     const empty=walkLevels(base), tops={};
@@ -373,7 +400,9 @@
     const S3=sku('w_sofa3') ? 'w_sofa3' : null, S2=sku('hlf_sofa_2s') ? 'hlf_sofa_2s' : null;
     // A 2-seater sofa still takes the dining set the space has room for (PD, 7 Nov 2026: Aston Park's villa C1a, whose Living
     // takes only a 2-seater, had a 2-seater dining set in its 17 x 12 ft Dining), after the 3-seater's steps
-    const ladder=[[S3,6],[S3,4],[S3,2],[S2,6],[S2,4],[S2,2],[S3,0],[S2,0]].filter(([so,n])=>so && n<=cap);
+    // only the sets the rules list (PD, 13 Dec 2026: a 6-seater in every home, the 4- and 2-seaters off the list)
+    const listed=n=>!n || RULES.dining.sets.some(([, k])=>k===n);
+    const ladder=[[S3,6],[S3,4],[S3,2],[S2,6],[S2,4],[S2,2],[S3,0],[S2,0]].filter(([so,n])=>so && n<=cap && listed(n));
     let best=null, tier=null;
     // the dining behind the sofa (PD, 24 Oct 2026: "The dining should ideally sit behind the sofa"): a sofa floating with its
     // back to the dining set, the set on that side of it and in line with it, scores up to 12, less 2 a foot it sits off
@@ -388,7 +417,10 @@
     const stands=c=>{ const laid=[]; if(c.d){ const g=placeSkuAt(c.d.id==='w_dining' && SIX ? 'w_dining' : c.d.id, c.d.D.x+c.d.D.w/2, c.d.D.y+c.d.D.h/2, c.d.rot);
         if(g){ const bb=g.getClientRect({relativeTo:layer}); g.position({ x:g.x()+(c.d.D.x+c.d.D.w/2-(bb.x+bb.width/2)), y:g.y()+(c.d.D.y+c.d.D.h/2-(bb.y+bb.height/2)) }); laid.push(g); } }
       const so=placeSofa(c.trial, Object.assign({}, c.o)); if(so) laid.push(so);
-      const ok=!so || narrows(empty, c.trial) ? 0 : keepsAim(empty, c.trial) ? 2 : 1; laid.forEach(g=>g.destroy()); return ok; };
+      // the dining set never between the sofa and the TV (13 Dec 2026: a 527 sq ft L-shaped living had its 4-seater in the
+      // middle of the 10.9 ft between the sofa and the TV unit, the leg of the L left empty)
+      const inView=so && c.o.tv && laid.length>1 && overlapsRect(inset(boxOf(laid[0]), FT/4), viewBand(boxOf(so), c.o.side, c.S));
+      const ok=!so || inView || narrows(empty, c.trial) ? 0 : keepsAim(empty, c.trial) ? 2 : 1; laid.forEach(g=>g.destroy()); return ok; };
     // an arrangement, as the living space's layouts name it (js/room_layouts.js): the sofa and dining sizes, the sofa's wall
     // and how it stands, and where the dining set is, to 3 ft
     const sigOf=(c, sofa, n)=>[sofa, n, c.o.side, c.o.mode, c.d ? Math.round((c.d.D.x+c.d.D.w/2)/(3*FT))+','+Math.round((c.d.D.y+c.d.D.h/2)/(3*FT)) : '-'].join('|');
@@ -470,6 +502,9 @@
         return Math.abs(w.line-edge)<=3 && w.a>=lo-3 && w.b<=hi+3; })).sort((p, q)=>far(q)-far(p));
       return [...ends.map(w=>Object.assign({}, w, { end:true })), ...walls.filter(w=>!ends.includes(w))]; };
     const passes=roles.has('dine') ? [[false, false, true], [false, true, true], [false, false, null], [false, true, null]] : [[false, false, null], [false, true, null]];
+    // every pass with a TV before any without one (the fix loop, 13 Dec 2026: the compact 2 BHK took a sofa with no TV in the
+    // strict pass while the TV across, its sofa near an opening's mouth and every walkway kept, stood in the loose pass)
+    for(const tvRound of [true, false]){ if(best) break;
     for(const [strict, loose, withSet] of passes){ if(best) break;
       relax=loose;
       const steps=withSet==null ? ladder : ladder.filter(([, n])=>withSet ? n>0 : n===0), ok=c=>!strict || inRole(c);
@@ -488,14 +523,16 @@
         got=got || fall; if(got) return { c:got, k, sofa, n }; } return null; };
       // a long room's short walls first (breadthFirst): the better of them, kept while it lays the sofa the long wall would
       // and a dining set at most one step smaller (a 4-seater for a 6-seater); else the longest wall that stands, as before
+      if(tvRound){
       const ws=breadthFirst(tvWalls(parts)), ends=ws.filter(w=>w.end);
       let pick=null; for(const w of ends){ const r=onWallBest(w); if(r && (!pick || r.k<pick.k)) pick=r; }
       let other=null; for(const w of ws.filter(w=>!w.end).slice(0, 3)){ other=onWallBest(w); if(other) break; }
       const keepEnd=pick && (!other || (pick.sofa===other.sofa && pick.k<=other.k+1));
       const won=keepEnd ? pick : other || pick;
       if(won){ best=won.c; tier={ sofa:won.sofa, n:won.n }; }
+      }
       // a sofa across from a TV wall in every step before any sofa without one (every living room keeps its TV unit, PD 21 Oct)
-      if(!best) for(const needTv of [true, false]){ if(best) break; for(const [sofa, n] of steps){
+      if(!best) for(const needTv of [tvRound]){ if(best) break; for(const [sofa, n] of steps){
         const cands=candsFor(sofa, n);
         // the first that keeps every walkway at the aim, else the first that keeps the minimum
         let fall=null; best=null;
@@ -503,6 +540,7 @@
         best=best || fall;
         if(best){ tier={ sofa, n }; break; }
       } }
+    }
     }
     if(!best) return null;
     // the space's other arrangements that stand (js/room_layouts.js asks, laying each in turn): the step chosen and the
@@ -627,6 +665,8 @@
   // amount of space around it without blocking anything"); the shoe rack beside it, clear of its swing, is the foyer's own
   const atDoor = (g, sp) => { if(!g || !sp) return false; const b=boxOf(g); return !!(sp.landing && overlapsRect(b, sp.landing)) || (sp.wayZones||[]).some(z=>overlapsRect(b, z)); };
   // keep a just-placed piece only if it leaves every path at least the minimum and the main door clear
+  // the nearest a sofa's front comes to a TV unit's front: nearer in a small living space (PD, 13 Dec 2026)
+  const unitMin = sp => (sp && sp.smallLv) ? (RULES.tv.unitMinSmallFt!=null ? RULES.tv.unitMinSmallFt : RULES.tv.minFt) : RULES.tv.unitMinFt;
   const atMouth = (g, sp) => { if(!g || !sp) return false; const b=boxOf(g); return (sp.mouthZones||[]).some(z=>overlapsRect(b, z)); };
   // (and off the floor in front of every door of the sitting area, a balcony's sliding doors among them: PD, 21 Oct 2026, "In
   // front of a sliding door, 2.5 ft kept there is okay"; 26 Oct 2026, a lounge chair stood in front of one on the 2 BHK 1,180)
@@ -640,7 +680,7 @@
     // a TV unit in every living room, compact homes and XS zones too (PD, 21 Oct 2026: "Must keep a TV unit and a wall
     // panel behind the TV in all cases"): on the floor where the view allows, else wall-hung under a wall TV (furnishSitting)
     const unit = hlPick('tvBase');
-    if(unit){ const view=distFt-MODULES[unit].depthFt; if(view>=RULES.tv.unitMinFt && view<=RULES.tv.maxFt) return { unit, view, id: view>=RULES.tv.bigFromFt?'tv':'hlf_tv_43' }; }
+    if(unit){ const view=distFt-MODULES[unit].depthFt; if(view>=unitMin(sp) && view<=RULES.tv.maxFt) return { unit, view, id: view>=RULES.tv.bigFromFt?'tv':'hlf_tv_43' }; }
     if(sp.row.tv && distFt>=RULES.tv.minFt && distFt<=RULES.tv.maxFt) return { unit:null, view:distFt, id: distFt>=RULES.tv.bigFromFt?'tv':'hlf_tv_43' };
     return null;
   }
@@ -675,7 +715,7 @@
           // the standard practice (PD, 9 Nov 2026): the sofa anywhere 5 to 11 ft from the TV wall, a place a foot apart, so the
           // floor it leaves behind can take the dining set (sp.fronts: planOpen's sitting first); else as far as it goes
           (sp.fronts ? sp.fronts.filter(f=>f<=top+0.01) : [top]).forEach(front=>{ const back=Math.max(0, avail-front);
-            if(freeBack || front>=RULES.tv.unitMinFt) out.push(option(sp, { id, rank, side, mode:'float', back, range:[lo,hi], front, facesOpen:false, needsTv:true })); });
+            if(freeBack || front>=unitMin(sp)) out.push(option(sp, { id, rank, side, mode:'float', back, range:[lo,hi], front, facesOpen:false, needsTv:true })); });
         }
       });
     });
@@ -830,11 +870,17 @@
     }
     // table: a side table at the sofa's end (XS), else a coffee table in front when it leaves walking room
     if(st && !o.tv){
-      const along = tableAtLo ? o.center-s.w*FT/2-(0.15+st.w/2)*FT : o.center+s.w*FT/2+(0.15+st.w/2)*FT;
-      const g=placeSkuAt('hlf_side_table', H(side)?along:sc.x, H(side)?sc.y:along, 0);
-      if(g){ const tb=g.getClientRect({relativeTo:layer});
-        if(H(side)) g.y(g.y()+(sc.y-(tb.y+tb.height/2))-ny*(half-tb.height/2-0.1*FT)); else g.x(g.x()+(sc.x-(tb.x+tb.width/2))-nx*(half-tb.width/2-0.1*FT)); }
-      placed.table=keepIfClear(g, base, sp);                                            // only where it keeps every walkway (22 Oct 2026)
+      // at the end planned, else the other end: never past a wall (the fix loop, 13 Dec 2026: on the compact 2 BHK the
+      // sofa and its table, 8 ft as a group, stood on a 6.7 ft stretch and the table went through the Living's wall)
+      const inRooms=b=>{ const R=layer.find('.room').map(rectOf); return [[b.x+3,b.y+3],[b.x+b.w-3,b.y+3],[b.x+3,b.y+b.h-3],[b.x+b.w-3,b.y+b.h-3]].every(([x,y])=>R.some(r=>x>=r.x && x<=r.x+r.w && y>=r.y && y<=r.y+r.h)); };
+      for(const lo of [tableAtLo, !tableAtLo]){
+        const along = lo ? o.center-s.w*FT/2-(0.15+st.w/2)*FT : o.center+s.w*FT/2+(0.15+st.w/2)*FT;
+        const g=placeSkuAt('hlf_side_table', H(side)?along:sc.x, H(side)?sc.y:along, 0); if(!g) break;
+        const tb=g.getClientRect({relativeTo:layer});
+        if(H(side)) g.y(g.y()+(sc.y-(tb.y+tb.height/2))-ny*(half-tb.height/2-0.1*FT)); else g.x(g.x()+(sc.x-(tb.x+tb.width/2))-nx*(half-tb.width/2-0.1*FT));
+        if(!inRooms(boxOf(g))){ g.destroy(); continue; }
+        placed.table=keepIfClear(g, base, sp); if(placed.table) break;                   // only where it keeps every walkway (22 Oct 2026)
+      }
     } else if(row.table!=='side' || o.tv){
       const gap=RULES.clear.sofaToTable*FT, tvDepth = o.tv ? (o.tv.unit ? MODULES[o.tv.unit].depthFt*FT : 0.2*FT) : 0;
       const needAfter=(o.tv ? RULES.clear.inFrontOfTv : (o.facesOpen ? 1.5 : RULES.clear.walkway))*FT;
@@ -889,9 +935,12 @@
       if(by){ const [dx, dy]={ T:[0,-by], B:[0,by], L:[-by,0], R:[by,0] }[O], ns=Object.values(placed).filter(n=>n && n.getLayer && n.getLayer());
         ns.forEach(n=>n.position({ x:n.x()+dx, y:n.y()+dy }));
         const others=layer.find('.sku').filter(n=>!ns.includes(n) && !n.getAttr('prop') && roomOf(n) && parts.includes(roomOf(n)) && !/fan|_ac_|light|cur_|curtain/i.test(n.getAttr('skuId')||''));
-        const ok=ns.every(n=>roomOf(n) && parts.includes(roomOf(n)) && !others.some(m=>overlapsRect(boxOf(n), boxOf(m)))) && !narrows(base, sp);
+        const outOf=ns.find(n=>!roomOf(n) || !parts.includes(roomOf(n))), meets=!outOf && ns.find(n=>others.some(m=>overlapsRect(boxOf(n), boxOf(m)))), narrow=!outOf && !meets && narrows(base, sp);
+        const ok=!outOf && !meets && !narrow;
         if(ok){ fwd=(O==='T' || O==='L') ? -by : by; note(`Sitting area: the sofa brought ${(by/FT).toFixed(1)} ft forward, so the TV goes on the wall across.`); }
-        else ns.forEach(n=>n.position({ x:n.x()-dx, y:n.y()-dy })); }
+        else { ns.forEach(n=>n.position({ x:n.x()-dx, y:n.y()-dy }));   // and why, in plain words (the fix loop, 13 Dec 2026)
+          const nm=n=>String(n.getAttr('skuName')||n.getAttr('skuId')||'a piece').split(',')[0];
+          note(`Sitting area: the sofa not brought ${(by/FT).toFixed(1)} ft forward for the TV: ${outOf ? `the ${nm(outOf)} would stand outside the living space` : meets ? `the ${nm(meets)} would meet another piece` : 'a walkway would narrow'}.`); } }
     }
     if(!placed.tv && window.HL_TV_CONSOLE && window.SCSpace){
       const front={ T:sb.y, B:sb.y+sb.height, L:sb.x, R:sb.x+sb.width }[O]+fwd, c=H(O) ? sc.x : sc.y, sw=(H(O) ? sb.width : sb.height)/2, min=(window.HL_TV_CONSOLE_MIN && HL_TV_CONSOLE_MIN(true)) || 900;
@@ -920,8 +969,8 @@
     if(s==='T'){ const y=b.y+b.h+e; D.h-=y-D.y; D.y=y; } else if(s==='B'){ D.h=b.y-e-D.y; }
     else if(s==='L'){ const x=b.x+b.w+e; D.w-=x-D.x; D.x=x; } else { D.w=b.x-e-D.x; } return D; }
   // the largest dining set that fits the zone with room to pull the chairs out and pass
-  function pickSet(sp, D){
-    const cap=Math.min(sp.compact ? RULES.dining.compactMaxSeats : 6, sp.dinMax||6), around=RULES.clear.aroundDining*FT, zoneLongH=D.w>=D.h;
+  function pickSet(sp, D, longH){
+    const cap=Math.min(sp.compact ? RULES.dining.compactMaxSeats : 6, sp.dinMax||6), around=RULES.clear.aroundDining*FT, zoneLongH=longH!=null ? longH : D.w>=D.h;
     for(const [id,n] of RULES.dining.sets){
       if(n>cap || !(id==='w_dining' ? (SIX||sku('w_dining')) : sku(id))) continue;
       if(id==='w_dining' && SIX) SKUS.w_dining=SIX;
@@ -930,24 +979,42 @@
     }
     return null;
   }
+  // the bay an open space's dining set stands in (PD, 11 Dec 2026, on Evergreen F2's 6-seater: "It just needs to be turned
+  // by 90 degrees and placed in the middle of that square space it is in"): the builder's part it stands in, less the
+  // sitting's side of any sofa standing in that part (a foot behind the sofa kept)
+  function bayOf(sp){
+    if(!sp.open || !sp.DN || !sp.din) return null;
+    let B=rectOf(sp.DN); const c={ x:sp.din.x+sp.din.w/2, y:sp.din.y+sp.din.h/2 };
+    layer.find('.sku').filter(o=>/sofa|sectional/i.test(o.getAttr('skuId')+' '+((SKUS[o.getAttr('skuId')]||{}).name||''))).forEach(o=>{
+      const b=boxOf(o); if(!overlapsRect(b, B)) return;
+      const cuts=[{ x:B.x, y:B.y, w:B.w, h:b.y-FT-B.y }, { x:B.x, y:b.y+b.h+FT, w:B.w, h:B.y+B.h-(b.y+b.h+FT) },
+        { x:B.x, y:B.y, w:b.x-FT-B.x, h:B.h }, { x:b.x+b.w+FT, y:B.y, w:B.x+B.w-(b.x+b.w+FT), h:B.h }].filter(r=>r.w>0 && r.h>0);
+      const area=r=>r.w*r.h, k=cuts.filter(r=>c.x>=r.x && c.x<=r.x+r.w && c.y>=r.y && c.y<=r.y+r.h).sort((p,q)=>area(q)-area(p))[0] || cuts.sort((p,q)=>area(q)-area(p))[0];
+      B=k || { x:B.x, y:B.y, w:0, h:0 }; });
+    return B.w>=4*FT && B.h>=4*FT ? B : null; }
   function placeDining(sp, KO){
     if(!sp.din) return null;
     // the zone, less any storage standing in it; in an open space the open rectangle round the dining's place, the set
     // starting there and free to move to where the walkways stay widest
     let D=Object.assign({}, sp.open ? (sp.dinArea||sp.din) : sp.din);
     storageIn(sp).forEach(g=>{ D=lessBox(D, boxOf(g), modSide(g)); });
-    let pick=pickSet(sp, D), tight=false;
-    const cap=Math.min(sp.compact?RULES.dining.compactMaxSeats:6, sp.dinMax||6), zoneLongH=D.w>=D.h, sets=RULES.dining.sets.filter(([id,n])=>n<=cap && sku(id)), last=sets.slice(-1)[0];
+    // the long side along the bay's longer side (a square bay, within 5%, leaves it to the open rectangle), centred in the bay
+    const B=bayOf(sp), bayLongH=B && Math.abs(B.w-B.h)>=0.05*Math.max(B.w, B.h) ? B.w>=B.h : null;
+    let pick=pickSet(sp, D, bayLongH), tight=false;
+    const cap=Math.min(sp.compact?RULES.dining.compactMaxSeats:6, sp.dinMax||6), zoneLongH=bayLongH!=null ? bayLongH : D.w>=D.h, sets=RULES.dining.sets.filter(([id,n])=>n<=cap && sku(id)), last=sets.slice(-1)[0];
     if(!pick && last){ pick={ id:last[0], n:last[1], rot:(footW(last[0],0)>=footD(last[0],0))===zoneLongH?0:90 }; tight=true; }
     if(!pick) return null;
     // the set, then each smaller one: the first that stands clear of the walkways and the main door (PD, 22 Oct 2026: never
     // in the way; a smaller set before none)
-    const picks=[pick].concat(sets.filter(([id,n])=>n<pick.n).map(([id,n])=>({ id, n, rot:(footW(id,0)>=footD(id,0))===zoneLongH?0:90, smaller:true })));
+    // before a smaller set, the same set as it stood before the bay rule: along the open rectangle, at its planned place
+    const aroundD=RULES.clear.aroundDining*FT, fitsIn=(pk, R)=>R && footW(pk.id, pk.rot)+2*aroundD<=R.w+1 && footD(pk.id, pk.rot)+2*aroundD<=R.h+1;
+    const oldRot=(footW(pick.id,0)>=footD(pick.id,0))===(D.w>=D.h)?0:90, asBefore={ id:pick.id, n:pick.n, rot:oldRot, asBefore:true };
+    const picks=[pick].concat(B && fitsIn(asBefore, D) ? [asBefore] : [], sets.filter(([id,n])=>n<pick.n).map(([id,n])=>({ id, n, rot:(footW(id,0)>=footD(id,0))===zoneLongH?0:90, smaller:true })));
     const before=walkLevels(sp);
     for(const pk of picks){
       // centred in its zone, then moved within it to where it blocks no door swing and leaves the most
       // walkways clear, as near the middle as that allows
-      const at=sp.open ? sp.din : D, cx=at.x+at.w/2, cy=at.y+at.h/2, g=placeSkuAt(pk.id, cx, cy, pk.rot); if(!g) continue;
+      const at=!pk.asBefore && fitsIn(pk, B) ? B : sp.open ? sp.din : D, cx=at.x+at.w/2, cy=at.y+at.h/2, g=placeSkuAt(pk.id, cx, cy, pk.rot); if(!g) continue;
       const bb=g.getClientRect({relativeTo:layer}); g.position({ x:g.x()+(cx-(bb.x+bb.width/2)), y:g.y()+(cy-(bb.y+bb.height/2)) });
       // under the standard practice the set keeps off the landing and a foot clear of the sofa's back, and the ways round it
       // are the walkway check's (it slid off the way-in zone against the 1 BHK's sofa: PD, 11 Nov 2026)
@@ -1254,7 +1321,13 @@
     const s=[0, 1].filter(k=>on(k).length); if(s.length!==1 || on(2).length) return -1;
     return on(s[0]).every(x=>x.by==='wall') ? s[0] : -1;
   }
-  const bedShort = (room, bed) => { const B=bedBlocks(room, bed), k=wallSide(room, bed, B); return k<0 ? B : B.filter(x=>x.way.k!==k); };
+  // one way to the bed is enough (PD, 13 Dec 2026: "at the top of the bed, there's no walking space. Near the stools that are
+  // kept next to the bed, there's no walking space. You only want walking space either at the bottom of the bed, or on one
+  // of the sides, or on one side plus the bottom ... A lot of Indian homes are small ... people like to push the beds
+  // against the wall"): the floor along one long side or across the foot, clear; the rest may stand at a wall or a piece.
+  // Short only when no way is clear (then every blocked way is said, so the fix can pick one)
+  const clearWays = (room, bed, B) => { B=B || bedBlocks(room, bed); return bedWays(bed).filter(w=>!B.some(x=>x.way.k===w.k)); };
+  const bedShort = (room, bed) => { const B=bedBlocks(room, bed); return clearWays(room, bed, B).length ? [] : B; };
   // the beds in a room's parts
   const bedsIn = room => { const parts=window.SCSpace ? SCSpace.of(room) : [room]; return layer.find('.sku').filter(n=>isBedSku(n.getAttr('skuId')) && parts.includes(roomOf(n))); };
   // the floor a bedroom keeps clear: its swing doors' sweeps, 3 ft in front of a sliding door or an opening, each
@@ -1346,7 +1419,8 @@
     if(!door) return true;
     const [P, o]=door, R=rectOf(P), s=o.getAttr('side'), c=o.getAttr('off'), [nX, nY]=NORMAL[s];
     const from={ x:(H(s) ? R.x+c : s==='L' ? R.x : R.x+R.w)+nX*1.5*FT, y:(H(s) ? (s==='T' ? R.y : R.y+R.h) : R.y+c)+nY*1.5*FT };
-    const seen=g.reach(from, w), k=wallSide(room, bed); return bedWays(bed).filter(x=>x.k!==k).every(x=>g.at(seen, { x:x.r.x+x.r.w/2, y:x.r.y+x.r.h/2 }));
+    // one clear way reached from the door is enough (PD, 13 Dec 2026, bedShort above); no clear way is bedShort's to say
+    const seen=g.reach(from, w), ways=clearWays(room, bed); return !ways.length || ways.some(x=>g.at(seen, { x:x.r.x+x.r.w/2, y:x.r.y+x.r.h/2 }));
   }
   // after everything is laid (js/rules_complete.js): each bedroom's bed slid along its wall where a wall or a wardrobe
   // takes the floor round it, and what stands there moved or taken out
@@ -1435,7 +1509,9 @@
       // a smaller bed where this one cannot keep its floor (23 Nov 2026: Lakeside's 12 ft Bedroom 2, wardrobes along one wall,
       // a 5.5 ft queen stood 1.9 ft off the wall to keep 2.5 ft before the wardrobes): the widest narrower bed that does, its
       // own design first
-      if(F.fixedWays()){ const was=bed.getAttr('skuId'), w0=(SKUS[was]||{}).w||0, word=String((SKUS[was]||{}).name||'').split(/[\s,-]+/)[0].toLowerCase();
+      // (and where the bed itself stands in a wardrobe's front or a door's swing: since one clear way is enough, 13 Dec 2026,
+      // the floor round it no longer asks for this, and a queen was left before Lakeside's Bedroom 2 wardrobes)
+      if(F.fixedWays() || clashes([bed]).length){ const was=bed.getAttr('skuId'), w0=(SKUS[was]||{}).w||0, word=String((SKUS[was]||{}).name||'').split(/[\s,-]+/)[0].toLowerCase();
         const cands=Object.keys(SKUS).filter(id=>id!==was && isBedSku(id) && !SKUS[id].closed && !SKUS[id].discontinued && (SKUS[id].w||0)<w0-0.15 && (SKUS[id].w||0)>=4.4
           && !/single|kid|child|bunk|junior|cot|crib/i.test(String(SKUS[id].name||'')+' '+String((((typeof SKU_META!=='undefined' && SKU_META[id])||{}).hl||{}).category||'')))   // (a double or a queen, never a child's)
           .sort((p,q)=>(SKUS[q].w-SKUS[p].w) || ((String(SKUS[q].name||'').toLowerCase().startsWith(word) ? 1 : 0)-(String(SKUS[p].name||'').toLowerCase().startsWith(word) ? 1 : 0)))
@@ -1548,7 +1624,7 @@
   function planPart(P, main, role){
     const inMain=!!main && main.parts.includes(P), space=spaceOf(P), carpet=homeCarpet();
     const rooms=inMain ? main.rooms : [...new Set(space.flatMap(p=>groupOf(p)).concat(space))];
-    const base={ LV:P, parts:[P], rooms, carpet, compact:carpet<RULES.compactHomeSqft, has:n=>roomOf(n)===P };
+    const base={ LV:P, parts:[P], rooms, carpet, compact:compactAt(carpet), has:n=>roomOf(n)===P };
     Object.assign(base, inMain ? { landing:main.landing, wayIn:main.wayIn||[], wayZones:main.wayZones||[], mouthZones:main.mouthZones||[] } : doorPlan(base));
     let sit=rectOf(P), din=null, split=null;
     if(role==='dine'){ din=sit; sit=null; }
@@ -1561,7 +1637,7 @@
   function spaceBase(space, main){
     if(main && main.parts && space.includes(main.parts[0])) return main;
     const carpet=homeCarpet(), rooms=[...new Set(space.flatMap(p=>groupOf(p)).concat(space))];
-    const base={ LV:space[0], parts:space, rooms, carpet, compact:carpet<RULES.compactHomeSqft, has:n=>space.includes(roomOf(n)) };
+    const base={ LV:space[0], parts:space, rooms, carpet, compact:compactAt(carpet), has:n=>space.includes(roomOf(n)) };
     return Object.assign(base, doorPlan(base));
   }
   // a dining set where the floor the sitting left takes one (PD, 26 Oct 2026: the TV first, on the longest wall, "and then
@@ -1573,13 +1649,27 @@
     const before=walkLevels(base), got=diningSearch(base, before); if(got) return got;
     // a sofa standing free toward its TV, as far as the view and the floor in front of the TV allow, for the floor behind it
     // (7 Nov 2026: Southern Star's C2, a 20 x 12 ft living and dining: the sofa 11 ft from its TV left 6 ft behind it)
-    const sl=slideSitting(base); if(!sl) return null;
+    let sl=slideSitting(base); if(!sl) return null;
     if(!narrows(before, base)){ const g2=diningSearch(base, before); if(g2){ note(`Sitting area: the sofa and its table brought ${Math.round(sl.by/FT*2)/2} ft nearer the TV, for the dining set behind it.`); return g2; } }
+    // a small living space keeps its sofa near the TV all the same, the floor behind it free (PD, 13 Dec 2026: "This sofa
+    // needn't be that far from the TV console. It can be in front"), as near as keeps every walkway and stays out of every
+    // door's swing (the main bedroom's door swung over a 2-seater brought the whole way)
+    if(base.smallLv){
+      const sofaIn=()=>layer.find('.sku').find(n=>!n.getAttr('prop') && seatRe.test(n.getAttr('skuId')||'') && base.parts.includes(roomOf(n)));
+      const swung=()=>{ const s=sofaIn(); if(!s) return false; const b=boxOf(s); return base.parts.some(r=>(r.openings||[]).some(o=>inSwing(b, r, o))); };
+      // a door's swing at one end: the sofa along its wall up to a foot the other way, still facing its TV
+      const sideStep=()=>{ const s=sofaIn(); if(!s || !swung()) return true; const along=[0,180].includes(((Math.round(s.rotation())%360)+360)%360), at={ x:s.x(), y:s.y() };
+        for(const k of [0.5, -0.5, 1, -1]){ s.position({ x:at.x+(along ? k*FT : 0), y:at.y+(along ? 0 : k*FT) });
+          if(!swung() && base.parts.includes(roomOf(s)) && !narrows(before, base)) return true; }
+        s.position(at); return false; };
+      let by=sl.by;
+      while(narrows(before, base) || !sideStep()){ sl.undo(); by-=FT/2; sl=by>=FT ? slideSitting(base, by) : null; if(!sl) return null; }
+      note(`Sitting area: the sofa and its table brought ${Math.round(sl.by/FT*2)/2} ft nearer the TV, the floor behind it free.`); return null; }
     sl.undo(); return null;
   }
   // the sitting group (the sofa, its tables and chair, the rug under them) slid toward its TV: no nearer than the view's
   // minimum (RULES.tv.unitMinFt) and the floor kept in front of the TV unit (RULES.clear.inFrontOfTv)
-  function slideSitting(base){
+  function slideSitting(base, want){
     const parts=base.parts, sofa=layer.find('.sku').find(n=>!n.getAttr('prop') && seatRe.test(n.getAttr('skuId')||'') && parts.includes(roomOf(n))); if(!sofa) return null;
     const faces={ 0:'B', 90:'L', 180:'T', 270:'R' }[((Math.round(sofa.rotation())%360)+360)%360]; if(!faces) return null;
     const tv=layer.find('.modular').find(g=>parts.includes(roomOf(g)) && /^tv/.test((((MODULES[g.getAttr('modType')]||{}).hl)||{}).role||'')); if(!tv) return null;
@@ -1590,11 +1680,53 @@
       : { x:Math.min(sb.x, tb.x), y:sb.y-3*FT, w:Math.abs((faces==='R' ? tb.x : sb.x+sb.w)-(faces==='R' ? sb.x : tb.x+tb.w))+sb.w, h:sb.h+6*FT };
     const group=[sofa].concat(layer.find('.sku').filter(n=>n!==sofa && !n.getAttr('prop') && !dineRe.test(n.getAttr('skuId')||'') && /coffee|side_table|accent|chair|pouf/i.test(n.getAttr('skuId')||'') && overlapsRect(boxOf(n), band)));
     const rugs=layer.find('.rug').filter(g=>overlapsRect(boxOf(g), band));
-    const room=Math.min(gapTo(sb)-RULES.tv.unitMinFt*FT, ...group.slice(1).map(n=>gapTo(boxOf(n))-RULES.clear.inFrontOfTv*FT));
-    const by=Math.floor(room/(FT/2))*(FT/2); if(by<FT) return null;
+    const room=Math.min(gapTo(sb)-unitMin(base)*FT, ...group.slice(1).map(n=>gapTo(boxOf(n))-RULES.clear.inFrontOfTv*FT));
+    const step=want!=null ? FT/10 : FT/2, by=want!=null ? Math.min(Math.floor(room/step)*step, Math.ceil(want/step)*step) : Math.floor(room/step)*step; if(by<(want!=null ? step : FT)) return null;
     const all=group.concat(rugs), at=all.map(n=>({ x:n.x(), y:n.y() }));
     all.forEach(n=>n.position({ x:n.x()+dx*by, y:n.y()+dy*by }));
     return { by, undo:()=>all.forEach((n, i)=>n.position(at[i])) };
+  }
+  // the walkway goes behind the sofa, never in front of it (PD, 11 Dec 2026, on Evergreen F2: "move the three-seater sofa a
+  // little ahead, closer to the TV, so that there is walking space to the passage between the sofa and the dining table
+  // ... the walking space is always behind the sofa, not in front of the sofa. In front of the sofa, you use the walking
+  // space to only sit"): a sofa standing free with the dining set behind it and less than the walkway's aim between them
+  // slides toward its TV with its table, chair and rug, as far as the TV's distances allow and no further than the
+  // walkway needs; undone if any walkway narrows for it
+  function walkBehindSofa(sp){
+    const parts=sp.parts || [sp.room], inSp=n=>parts.includes(roomOf(n));
+    const sofa=layer.find('.sku').find(n=>!n.getAttr('prop') && /sofa3|sofa_3|3 ?seat|sectional/i.test((n.getAttr('skuId')||'')+' '+((SKUS[n.getAttr('skuId')]||{}).name||'')) && inSp(n))
+      || layer.find('.sku').find(n=>!n.getAttr('prop') && seatRe.test(n.getAttr('skuId')||'') && inSp(n));
+    const table=layer.find('.sku').find(n=>!n.getAttr('prop') && dineRe.test(n.getAttr('skuId')||'') && inSp(n)); if(!sofa || !table) return null;
+    const faces={ 0:'B', 90:'L', 180:'T', 270:'R' }[((Math.round(sofa.rotation())%360)+360)%360]; if(!faces) return null;
+    const sb=boxOf(sofa), db=boxOf(table), across=H(faces) ? Math.min(sb.x+sb.w, db.x+db.w)-Math.max(sb.x, db.x) : Math.min(sb.y+sb.h, db.y+db.h)-Math.max(sb.y, db.y);
+    if(across<=0) return null;                                                                   // the set is not behind the sofa
+    const gap=faces==='B' ? sb.y-(db.y+db.h) : faces==='T' ? db.y-(sb.y+sb.h) : faces==='R' ? sb.x-(db.x+db.w) : db.x-(sb.x+sb.w);
+    // and as near its TV as the rules allow, to RULES.tv.nearFt from the sofa's front to the TV's face (PD, 11 Dec 2026: "Move
+    // the sofa further closer to the TV ... It can even be like 7 ft"; nearFt comes in catalogues from 11 Dec 2026, 7 until then)
+    const tvN=layer.find('.sku').find(n=>inSp(n) && /(^|_)tv(_|$)|television/i.test(n.getAttr('skuId')||'') && !/unit|console|panel/i.test(n.getAttr('skuId')||''));
+    const tvU=layer.find('.modular').find(g=>inSp(g) && /^tv/.test((((MODULES[g.getAttr('modType')]||{}).hl)||{}).role||''));
+    const face=tvN || tvU, fb=face && boxOf(face), toTv=fb ? (faces==='B' ? fb.y-(sb.y+sb.h) : faces==='T' ? sb.y-(fb.y+fb.h) : faces==='R' ? fb.x-(sb.x+sb.w) : sb.x-(fb.x+fb.w)) : null;
+    const nearer=toTv!=null && toTv>0 ? toTv-((RULES.tv||{}).nearFt || 7)*FT : 0;
+    const need=Math.max(RULES.clear.walkway*FT-gap, nearer); if(gap<0 || need<=0) return null;
+    // the most that keeps every walkway as wide as it was (11 Dec 2026, Evergreen F2: 0.8 ft brought the coffee table within
+    // 2.85 ft of the TV unit, on the one 3 ft way from the foyer to the bedrooms' passage), a tenth of a foot less each try
+    const before=walkLevels(sp), asWide=()=>{ const after=walkLevels(sp)||{}; return !narrows(before, sp) && Object.keys(before||{}).every(k=>(after[k]||0)>=before[k]); };
+    let sl=null;
+    for(let w=need; w>=FT/10-0.01; w-=FT/10){ sl=slideSitting(Object.assign({}, sp, { parts }), w); if(!sl) break; if(asWide()) break; sl.undo(); sl=null; }
+    const slid=sl ? sl.by : 0;
+    // still short of the aim: the dining set steps away from the sofa, half a foot at a time, while it keeps its 2 ft round
+    // the table inside the space, off the doors and every walkway as wide
+    let moved=0; const [ax, ay]={ B:[0,-1], T:[0,1], R:[-1,0], L:[1,0] }[faces], around=RULES.clear.aroundDining*FT;
+    const inSpace=b=>{ const far=faces==='B' ? { x:b.x, y:b.y-around, w:b.w, h:around } : faces==='T' ? { x:b.x, y:b.y+b.h, w:b.w, h:around } : faces==='R' ? { x:b.x-around, y:b.y, w:around, h:b.h } : { x:b.x+b.w, y:b.y, w:around, h:b.h };
+      return parts.some(p=>inside(far, rectOf(p), 2)); };
+    while(gap+slid+moved < RULES.clear.walkway*FT-1 && moved < 2*FT){
+      const x0=table.x(), y0=table.y(); table.position({ x:x0+ax*FT/2, y:y0+ay*FT/2 });
+      if(!inSpace(boxOf(table)) || atDoor(table, sp) || atMouth(table, sp) || narrows(before, sp)){ table.position({ x:x0, y:y0 }); break; }
+      moved+=FT/2; }
+    if(!slid && !moved) return null;
+    const ft1=v=>Math.round(v/FT*10)/10;
+    note(`Sitting area: the walkway runs behind the sofa, not in front of it: ${[slid ? `the sofa and its table brought ${ft1(slid)} ft nearer the TV${toTv!=null ? ` (${ft1(toTv-slid)} ft from the TV)` : ''}` : '', moved ? `the dining set ${ft1(moved)} ft further from the sofa` : ''].filter(Boolean).join(', ')} (${ft1(gap+slid+moved)} ft between them).`);
+    return { slid, moved };
   }
   function diningSearch(base, before){
     const parts=base.parts, around=RULES.clear.aroundDining*FT, cap=base.compact ? RULES.dining.compactMaxSeats : 6;
@@ -1602,6 +1734,7 @@
     const solid=layer.find('.sku').filter(n=>!n.getAttr('prop') && !((n.getAttr('mountFt')||0)>=3) && parts.includes(roomOf(n))).map(boxOf)
       .concat(layer.find('.modular').filter(g=>!(((MODULES[g.getAttr('modType')]||{}).mountFt||0)>=4) && parts.includes(roomOf(g))).map(boxOf));
     const fronts=parts.flatMap(p=>doorFronts(p)), keep=[base.landing, ...(base.wayZones||[]), ...(base.mouthZones||[])].filter(Boolean);
+    const view=laidView(parts); if(view) fronts.push(view);                                   // never between the sofa and the TV
     const K=layer.find('.room').find(r=>r.getAttr('rtype')==='kitchen');
     const named=Z=>parts.reduce((t,p)=>t+(/\bdining\b/.test(nameOf(p)) ? overlapArea(rectOf(p), Z) : 0), 0)/Math.max(1, Z.w*Z.h);
     for(const [id, n] of RULES.dining.sets){
@@ -1679,6 +1812,7 @@
     furnishSitting(sp, KO);
     placeCrockery(sp);                                         // before the dining set, which then keeps clear of it
     placeDining(sp, KO);
+    try{ walkBehindSofa(sp); }catch(e){ console.warn('[space rules] walkway behind the sofa', e); }
     if(sp.open && !sp.din) note('Dining: no place for a dining set leaves the sitting its room and the walkways clear (the sitting comes first); add one by hand.');
     livingStorage(sp);                                         // display and puja, after the dining set so they keep their distance
     // the TV unit, for the living's styling (js/hl_reveal.js) and a TV wall they said yes to: on every part of an open space
@@ -1713,7 +1847,69 @@
   const _clear=window.clearDesign;
   window.clearDesign=function(){ const r=_clear.apply(this, arguments); notes.length=0; window.SPACE_PLAN=null; renderNotes(); return r; };
 
-  window.SpaceRules={ alts:()=>openAlts.slice(), plan:planSpace, check:()=>window.SPACE_PLAN && checkWalkways(window.SPACE_PLAN), notes:()=>notes.slice(), note, small:SMALL, inSwing,
+  // ---------------- how good a living space's layout is, as laid (PD, 13 Dec 2026) ----------------
+  // PD: "build the system into showcasing multiple layouts ... The recommendation should be that this is most ideal
+  // according to the system, and here are the lesser ideal options. That also gives a sense that the system thought
+  // through and then recommended something." Each layout of the space is laid and judged here on what can be measured
+  // on the floor: the sofa's distance from the TV against the TV's size, the floor between them kept clear, a dining set
+  // in a place of its own, the walkways, and floor left with nothing in it. A score and its reasons, the good and the
+  // bad, in plain words; js/room_layouts.js ranks the layouts by it. Read-only: nothing is moved or taken out.
+  const VIEW={ nearX:1.2, farX:1.8 };                    // the sofa's front from the TV, in TV diagonals (4K: 1.2 to 1.8)
+  function judgeSpace(room){
+    const parts=room ? spaceOf(room) : null; if(!parts || !parts.length) return null;
+    const inP=n=>parts.includes(roomOf(n)), F=x=>Math.round(x/FT*2)/2, good=[], bad=[];
+    const plus=(w, t)=>good.push({ w, t }), minus=(w, t)=>bad.push({ w, t });
+    const skus=layer.find('.sku').filter(n=>inP(n) && !n.getAttr('prop')), nm=n=>((SKUS[n.getAttr('skuId')]||{}).name||n.getAttr('skuId')||'');
+    const sofa=skus.find(n=>/sofa|sectional/i.test(n.getAttr('skuId')+' '+nm(n)) && !/bed/i.test(n.getAttr('skuId')||''));
+    const din=skus.find(n=>/dining/i.test(n.getAttr('skuId')+' '+nm(n)) && !/chair$/i.test(nm(n)));
+    const tvSku=skus.find(n=>/\b\d{2}-inch\b|(^|_)tv(_|$)/i.test(nm(n)+' '+n.getAttr('skuId')) && !/console|unit/i.test(nm(n)));
+    const tvUnit=layer.find('.modular').find(g=>inP(g) && /^tv/i.test((((MODULES[g.getAttr('modType')]||{}).hl)||{}).role||''));
+    const tv=tvUnit || tvSku, inch=tvSku ? +((nm(tvSku).match(/(\d{2})-inch/)||[])[1]||0) : 0;
+    // the sitting: the sofa across from the TV, at the right distance for the TV's size
+    if(!sofa) minus(30, 'No sofa in the space.');
+    else if(!tv) minus(25, 'No TV unit for the sofa to face.');
+    else { const sb0=boxOf(sofa), tb0=boxOf(tv), v=viewBand(sb0, null, null, tb0), across=Math.min(sb0.y+sb0.h, tb0.y+tb0.h)>Math.max(sb0.y, tb0.y);
+      // a sofa with a lounger or chaise (deeper than 3.6 ft) is measured from its seats' front, 3 ft off its back, not the chaise's end
+      const deep=(across ? sb0.w : sb0.h)/FT>3.6, d=(across ? v.w : v.h)/FT+(deep ? (across ? sb0.w : sb0.h)/FT-3 : 0);
+      if(!(v.w*v.h>0)) minus(20, 'The sofa does not face the TV.');
+      else if(inch){ const lo=inch*VIEW.nearX/12, hi=inch*VIEW.farX/12;
+        if(d<lo-0.25) minus(Math.round((lo-d)*6), `The sofa is ${F(d*FT)} ft from the ${inch}-inch TV: too near for its size (${F(lo*FT)} ft at least).`);
+        else if(d>hi+0.25) minus(Math.round((d-hi)*5), `The sofa is ${F(d*FT)} ft from the ${inch}-inch TV: far for its size (${F(hi*FT)} ft at most).`);
+        else plus(10, `The sofa is ${F(d*FT)} ft from the ${inch}-inch TV, right for its size.`); }
+      else plus(6, `The sofa faces the TV unit, ${F(d*FT)} ft across.`);
+      // the floor between them clear: nothing but a centre table and a rug
+      if(v.w*v.h>0){ const inView=skus.concat(layer.find('.modular').filter(g=>inP(g) && !(((MODULES[g.getAttr('modType')]||{}).mountFt||0)>=3)))
+          .filter(n=>n!==sofa && n!==tv && n!==tvSku && !((n.getAttr('mountFt')||0)>=3) && !/coffee|centre table|center table|nesting|rug/i.test(n.getAttr('skuId')+' '+nm(n)))
+          .filter(n=>overlapsRect(inset(boxOf(n), FT/4), v));
+        if(inView.length) minus(30, `The ${nm(inView[0]).replace(/\s*[-,(].*$/, '').toLowerCase()} stands between the sofa and the TV.`);
+        else plus(6, 'Nothing stands between the sofa and the TV.'); } }
+    // the dining set in a place of its own: not in the sitting, not on the main floor where an alcove or part is free for it
+    if(!din) minus(8, 'No dining set in the space.');
+    else if(sofa){ const db=boxOf(din), sb=boxOf(sofa), gap=Math.max(db.x-(sb.x+sb.w), sb.x-(db.x+db.w), db.y-(sb.y+sb.h), sb.y-(db.y+db.h))/FT;
+      const own=parts.length>1 && parts.filter(p=>p!==roomOf(sofa)).some(p=>overlapArea(rectOf(p), db)>=0.8*db.w*db.h);
+      if(own) plus(8, 'The dining set has a part of the space to itself.');
+      else if(gap>=3) plus(4, `The dining set stands ${F(gap*FT)} ft from the sofa, a zone of its own.`);
+      else minus(4, `The dining set is ${F(Math.max(0, gap)*FT)} ft from the sofa: the two zones run into each other.`); }
+    // the walkways from the main door, as they stand
+    const sp=window.SPACE_PLAN && window.SPACE_PLAN.parts && window.SPACE_PLAN.parts.some(p=>parts.includes(p)) ? window.SPACE_PLAN : null;
+    const lv=sp ? (walkLevels(sp)||{}) : {}, tight=Object.keys(lv).filter(k=>lv[k]<3);
+    if(Object.keys(lv).length && !tight.length) plus(6, 'Every walkway from the main door is 3 ft or more.');
+    tight.forEach(k=>minus(lv[k]>=2 ? 4 : 12, `The way to ${k} is ${lv[k]>=2 ? 'under 3 ft' : 'tight'}.`));
+    // floor left with nothing in it: the largest empty stretch, a foot and a half clear of every piece and a foot off the walls
+    const C=FT/2, rs=parts.map(rectOf), X0=Math.min(...rs.map(r=>r.x)), Y0=Math.min(...rs.map(r=>r.y)), nx=Math.ceil((Math.max(...rs.map(r=>r.x+r.w))-X0)/C), ny=Math.ceil((Math.max(...rs.map(r=>r.y+r.h))-Y0)/C);
+    const solid=skus.concat(layer.find('.modular').filter(inP)).filter(n=>!((n.getAttr('mountFt')||0)>=4) && !(((MODULES[n.getAttr('modType')]||{}).mountFt||0)>=4)).map(n=>{ const b=boxOf(n), e=1.5*FT; return { x:b.x-e, y:b.y-e, w:b.w+2*e, h:b.h+2*e }; });
+    const hgt=new Array(nx).fill(0); let best=0;
+    for(let j=0;j<ny;j++){ for(let i=0;i<nx;i++){ const x=X0+(i+0.5)*C, y=Y0+(j+0.5)*C;
+        const free=rs.some(r=>x>r.x+FT && x<r.x+r.w-FT && y>r.y+FT && y<r.y+r.h-FT) && !solid.some(b=>x>b.x && x<b.x+b.w && y>b.y && y<b.y+b.h);
+        hgt[i]=free ? hgt[i]+1 : 0; }
+      const st=[]; for(let i=0;i<=nx;i++){ const h=i<nx ? hgt[i] : 0; let k=i;
+        while(st.length && st[st.length-1][1]>=h){ const [k0,h0]=st.pop(); best=Math.max(best, h0*(i-k0)); k=k0; } st.push([k,h]); } }
+    const empty=best*(C/FT)*(C/FT), total=rs.reduce((t,r)=>t+r.w*r.h, 0)/(FT*FT);
+    if(empty>=60 && empty>=0.18*total) minus(Math.round((empty-50)/8), `About ${Math.round(empty/10)*10} sq ft of the floor is left with nothing in it, while the sitting and dining share the rest.`);
+    const score=good.reduce((t,x)=>t+x.w, 0)-bad.reduce((t,x)=>t+x.w, 0);
+    return { score, good:good.sort((a,b)=>b.w-a.w).map(x=>x.t), bad:bad.sort((a,b)=>b.w-a.w).map(x=>x.t) };
+  }
+  window.SpaceRules={ judge:judgeSpace, alts:()=>openAlts.slice(), plan:planSpace, check:()=>window.SPACE_PLAN && checkWalkways(window.SPACE_PLAN), notes:()=>notes.slice(), note, small:SMALL, inSwing,
     // the main door (PD, 22 Oct 2026): the floor kept clear in front of it, whether a piece stands there, the walkways as levels
     // now (the way in among them), and why a piece just laid is in the way ('' when it is not), given the levels before it
     landing:()=>(window.SPACE_PLAN||{}).landing || null, atDoor:n=>atDoor(n, window.SPACE_PLAN),

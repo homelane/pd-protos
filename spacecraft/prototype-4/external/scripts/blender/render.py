@@ -74,13 +74,32 @@ for m in bpy.data.materials:
         try: m.surface_render_method = 'DITHERED'
         except Exception: pass
 
-# the engine: Cycles on the M5's GPU (Metal), denoised, filmic
+# the engine: Cycles on the M5's GPU (Metal), denoised, filmic (the Showroom's photographs); or EEVEE, Blender's light mode
+# (PD, 10 Dec 2026: a visitor's own room as a 360 view, quick). REQ engine: 'cycles' (default) or 'eevee'; samples: Cycles'
+# samples (160) or EEVEE's (64); denoise: Cycles' denoiser (on)
+ENGINE = REQ.get('engine', 'cycles')
 prefs = bpy.context.preferences.addons['cycles'].preferences
 prefs.compute_device_type = 'METAL'; prefs.get_devices()
 for d in prefs.devices: d.use = True
-scene.render.engine = 'CYCLES'; scene.cycles.device = 'GPU'
-scene.cycles.samples = int(REQ.get('samples', 160)); scene.cycles.use_denoising = True
-scene.cycles.max_bounces = 8; scene.cycles.diffuse_bounces = 4; scene.cycles.glossy_bounces = 4; scene.cycles.transparent_max_bounces = 8
+if ENGINE == 'eevee':
+    names = bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items.keys()
+    scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in names else 'BLENDER_EEVEE'
+    ee = scene.eevee; ee.taa_render_samples = int(REQ.get('samples', 64))
+    for k, v in (('use_raytracing', True), ('use_shadows', True), ('use_fast_gi', True), ('use_overscan', True), ('overscan_size', 10.0), ('shadow_ray_count', 2), ('shadow_step_count', 8)):
+        try: setattr(ee, k, v)
+        except Exception: pass
+    try: ee.ray_tracing_options.resolution_scale = '1'; ee.ray_tracing_options.use_denoise = True
+    except Exception: pass
+    # (glass refracts in EEVEE only when the material asks for it)
+    for m in bpy.data.materials:
+        pb = m.use_nodes and next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if pb and pb.inputs['Transmission Weight'].default_value > 0.5:
+            try: m.use_raytrace_refraction = True
+            except Exception: pass
+else:
+    scene.render.engine = 'CYCLES'; scene.cycles.device = 'GPU'
+    scene.cycles.samples = int(REQ.get('samples', 160)); scene.cycles.use_denoising = bool(REQ.get('denoise', True))
+    scene.cycles.max_bounces = 8; scene.cycles.diffuse_bounces = 4; scene.cycles.glossy_bounces = 4; scene.cycles.transparent_max_bounces = 8
 scene.view_settings.view_transform = 'AgX'; scene.view_settings.look = 'AgX - Medium High Contrast'; scene.view_settings.exposure = float(REQ.get('exposure', -0.1))
 W, H = REQ.get('size', [1600, 1000]); scene.render.resolution_x, scene.render.resolution_y = W, H
 scene.render.image_settings.file_format = 'JPEG'; scene.render.image_settings.quality = 90
@@ -186,6 +205,7 @@ if REQ.get('stage'):
     STAGED = staging.stage(scene, P, rooms, WALL_H, st.get('pieces', []), st.get('palettes', {}), st.get('seed', 'home'))
     PIECES = st.get('pieces', [])
     print('STAGED', len(STAGED)); [print('  ', x) for x in STAGED]
+if not PIECES and REQ.get('pieces'): PIECES = REQ['pieces']   # the design's pieces without the stylist's pass (a visitor's render: only what the quote holds)
 
 cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_data); scene.collection.objects.link(cam); scene.camera = cam
 cam_data.sensor_width = 36
@@ -332,9 +352,9 @@ def hero_camera(r):
 
 MAIN = ('living', 'bed', 'kitchen', 'study', 'dress')
 done = []
-def shoot(name):
+def shoot(name, label=None):
     scene.render.filepath = os.path.join(OUT, name + '.jpg'); t = time.time()
-    bpy.ops.render.render(write_still=True); done.append({ 'name': name, 'file': name + '.jpg', 's': round(time.time() - t, 1) }); print('RENDERED', name, done[-1]['s'])
+    bpy.ops.render.render(write_still=True); done.append({ 'name': name, 'file': name + '.jpg', 's': round(time.time() - t, 1), **({ 'label': label } if label else {}) }); print('RENDERED', name, done[-1]['s'])
 
 kind = REQ.get('kind', 'rooms')
 if kind == 'rooms':
@@ -343,15 +363,110 @@ if kind == 'rooms':
         if r['label'] not in want: continue
         sun_into(r); hc = hero_camera(r) if PIECES else None
         at, to = hc or room_camera(r); look(at, to, 18 if hc else (17 if r['w'] * r['h'] < 180 else 20)); print('CAMERA', r['label'], 'hero' if hc else 'room')
-        shoot(r['label'].lower().replace(' ', '-').replace('.', ''))
+        shoot(r['label'].lower().replace(' ', '-').replace('.', ''), r['label'])
 elif kind == 'snapshot':
     c = REQ['camera']; look(P(c['at'][0], c['at'][1], c.get('h', 1.45)), P(c['look'][0], c['look'][1], c.get('lookH', 1.2)), c.get('lens', 20)); shoot(REQ.get('name', 'snapshot'))
 elif kind == 'pano':
-    cam_data.type = 'PANO'; cam_data.panorama_type = 'EQUIRECTANGULAR'; scene.render.resolution_x, scene.render.resolution_y = REQ.get('size', [4096, 2048])
+    # a room as a 360 view a visitor looks round and walks on from (PD, 10 Dec 2026: "photoreal images joined into a walkable
+    # space", as Homestyler's and Coohom's tours): equirectangular, the middle of the picture the plan's up (yaw 0), yaw growing
+    # to the right; from eye height at a good spot (stand); Cycles' own 360 camera, or EEVEE's six views stitched into one.
+    # REQ: rooms (labels), width (4096: the picture is width x width/2), eye (1.5 m), pieces (the design's, plan feet: where
+    # the beds and sofas are), quality (JPEG, 85). done.json: each view's file, where it stands (plan feet) and faces first
+    PW = int(REQ.get('width', 4096)); EYE_P = float(REQ.get('eye', 1.5)); QUAL = int(REQ.get('quality', 85))
+    scene.render.image_settings.quality = QUAL
     want = REQ.get('rooms') or [r['label'] for r in rooms if r['rtype'] in MAIN and not r['label'].endswith(')')]
-    for r in rooms:
-        if r['label'] not in want: continue
-        c = P(r['x'] + r['w'] / 2, r['y'] + r['h'] / 2, 1.45); cam.location = c; cam.rotation_euler = (math.radians(90), 0, 0)
-        shoot('360-' + r['label'].lower().replace(' ', '-').replace('.', ''))
+    def yaw_of(px, py): return round(math.degrees(math.atan2(px, -py)), 1)   # a plan direction as a yaw (0: the plan's up)
+    def foot(p):
+        t = math.radians(p.get('rot', 0)); c, s_ = abs(math.cos(t)), abs(math.sin(t)); hw = (p['w'] * c + p['d'] * s_) / 2 / FT; hd = (p['w'] * s_ + p['d'] * c) / 2 / FT
+        return (p['x'] - hw, p['y'] - hd, p['x'] + hw, p['y'] + hd)
+    FP = [foot(p) for p in PIECES if p.get('z', 0) <= 1.2 and p['kind'] not in ('fan', 'ac', 'curtain', 'light')]
+    def free_at(x, y, m): return all(not (a - m <= x <= c + m and b - m <= y <= d + m) for a, b, c, d in FP)
+    def clear(x, y):
+        """Room to stand at a plan point: nothing within 0.35 m at the eye and at the hip, and the floor under it (never on a bed)."""
+        a = P(x, y, EYE_P); hip = P(x, y, 0.9)
+        if min(free(a, a + Vector((math.cos(t), math.sin(t), 0)) * 0.35) for t in [i * math.pi / 4 for i in range(8)]) < 0.33: return False
+        if min(free(hip, hip + Vector((math.cos(t), math.sin(t), 0)) * 0.3) for t in [i * math.pi / 4 for i in range(8)]) < 0.28: return False
+        return free(a, P(x, y, 0.0)) > EYE_P - 0.08
+    def stand(r):
+        """Where the view stands and which way it first faces (after the Showroom's tour, showroom/studio/tour/flat.py): a
+        bedroom out from the bed's foot, facing its headboard; any other room at its most open spot (far from the pieces and
+        the walls, near its middle), facing its pieces."""
+        ps = parts_of(r) if not r['label'].endswith(')') else [r]
+        inside = lambda x, y, e: any(q['x'] + e <= x <= q['x'] + q['w'] - e and q['y'] + e <= y <= q['y'] + q['h'] - e for q in ps)
+        mine = [p for p in PIECES if base(p['room']) == base(r['label'])]
+        bed = next((p for p in mine if p['kind'] == 'bed'), None)
+        if bed:
+            t = math.radians(bed.get('rot', 0)); fx, fy = -math.sin(t), math.cos(t)   # its front, in plan
+            for mg, ks in ((0.8, (3.0, 2.6, 2.2, 1.8, 1.5)), (0.45, (1.5, 1.2, 1.0))):
+                for k in ks:
+                    x, y = bed['x'] + fx * (bed['d'] / FT / 2 + k), bed['y'] + fy * (bed['d'] / FT / 2 + k)
+                    if inside(x, y, 0.8) and free_at(x, y, mg) and clear(x, y): return x, y, yaw_of(-fx, -fy)
+        q = max(ps, key=lambda q: q['w'] * q['h']); cx, cy = q['x'] + q['w'] / 2, q['y'] + q['h'] / 2
+        own = [p for p in mine if inside(p['x'], p['y'], 0)]   # one part of a living space faces its own pieces, not the whole space's
+        heavy = [p for p in (own or mine) if p['kind'] in ('sofa', 'dining', 'tv-unit', 'cabinet', 'wardrobe', 'bed', 'desk', 'vanity')] or own or mine
+        best = None
+        # well clear of the pieces (feet) in the room; then, for one part of a living space too small for that, up to 4 ft out
+        # into the rest of the space (still looking at this part's pieces); else as clear as the room allows
+        space = parts_of(r); near = lambda x, y: any(z['x'] - 4 <= x <= z['x'] + z['w'] + 4 and z['y'] - 4 <= y <= z['y'] + z['h'] + 4 for z in ps)
+        tries = [(ps, 1.5)] + ([(space, 1.5)] if len(space) > len(ps) else []) + [(ps, 0.6)]
+        for where, gap in tries:
+            for z in where:
+                for i in range(1, 14):
+                    for j in range(1, 14):
+                        x = z['x'] + z['w'] * i / 14; y = z['y'] + z['h'] * j / 14
+                        if not any(w['x'] + 1 <= x <= w['x'] + w['w'] - 1 and w['y'] + 1 <= y <= w['y'] + w['h'] - 1 for w in where) or not near(x, y): continue
+                        dw = min(x - z['x'], z['x'] + z['w'] - x, y - z['y'], z['y'] + z['h'] - y) if z in ps else 3
+                        dp = min([max(a - x, x - c, b - y, y - d) if not (a <= x <= c and b <= y <= d) else -1 for a, b, c, d in FP] + [99])
+                        if dp < gap: continue
+                        score = min(dw, 3) + min(dp, 3) * 1.5 - math.hypot(x - cx, y - cy) * 0.3
+                        if not best or score > best[0]:
+                            if clear(x, y): best = (score, x, y)
+            if best: break
+        x, y = (best[1], best[2]) if best else (cx, cy)
+        if heavy:   # towards the pieces, each by its size (a dining table more than the crockery unit beside it)
+            wt = [max(p['w'] * p['d'], 0.05) for p in heavy]; W = sum(wt)
+            hx = sum(p['x'] * w for p, w in zip(heavy, wt)) / W - x; hy = sum(p['y'] * w for p, w in zip(heavy, wt)) / W - y
+            if math.hypot(hx, hy) > 0.5: return x, y, yaw_of(hx, hy)
+        return x, y, 0.0
+    def eevee_pano(at, path):
+        """EEVEE has no 360 camera: six square views, 90 degrees each, stitched into one equirectangular picture (numpy)."""
+        import numpy as np
+        S = max(512, int(PW / 4 * 1.08)); scene.render.resolution_x = scene.render.resolution_y = S; scene.render.image_settings.file_format = 'PNG'
+        cam_data.type = 'PERSP'; cam_data.sensor_fit = 'HORIZONTAL'; cam_data.angle = math.pi / 2; cam_data.shift_x = cam_data.shift_y = 0; cam.location = at
+        faces = []
+        for k, rot in enumerate([(90, 0, 0), (90, 0, -90), (90, 0, 180), (90, 0, 90), (180, 0, 0), (0, 0, 0)]):   # +Y, +X, -Y, -X, up, down
+            cam.rotation_euler = tuple(math.radians(a) for a in rot); bpy.context.view_layer.update()
+            f = os.path.join(OUT, '_face%d.png' % k); scene.render.filepath = f; bpy.ops.render.render(write_still=True); print('FACE', k + 1, 6)
+            im = bpy.data.images.load(f); px = np.empty(S * S * 4, dtype=np.float32); im.pixels.foreach_get(px); bpy.data.images.remove(im); os.remove(f)
+            R = np.array(cam.matrix_world.to_3x3(), dtype=np.float64)
+            faces.append((px.reshape(S, S, 4)[:, :, :3], R))
+        Wd, Hd = PW, PW // 2
+        lon = (np.arange(Wd) + 0.5) / Wd * 2 * np.pi - np.pi; lat = np.pi / 2 - (np.arange(Hd) + 0.5) / Hd * np.pi
+        LON, LAT = np.meshgrid(lon, lat); D = np.stack([np.sin(LON) * np.cos(LAT), np.cos(LON) * np.cos(LAT), np.sin(LAT)], -1)   # Blender's frame: yaw 0 is +Y
+        out = np.zeros((Hd, Wd, 3), dtype=np.float32); best = np.full((Hd, Wd), -1.0)
+        for img, R in faces:
+            L = D @ R   # into the camera's frame (R's columns are its axes): x right, y up, -z ahead
+            fwd = -L[..., 2]; ok = fwd > 1e-6
+            u = np.where(ok, L[..., 0] / np.maximum(fwd, 1e-6), 9); v = np.where(ok, L[..., 1] / np.maximum(fwd, 1e-6), 9)
+            m = ok & (np.abs(u) <= 1.0) & (np.abs(v) <= 1.0) & (fwd > best)
+            if not m.any(): continue
+            fx = (u[m] + 1) / 2 * (S - 1); fy = (v[m] + 1) / 2 * (S - 1)   # (Blender's rows run bottom up, as v does)
+            x0 = np.floor(fx).astype(int); y0 = np.floor(fy).astype(int); x1 = np.minimum(x0 + 1, S - 1); y1 = np.minimum(y0 + 1, S - 1); ax = (fx - x0)[:, None]; ay = (fy - y0)[:, None]
+            out[m] = (img[y0, x0] * (1 - ax) + img[y0, x1] * ax) * (1 - ay) + (img[y1, x0] * (1 - ax) + img[y1, x1] * ax) * ay
+            best[m] = fwd[m]
+        rgba = np.concatenate([out[::-1], np.ones((Hd, Wd, 1), dtype=np.float32)], -1)   # (rows bottom up again, for Blender)
+        im = bpy.data.images.new('pano', Wd, Hd, alpha=False); im.colorspace_settings.name = 'sRGB'; im.pixels.foreach_set(rgba.ravel())
+        im.file_format = 'JPEG'; im.save(filepath=path, quality=QUAL); bpy.data.images.remove(im)
+    for label in want:
+        r = next((x for x in rooms if x['label'] == label), None)
+        if not r: print('NO ROOM', label); continue
+        sun_into(r); x, y, face = stand(r); at = P(x, y, EYE_P); name = '360-' + label.lower().replace(' ', '-').replace('.', '').replace('(', '').replace(')', '')
+        path = os.path.join(OUT, name + '.jpg'); t = time.time(); print('PANO', label, round(x, 2), round(y, 2), 'faces', face)
+        if ENGINE == 'eevee': eevee_pano(at, path)
+        else:
+            cam_data.type = 'PANO'; cam_data.panorama_type = 'EQUIRECTANGULAR'; scene.render.resolution_x, scene.render.resolution_y = PW, PW // 2
+            cam.location = at; cam.rotation_euler = (math.radians(90), 0, 0); scene.render.image_settings.file_format = 'JPEG'
+            scene.render.filepath = path; bpy.ops.render.render(write_still=True)
+        done.append({ 'name': name, 'file': name + '.jpg', 'label': label, 'at': [round(x, 3), round(y, 3)], 'eye': EYE_P, 'face': face, 's': round(time.time() - t, 1) }); print('RENDERED', name, done[-1]['s'])
 
 json.dump({ 'kind': kind, 'images': done }, open(os.path.join(OUT, 'done.json'), 'w'))

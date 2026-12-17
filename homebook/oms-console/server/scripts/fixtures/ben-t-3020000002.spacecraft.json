@@ -1,0 +1,1795 @@
+{
+ "about": "Ben-T-3020000002's two SpaceCraft design options, read from SpaceCraft's open-kitchen 3 BHK home (TMP-OPEN-KITCHEN) by the same code its Send to Roster button runs (RosterLink.fromCanvas), at each option's own quote budget. Option B is the quotation locked in SpaceCraft as v3. The showcase writes them as design and quote v1 (Option A) and v2 (Option B).",
+ "exportedAt": "2026-10-11T07:27:39.651Z",
+ "spacecraftHome": "tmp-open-kitchen",
+ "plan": {
+  "id": "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53",
+  "version": 1,
+  "config": "3 BHK",
+  "sqft": 1620,
+  "rooms": [
+   "Sit Out 1",
+   "Ser Room",
+   "Sit Out 1",
+   "Toilet-1",
+   "Bedroom-3",
+   "Living Cum Dining",
+   "Foyer",
+   "Living Cum Dining",
+   "M.. Bedroom",
+   "Toilet-3",
+   "Dress",
+   "Wide Passage",
+   "Bedroom-2",
+   "Bedroom 2",
+   "Pow Rm.",
+   "Kitchen-1",
+   "Ser. Room",
+   "Utility",
+   "Toilet-2",
+   "Toilet",
+   "M.. Bedroom",
+   "Sit Out 3",
+   "Sit Out 2"
+  ]
+ },
+ "lock": {
+  "version": 3,
+  "at": "2026-10-11T11:33:50",
+  "option": "B",
+  "payable": null
+ },
+ "options": [
+  {
+   "id": "A",
+   "name": "Option A",
+   "budget": null,
+   "rooms": [
+    {
+     "room": "Kitchen-1",
+     "items": [
+      {
+       "kind": "module",
+       "code": "BBC1S-LEFT-1050",
+       "sku": "d74088cc-6e86-46b1-8cc1-044a5d0ec118",
+       "name": "Base Blind Corner Module 1 Shutter - Left, 1050 wide",
+       "group": "Base",
+       "w": 1050,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "T1SPOJC-150",
+       "sku": "e98148fc-cfc1-4469-9599-bf39107cc689",
+       "name": "Tall Cabinet Pull out Janitor Closet, 150 wide",
+       "group": "Tall",
+       "w": 150,
+       "d": 603,
+       "h": 2140,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x1, PVC adjustable leg 100-150 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "T1BS1TSO-600",
+       "sku": "8e2f278e-734c-43ef-bf9f-546e26c090d3",
+       "name": "Tall Cabinet Shutter- Built In Oven, 600 wide",
+       "group": "Tall",
+       "w": 600,
+       "d": 603,
+       "h": 2020,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x16"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 1050,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B3DR-600",
+       "sku": "bac61c2f-1b8f-4262-b731-399014018d44",
+       "name": "Base Cabinet 3 Drawer, 600 wide",
+       "group": "Base",
+       "w": 600,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "module",
+       "code": "SB2S-V1-1000",
+       "sku": "8622bef8-beee-435b-a138-924f221c4f2b",
+       "name": "Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide",
+       "group": "Base",
+       "w": 1000,
+       "d": 603,
+       "h": 850,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "appliance",
+       "code": "sink",
+       "sku": null,
+       "name": "Sink",
+       "group": null,
+       "w": 823,
+       "d": 488,
+       "h": 30,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "BBC1S-LEFT-1050",
+       "sku": "d74088cc-6e86-46b1-8cc1-044a5d0ec118",
+       "name": "Base Blind Corner Module 1 Shutter - Left, 1050 wide",
+       "group": "Base",
+       "w": 1050,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "KBF-54",
+       "sku": "985d1c56-ae04-472c-98d5-dd76c3281efd",
+       "name": "Kitchen Base Filler, 54 wide",
+       "group": "Filler",
+       "w": 58,
+       "d": 578,
+       "h": 720,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU)"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 2711,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B3DR-600",
+       "sku": "bac61c2f-1b8f-4262-b731-399014018d44",
+       "name": "Base Cabinet 3 Drawer, 600 wide",
+       "group": "Base",
+       "w": 600,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "module",
+       "code": "H3DR-900",
+       "sku": "f13e7f3b-44fb-4300-8938-1b616180de95",
+       "name": "Hob Cabinet 3 Drawer, 900 wide",
+       "group": "Base",
+       "w": 900,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "appliance",
+       "code": "hob",
+       "sku": null,
+       "name": "Cooktop / hob",
+       "group": null,
+       "w": 762,
+       "d": 549,
+       "h": 30,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "appliance",
+       "code": "chimney",
+       "sku": null,
+       "name": "Chimney",
+       "group": null,
+       "w": 762,
+       "d": 427,
+       "h": 457,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B3DR-600",
+       "sku": "bac61c2f-1b8f-4262-b731-399014018d44",
+       "name": "Base Cabinet 3 Drawer, 600 wide",
+       "group": "Base",
+       "w": 600,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "module",
+       "code": "BBC1S-LEFT-1050",
+       "sku": "d74088cc-6e86-46b1-8cc1-044a5d0ec118",
+       "name": "Base Blind Corner Module 1 Shutter - Left, 1050 wide",
+       "group": "Base",
+       "w": 1050,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 3166,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B2S-800",
+       "sku": "c2a0f4d1-3bd3-4609-b4d5-d4389dc70ef4",
+       "name": "Base Cabinet 2 Shutter, 800 wide",
+       "group": "Base",
+       "w": 800,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 803,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "W1S-600",
+       "sku": "d548ae36-8c92-4a8f-bf32-addd1fbf6a59",
+       "name": "Wall Cabinet 1 Shutter, 600 wide",
+       "group": "Wall",
+       "w": 600,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WLC2AGS-650",
+       "sku": "2ccd4b55-5a2c-4400-9e43-8697272b8219",
+       "name": "Kitchen Wall L Corner Aluminium Glass Shutter, 650 wide",
+       "group": "Wall",
+       "w": 650,
+       "d": 650,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm"
+      },
+      {
+       "kind": "module",
+       "code": "WLC2AGS-650",
+       "sku": "2ccd4b55-5a2c-4400-9e43-8697272b8219",
+       "name": "Kitchen Wall L Corner Aluminium Glass Shutter, 650 wide",
+       "group": "Wall",
+       "w": 650,
+       "d": 650,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm"
+      },
+      {
+       "kind": "module",
+       "code": "W2AGS-900",
+       "sku": "971b6e2b-525a-47bb-be64-cfa3865e9a8c",
+       "name": "Wall Cabinet 2 Aluminium Glass Shutter, 900 wide",
+       "group": "Wall",
+       "w": 900,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Dress",
+     "items": [
+      {
+       "kind": "module",
+       "code": "HW-2S-1000-2",
+       "sku": "37d92b30-61e6-4a56-bc69-9f0aede55ade",
+       "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "HW-2S-1000-2",
+       "sku": "37d92b30-61e6-4a56-bc69-9f0aede55ade",
+       "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "LF-S-2S-1000",
+       "sku": "af9b4408-b78d-4ca6-a272-d42f95ce9f04",
+       "name": "Loft Frame and Shutter-2S, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8, Bar handle up to 160 mm x2"
+      },
+      {
+       "kind": "module",
+       "code": "LF-S-2S-1000",
+       "sku": "af9b4408-b78d-4ca6-a272-d42f95ce9f04",
+       "name": "Loft Frame and Shutter-2S, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8, Bar handle up to 160 mm x2"
+      },
+      {
+       "kind": "module",
+       "code": "hl_lsp_left_665@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Side Panel Left, 118 wide",
+       "group": null,
+       "w": 118,
+       "d": 603,
+       "h": 643,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "hl_lsp_right_665@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Side Panel Right, 118 wide",
+       "group": null,
+       "w": 118,
+       "d": 603,
+       "h": 643,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      }
+     ]
+    },
+    {
+     "room": "M.. Bedroom",
+     "items": [
+      {
+       "kind": "module",
+       "code": "HWD2ED-1S-600",
+       "sku": "3a03dccb-934b-4e1d-a6f0-849ebd97af3d",
+       "name": "Hinged Wardrobe Dresser 1 Shutter, 600 wide",
+       "group": "Wardrobe",
+       "w": 600,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x3, Soft-close telescopic channel 450-500 mm x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      }
+     ]
+    },
+    {
+     "room": "Living Cum Dining",
+     "items": [
+      {
+       "kind": "module",
+       "code": "B2SPO-S-900",
+       "sku": "d79f71e5-598b-4ecb-ac14-22d4d2bfaa21",
+       "name": "Base 2 Shutter Push Open-S, 900 wide",
+       "group": "TV unit",
+       "w": 900,
+       "d": 578,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x36, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "B2SPO-S-900",
+       "sku": "d79f71e5-598b-4ecb-ac14-22d4d2bfaa21",
+       "name": "Base 2 Shutter Push Open-S, 900 wide",
+       "group": "TV unit",
+       "w": 900,
+       "d": 578,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x36, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "OW-1RS-300",
+       "sku": "24702c4a-9ab6-4d17-a187-21615827b1e9",
+       "name": "Open Wall Cabinet 1 Removable Shelf, 300 wide",
+       "group": "Display",
+       "w": 300,
+       "d": 330,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x32"
+      },
+      {
+       "kind": "module",
+       "code": "OW-1RS-300",
+       "sku": "24702c4a-9ab6-4d17-a187-21615827b1e9",
+       "name": "Open Wall Cabinet 1 Removable Shelf, 300 wide",
+       "group": "Display",
+       "w": 300,
+       "d": 330,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x32"
+      }
+     ]
+    },
+    {
+     "room": "Toilet",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 603,
+       "h": 550,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet-2",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 603,
+       "h": 550,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Pow Rm.",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 603,
+       "h": 550,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet-3",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 603,
+       "h": 550,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet-1",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 603,
+       "h": 550,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Bedroom-3",
+     "items": [
+      {
+       "kind": "module",
+       "code": "STPDR-1200",
+       "sku": "26920451-7f7c-424b-8aad-ee9d57434eff",
+       "name": "Study Table Pencile Drawer, 1200 wide",
+       "group": "Study",
+       "w": 1200,
+       "d": 580,
+       "h": 750,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      },
+      {
+       "kind": "module",
+       "code": "INSW-2DR-1800",
+       "sku": "98284b7d-5ebd-4831-ba90-aaf9485d5047",
+       "name": "Inset Sliding Wardrobe - 2 Door, 1800 wide",
+       "group": "Wardrobe",
+       "w": 1800,
+       "d": 625,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      }
+     ]
+    },
+    {
+     "room": "Foyer",
+     "items": [
+      {
+       "kind": "module",
+       "code": "SR2FD1TD-900",
+       "sku": "428e5c1a-e4bb-445b-9f18-a1c587dbd71a",
+       "name": "Shoe Rack 2 Flap down shutter 1 Top Drawer, 900 wide",
+       "group": "Foyer",
+       "w": 900,
+       "d": 325,
+       "h": 1050,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Gas strut lift-up, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8"
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "categories": {
+     "modules": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "appliances": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "services": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "furniture": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "designFee": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     }
+    },
+    "modules": 1255993,
+    "appliances": 56500,
+    "services": 0,
+    "furniture": 0,
+    "designFee": null,
+    "list": null,
+    "payable": null,
+    "discount": null,
+    "discountPct": null,
+    "gst": null,
+    "valueExGst": null
+   }
+  },
+  {
+   "id": "B",
+   "name": "Option B: Walnut wood, Signature",
+   "budget": null,
+   "rooms": [
+    {
+     "room": "Bedroom-3",
+     "items": [
+      {
+       "kind": "module",
+       "code": "HW-2S-1000-2",
+       "sku": "37d92b30-61e6-4a56-bc69-9f0aede55ade",
+       "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "HW-2S-1000-2",
+       "sku": "37d92b30-61e6-4a56-bc69-9f0aede55ade",
+       "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "LF-S-2S-1000",
+       "sku": "af9b4408-b78d-4ca6-a272-d42f95ce9f04",
+       "name": "Loft Frame and Shutter-2S, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8, Bar handle up to 160 mm x2"
+      },
+      {
+       "kind": "module",
+       "code": "LF-S-2S-1000",
+       "sku": "af9b4408-b78d-4ca6-a272-d42f95ce9f04",
+       "name": "Loft Frame and Shutter-2S, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8, Bar handle up to 160 mm x2"
+      },
+      {
+       "kind": "module",
+       "code": "STPDR-1200",
+       "sku": "26920451-7f7c-424b-8aad-ee9d57434eff",
+       "name": "Study Table Pencile Drawer, 1200 wide",
+       "group": "Study",
+       "w": 1200,
+       "d": 580,
+       "h": 750,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      },
+      {
+       "kind": "module",
+       "code": "hl_lsp_left_665@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Side Panel Left, 118 wide",
+       "group": null,
+       "w": 118,
+       "d": 603,
+       "h": 643,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "hl_lsp_right_665@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Side Panel Right, 118 wide",
+       "group": null,
+       "w": 118,
+       "d": 603,
+       "h": 643,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "hl_ltf_1000@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Top Filler, 1000 wide",
+       "group": null,
+       "w": 1764,
+       "d": 603,
+       "h": 143,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      }
+     ]
+    },
+    {
+     "room": "Dress",
+     "items": [
+      {
+       "kind": "module",
+       "code": "HW-2S-1000-2",
+       "sku": "37d92b30-61e6-4a56-bc69-9f0aede55ade",
+       "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "HW-2S-1000-2",
+       "sku": "37d92b30-61e6-4a56-bc69-9f0aede55ade",
+       "name": "Hinged Wardrobe With 2 Shutter, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x8, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "LF-S-2S-1000",
+       "sku": "af9b4408-b78d-4ca6-a272-d42f95ce9f04",
+       "name": "Loft Frame and Shutter-2S, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8, Bar handle up to 160 mm x2"
+      },
+      {
+       "kind": "module",
+       "code": "LF-S-2S-1000",
+       "sku": "af9b4408-b78d-4ca6-a272-d42f95ce9f04",
+       "name": "Loft Frame and Shutter-2S, 1000 wide",
+       "group": "Wardrobe",
+       "w": 1000,
+       "d": 603,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8, Bar handle up to 160 mm x2"
+      },
+      {
+       "kind": "module",
+       "code": "hl_lsp_left_665@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Side Panel Left, 118 wide",
+       "group": null,
+       "w": 118,
+       "d": 603,
+       "h": 643,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "hl_lsp_right_665@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Side Panel Right, 118 wide",
+       "group": null,
+       "w": 118,
+       "d": 603,
+       "h": 643,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "hl_ltf_1000@hl_lf_s_2s_1000",
+       "sku": null,
+       "name": "Loft Top Filler, 1000 wide",
+       "group": null,
+       "w": 1764,
+       "d": 603,
+       "h": 143,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      }
+     ]
+    },
+    {
+     "room": "M.. Bedroom",
+     "items": [
+      {
+       "kind": "module",
+       "code": "HWD2ED-1S-600",
+       "sku": "3a03dccb-934b-4e1d-a6f0-849ebd97af3d",
+       "name": "Hinged Wardrobe Dresser 1 Shutter, 600 wide",
+       "group": "Wardrobe",
+       "w": 600,
+       "d": 603,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x3, Soft-close telescopic channel 450-500 mm x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      },
+      {
+       "kind": "module",
+       "code": "HLJ-ST1DR-500",
+       "sku": "a720beae-8fb0-4844-b9b8-ade9a3e365f0",
+       "name": "HLJ-Side Table With Drawer-IN, 500 wide",
+       "group": "Bedside",
+       "w": 500,
+       "d": 373,
+       "h": 500,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x24, Bar handle up to 160 mm x1"
+      }
+     ]
+    },
+    {
+     "room": "Living Cum Dining",
+     "items": [
+      {
+       "kind": "module",
+       "code": "B2SPO-S-900",
+       "sku": "d79f71e5-598b-4ecb-ac14-22d4d2bfaa21",
+       "name": "Base 2 Shutter Push Open-S, 900 wide",
+       "group": "TV unit",
+       "w": 900,
+       "d": 578,
+       "h": 518,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x36, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "B2SPO-S-900",
+       "sku": "d79f71e5-598b-4ecb-ac14-22d4d2bfaa21",
+       "name": "Base 2 Shutter Push Open-S, 900 wide",
+       "group": "TV unit",
+       "w": 900,
+       "d": 578,
+       "h": 518,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x36, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "OW-1RS-300",
+       "sku": "24702c4a-9ab6-4d17-a187-21615827b1e9",
+       "name": "Open Wall Cabinet 1 Removable Shelf, 300 wide",
+       "group": "Display",
+       "w": 300,
+       "d": 330,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x32"
+      },
+      {
+       "kind": "module",
+       "code": "OW-1RS-300",
+       "sku": "24702c4a-9ab6-4d17-a187-21615827b1e9",
+       "name": "Open Wall Cabinet 1 Removable Shelf, 300 wide",
+       "group": "Display",
+       "w": 300,
+       "d": 330,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x32"
+      },
+      {
+       "kind": "module",
+       "code": "C-T2GS2S-S-900",
+       "sku": "8466115e-2348-48ee-b321-6d7d774c15c3",
+       "name": "Crockery Tall 2 Glass Shutter 2 Shutter, 900 wide",
+       "group": "Crockery",
+       "w": 900,
+       "d": 473,
+       "h": 2100,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x10, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet-1",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 618,
+       "h": 570,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet-3",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 618,
+       "h": 570,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Pow Rm.",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 618,
+       "h": 570,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet-2",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 618,
+       "h": 570,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Toilet",
+     "items": [
+      {
+       "kind": "module",
+       "code": "VSSB2S-V1-800",
+       "sku": "c55cee71-4c66-42cb-8ce3-352b47d68dd1",
+       "name": "Vanity Suspended Sink Module With Bottom 2 Shutter-Version 1-Module depth less than 450 must be used For Top Mount Sink, 800 wide",
+       "group": "Vanity",
+       "w": 800,
+       "d": 618,
+       "h": 570,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Acrylic / Laminate / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "VW1AGS-600",
+       "sku": "ff940864-8888-4465-8ea7-661908c5273a",
+       "name": "Vanity Wall Aluminium Glass Shutter, 600 wide",
+       "group": "Vanity",
+       "w": 600,
+       "d": 193,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    },
+    {
+     "room": "Foyer",
+     "items": [
+      {
+       "kind": "module",
+       "code": "SR2FD1TD-900",
+       "sku": "428e5c1a-e4bb-445b-9f18-a1c587dbd71a",
+       "name": "Shoe Rack 2 Flap down shutter 1 Top Drawer, 900 wide",
+       "group": "Foyer",
+       "w": 900,
+       "d": 325,
+       "h": 1050,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Gas strut lift-up, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8"
+      },
+      {
+       "kind": "module",
+       "code": "SR2FD1TD-900",
+       "sku": "428e5c1a-e4bb-445b-9f18-a1c587dbd71a",
+       "name": "Shoe Rack 2 Flap down shutter 1 Top Drawer, 900 wide",
+       "group": "Foyer",
+       "w": 900,
+       "d": 325,
+       "h": 1050,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x1, Gas strut lift-up, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x8"
+      }
+     ]
+    },
+    {
+     "room": "Kitchen-1",
+     "items": [
+      {
+       "kind": "module",
+       "code": "BBC1S-LEFT-1050",
+       "sku": "d74088cc-6e86-46b1-8cc1-044a5d0ec118",
+       "name": "Base Blind Corner Module 1 Shutter - Left, 1050 wide",
+       "group": "Base",
+       "w": 1050,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "T1SPOJC-150",
+       "sku": "e98148fc-cfc1-4469-9599-bf39107cc689",
+       "name": "Tall Cabinet Pull out Janitor Closet, 150 wide",
+       "group": "Tall",
+       "w": 150,
+       "d": 603,
+       "h": 2140,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x1, PVC adjustable leg 100-150 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "T1BS1TSO-600",
+       "sku": "8e2f278e-734c-43ef-bf9f-546e26c090d3",
+       "name": "Tall Cabinet Shutter- Built In Oven, 600 wide",
+       "group": "Tall",
+       "w": 600,
+       "d": 603,
+       "h": 2020,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x16"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 1050,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B3DR-600",
+       "sku": "bac61c2f-1b8f-4262-b731-399014018d44",
+       "name": "Base Cabinet 3 Drawer, 600 wide",
+       "group": "Base",
+       "w": 600,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "module",
+       "code": "SB2S-V1-1000",
+       "sku": "8622bef8-beee-435b-a138-924f221c4f2b",
+       "name": "Sink Unit 2 Shutter With Bottom-Version 1, 1000 wide",
+       "group": "Base",
+       "w": 1000,
+       "d": 603,
+       "h": 850,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "appliance",
+       "code": "sink",
+       "sku": null,
+       "name": "Sink",
+       "group": null,
+       "w": 823,
+       "d": 488,
+       "h": 30,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "BBC1S-LEFT-1050",
+       "sku": "d74088cc-6e86-46b1-8cc1-044a5d0ec118",
+       "name": "Base Blind Corner Module 1 Shutter - Left, 1050 wide",
+       "group": "Base",
+       "w": 1050,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "KBF-54",
+       "sku": "985d1c56-ae04-472c-98d5-dd76c3281efd",
+       "name": "Kitchen Base Filler, 54 wide",
+       "group": "Filler",
+       "w": 58,
+       "d": 578,
+       "h": 720,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU)"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 2711,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B3DR-600",
+       "sku": "bac61c2f-1b8f-4262-b731-399014018d44",
+       "name": "Base Cabinet 3 Drawer, 600 wide",
+       "group": "Base",
+       "w": 600,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "module",
+       "code": "H3DR-900",
+       "sku": "f13e7f3b-44fb-4300-8938-1b616180de95",
+       "name": "Hob Cabinet 3 Drawer, 900 wide",
+       "group": "Base",
+       "w": 900,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "appliance",
+       "code": "hob",
+       "sku": null,
+       "name": "Cooktop / hob",
+       "group": null,
+       "w": 762,
+       "d": 549,
+       "h": 30,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "appliance",
+       "code": "chimney",
+       "sku": null,
+       "name": "Chimney",
+       "group": null,
+       "w": 762,
+       "d": 427,
+       "h": 457,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B3DR-600",
+       "sku": "bac61c2f-1b8f-4262-b731-399014018d44",
+       "name": "Base Cabinet 3 Drawer, 600 wide",
+       "group": "Base",
+       "w": 600,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close telescopic channel 450-500 mm x3, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Bar handle 320 mm x3"
+      },
+      {
+       "kind": "module",
+       "code": "BBC1S-LEFT-1050",
+       "sku": "d74088cc-6e86-46b1-8cc1-044a5d0ec118",
+       "name": "Base Blind Corner Module 1 Shutter - Left, 1050 wide",
+       "group": "Base",
+       "w": 1050,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 3166,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "B2S-800",
+       "sku": "c2a0f4d1-3bd3-4609-b4d5-d4389dc70ef4",
+       "name": "Base Cabinet 2 Shutter, 800 wide",
+       "group": "Base",
+       "w": 800,
+       "d": 603,
+       "h": 820,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "hlCounter",
+       "sku": null,
+       "name": "Counter top",
+       "group": null,
+       "w": 803,
+       "d": 600,
+       "h": 20,
+       "qty": 1,
+       "price": null,
+       "materials": null
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WAQ1S-525",
+       "sku": "62731b7b-2ac6-4fbb-9304-bcffed22f7cd",
+       "name": "Wall Cabinet Aqua Unit 1 Shutter, 525 wide",
+       "group": "Wall",
+       "w": 525,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "W1S-600",
+       "sku": "d548ae36-8c92-4a8f-bf32-addd1fbf6a59",
+       "name": "Wall Cabinet 1 Shutter, 600 wide",
+       "group": "Wall",
+       "w": 600,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16, Shelf support pin 5 mm x4"
+      },
+      {
+       "kind": "module",
+       "code": "WLC2AGS-650",
+       "sku": "2ccd4b55-5a2c-4400-9e43-8697272b8219",
+       "name": "Kitchen Wall L Corner Aluminium Glass Shutter, 650 wide",
+       "group": "Wall",
+       "w": 650,
+       "d": 650,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm"
+      },
+      {
+       "kind": "module",
+       "code": "WLC2AGS-650",
+       "sku": "2ccd4b55-5a2c-4400-9e43-8697272b8219",
+       "name": "Kitchen Wall L Corner Aluminium Glass Shutter, 650 wide",
+       "group": "Wall",
+       "w": 650,
+       "d": 650,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Glass, 5 mm, Soft-close concealed hinge with plate x2, Minifix cam + bolt 15 mm"
+      },
+      {
+       "kind": "module",
+       "code": "W2AGS-900",
+       "sku": "971b6e2b-525a-47bb-be64-cfa3865e9a8c",
+       "name": "Wall Cabinet 2 Aluminium Glass Shutter, 900 wide",
+       "group": "Wall",
+       "w": 900,
+       "d": 373,
+       "h": 600,
+       "qty": 1,
+       "price": null,
+       "materials": "Carcass: BWR Plywood, Frosty White · Fronts: Chalk Board (Laminate / Acrylic / PU) · Glass, 5 mm, Soft-close concealed hinge with plate x4, Minifix cam + bolt 15 mm, Wooden dowel 8 x 30 mm x16"
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "categories": {
+     "modules": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "appliances": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "services": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "furniture": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     },
+     "designFee": {
+      "list": null,
+      "payable": null,
+      "discountPct": null
+     }
+    },
+    "modules": 2070533,
+    "appliances": 56500,
+    "services": 0,
+    "furniture": 0,
+    "designFee": null,
+    "list": null,
+    "payable": null,
+    "discount": null,
+    "discountPct": null,
+    "gst": null,
+    "valueExGst": null
+   }
+  }
+ ]
+}

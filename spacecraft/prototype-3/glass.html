@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass library · SpaceCraft</title>
+<!-- The glass library (js/glass3d.js) on its own: each kind of shutter glass in its shades, in a kitchen wall unit and a
+     wardrobe door, in the aluminium profiles that hold it. A preview on this Mac: drawn, never priced. ?sheet=<kind|frames|
+     pitch|lit|all> &frame=<usual|slim|standard> &metal=<black|champagne|silver|gold|bronze> &pitch=<mm> &lit=1 &refract=0
+     &rails=<n> &focus=<column> &shot=1 (the picture alone, for photos) &catalogue=1 (read the V2 export itself) -->
+<style>
+  :root{ --ink:#2b2824; --mute:#7a736a; --line:#e3ddd3; --bg:#f6f3ee; --on:#2b2824; }
+  *{ box-sizing:border-box; }
+  html, body{ margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body{ display:grid; grid-template-columns:288px 1fr; }
+  body.shot{ grid-template-columns:1fr; }
+  body.shot aside{ display:none; }
+  aside{ padding:18px 18px 24px; border-right:1px solid var(--line); overflow:auto; }
+  h1{ font-size:17px; margin:0 0 4px; }
+  .lede{ color:var(--mute); margin:0 0 14px; }
+  h2{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:16px 0 6px; font-weight:600; }
+  .row{ display:flex; flex-wrap:wrap; gap:4px; }
+  button{ font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); padding:4px 9px; border-radius:14px; cursor:pointer; }
+  button.on{ background:var(--on); color:#fff; border-color:var(--on); }
+  button .sw{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:1px solid rgba(0,0,0,.15); }
+  table{ width:100%; border-collapse:collapse; margin-top:4px; }
+  td{ padding:4px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child{ width:38%; font-weight:600; padding-right:8px; }
+  td.no{ color:#9a5a2c; }
+  .note{ color:var(--mute); font-size:12px; margin-top:12px; }
+  main{ position:relative; overflow:hidden; }
+  canvas{ display:block; width:100%; height:100%; }
+  #labels{ position:absolute; inset:0; pointer-events:none; }
+  .lab{ position:absolute; transform:translate(-50%, 0); text-align:center; width:200px; pointer-events:auto; cursor:pointer; }
+  .lab b{ display:block; font-size:13px; }
+  .lab span{ display:block; font-size:11px; color:var(--mute); }
+  .lab span.no{ color:#9a5a2c; }
+  #title{ position:absolute; left:18px; top:14px; font-size:15px; font-weight:600; pointer-events:none; }
+  #title span{ display:block; font-size:12px; font-weight:400; color:var(--mute); }
+  main.dark #title, main.dark .lab b{ color:#f1ebe2; }
+  main.dark #title{ text-shadow:0 1px 3px rgba(0,0,0,.7); }
+  main.dark #title span, main.dark .lab span{ color:#c9bfb2; }
+  main.dark .lab span.no{ color:#e0a06c; }
+</style>
+</head>
+<body>
+<aside id="ui">
+  <h1>Glass library</h1>
+  <p class="lede">Shutter glass for SpaceCraft's 3D view: each kind in its shades, a kitchen wall unit and a wardrobe door in each. Drawn, not priced. Drag to turn, scroll to zoom, click a name to go close.</p>
+  <h2>Show</h2><div class="row" id="sheets"></div>
+  <h2>Frame</h2><div class="row" id="frames"></div>
+  <h2>Metal</h2><div class="row" id="metals"></div>
+  <h2>Ribs apart</h2><div class="row" id="pitches"></div>
+  <h2>Wardrobe rails</h2><div class="row" id="rails"></div>
+  <h2>Lit inside</h2><div class="row" id="lits"></div>
+  <h2>Refraction</h2><div class="row" id="refr"></div>
+  <h2>In the catalogue</h2><table id="cat"></table>
+  <p class="note" id="catnote"></p>
+</aside>
+<main id="stage"><canvas id="c"></canvas><div id="labels"></div><div id="title"></div></main>
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/OrbitControls.js"></script>
+<script src="js/lib/RoomEnvironment.js"></script>
+<script src="js/glass3d.js?v=1"></script>
+<script>
+(function(){
+  const G=window.SCGlass3D, MM=G.MM, mm=v=>v*MM, q=new URLSearchParams(location.search);
+  const ST={ sheet:q.get('sheet')||'fluted', frame:q.get('frame')||'usual', metal:q.get('metal')||'black', pitch:+q.get('pitch')||0, lit:q.get('lit')==='1',
+    refract:q.get('refract')!=='0', rails:+q.get('rails')||0, kind:q.get('kind')||'clear', focus:q.get('focus'), shot:q.get('shot')==='1' };
+  if(ST.shot) document.body.classList.add('shot');
+  G.set({ refract:ST.refract });
+
+  /* ---------------- what each sheet shows: a column a shade (or a metal, a pitch) ---------------- */
+  const K=()=>Object.fromEntries(G.kinds().map(k=>[k.id, k]));
+  const LACQ=['cfs-lg-ral-1019', 'cfs-lg-ral-6003', 'cfs-lg-earthenware', 'cfs-lg-austin-blue-2', 'cfs-lg-ral-7031', 'cfs-lg-ral-9005'];
+  const SHEETS={ clear:'Clear', tinted:'Tinted', frosted:'Frosted', fluted:'Fluted', reeded:'Reeded', lacquered:'Lacquered', frames:'Frames', pitch:'Rib pitch', lit:'Lit inside', all:'One of each' };
+  const catLine=(k, s)=>{ const x=K()[k], sh=x && x.shades.find(t=>t.id===s); if(!sh) return { yes:false, text:'' };
+    if(sh.sold) return { yes:true, text:`${sh.sold.name}${sh.sold.vendor ? ', '+sh.sold.vendor : ''}${sh.sold.shade_no && sh.sold.shade_no!==sh.sold.name ? ' '+sh.sold.shade_no : ''}` };
+    return { yes:false, text:`Not sold${sh.near ? '; nearest: '+sh.near.name : ''}` }; };
+  function columns(){
+    const ks=K(), col=(label, o, sub)=>({ label, o, sub });
+    const kindCol=(k, s, extra)=>{ const sh=ks[k].shades.find(t=>t.id===s) || ks[k].shades[0]; return col(sh.name, Object.assign({ kind:k, shade:sh.id }, extra||{})); };
+    if(ks[ST.sheet]){ const k=ks[ST.sheet]; const list=k.id==='lacquered' ? LACQ.filter(c=>k.shades.some(t=>t.id===c)) : k.shades.map(t=>t.id);
+      return (list.length ? list : k.shades.slice(0, 6).map(t=>t.id)).map(s=>kindCol(k.id, s)); }
+    if(ST.sheet==='frames') return G.metals().map(m=>col(m.name, { kind:ST.kind, shade:null, metal:m.id, frameW:'slim', frameD:'standard' }, 'Wall unit slim 20 mm, wardrobe standard 45 mm'));
+    if(ST.sheet==='pitch') return [['fluted', 8], ['fluted', 12], ['fluted', 20], ['fluted', 25], ['reeded', 8], ['reeded', 12]].map(([k, p])=>col(`${ks[k].name}, ${p} mm`, { kind:k, shade:'clear', pitch:p }));
+    if(ST.sheet==='lit') return [['clear', 'clear'], ['tinted', 'bronze'], ['tinted', 'smoke'], ['frosted', 'warm'], ['fluted', 'clear'], ['reeded', 'bronze']].map(([k, s])=>{ const c=kindCol(k, s, { lit:true }); c.label=`${ks[k].name}: ${c.label}`; return c; });
+    return Object.values(ks).map(k=>{ const c=kindCol(k.id, k.def); c.label=`${k.name}: ${c.label}`; return c; });
+  }
+
+  /* ---------------- the room ---------------- */
+  const cv=document.getElementById('c'), R=new THREE.WebGLRenderer({ canvas:cv, antialias:true, preserveDrawingBuffer:true });
+  R.setPixelRatio(Math.min(2, window.devicePixelRatio||1)); R.outputEncoding=THREE.sRGBEncoding; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1;
+  R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
+  const pm=new THREE.PMREMGenerator(R), ENV=pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture; pm.dispose();
+  const cam=new THREE.PerspectiveCamera(24, 1, 0.1, 400), ctl=new THREE.OrbitControls(cam, cv); ctl.addEventListener('change', ()=>draw());
+  const lin=h=>new THREE.Color(h).convertSRGBToLinear(), MATS={};
+  let ENVK=1;   // the room's share of the studio light: an evening room for the lit pictures, so the light inside the units shows
+  const M=(h, r, o)=>{ const k=h+'|'+r+'|'+ENVK+'|'+JSON.stringify(o||{}); return MATS[k]||(MATS[k]=new THREE.MeshStandardMaterial(Object.assign({ color:lin(h), roughness:r, envMapIntensity:ENVK }, o||{}))); };
+  function box(par, x0, x1, y0, y1, z0, z1, m){ const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0, y1-y0, z1-z0), m); o.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2); o.castShadow=o.receiveShadow=true; par.add(o); return o; }
+  function cyl(par, r, h, x, y, z, m, seg){ const o=new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg||28), m); o.position.set(x, y+h/2, z); o.castShadow=o.receiveShadow=true; par.add(o); return o; }
+  const WOOD='#b78c60', CARC='#c9a77f', WALNUT='#5a4434', STONE='#d9d1c3', WALL='#d9cdbb', FLOOR='#a8916f';
+  const CLOTH=['#2f3e5c', '#b5542f', '#c9a04a', '#5d6b4a', '#e2d6c0', '#3a3633', '#7a2f35', '#8fa7b8', '#9a7b5c', '#44604f'];
+
+  // a garment on its hanger, side on: its shoulders sloping to the hook, 440 across, len long, th thick (its top at y 0)
+  function garment(len, th){ const sh=new THREE.Shape(), w=mm(220); sh.moveTo(-w, -len); sh.lineTo(w, -len); sh.lineTo(w, -mm(70)); sh.lineTo(mm(40), 0); sh.lineTo(-mm(40), 0); sh.lineTo(-w, -mm(70)); sh.lineTo(-w, -len);
+    return new THREE.ExtrudeGeometry(sh, { depth:th, bevelEnabled:false }); }
+  // a wardrobe bay 600 wide, 2100 high on a 100 mm plinth, 560 deep, against the wall at z 0: its clothes, its glass door
+  function wardrobe(par, x0, o, lit){ const W=mm(600), x1=x0+W, t=mm(18), D=mm(560), y0=mm(100), H=mm(2100), m=M(CARC, 0.7), inn=M(WOOD, 0.65);
+    box(par, x0, x1, 0, y0, 0, D-mm(50), M('#3b3530', 0.8));
+    box(par, x0, x0+t, y0, y0+H, 0, D, m); box(par, x1-t, x1, y0, y0+H, 0, D, m); box(par, x0, x1, y0+H-t, y0+H, 0, D, m); box(par, x0, x1, y0, y0+t, 0, D, inn); box(par, x0+t, x1-t, y0+t, y0+H-t, 0, mm(6), inn);
+    const ix0=x0+t, ix1=x1-t, shelf=y0+mm(1820), low=y0+mm(480);
+    box(par, ix0, ix1, shelf, shelf+t, mm(6), D-mm(20), inn); box(par, ix0, ix1, low, low+t, mm(6), D-mm(20), inn);
+    const rod=new THREE.Mesh(new THREE.CylinderGeometry(mm(12), mm(12), ix1-ix0, 20), M('#c8ccd0', 0.25, { metalness:1 })); rod.rotation.z=Math.PI/2; rod.position.set((ix0+ix1)/2, shelf-mm(70), D/2); par.add(rod);
+    // the clothes: hung side on, as they are seen through a door; folded stacks on the shelves
+    let x=ix0+mm(30), i=0; const hang=shelf-mm(70);
+    while(x<ix1-mm(40)){ const th=mm(28+((i*37)%5)*6), len=mm([760, 980, 700, 1050, 820, 900][i%6]), c=M(CLOTH[i%CLOTH.length], 0.9), zc=D/2;
+      const g=new THREE.Mesh(garment(len, th), c); g.rotation.y=-Math.PI/2; g.position.set(x+th, hang-mm(30), zc); g.castShadow=g.receiveShadow=true; par.add(g);
+      const hk=new THREE.Mesh(new THREE.TorusGeometry(mm(14), mm(2.2), 6, 16, Math.PI*1.4), M('#8a8f94', 0.3, { metalness:1 })); hk.rotation.y=Math.PI/2; hk.position.set(x+th/2, hang+mm(4), zc); par.add(hk);
+      x+=th+mm(14); i++; }
+    [[ix0+mm(20), 3], [ix0+mm(300), 4]].forEach(([sx, n], k)=>{ for(let j=0;j<n;j++) box(par, sx, sx+mm(240), shelf+t+j*mm(42), shelf+t+(j+1)*mm(42)-mm(2), mm(90), mm(420), M(CLOTH[(j+k*3+4)%CLOTH.length], 0.95)); });
+    [[ix0+mm(20), 5], [ix0+mm(290), 4]].forEach(([sx, n], k)=>{ for(let j=0;j<n;j++) box(par, sx, sx+mm(250), low+t+j*mm(46), low+t+(j+1)*mm(46)-mm(2), mm(90), mm(430), M(CLOTH[(j*3+k+1)%CLOTH.length], 0.95)); });
+    box(par, ix0+mm(30), ix0+mm(270), y0+t, y0+t+mm(120), mm(150), mm(470), M('#6d5a48', 0.8)); box(par, ix0+mm(290), ix1-mm(30), y0+t, y0+t+mm(120), mm(150), mm(470), M('#3d3d40', 0.8));
+    if(lit){ const L=G.interior(ix1-ix0, H-2*t, D-mm(6), { led:'top', back:WOOD, light:0.55 }); L.position.set((x0+x1)/2, y0+H/2, D); par.add(L); }
+    const d=G.door(W-mm(3), H-mm(3), Object.assign({ handle:'bar', rails:ST.rails }, o)); d.position.set((x0+x1)/2, y0+H/2, D); par.add(d); return d; }
+
+  // a kitchen: a base unit with its counter, and a wall unit (600 x 720 x 330) hung at 1450 with things on its shelves
+  function kitchen(par, x0, o, lit){ const W=mm(600), x1=x0+W, t=mm(18), m=M(CARC, 0.7), inn=M(WOOD, 0.65);
+    box(par, x0, x1, 0, mm(100), 0, mm(510), M('#3b3530', 0.8)); box(par, x0, x1, mm(100), mm(820), 0, mm(560), m);
+    box(par, x0+mm(1.5), x1-mm(1.5), mm(101.5), mm(818.5), mm(560), mm(578), M(WALNUT, 0.55)); box(par, x1-mm(60), x1-mm(48), mm(560), mm(760), mm(578), mm(600), M('#222', 0.35, { metalness:0.6 }));
+    box(par, x0-mm(10), x1+mm(10), mm(820), mm(860), 0, mm(610), M(STONE, 0.25));
+    const y0=mm(1450), H=mm(720), D=mm(330);
+    box(par, x0, x0+t, y0, y0+H, 0, D, m); box(par, x1-t, x1, y0, y0+H, 0, D, m); box(par, x0, x1, y0+H-t, y0+H, 0, D, m); box(par, x0, x1, y0, y0+t, 0, D, inn); box(par, x0+t, x1-t, y0+t, y0+H-t, 0, mm(6), inn);
+    const ix0=x0+t, ix1=x1-t, s1=y0+mm(250), s2=y0+mm(480); [s1, s2].forEach(y=>box(par, ix0, ix1, y, y+t, mm(6), D-mm(25), inn));
+    // the bottom: jars of dal, rice and masala; then plates and cups; then bowls and a brass lota
+    const jar=['#c06a3c', '#e3d7bf', '#5c6b5a'], b0=y0+t;
+    jar.forEach((c, i)=>{ const jx=ix0+mm(90)+i*mm(170); cyl(par, mm(55), mm(170), jx, b0, D*0.5, M(c, 0.5)); cyl(par, mm(57), mm(25), jx, b0+mm(170), D*0.5, M('#8a6440', 0.6)); });
+    for(let j=0;j<6;j++) cyl(par, mm(130), mm(9), ix0+mm(170), s1+t+j*mm(10), D*0.5, M('#ece3d2', 0.3), 40);
+    [0, 1].forEach(i=>cyl(par, mm(42), mm(90), ix0+mm(360)+i*mm(110), s1+t, D*0.45, M(['#2f5d50', '#b5654a'][i], 0.35)));
+    cyl(par, mm(80), mm(70), ix0+mm(150), s2+t, D*0.5, M('#d9c7a3', 0.4)); cyl(par, mm(70), mm(60), ix0+mm(150), s2+t+mm(70), D*0.5, M('#b8a98c', 0.4));
+    const lota=new THREE.Mesh(new THREE.SphereGeometry(mm(70), 24, 16), M('#c09a5b', 0.3, { metalness:0.9 })); lota.position.set(ix0+mm(390), s2+t+mm(70), D*0.5); lota.castShadow=true; par.add(lota);
+    if(lit){ const L=G.interior(ix1-ix0, H-2*t, D-mm(6), { led:'top', back:WOOD, light:0.4 }); L.position.set((x0+x1)/2, y0+H/2, D); par.add(L); }
+    const d=G.door(W-mm(3), H-mm(3), Object.assign({ handle:'bar', hinge:'left' }, o)); d.position.set((x0+x1)/2, y0+H/2, D); par.add(d); return d; }
+
+  /* ---------------- build ---------------- */
+  let scene=null, cols=[], labels=[], span=0;
+  const COLW=mm(1450);
+  function build(){
+    if(scene) scene.traverse(o=>{ if(o.geometry) o.geometry.dispose(); });
+    const dim=ST.lit || ST.sheet==='lit'; ENVK=dim ? 0.12 : 1; document.querySelector('main').classList.toggle('dark', dim);
+    scene=new THREE.Scene(); scene.background=new THREE.Color(dim ? 0x2b2722 : 0xe9e4dc); scene.environment=ENV;
+    scene.add(new THREE.HemisphereLight(dim ? 0x6a7590 : 0xfff4e6, 0x8a7a66, dim ? 0.18 : 0.45));
+    const sun=new THREE.DirectionalLight(dim ? 0xffc890 : 0xfff1de, dim ? 0.25 : 1.5); cols=columns(); span=cols.length*COLW;
+    sun.position.set(-span*0.4, mm(5200), mm(5200)); sun.target.position.set(0, mm(900), 0); sun.castShadow=true; sun.shadow.mapSize.set(2048, 2048);
+    const sc=sun.shadow.camera; sc.left=-span*0.7; sc.right=span*0.7; sc.top=mm(3500); sc.bottom=-mm(1500); sc.near=0.5; sc.far=60; sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.02;
+    scene.add(sun, sun.target);
+    const fl=new THREE.Mesh(new THREE.PlaneGeometry(span+mm(4000), mm(6000)), M(FLOOR, 0.6)); fl.rotation.x=-Math.PI/2; fl.position.set(0, 0, mm(3000)); fl.receiveShadow=true; scene.add(fl);
+    const wl=new THREE.Mesh(new THREE.PlaneGeometry(span+mm(4000), mm(3000)), M(WALL, 0.92)); wl.position.set(0, mm(1500), 0); wl.receiveShadow=true; scene.add(wl);
+    box(scene, -span/2-mm(2000), span/2+mm(2000), 0, mm(90), 0, mm(12), M('#cbbda8', 0.6));
+    labels=[]; const box3=document.getElementById('labels'); box3.innerHTML='';
+    cols.forEach((c, i)=>{ const cx=-span/2+(i+0.5)*COLW, lit=ST.lit || !!c.o.lit, o=Object.assign({ metal:ST.metal, lit }, c.o);
+      if(ST.pitch && !c.o.pitch) o.pitch=ST.pitch;
+      const fW=c.o.frameW || (ST.frame==='usual' ? 'slim' : ST.frame), fD=c.o.frameD || (ST.frame==='usual' ? 'slim' : ST.frame);
+      if(!o.shade) delete o.shade;
+      wardrobe(scene, cx-mm(675), Object.assign({}, o, { frame:fD }), lit);
+      kitchen(scene, cx+mm(75), Object.assign({}, o, { frame:fW }), lit);
+      const cat=c.o.kind ? catLine(c.o.kind, o.shade || K()[c.o.kind].def) : { yes:false, text:'' };
+      const el=document.createElement('div'); el.className='lab';
+      el.innerHTML=`<b>${c.label}</b>${c.sub ? `<span>${c.sub}</span>` : ''}<span class="${cat.yes ? '' : 'no'}">${ST.sheet==='frames' ? 'Profile colour: not in the catalogue' : cat.text}</span>`;
+      el.onclick=()=>focus(i); box3.appendChild(el); labels.push({ el, p:new THREE.Vector3(cx, 0, mm(820)) }); c.cat=cat; });
+    const ks=K(), sh=ks[ST.sheet];
+    document.getElementById('title').innerHTML=`${({ frames:'Frames', pitch:'Fluted glass, rib pitch', lit:'Glass lit inside', all:'One of each kind' })[ST.sheet]||((SHEETS[ST.sheet]||'')+' glass')}${ST.lit && ST.sheet!=='lit' ? ', lit inside' : ''}<span>${sh ? sh.about : ST.sheet==='frames' ? 'Aluminium profiles in each metal, '+describe0() : ST.sheet==='pitch' ? 'Ribs 8 to 25 mm apart' : ST.sheet==='lit' ? 'A strip of light under the top of each unit' : 'Each kind in its usual shade'}</span>`;
+    panel(); frame(); draw(); }
+  const describe0=()=>{ const k=K()[ST.kind]; return k ? k.name.toLowerCase()+' glass' : ''; };
+
+  /* ---------------- the camera ---------------- */
+  function size(){ const w=cv.clientWidth, h=cv.clientHeight; R.setSize(w, h, false); cam.aspect=w/Math.max(1, h); cam.updateProjectionMatrix(); }
+  function frame(){ size(); const vf=cam.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect), half=span/2+mm(250);
+    const d=Math.max(half/Math.tan(hf/2), mm(1500)/Math.tan(vf/2))*1.04, tx=0, ty=mm(1180);
+    cam.position.set(tx+span*0.06, mm(1650), d); ctl.target.set(tx, ty, mm(300)); cam.near=0.2; cam.far=d*4; cam.updateProjectionMatrix(); ctl.update();
+    if(ST.focus!=null && ST.focus!=='') focus(+ST.focus, true); }
+  // close on one column: its wardrobe and its kitchen filling the picture, from a little to the right
+  function focus(i, quiet){ const cx=-span/2+(i+0.5)*COLW, vf=cam.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect), d=Math.max(mm(800)/Math.tan(hf/2), mm(1250)/Math.tan(vf/2))+mm(560);
+    ctl.target.set(cx, mm(1250), mm(450)); cam.position.set(cx+d*0.22, mm(1500), d); ctl.update(); if(!quiet) draw(); }
+  function draw(){ if(!scene) return; R.render(scene, cam);
+    const W=cv.clientWidth, H=cv.clientHeight, cw=labels.length>1 ? Math.abs(labels[1].p.clone().project(cam).x-labels[0].p.clone().project(cam).x)/2*W : 220;
+    labels.forEach(l=>{ const v=l.p.clone().project(cam); const x=(v.x+1)/2*W, y=(1-v.y)/2*H; l.el.style.left=x+'px'; l.el.style.width=Math.max(90, Math.min(260, cw*0.94))+'px'; l.el.style.top=Math.min(H-44, y+6)+'px'; l.el.style.display=v.z<1 && x>-100 && x<W+100 ? '' : 'none'; }); }
+  window.addEventListener('resize', ()=>{ size(); draw(); });
+
+  /* ---------------- the panel ---------------- */
+  function btns(id, list, cur, set){ const el=document.getElementById(id); el.innerHTML=''; list.forEach(([v, label, sw])=>{ const b=document.createElement('button'); if(String(v)===String(cur)) b.className='on';
+    b.innerHTML=(sw ? `<i class="sw" style="background:${sw}"></i>` : '')+label; b.onclick=()=>{ set(v); history.replaceState(null, '', '?'+params()); build(); }; el.appendChild(b); }); }
+  function params(){ const p=new URLSearchParams(); p.set('sheet', ST.sheet); if(ST.frame!=='usual') p.set('frame', ST.frame); if(ST.metal!=='black') p.set('metal', ST.metal); if(ST.pitch) p.set('pitch', ST.pitch);
+    if(ST.lit) p.set('lit', 1); if(!ST.refract) p.set('refract', 0); if(ST.rails) p.set('rails', ST.rails); if(ST.sheet==='frames' && ST.kind!=='clear') p.set('kind', ST.kind); if(q.get('catalogue')) p.set('catalogue', 1); return p.toString(); }
+  function panel(){
+    btns('sheets', Object.entries(SHEETS), ST.sheet, v=>{ ST.sheet=v; });
+    btns('frames', [['usual', 'Usual (slim, as most homes)'], ['slim', 'Slim 20 mm'], ['standard', 'Standard 45 mm']], ST.frame, v=>{ ST.frame=v; });
+    btns('metals', G.metals().map(m=>[m.id, m.name, m.hex]), ST.metal, v=>{ ST.metal=v; });
+    btns('pitches', [[0, 'As the kind'], [8, '8 mm'], [12, '12 mm'], [20, '20 mm'], [25, '25 mm']], ST.pitch, v=>{ ST.pitch=+v; });
+    btns('rails', [[0, 'None'], [1, 'One'], [2, 'Two']], ST.rails, v=>{ ST.rails=+v; });
+    btns('lits', [[0, 'Off'], [1, 'On']], ST.lit ? 1 : 0, v=>{ ST.lit=!!+v; });
+    btns('refr', [[1, 'On'], [0, 'Off (see-through)']], ST.refract ? 1 : 0, v=>{ ST.refract=!!+v; G.set({ refract:ST.refract }); });
+    document.getElementById('cat').innerHTML=cols.map(c=>`<tr><td>${c.label}</td><td class="${c.cat && c.cat.yes ? '' : 'no'}">${ST.sheet==='frames' ? 'Profile colour not in the catalogue: one aluminium profile rate, no colour' : (c.cat||{}).text||''}</td></tr>`).join('');
+    const lib=window.HL_CATALOGUE && HL_CATALOGUE.finish_library;
+    document.getElementById('catnote').textContent=(lib ? `Read from the catalogue loaded here (generated ${String(HL_CATALOGUE.generated||'').slice(0, 10)}).` : 'As SKU Creator V2\'s export of 23 Nov 2026 lists them (js/glass3d.js); ?catalogue=1 reads the export itself.')
+      +' The catalogue prices glass at one rate whatever its kind, so a glass unit\'s price is the unit\'s; the aluminium profile at one rate whatever its colour or face. Gaps: docs/30_glass_library.md.'; }
+
+  function start(){ build(); requestAnimationFrame(()=>{ draw(); requestAnimationFrame(()=>{ draw(); window.GLASS_READY=true; document.body.dataset.ready='1'; }); }); }
+  if(q.get('catalogue')){ const s=document.createElement('script'); s.src='data/v2/hl_catalogue.js'; s.onload=start; s.onerror=start; document.head.appendChild(s); } else start();
+  window.GLASS_PAGE={ build, draw, focus, ST, get scene(){ return scene; }, get camera(){ return cam; } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SKU Creator V3 · Props and the units they stand for</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .wrap { padding: 14px 16px 40px; max-width: 1600px; }
+  .lead { max-width: 940px; margin: 4px 0 12px; }
+  .counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .counts div { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 10px; }
+  .counts b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .counts span { font-size: 12px; color: var(--muted); }
+  .split { display: grid; grid-template-columns: 360px 1fr; gap: 12px; align-items: start; }
+  .list { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; max-height: 78vh; overflow: auto; }
+  .list h3 { margin: 0; padding: 7px 10px; font-size: 11.5px; letter-spacing: .04em; color: var(--muted); background: var(--soft); position: sticky; top: 0; text-transform: uppercase; }
+  .list button { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 7px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .list button small { grid-column: 1; color: var(--muted); }
+  .list button b { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-variant-numeric: tabular-nums; }
+  .list button[aria-current="true"] { background: var(--accent-soft); }
+  .view { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .view h2 { margin: 0 0 4px; font-size: 16px; }
+  .view .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  #three { width: 100%; height: 420px; border-radius: 6px; background: #ebe7e0; }
+  .units { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  .unit { display: grid; grid-template-columns: 64px 1fr; gap: 8px; border: 1px solid var(--line); border-radius: 7px; padding: 6px; font-size: 12px; }
+  .unit img, .unit .noimg { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 4px; }
+  .unit .noimg { background: var(--soft); }
+  .unit .m { color: var(--muted); }
+  .unit .unsure { color: var(--warn); }
+  .tbl { margin-top: 16px; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-size: 11.5px; letter-spacing: .03em; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; max-width: 940px; }
+</style>
+</head><body>
+<header class="top">
+  <div class="brand"><b>SKU Creator V3</b><span>Props as models, each tagged to the real units of the same shape and size</span></div>
+  <nav class="tabs" aria-label="Views">
+    <a class="navlink" href="/">The unit in 3D</a>
+    <a class="navlink" href="/switches.html">Availability</a>
+    <a class="navlink" href="/hardware.html">Hardware</a>
+    <a class="navlink" href="/studio.html">CAD studio</a>
+    <a class="navlink" href="/modules.html">HomeLane and DesignCafe modules</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="lead">SpaceCraft's photoreal props (chimneys, ovens, microwaves, OTGs, fridges and the tambour unit), each saved as a model at one size and tagged to every unit in the catalogue of the same kind, shape, finish and size. A tag is a rule's match for now, not a person's check: a shape read from a photo by Claude says so, and one it was unsure of is marked.</p>
+  <div class="counts" id="counts"></div>
+  <div class="split">
+    <div class="list" id="list"></div>
+    <div class="view" id="view"><h2>Pick a model</h2></div>
+  </div>
+  <div class="tbl" id="untagged"></div>
+  <p class="note" id="rule"></p>
+</main>
+<script type="module" src="/props.js"></script>
+</body></html>

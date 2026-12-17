@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a glass wardrobe shows · SpaceCraft</title>
+<!-- What a glass wardrobe shows inside (js/wardrobe_props3d.js) on its own: a wardrobe built as SpaceCraft's models are, its
+     zones read from it, filled sparse to full. A preview on this Mac: drawn, never priced. ?wardrobe=<hinged|plan|sliding>
+     &doors=<none|clear|tinted|frosted|fluted|open> &density=<0..1|sparse|light|lived|full> &seed=<any> &palette=<neutral|mixed|everyday|
+     festive|earthy|pastel|mono> &who=<both|her|him|kid> &view=<front|angle|rail|shelves|shoes|top|library|things> &shot=1 (the picture
+     alone, for photos) -->
+<style>
+  :root{ --ink:#2b2824; --mute:#7a736a; --line:#e3ddd3; --bg:#f6f3ee; --on:#2b2824; }
+  *{ box-sizing:border-box; }
+  html, body{ margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body{ display:grid; grid-template-columns:288px 1fr; }
+  body.shot{ grid-template-columns:1fr; }
+  body.shot aside, body.shot #stats{ display:none; }
+  aside{ padding:18px 18px 24px; border-right:1px solid var(--line); overflow:auto; }
+  h1{ font-size:17px; margin:0 0 4px; }
+  .lede{ color:var(--mute); margin:0 0 14px; }
+  h2{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:16px 0 6px; font-weight:600; }
+  .row{ display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  button{ font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); padding:4px 9px; border-radius:14px; cursor:pointer; }
+  button.on{ background:var(--on); color:#fff; border-color:var(--on); }
+  input[type=range]{ width:100%; }
+  input[type=text]{ font:inherit; width:110px; padding:3px 7px; border:1px solid var(--line); border-radius:6px; }
+  .note{ color:var(--mute); font-size:12px; margin-top:12px; }
+  table{ width:100%; border-collapse:collapse; margin-top:4px; font-size:12px; }
+  td{ padding:3px 0; border-bottom:1px solid var(--line); }
+  td:last-child{ text-align:right; color:var(--mute); }
+  main{ position:relative; overflow:hidden; }
+  canvas{ display:block; width:100%; height:100%; }
+  #stats{ position:absolute; right:12px; bottom:10px; font-size:11px; color:var(--mute); background:rgba(246,243,238,.85); padding:4px 8px; border-radius:6px; }
+  #labels{ position:absolute; inset:0; pointer-events:none; }
+  .lab{ position:absolute; transform:translate(-50%, 0); font-size:11px; color:var(--mute); white-space:nowrap; }
+</style>
+</head>
+<body>
+<aside id="ui">
+  <h1>What a glass wardrobe shows</h1>
+  <p class="lede">Clothes and belongings made in code, many of each, laid into a wardrobe's insides as people keep them. Drawn, not priced. Drag to turn, scroll to zoom.</p>
+  <h2>Wardrobe</h2><div class="row" id="wardrobes"></div>
+  <h2>Doors</h2><div class="row" id="doors"></div>
+  <h2>How full</h2><div class="row" id="dens"></div><input type="range" id="dslider" min="0" max="1" step="0.01">
+  <h2>Whose</h2><div class="row" id="whos"></div>
+  <h2>Colours</h2><div class="row" id="pals"></div>
+  <h2>Seed</h2><div class="row"><input type="text" id="seed"><button id="reseed">Another</button></div>
+  <h2>Look</h2><div class="row" id="views"></div>
+  <h2>In it</h2><table id="kinds"></table>
+  <p class="note" id="note"></p>
+</aside>
+<main id="stage"><canvas id="c"></canvas><div id="labels"></div><div id="stats"></div></main>
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/OrbitControls.js"></script>
+<script src="js/lib/RoomEnvironment.js"></script>
+<script src="js/glass3d.js"></script>
+<script src="js/wardrobe_props3d.js"></script>
+<script>
+(function(){
+  const MM=1/304.8, q=new URLSearchParams(location.search);
+  const S={ wardrobe:q.get('wardrobe')||'hinged', doors:q.get('doors')||'clear', density:q.get('density')||'lived', seed:q.get('seed')||'7', palette:q.get('palette')||'neutral', who:q.get('who')||'both', view:q.get('view')||'front' };
+  if(q.get('shot')) document.body.classList.add('shot');
+  const canvas=document.getElementById('c'), stage=document.getElementById('stage');
+  const renderer=new THREE.WebGLRenderer({ canvas, antialias:true, preserveDrawingBuffer:true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.85;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const scene=new THREE.Scene(); scene.background=new THREE.Color('#d8d0c4');
+  const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  const camera=new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+  const controls=new THREE.OrbitControls(camera, canvas); controls.enableDamping=true;
+
+  /* the room: a floor, two walls, the light of a bedroom by day */
+  const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color:lin('#d9d2c6'), roughness:0.35 })); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+  const wallM=new THREE.MeshStandardMaterial({ color:lin('#b9ad9c'), roughness:0.95 });
+  const back=new THREE.Mesh(new THREE.PlaneGeometry(40, 10), wallM); back.position.set(0, 5, -1.12); back.receiveShadow=true; scene.add(back);
+  const side=new THREE.Mesh(new THREE.PlaneGeometry(14, 10), wallM); side.rotation.y=Math.PI/2; side.position.set(-6.5, 5, 5); side.receiveShadow=true; scene.add(side);
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a7f72, 0.7));
+  const sun=new THREE.DirectionalLight(0xfff1dc, 1.35); sun.position.set(6, 11, 9); sun.castShadow=true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left:-7, right:7, top:9, bottom:-2, near:1, far:40 }); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.02; scene.add(sun);
+
+  /* a wardrobe built as SpaceCraft's models are (SKU Creator's: sides, bottom over a plinth, top, an 8 mm back, its
+     internals, shutters with handles), in feet, its back at -D/2 and its front at +D/2 */
+  const carcM=new THREE.MeshStandardMaterial({ color:lin('#f1f0ec'), roughness:0.6, name:'#f1f0ec||1|' });
+  const inM=new THREE.MeshStandardMaterial({ color:lin('#ece7dd'), roughness:0.55, name:'#f1f0ec|satin|1|' });
+  const faceM=new THREE.MeshStandardMaterial({ color:lin('#8a6a4c'), roughness:0.5, name:'#9c8162|satin|1|' });
+  const metalM=new THREE.MeshStandardMaterial({ color:0xb9bec6, roughness:0.25, metalness:1, name:'#b9bec6|metal|1|' });
+  const box=(g, m, x0, y0, z0, x1, y1, z1)=>{ const o=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*MM, (y1-y0)*MM, (z1-z0)*MM), m); o.position.set((x0+x1)/2*MM, (y0+y1)/2*MM, (z0+z1)/2*MM); o.castShadow=o.receiveShadow=true; g.add(o); return o; };
+  const TYPES={
+    hinged:{ name:'3-door hinged (its own internals)', W:1800, D:603, H:2100, doors:3, bays:[{ w:573, hang:true }, { w:581, shelves:5 }, { w:574, shelves:5 }], dividers:false },
+    plan:{ name:'4-bay, planned (no internals in its model)', W:2400, D:603, H:2100, doors:4, bays:null, plan:[{ role:'hanging', w:573 }, { role:'longHang', w:573 }, { role:'shelves', w:573 }, { role:'drawers', w:573 }] },
+    sliding:{ name:'2-door sliding', W:1500, D:625, H:2100, sliding:true, bays:[{ w:720, hang:true }, { w:722, shelves:5 }], dividers:true },
+  };
+  function wardrobe(t){
+    const g=new THREE.Group(), W=t.W, D=t.D, H=t.H, x0=-W/2, z0=-D/2;
+    box(g, carcM, x0, 0, z0, x0+18, H, z0+D-25); box(g, carcM, W/2-18, 0, z0, W/2, H, z0+D-25);
+    box(g, carcM, x0+18, 100, z0, W/2-18, 118, z0+D-25); box(g, carcM, x0+18, H-18, z0, W/2-18, H, z0+D-25);
+    box(g, carcM, x0+18, 0, z0+D-100, W/2-18, 100, z0+D-82).userData.skirting=true;
+    box(g, carcM, x0+18, 118, z0, W/2-18, H-18, z0+8);
+    if(t.bays){ let x=x0+18; t.bays.forEach((b, i)=>{ const a=x, c=x+b.w;
+      if(b.hang){ box(g, inM, a, 1702, z0+10, c, 1720, z0+D-60); box(g, inM, a, 1018, z0+10, c, 1036, z0+D-60);
+        const rail=new THREE.Mesh(new THREE.CylinderGeometry(11*MM, 11*MM, (c-a-8)*MM, 14), metalM); rail.rotation.z=Math.PI/2; rail.position.set((a+c)/2*MM, 1642*MM, (z0+D/2-20)*MM); rail.castShadow=true; g.add(rail);
+        box(g, metalM, a, 1622, z0+D/2-35, a+8, 1662, z0+D/2-5); box(g, metalM, c-8, 1622, z0+D/2-35, c, 1662, z0+D/2-5); }
+      if(b.shelves){ const n=b.shelves, step=(H-18-118)/(n+1); for(let k=1;k<=n;k++){ const y=118+step*k; box(g, inM, a, y-9, z0+10, c, y+9, z0+D-60); } }
+      x=c; if(i<t.bays.length-1){ if(t.dividers) box(g, carcM, x, 118, z0+8, x+18, H-18, z0+D-60); x+=18; } }); }
+    return g;
+  }
+  let W3=null, doorsG=null;
+  function addDoors(t){
+    if(doorsG){ W3.remove(doorsG); doorsG=null; }
+    if(S.doors==='none') return;
+    doorsG=new THREE.Group(); W3.add(doorsG);
+    const W=t.W*MM, H=(t.H-100)*MM, D=t.D*MM, front=D/2-25*MM+2*MM, n=t.sliding ? 2 : t.doors, dw=t.sliding ? (W/2+40*MM) : W/n-3*MM;
+    for(let i=0;i<n;i++){
+      let d;
+      const kind=S.doors==='open' ? 'clear' : S.doors, shade={ clear:'clear', tinted:'grey', frosted:'satin', fluted:'clear' }[kind]||'clear';
+      if(window.SCGlass3D) d=SCGlass3D.door(dw, H-4*MM, { kind:kind==='tinted' ? 'tinted' : kind, shade, frame:'slim', metal:'black', handle:t.sliding ? 'none' : 'bar', hinge:i%2 ? 'right' : 'left' });
+      else { d=new THREE.Mesh(new THREE.BoxGeometry(dw, H-4*MM, 5*MM), new THREE.MeshPhysicalMaterial({ color:0xe8f1f6, roughness:kind==='frosted' ? 0.45 : 0.04, transparent:true, opacity:kind==='tinted' ? 0.45 : kind==='frosted' ? 0.7 : 0.16 })); d.material.userData.glass=true; }
+      const cx=t.sliding ? (i ? W/2-dw/2 : -W/2+dw/2) : -W/2+(W/n)*(i+0.5), z=t.sliding ? front-(i ? 60 : 30)*MM : front;
+      d.position.set(cx, 100*MM+H/2, z);
+      if(S.doors==='open' && !t.sliding){ const piv=new THREE.Group(), hx=i%2 ? cx+dw/2 : cx-dw/2; piv.position.set(hx, 0, z); d.position.set(cx-hx, 100*MM+H/2, 0); piv.add(d); piv.rotation.y=(i%2 ? 1 : -1)*1.75; doorsG.add(piv); }
+      else doorsG.add(d);
+    }
+  }
+  let last=null;
+  function build(){
+    if(W3) scene.remove(W3);
+    const t=TYPES[S.wardrobe]||TYPES.hinged;
+    W3=wardrobe(t); scene.add(W3);
+    addDoors(t);
+    const z=SCWardrobeProps.zonesOf(W3, { bays:t.plan||null, sliding:!!t.sliding });
+    const dens=isNaN(+S.density) ? S.density : +S.density;
+    last=SCWardrobeProps.fill(W3, z.zones, { density:dens, seed:S.seed, palette:S.palette, who:S.who, board:inM });
+    last.zones=z;
+    ui(); view(S.view, true);
+  }
+
+  /* the library: every kind alone. Hanging things face on, on two rails; the rest on shelves, turned a little */
+  const LIB={};
+  function library(which){
+    if(LIB[which]) return LIB[which]; const g=new THREE.Group(); g.userData.lib=which; LIB[which]=g; scene.add(g);
+    const hang=which==='hang', z0=6, order={ hang:0, fold:1, roll:2, shoe:3, bag:4, store:5 };
+    const ks=SCWardrobeProps.kinds().filter(k=>hang ? k.group==='hang' : k.group!=='hang').sort((p, q)=>(order[p.group]||9)-(order[q.group]||9));
+    // made first, then laid in rows as wide as fits (hanging: two rails; the rest: shelves, each as tall as its tallest)
+    const items=ks.map((k, i)=>{ const o=SCWardrobeProps.make(k.id, { seed:'lib'+i });
+      o.rotation.y=hang ? -Math.PI/2 : k.group==='shoe' ? -0.55 : k.group==='fold' || k.group==='roll' ? 0.25 : -0.3; o.updateMatrixWorld(true);
+      const b=new THREE.Box3().setFromObject(o), sz=b.getSize(new THREE.Vector3()); return { k, o, w:Math.max(sz.x, hang ? 1.25 : 0.9), h:sz.y, cx:(b.min.x+b.max.x)/2, low:b.min.y }; });
+    const maxW=hang ? Math.ceil(items.length/2)*1.75 : 9.5, gap=hang ? 0.5 : 0.55, rows=[[]]; let wNow=0;
+    items.forEach(it=>{ if(wNow+it.w>maxW && rows[rows.length-1].length){ rows.push([]); wNow=0; } rows[rows.length-1].push(it); wNow+=it.w+gap; });
+    // rows from high enough that the lowest hem clears the floor
+    let y=hang ? 0.6+rows.reduce((t, r)=>t+Math.max(...r.map(it=>it.h))+0.8, 0) : 0.6+rows.reduce((t, r)=>t+Math.max(...r.map(it=>it.h))+0.75, 0);
+    rows.forEach(r=>{ const tall=Math.max(...r.map(it=>it.h)), W=r.reduce((t, it)=>t+it.w, 0)+gap*(r.length-1); let x=-W/2;
+      if(!hang) y-=tall+0.75;
+      if(hang){ const rail=new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, W+0.8, 16), metalM); rail.rotation.z=Math.PI/2; rail.position.set(0, y, z0); g.add(rail); }
+      else { const bd=new THREE.Mesh(new THREE.BoxGeometry(W+0.8, 0.06, 1.3), inM); bd.position.set(0, y-0.03, z0); bd.receiveShadow=true; g.add(bd); }
+      r.forEach(it=>{ it.o.position.set(x+it.w/2-it.cx, y, z0); it.o.userData.label=it.k.name; it.o.userData.lx=x+it.w/2; it.o.userData.ly=hang ? y+it.low-0.12 : y-0.22; g.add(it.o); x+=it.w+gap; });
+      if(hang) y-=tall+0.8; });
+    return g;
+  }
+  function showLib(which){ Object.keys(LIB).forEach(k=>{ LIB[k].visible=k===which; }); }
+
+  /* views */
+  function view(v, keep){
+    S.view=v; const t=TYPES[S.wardrobe]||TYPES.hinged, zs=(last && last.zones && last.zones.zones)||[];
+    const isLib=v==='library' || v==='things'; showLib(v==='library' ? 'hang' : v==='things' ? 'rest' : null); if(W3) W3.visible=!isLib; back.visible=side.visible=!isLib;
+    const at=(p, c)=>{ camera.position.set(...p); controls.target.set(...c); controls.update(); };
+    // a view that fits w x h (ft) about (cx, cy) from along dir, whatever the page's shape
+    const fit=(cx, cy, cz, w, h, dir, m)=>{ const tn=Math.tan(camera.fov*Math.PI/360), d=Math.max(h/2/tn, w/2/(tn*camera.aspect))*(m||1.1), n=Math.hypot(...dir);
+      at([cx+dir[0]/n*d, cy+dir[1]/n*d, cz+dir[2]/n*d], [cx, cy, cz]); };
+    const H=t.H*MM, Wd=t.W*MM, Dd=t.D*MM;
+    if(v==='front') fit(0, H/2, 0, Wd+0.6, H+0.5, [0, 0.04, 1]);
+    else if(v==='angle') fit(0, H/2, 0, Wd+1.2, H+0.6, [0.5, 0.12, 1]);
+    else if(v==='rail'){ const r=zs.find(z=>z.kind==='rail')||{ x0:-1, x1:1, y:5.4, z:0 }; at([(r.x0+r.x1)/2+0.9, r.y-0.9, 3.4], [(r.x0+r.x1)/2, r.y-1.0, 0]); }
+    else if(v==='shelves'){ const s=zs.filter(z=>z.kind==='shelf' && z.y>2.2 && z.y<5).sort((a, b)=>Math.abs(a.y-3.6)-Math.abs(b.y-3.6))[0]||{ x0:-1, x1:1, y:3.5 }; at([(s.x0+s.x1)/2-0.5, s.y+0.9, 3.0], [(s.x0+s.x1)/2, s.y+0.15, 0]); }
+    else if(v==='shoes'){ const s=zs.filter(z=>z.kind==='shelf' || z.kind==='rail').sort((a, b)=>(a.kind==='rail' ? a.floor||9 : a.y)-(b.kind==='rail' ? b.floor||9 : b.y))[0]||{ x0:-1, x1:1, y:0.4 }; const y=s.kind==='rail' ? s.floor : s.y; at([(s.x0+s.x1)/2+0.6, y+1.3, 3.2], [(s.x0+s.x1)/2, y+0.2, 0]); }
+    else if(v==='top') fit(0, H*0.8, 0, Wd+0.3, H*0.4+0.5, [0.15, 0.18, 1]);
+    else if(isLib){ const g=library(v==='library' ? 'hang' : 'rest'); showLib(g.userData.lib); const b=new THREE.Box3().setFromObject(g), c=b.getCenter(new THREE.Vector3()), sz=b.getSize(new THREE.Vector3());
+      fit(c.x, c.y, c.z, sz.x+0.6, sz.y+1.0, [0, 0.1, 1], 1.05); }
+    document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+    if(!keep) push();
+  }
+
+  /* the panel */
+  const buttons=(id, items, key, fn)=>{ const el=document.getElementById(id); el.innerHTML=''; items.forEach(([v, label])=>{ const b=document.createElement('button'); b.textContent=label; b.dataset.v=v; if(String(S[key])===String(v)) b.classList.add('on'); b.onclick=()=>{ S[key]=v; fn ? fn(v) : build(); push(); }; el.appendChild(b); }); };
+  function ui(){
+    buttons('wardrobes', Object.keys(TYPES).map(k=>[k, TYPES[k].name]), 'wardrobe');
+    buttons('doors', [['none','No doors'],['clear','Clear'],['tinted','Tinted'],['frosted','Frosted'],['fluted','Fluted'],['open','Open']], 'doors', ()=>{ addDoors(TYPES[S.wardrobe]||TYPES.hinged); ui(); });
+    buttons('dens', [['sparse','Sparse'],['light','Light'],['lived','Lived in'],['full','Full']], 'density');
+    buttons('whos', [['both','His and hers'],['her','Hers'],['him','His'],['kid','A child\'s']], 'who');
+    buttons('pals', SCWardrobeProps.palettes().map(p=>[p, p[0].toUpperCase()+p.slice(1)]), 'palette');
+    const views=[['front','Front'],['angle','At an angle'],['rail','Rail'],['shelves','Shelves'],['shoes','Shoes'],['top','Top shelves'],['library','Every hanging thing'],['things','Every other thing']];
+    const ve=document.getElementById('views'); ve.innerHTML=''; views.forEach(([v, l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.v=v; if(S.view===v) b.classList.add('on'); b.onclick=()=>view(v); ve.appendChild(b); });
+    const d=SCWardrobeProps.densities(), dv=isNaN(+S.density) ? d[S.density] : +S.density; document.getElementById('dslider').value=dv;
+    document.getElementById('seed').value=S.seed;
+    if(last){ const rows=Object.entries(last.kinds).filter(([k])=>!/^hanger-/.test(k)).sort((a, b)=>b[1]-a[1]).map(([k, n])=>{ const kk=SCWardrobeProps.kinds().find(x=>x.id===k); return `<tr><td>${kk ? kk.name : k}</td><td>${n}</td></tr>`; }).join('');
+      document.getElementById('kinds').innerHTML=rows;
+      document.getElementById('note').textContent=`${last.instances} things in ${last.meshes} draws, filled in ${last.ms} ms. Zones from ${last.zones.from==='plan' ? 'the plan (drawn)' : last.zones.from==='mixed' ? 'the model and the plan' : 'the model'}: ${last.zones.zones.filter(z=>z.kind==='rail').length} rails, ${last.zones.zones.filter(z=>z.kind==='shelf' && z.use!=='none').length} shelves, ${last.zones.zones.filter(z=>z.kind==='drawer').length} drawers.`; }
+  }
+  document.getElementById('dslider').oninput=e=>{ S.density=e.target.value; clearTimeout(window._dt); window._dt=setTimeout(()=>{ build(); push(); }, 120); };
+  document.getElementById('seed').onchange=e=>{ S.seed=e.target.value; build(); push(); };
+  document.getElementById('reseed').onclick=()=>{ S.seed=String(Math.floor(Math.random()*1e6)); build(); push(); };
+  function push(){ const p=new URLSearchParams(); Object.keys(S).forEach(k=>p.set(k, S[k])); if(q.get('shot')) p.set('shot', '1'); history.replaceState(null, '', '?'+p.toString()); }
+
+  function size(){ const r=stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect=r.width/Math.max(1, r.height); camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', size); size();
+  const labels=document.getElementById('labels'), v3=new THREE.Vector3();
+  let frames=0;
+  function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); frames++;
+    if(frames===4){ window.__ready=true; document.title=document.title.replace(/^/, ''); }
+    const inf=renderer.info.render; document.getElementById('stats').textContent=`${inf.calls} draws · ${(inf.triangles/1000).toFixed(0)}k triangles`;
+    const LV=Object.values(LIB).find(g=>g.visible);
+    if(LV){ labels.innerHTML=''; const r=stage.getBoundingClientRect(); LV.children.forEach(o=>{ if(!o.userData.label) return; v3.set(o.userData.lx, o.userData.ly, o.position.z+0.5); v3.project(camera); if(v3.z>1) return; const d=document.createElement('div'); d.className='lab'; d.textContent=o.userData.label; d.style.left=((v3.x+1)/2*r.width)+'px'; d.style.top=((1-v3.y)/2*r.height)+'px'; labels.appendChild(d); }); }
+    else if(labels.childNodes.length) labels.innerHTML=''; }
+  build(); loop();
+  window.WP={ S, build, view, get last(){ return last; }, renderer, scene, camera };
+})();
+</script>
+</body>
+</html>

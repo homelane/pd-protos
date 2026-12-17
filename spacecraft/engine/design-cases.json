@@ -1636,6 +1636,179 @@
           "say": "the living room as one set: the sofa in one of the theme's fabrics, the easy chair in the same fabric"
         }
       ]
+    },
+    {
+      "id": "evergreen-f2-dining-bay",
+      "n": 27,
+      "seen": "2026-12-11",
+      "what": "Case 27, PD on 11 Dec 2026 on Evergreen Type F2 in v4 for visitors: the 6-seater stood across its near-square dining bay and off its middle (\"It just needs to be turned by 90 degrees and placed in the middle of that square space it is in ... Indian homes do prefer to have 6-seaters\"), and the way to the passage ran in front of the sofa (\"move the three-seater sofa a little ahead, closer to the TV, so that there is walking space to the passage between the sofa and the dining table ... the walking space is always behind the sofa, not in front of the sofa\"). The set took its direction from the open rectangle round it, which ran through both parts of the space, and was centred on its planned place, not in its bay; nothing kept a walkway between a floating sofa's back and the dining set.",
+      "plan": "evergreen-f2",
+      "for": [
+        {
+          "id": "own-look",
+          "name": "A visitor in the home's own look (v4's first draft)",
+          "persona": {
+            "analyst": 0.5,
+            "visionary": 0.3,
+            "sprinter": 0.2
+          },
+          "signals": {
+            "budgetPeak": 100000000,
+            "theme": "terracotta",
+            "grade": "premium",
+            "wants": [
+              "w_bed",
+              "w_dining"
+            ],
+            "appliances": [
+              "hob5",
+              "chimney"
+            ],
+            "internals": [
+              "hanging",
+              "drawers",
+              "shelves"
+            ],
+            "liked": [],
+            "bedLines": [],
+            "decor": {
+              "curtains": [
+                "living",
+                "bed"
+              ],
+              "falseCeiling": [
+                "living",
+                "master"
+              ],
+              "ceilingLook": {
+                "living": "peripheral",
+                "master": "peripheral"
+              },
+              "lighting": [
+                "living",
+                "bed"
+              ],
+              "panelling": [
+                {
+                  "room": "living",
+                  "wall": "tv",
+                  "look": "fluted"
+                }
+              ],
+              "painting": [
+                "living",
+                "bed",
+                "dining",
+                "kitchen",
+                "study",
+                "dress"
+              ]
+            },
+            "homeSqft": 1420
+          }
+        }
+      ],
+      "do": [],
+      "expect": [
+        {
+          "diningBay": {
+            "seats": 6,
+            "within": 1
+          },
+          "say": "a 6-seater, its long side along the longer side of its bay, within 1 ft of the bay's middle"
+        },
+        {
+          "walkBehindSofa": {
+            "ft": 3,
+            "behind": true
+          },
+          "say": "the dining set behind the sofa with the walkway's 3 ft between them, the way behind the sofa and not in front of it"
+        },
+        {
+          "livingSet": {},
+          "say": "the living room as one set: the sofa in one of the theme's fabrics, the easy chair in the same fabric"
+        }
+      ]
+    },
+    {
+      "id": "meridian-d2-sink-wardrobes",
+      "n": 28,
+      "seen": "2026-12-11",
+      "what": "Case 28, PD on 11 Dec 2026 on Meridian Park D2 in v3 (simple mode, Indian Classic at Rs 18L): the hob and chimney stood under the kitchen's window with the sink on the opposite run (\"the kitchen is completely off because the sink should be in front of the window generally. That is what we do, and the hob is to the other side\"), and the wardrobes were scattered, an 8 ft run with bare wall beside it (\"on a given wall, we should either have a wardrobe or not ... place wardrobes, like the top wall units, across the wall wherever space is available. If placing a loft, we should do that also across. There's no point leaving patches empty unless there is a window\"). The planner scored the sink under the window and the hob on solid wall at 300 points each, less than the fridge's 900 and a metre of base run; the wardrobe was capped at 8 ft and at a fifth over what homes like it have.",
+      "plan": "meridian-park-d2",
+      "for": [
+        "baseline",
+        "mehta"
+      ],
+      "do": [],
+      "expect": [
+        {
+          "sinkWindow": {
+            "otherRun": true
+          },
+          "say": "the sink under the kitchen's window, the hob on another run on solid wall"
+        },
+        {
+          "wardrobesAcross": {
+            "openMm": 600,
+            "lofts": true
+          },
+          "say": "each wardrobe wall has wardrobes across every stretch clear of doors, swings and windows, a loft as wide over them"
+        }
+      ]
+    },
+    {
+      "id": "loft-row-fillers",
+      "n": 29,
+      "seen": "2026-12-12",
+      "what": "Case 29, PD on 12 Dec 2026 on TEST-12DEC-081122 in v3: the wall row closed against the corner unit with a 50 mm wall filler, and the loft row over it stopped short, the wall and the ceiling showing in the gap (\"in the loft, there is no filler, while it is there in the wall unit. Need to correct this rule\"). Since 6 Dec 2026 each kitchen loft is the wall unit's box up to the ceiling, which needs no side panels, and the side panel that used to stand over a wall filler went with them; nothing put a filler in its place. The kitchen kit (js/kitchen_kit.js loftFillers) now lays a filler in the loft row over each wall filler with a loft beside it, at the loft's height.",
+      "plan": "compact-2bhk",
+      "for": [
+        "baseline"
+      ],
+      "do": [],
+      "expect": [
+        {
+          "loftFillers": {},
+          "say": "each kitchen wall filler with a loft beside it has a filler over it in the loft row, as wide as it"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-essentials",
+      "n": 30,
+      "seen": "2026-12-12",
+      "catalogue": "v3",
+      "what": "Case 30, PD on 12 Dec 2026: \"One thing that every kitchen should have by default is: an oil pullout, a hob, a chimney, a refrigerator, a sink, a cylinder unit, tandem drawers under the hob or an integrated oven under the hob, whichever the customer wants, wall cabinets: some wall cabinets in aluminium plus glass shutters, the rest in laminate, the baseline countertop as granite, which can be replaced with quartz.\" No first design had a cylinder unit; the real homes' model took the glass pair away where most homes at that budget have none, and V3 has no glass corner or, in a narrow wall unit, no two-shutter glass, so most kitchens had one or none; half the kitchen styles put a black granite counter in. The planner (js/hl_reveal.js) now lays the cylinder unit beside the hob or in the shutter unit nearest it, keeps the glass pair (a narrow unit in the one-shutter aluminium glass unit), and the counter is a granite that isn't black (js/kitchen_styles.js), Granite or Quartz on the counter. Checked on V3 with V2's whole catalogue, as a designer's canvas has it: the headless engine's own V2 catalogue has no cylinder unit.",
+      "plan": "type-b3",
+      "for": [
+        "kapoor",
+        "sheikh"
+      ],
+      "expect": [
+        {
+          "kitchenEssentials": {},
+          "say": "the kitchen has a hob and chimney, a sink, a fridge, an oil pull-out, a cylinder unit, drawers or an oven under the hob, its glass wall units and a granite or quartz counter that isn't black"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-essentials-lakeside",
+      "n": 30,
+      "seen": "2026-12-12",
+      "catalogue": "v3",
+      "what": "Case 30 on the Lakeside 3 BHK (see kitchen-essentials).",
+      "plan": "lakeside-3bhk",
+      "for": [
+        "rao",
+        "menon"
+      ],
+      "expect": [
+        {
+          "kitchenEssentials": {},
+          "say": "the kitchen has a hob and chimney, a sink, a fridge, an oil pull-out, a cylinder unit, drawers or an oven under the hob, its glass wall units and a granite or quartz counter that isn't black"
+        }
+      ]
     }
   ]
 }

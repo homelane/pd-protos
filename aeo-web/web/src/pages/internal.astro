@@ -1,0 +1,366 @@
+---
+// Internal hub: every decision waiting for PD, every fact with its source and
+// status, a review table for each customer page, test tools and the latest
+// checks. Rendered on request, never prerendered, never linked from the site.
+// Dev only (PD, 26 Oct 2026): it shows the gated prices, the leads and the facts, and has no sign-in, so a built server
+// answers 404 here, as its write endpoints already do. Proper sign-in comes when the site goes online for real.
+export const prerender = false;
+import { getCollection } from 'astro:content';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import InternalLayout from '../layouts/InternalLayout.astro';
+import FactsReview from '../components/islands/FactsReview';
+import DecisionsBoard from '../components/islands/DecisionsBoard';
+import Outbox from '../components/islands/Outbox';
+import PersonaSimulator from '../components/islands/PersonaSimulator';
+import { JOURNEYS, play } from '../lib/journeys';
+import personaRules from '../lib/rules/persona.json';
+import flowRules from '../lib/rules/flow.json';
+import { inrRange, inr } from '../lib/format';
+import { dataFile } from '../server/datadir';
+import { NETWORK, citiesByCount, hoursText, CITY_PAGES, studiosIn } from '../lib/studios';
+import { BRAND } from '../brand';
+
+if (!import.meta.env.DEV) return new Response('Not found', { status: 404 });
+
+const read = async (p: string, fallback: any = null) => {
+  try { return JSON.parse(await readFile(resolve(process.cwd(), p), 'utf8')); } catch { return fallback; }
+};
+const [facts, studios, people, pages, stories] = await Promise.all([getCollection('facts'), getCollection('studios'), getCollection('people'), getCollection('pages'), getCollection('stories')]);
+const rates = await read('src/server/gated/rates.json');
+const designs = await read('src/server/gated/designs.json');
+const decisions = await read('src/server/internal/decisions.json', []);
+const personaStatus = await read('src/server/internal/persona-status.json');
+const flowStatus = await read('src/server/internal/flow-status.json');
+const readinessStatus = await read('src/server/internal/readiness-status.json');
+const readinessRules = await read('src/lib/rules/readiness.json');
+const journeys = JOURNEYS.map((j) => ({ who: j.who, rows: play(j, personaRules as any, flowRules as any) }));
+
+// Funnel from the event log: furthest rung per device, persona at that point, entry page.
+let events: any[] = [];
+try { events = (await readFile(dataFile('events.jsonl'), 'utf8')).trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch {}
+const byVid = new Map<string, any[]>();
+for (const e of events) byVid.set(e.vid, [...(byVid.get(e.vid) ?? []), e]);
+const visitors = [...byVid.values()].map((es) => ({
+  entry: es.find((e) => e.event === 'page_view')?.page ?? es[0].page,
+  max: Math.max(...es.map((e) => e.ladder ?? 0)),
+  top: es[es.length - 1].top,
+  pages: new Set(es.filter((e) => e.event === 'page_view').map((e) => e.page)).size,
+}));
+const reach = [0, 1, 2, 4, 6].map((lv) => ({ lv, n: visitors.filter((v) => v.max >= lv).length }));
+// The assistant: how often each conversation starts and gets to its result, and how many questions are typed.
+const bot = events.filter((e) => e.event === 'bot');
+const BOT_NAMES: Record<string, string> = { estimate: 'Estimate', looks: 'Photos', plan: 'Move-in plan', reminders: 'WhatsApp dates', ready: 'Home readiness', payments: 'Payment dates', visit: 'Studio visit', callback: 'Designer callback' };
+const botRows = Object.entries(BOT_NAMES).map(([id, name]) => ({
+  name,
+  started: bot.filter((e) => e.data?.flow === id && e.data?.action === 'start').length,
+  finished: bot.filter((e) => e.data?.flow === id && e.data?.action === 'finish').length,
+})).filter((r) => r.started || r.finished);
+const botOpened = bot.filter((e) => e.data?.action === 'open').length, botTyped = bot.filter((e) => e.data?.action === 'typed').length;
+// Questions typed into the assistant that no page answers yet: the list of answers to write next.
+const norm = (q: string) => q.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const asked = new Map<string, { q: string; n: number; last: string; answered: number; matched?: string }>();
+for (const e of bot) {
+  if (!['unanswered', 'answered'].includes(e.data?.action) || !e.data?.q) continue;
+  const k = norm(e.data.q), x = asked.get(k) ?? { q: e.data.q, n: 0, last: e.at, answered: 0 };
+  x.n++; x.last = e.at > x.last ? e.at : x.last;
+  if (e.data.action === 'answered') { x.answered++; x.matched = e.data.matched; }
+  asked.set(k, x);
+}
+const backlog = [...asked.values()].filter((x) => !x.answered).sort((a, b) => b.n - a.n || b.last.localeCompare(a.last));
+const matched = [...asked.values()].filter((x) => x.answered).sort((a, b) => b.n - a.n);
+const callbacks = (await read(dataFile('leads.json'), [])).filter((l: any) => l.kind === 'callback' && l.detail?.question);
+const leads: any[] = (await read(dataFile('leads.json'), [])).slice(-15).reverse();
+let report = '';
+// this brand's own check report (scripts/check.mjs writes one per brand)
+try { report = await readFile(resolve(process.cwd(), BRAND.id === 'homelane' ? 'reports/aeo-check.md' : `reports/aeo-check-${BRAND.id === 'designcafe' ? 'dc' : BRAND.id}.md`), 'utf8'); } catch {}
+
+// Facts each page uses: tokens in its copy, plus the facts each block reads.
+const BLOCK_FACTS: Record<string, string[]> = {
+  tiers: ['tier_essential', 'tier_comfort', 'tier_luxury'],
+  notIncluded: ['not_included'],
+  timeline: ['visit_lead_days', 'design_days', 'after_keys_days', 'delivery_days', 'delivery_days_b', 'civil_extra_days', 'handover_days', 'move_in_buffer_days'],
+  planner: ['visit_lead_days', 'design_days', 'after_keys_days', 'delivery_days', 'delivery_days_b', 'civil_extra_days', 'handover_days', 'move_in_buffer_days', 'phone'],
+  readiness: ['measure_after_booking_days', 'dispatch_after_signoff_days', 'site_ready_before_dispatch_days', 'phone'],
+  paymentCalendar: ['pay_book', 'pay_design', 'pay_factory', 'pay_dispatch', 'pay_design_after_booking_days', 'dispatch_after_signoff_days', 'gst'],
+  studioVisit: ['phone', 'visit_lead_days'],
+  steps: ['pay_book', 'pay_design', 'pay_factory', 'pay_dispatch', 'design_session'],
+  payments: ['pay_book', 'pay_design', 'pay_factory', 'pay_dispatch'],
+  studio: ['phone'],
+  answerFirst: ['design_days', 'delivery_days', 'warranty_years'],
+};
+const TOOL_FACTS = ['design_days', 'after_keys_days', 'delivery_days', 'delivery_days_b', 'handover_days', 'tier_essential', 'tier_comfort', 'tier_luxury', 'not_included', 'phone'];
+const FOOTER_FACTS = ['phone', 'warranty_years', 'delivery_days'];
+const status = new Map(facts.map((f) => [f.id, f.data.status]));
+const pageRows = pages
+  .map((p) => {
+    const d = p.data;
+    const used = new Set<string>(FOOTER_FACTS);
+    for (const m of JSON.stringify(d.blocks).matchAll(/\{fact:([a-z0-9_]+)\}/g)) used.add(m[1]);
+    for (const b of d.blocks as any[]) {
+      (BLOCK_FACTS[b.type] ?? []).forEach((f) => used.add(f));
+      if (b.type === 'proof') b.facts.forEach((f: string) => used.add(f));
+      if (['estimator', 'gate', 'lookPicker', 'answerFirst'].includes(b.type)) TOOL_FACTS.forEach((f) => used.add(f));
+    }
+    const ids = [...used];
+    const approvedN = ids.filter((id) => status.get(id) === 'approved').length;
+    const tools = [...new Set((d.blocks as any[]).map((b) => b.type).filter((t) => ['estimator', 'gate', 'lookPicker', 'answerFirst'].includes(t)))];
+    const reviewer = people.find((x) => x.id === d.reviewedBy.id);
+    return { path: d.path, title: d.title.split(' | ')[0], kind: d.kind, option: d.option, indexable: d.indexable, reviewedOn: d.reviewedOn, reviewerOk: reviewer?.data.status === 'approved', reviewerPlaceholder: Boolean(reviewer?.data.placeholder), reviewerName: reviewer?.data.name, ids, approvedN, tools };
+  })
+  .sort((a, b) => (a.option ?? 'Z').localeCompare(b.option ?? 'Z') || a.path.localeCompare(b.path));
+
+const items = [
+  ...facts.map((f) => ({ file: 'facts', id: f.id, ...f.data, usedOn: pageRows.filter((r) => r.ids.includes(f.id)).length })),
+  ...studios.map((s) => ({ file: 'studios', id: s.id, group: 'Studios', label: s.data.name, display: `${s.data.street}, ${s.data.city} ${s.data.postalCode}. ${s.data.hours.days}, ${s.data.hours.opens} to ${s.data.hours.closes}`, source: s.data.source, sourceUrl: s.data.sourceUrl, note: s.data.note, status: s.data.status, approvedBy: s.data.approvedBy, approvedOn: s.data.approvedOn })),
+  ...people.map((p) => ({ file: 'people', id: p.id, group: 'People', label: p.data.role, display: p.data.name, source: p.data.placeholder ? 'Fictional placeholder, shown on pages until a real reviewer is named (PD, 11 Oct 2026)' : 'Named as reviewer on guides and answers once approved', note: p.data.note, status: p.data.status, approvedBy: p.data.approvedBy, approvedOn: p.data.approvedOn })),
+  {
+    file: 'persona-rules', id: 'persona-rules', group: 'Flow rules', label: 'How signals move the persona blend', display: `${personaRules.signals.length} signals across Saver, Analyst, Visionary, Sprinter`,
+    detail: personaRules.signals.map((x: any) => `${x.when}: ${Object.entries(x.add).map(([k, v]) => `${k} +${v}`).join(', ')}${x.per === 'once' ? '' : ` (each time, up to ${x.max})`}`),
+    source: personaStatus.source, note: personaStatus._about, status: personaStatus.status, approvedBy: personaStatus.approvedBy, approvedOn: personaStatus.approvedOn,
+  },
+  {
+    file: 'flow-rules', id: 'flow-rules', group: 'Flow rules', label: 'The ladder and what each rung offers', display: `${flowRules.rungs.filter((r: any) => r.available).length} rungs live, ${flowRules.rungs.filter((r: any) => !r.available).length} waiting for their widgets`,
+    detail: flowRules.rungs.map((r: any) => `Rung ${r.level} · ${r.label}${r.available ? '' : ' (widget not built yet)'} · suits ${Object.entries(r.affinity).sort((a: any, b: any) => b[1] - a[1]).map(([k]) => k).slice(0, 2).join(', ')}`),
+    source: flowStatus.source, note: flowStatus._about, status: flowStatus.status, approvedBy: flowStatus.approvedBy, approvedOn: flowStatus.approvedOn,
+  },
+  {
+    file: 'readiness-rules', id: 'readiness-rules', group: 'Flow rules', label: 'Home readiness check: questions and why', display: `${readinessRules.items.length} questions, grouped by when they matter`,
+    detail: readinessRules.items.map((i: any) => `${i.q} (${readinessStatus.sources[i.id]})`),
+    source: readinessStatus.source, note: readinessStatus._about, status: readinessStatus.status, approvedBy: readinessStatus.approvedBy, approvedOn: readinessStatus.approvedOn,
+  },
+  {
+    file: 'rates', id: 'rates', group: 'Gated prices', label: 'Per-room ranges by tier (incl. GST and design fee)', gated: true,
+    display: 'From SpaceCraft designs, by home size',
+    detail: Object.values(rates.rooms).flatMap((r: any) => ['small', 'large'].map((b) => `${r.label}, ${b === 'small' ? 'up to 2BHK' : '3BHK and up'}: ` + ['essential', 'comfort', 'luxury'].map((t) => `${t[0].toUpperCase() + t.slice(1)} ${r[b][t] ? inrRange(r[b][t][0], r[b][t][1]) : 'none planned'}`).join(' · '))),
+    source: rates.source, note: rates._about, status: rates.status, approvedBy: rates.approvedBy, approvedOn: rates.approvedOn,
+  },
+  {
+    file: 'designs', id: 'designs', group: 'Gated prices', label: 'SpaceCraft designs shown after the number', gated: true,
+    display: `${designs.designs.length} designs: 4 template homes at 3 tiers`,
+    detail: designs.designs.map((d: any) => `${d.home} (${d.bhk}BHK), ${d.tier}, ${d.grade} grade: ${inr(d.units)} for the units, ${inr(d.full)} as designed`),
+    source: designs.source, note: designs._about, status: designs.status, approvedBy: designs.approvedBy, approvedOn: designs.approvedOn,
+  },
+];
+const openDecisions = decisions.filter((d: any) => d.status === 'open').length;
+const awaitingFacts = items.filter((i: any) => i.status !== 'approved').length;
+const conflicts = facts.filter((f) => f.data.candidates && f.data.status !== 'approved').length;
+// this brand's own homepage options: its pages that carry an option letter (HomeLane has three; a brand with one homepage shows none)
+const NOTES: Record<string, string> = {
+  '/': "Today's structure, cleaned up",
+  '/option-b': 'Plan from the keys date, tier, then prices after the number',
+  '/option-c': 'Yes or no to real photos, tier, then prices after the number',
+};
+const NAMES: Record<string, string> = { A: 'Classic', B: 'Answer first', C: 'Show me' };
+const options = pages
+  .filter((p) => p.data.option)
+  .sort((a, b) => String(a.data.option).localeCompare(String(b.data.option)))
+  .map((p) => ({ href: p.data.path, label: `${p.data.option} · ${NAMES[p.data.option as string] ?? p.data.path}`, note: NOTES[p.data.path] ?? '' }));
+---
+<InternalLayout title={`Internal · ${BRAND.name} web prototype`}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Internal · PD only</p>
+      <h1>Decisions, facts and sources</h1>
+      <p class="lede measure">Everything that does not belong on customer pages lives here: what needs your go-ahead, where every number comes from, and how each page stands.</p>
+      <div class="grid-3" style="margin-top:20px">
+        <a class="card" href="#decisions" style="text-decoration:none;color:inherit"><div class="stat">{openDecisions}</div><b>decisions waiting for you</b><div class="meta">{decisions.filter((d: any) => d.status === 'parked').length} parked until you take this to the team</div></a>
+        <a class="card" href="#facts" style="text-decoration:none;color:inherit"><div class="stat">{awaitingFacts}</div><b>facts awaiting approval</b><div class="meta">{conflicts} where sources disagree</div></a>
+        <a class="card" href="#pages" style="text-decoration:none;color:inherit"><div class="stat">{pageRows.length}</div><b>customer pages</b><div class="meta">{options.length > 1 ? `${options.length} homepage options` : 'one homepage'}</div></a>
+      </div>
+      {options.length > 1 && (
+        <Fragment>
+          <h2 style="margin-top:28px">Homepage options</h2>
+          <div class="opts">
+            {options.map((o) => <a class="card" href={o.href} style="text-decoration:none;color:inherit"><h3>{o.label}</h3><p class="meta" style="margin:0">{o.note}</p></a>)}
+          </div>
+        </Fragment>
+      )}
+    </div>
+  </section>
+
+  <section class="isec" id="decisions">
+    <div class="wrap">
+      <h2>Decisions waiting for your go-ahead</h2>
+      <DecisionsBoard client:load decisions={decisions} />
+    </div>
+  </section>
+
+  <section class="isec" id="facts">
+    <div class="wrap">
+      <h2>Facts and sources</h2>
+      <p class="measure">Customer pages show these values as plain text. Here is where each comes from. Until you approve a fact it stays out of structured data and llms.txt; once approved, every page that uses it updates.</p>
+      <FactsReview client:load items={items as any} />
+    </div>
+  </section>
+
+  <section class="isec" id="studios">
+    <div class="wrap">
+      <h2>Studio network</h2>
+      <p class="measure">{NETWORK.count} studios in {NETWORK.cityCount} cities ({NETWORK.citiesServed} cities served), from {NETWORK.source}, checked {NETWORK.checked}. Generated by <code>scripts/homelane-studios.mjs</code> from the saved crawl; re-run it after a new crawl. Customer pages show every studio the same way; the partner flag stays here.</p>
+      <ul class="measure">
+        <li><b>{NETWORK.studios.filter((s) => s.partner).length} studios are run by franchise partners</b> (the locator's dealer flag), {NETWORK.studios.filter((s) => s.coworking).length} are co-working desks. Partner studios often have their own phone numbers.</li>
+        <li><b>Opening days disagree on homelane.com.</b> The store locator (used here) says {NETWORK.studios.filter((s) => s.days.length < 7).length} studios close one day a week; for 21 of the 63 studios that also have schema, the schema names a different closed day (RR Nagar: locator Monday, schema Tuesday); city page text says open every day. Settle before go-live.</li>
+        <li><b>Areas served</b> come from homelane.com's locality pages, so they cover the cities it has locality pages for: {Object.keys(NETWORK.areas).length} cities.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>City</th><th>Studios</th><th>Our page</th></tr></thead>
+          <tbody>
+            {citiesByCount().slice(0, 14).map((c) => {
+              const page = Object.values(CITY_PAGES).find((p) => p.cities.includes(c.slug));
+              return (
+                <tr>
+                  <td>{c.name}</td>
+                  <td>{c.studios.map((x) => `${x.area}${x.partner ? ' (partner)' : ''}${x.days.length < 7 ? ` · ${hoursText(x)}` : ''}`).join('; ')}</td>
+                  <td>{page ? <a href={page.path}>{page.path}</a> : ''}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="isec" id="flow">
+    <div class="wrap">
+      <h2>Personas and flow</h2>
+      <p class="measure">The site blends SpaceCraft's four types from what each customer reads and answers, and offers one next step, one rung up. Approve the rules under Facts and sources (Flow rules).</p>
+      <h3 style="margin-top:20px">Try a customer</h3>
+      <PersonaSimulator client:load />
+      <h3 style="margin-top:32px">The five journeys, played through the rules</h3>
+      <div class="grid-2" style="margin-top:12px">
+        {journeys.map((j) => (
+          <div class="card">
+            <h3>{j.who}</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Step</th><th>Rung</th><th>Leads</th><th>Offered next</th></tr></thead>
+              <tbody>{j.rows.map((r) => <tr><td>{r.note}</td><td>{r.level}</td><td>{r.top}</td><td>{r.next ?? 'nothing'}{r.onPage ? ' (on page)' : ''}</td></tr>)}</tbody>
+            </table></div>
+          </div>
+        ))}
+      </div>
+      <h3 style="margin-top:32px" id="questions">Questions our pages don't answer yet</h3>
+      <p class="meta">Typed into the assistant on this Mac. Each one is a candidate answer for a page (and its FAQ in structured data), which is how a question people really ask becomes one an answer engine can cite. Ask Claude to draft the answer onto the right page; you approve the wording.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>No answer yet ({backlog.length})</h3>
+          {backlog.length === 0 && callbacks.length === 0 ? <p class="meta">None yet. Ask the assistant something the pages don't cover.</p> : (
+            <div class="table-wrap"><table>
+              <thead><tr><th>Question</th><th>Times</th><th>Last asked</th></tr></thead>
+              <tbody>
+                {backlog.slice(0, 25).map((x) => <tr><td>{x.q}</td><td>{x.n}</td><td>{x.last.slice(0, 10)}</td></tr>)}
+                {callbacks.slice(-10).reverse().map((l: any) => <tr><td>{l.detail.question} <span class="pill awaiting">designer callback</span></td><td>1</td><td>{String(l.at).slice(0, 10)}</td></tr>)}
+              </tbody>
+            </table></div>
+          )}
+        </div>
+        <div class="card">
+          <h3>Answered from a page ({matched.length})</h3>
+          {matched.length === 0 ? <p class="meta">None yet.</p> : (
+            <div class="table-wrap"><table>
+              <thead><tr><th>Asked</th><th>Answered with</th><th>Times</th></tr></thead>
+              <tbody>{matched.slice(0, 15).map((x) => <tr><td>{x.q}</td><td>{x.matched}</td><td>{x.n}</td></tr>)}</tbody>
+            </table></div>
+          )}
+          <p class="meta">Check these read right: a wrong match here is a question to answer on its own.</p>
+        </div>
+      </div>
+      <h3 style="margin-top:32px">Funnel from real clicks on this Mac</h3>
+      <p class="meta">Includes test runs and pages that reload while the prototype is edited. <button type="button" class="sofar-clear" onclick="if(confirm('Clear all funnel events and test leads?')) fetch('/api/internal/clear',{method:'POST'}).then(()=>location.reload())">Clear test data</button></p>
+      {visitors.length === 0 ? <p>No visits recorded yet. Browse the site and come back.</p> : (
+        <div class="grid-2">
+          <div class="card">
+            <p><b>{visitors.length}</b> devices · assistant opened from a page {botOpened} times · {botTyped} typed questions</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Reached</th><th>Devices</th></tr></thead>
+              <tbody>{reach.map((r) => <tr><td>{(flowRules.levels as any)[String(r.lv)]}</td><td>{r.n}</td></tr>)}</tbody>
+            </table></div>
+            {botRows.length > 0 && <div class="table-wrap"><table>
+              <thead><tr><th>Assistant conversation</th><th>Started</th><th>Got a result</th></tr></thead>
+              <tbody>{botRows.map((r) => <tr><td>{r.name}</td><td>{r.started}</td><td>{r.finished}</td></tr>)}</tbody>
+            </table></div>}
+          </div>
+          <div class="card">
+            <div class="table-wrap"><table>
+              <thead><tr><th>Entry page</th><th>Rung reached</th><th>Leads</th><th>Pages</th></tr></thead>
+              <tbody>{visitors.slice(-12).reverse().map((v) => <tr><td>{v.entry}</td><td>{v.max}</td><td>{v.top}</td><td>{v.pages}</td></tr>)}</tbody>
+            </table></div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="isec" id="pages">
+    <div class="wrap">
+      <h2>Customer stories</h2>
+      <p class="meta">Shown on customer pages like real ones. A made-up family's page is not indexed, stays out of structured data and the AI files, and a deploy build (<code>DEPLOY=1</code>) refuses it.</p>
+      <div class="table-wrap" style="margin-bottom:32px">
+        <table>
+          <thead><tr><th>Story</th><th>Home</th><th>Shown on</th><th>Status</th></tr></thead>
+          <tbody>
+            {stories.map((st) => (
+              <tr>
+                <td><a href={`/homes/${st.id}`}>{st.data.names}</a></td>
+                <td>{st.data.home.bhk}BHK, {st.data.home.area} · {st.data.tier} · {st.data.weeks} weeks</td>
+                <td>{pages.filter((pg) => (pg.data.blocks as any[]).some((bl) => bl.type === 'story' && bl.story === st.id)).map((pg) => pg.data.path).join(', ') || 'its own page only'}</td>
+                <td>{st.data.placeholder ? <span class="pill awaiting" title={st.data.note}>Made up: {st.data.note}</span> : <span class="pill approved">Real, with consent</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2>Customer pages</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Page</th><th>Type</th><th>Facts approved</th><th>Reviewer</th><th>Interactive</th><th>Search</th><th>Updated</th></tr></thead>
+          <tbody>
+            {pageRows.map((r) => (
+              <tr>
+                <td><a href={r.path}>{r.title}</a><div class="meta">{r.path}{r.option ? ` · option ${r.option}` : ''}</div></td>
+                <td>{r.kind}</td>
+                <td><span class={`pill ${r.approvedN === r.ids.length ? 'approved' : 'awaiting'}`}>{r.approvedN} of {r.ids.length}</span></td>
+                <td>{r.reviewerOk ? <span class="pill approved">Named</span> : r.reviewerPlaceholder ? <span class="pill awaiting" title="Made-up reviewer, shown on the page until a real one is named">Placeholder: {r.reviewerName}</span> : <span class="pill awaiting">Not named yet</span>}</td>
+                <td>{r.tools.join(', ') || '·'}</td>
+                <td>{r.indexable ? 'Indexed' : 'noindex, canonical to /'}</td>
+                <td>{r.reviewedOn}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="isec" id="tools">
+    <div class="wrap grid-2" style="align-items:start">
+      <Outbox client:load />
+      <div class="card">
+        <h3>Recent leads (mock lead API)</h3>
+        <p class="meta">Last 4 digits only. AI referrals are named when ChatGPT, Perplexity, Gemini, Copilot or Claude sent the visit.</p>
+        {leads.length === 0 ? <p>No leads yet.</p> : (
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Event</th><th>Phone</th><th>Page</th><th>From AI</th><th>Brief</th></tr></thead>
+              <tbody>
+                {leads.map((l) => (
+                  <tr><td>{new Date(l.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>{l.kind}</td><td>••{l.phoneLast4}</td><td>{l.page}</td><td>{l.source?.ai ?? '·'}</td><td>{l.detail?.brief ? `${l.detail.brief.config ?? '?'} · ${l.detail.brief.situation} · ${Object.entries(l.detail.brief.persona).sort((a: any, b: any) => b[1] - a[1])[0][0]}` : '·'}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="isec" id="checks">
+    <div class="wrap">
+      <h2>Latest checks</h2>
+      <p class="measure">From <code>npm run verify</code>: builds the site, then fails on any gated price in public files, internal notes on customer pages, a page without exactly one H1, or structured data that does not match the page.</p>
+      {report ? <div class="report">{report}</div> : <p>No report yet. Run <code>npm run verify</code>.</p>}
+    </div>
+  </section>
+</InternalLayout>

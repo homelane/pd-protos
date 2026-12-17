@@ -9,6 +9,53 @@ What PD saw on a design, why it happened, what should happen instead, and what h
 3. **A room drawn in parts is one room for what covers it.** See case 2.
 4. **To add a case:** write it up here (seen, why, should), add it to `engine/design-cases.json` with its expectations, and run `engine/cases.mjs`. A new kind of expectation goes in its `CHECKS`.
 
+## 30. What every kitchen has (12 Dec 2026)
+
+**Seen.** PD, 12 Dec 2026: "One thing that every kitchen should have by default is: an oil pullout, a hob, a chimney, a refrigerator, a sink, a cylinder unit, tandem drawers under the hob or an integrated oven under the hob, whichever the customer wants, wall cabinets: some wall cabinets in aluminium plus glass shutters, the rest in laminate, the baseline countertop as granite, which can be replaced with quartz." Five first designs on V3 had the hob, chimney, sink, fridge, oil pull-out and drawers under the hob, but no cylinder unit; 0 or 1 glass wall units where the rule is two; and a black granite counter in two of them.
+
+**Why.** Nothing laid a cylinder unit. The real homes' model took the glass pair away where most homes at that budget had none; V3 has no glass corner (its role pointed at the plain corner), and the kitchen kit's merge made two single doors a plain two-door box after the pair was laid. Half the kitchen styles carry a black granite counter, and four a quartz or marble one.
+
+**Should.** A cylinder unit of the run's own line beside the hob, on the side the oil pull-out doesn't take, else the shutter unit nearest the hob becomes one at its width (one shutter 400 to 600 mm, two 600 to 900), never under the sink (`js/hl_reveal.js`). Two glass wall units in every kitchen, a narrow one in the line's one-shutter aluminium glass unit, topped up after the kit's merges in a fresh design (`js/kitchen_kit.js` glassPair). A granite counter that isn't black, a person's choice of quartz kept (`js/kitchen_styles.js` stoneKey, setStone: Granite or Quartz on the selected counter, same price). An oven under the hob when the brief asks, once the catalogue has the unit (V3 hasn't built it yet).
+
+**Holds it.** Case 30 (`type-b3` for kapoor and sheikh, `lakeside-3bhk` for rao and menon, on V3 with V2's whole catalogue): `kitchenEssentials`. The headless engine's own V2 catalogue has no cylinder unit, so the case asks for V3 (`"catalogue": "v3"`, a second engine in `engine/cases.mjs`).
+
+## 29. No filler in the loft row over the wall filler (12 Dec 2026)
+
+**Seen.** TEST-12DEC-081122 in v3. The wall row closed against the corner unit with a 50 mm wall filler, but the loft row above it stopped short, so the wall and the ceiling showed through the gap (PD: "in the loft, there is no filler, while it is there in the wall unit. Need to correct this rule").
+
+**Why.** Since 6 Dec 2026 each kitchen loft is the wall unit's own box, up to the ceiling. A box needs no side panels, so the kitchen kit took them away. But one of those side panels used to stand over the wall filler, and nothing replaced it.
+
+**Should.** The loft row follows the wall row, filler for filler. Any wall filler with a loft beside it gets a filler over it in the loft row, as wide as it and as tall as that loft (`js/kitchen_kit.js` loftFillers, run with the kitchen's lines). A filler at a loft's height is a filler, not a loft (`HL_KITCHEN_LOFT_BOX`).
+
+**Holds it.** Case 29 (`compact-2bhk`, no brief): `loftFillers` (each kitchen wall filler with a loft beside it has a filler over it in the loft row, within 3 mm).
+
+## 28. The hob under the window, the wardrobes scattered (11 Dec 2026)
+
+**Seen.** Meridian Park D2 in v3 (simple mode, Indian Classic at ₹18L). The hob and chimney stood under the kitchen's window, the sink on the opposite run (PD: "the kitchen is completely off because the sink should be in front of the window generally. That is what we do, and the hob is to the other side"). The wardrobes were scattered: in the M. Bedroom (2) an 8 ft run on an 11.6 ft wall with 3 ft bare beside it, in Bedroom 2 nothing on the 3.6 ft past the door (PD: "on a given wall, we should either have a wardrobe or not ... place wardrobes, like the top wall units, across the wall wherever space is available. If placing a loft, we should do that also across. There's no point leaving patches empty unless there is a window").
+
+**Why.** The kitchen planner weighed the sink under the window and the hob on solid wall at 300 points each, while the fridge in the kitchen was worth 900 and each metre of base run 100: a plan that kept the fridge and a longer run won with the sink on the wrong wall. The wardrobe was capped at 8 ft (7 ft in a dressing room) and at a fifth over what homes like it have, and laid on the wall's longest clear stretch only.
+
+**Should.**
+- The rules come in order and are never traded: the sink under a window where there is one, then the hob on solid wall on another run, then the fridge, the run and the corners. A smaller layout or an L for the budget is taken only if it keeps both.
+- A wardrobe wall takes a run made to every stretch clear of corners, doors, their swings and windows that is 600 mm or longer, with a loft on each unit. No width cap; the budget fit steps the grades down if the wall costs more.
+
+**Holds it.** Case 28 (`meridian-park-d2`, its plan in `engine/case-plans/`, as v4's first cut lays it), with no brief and mehta's: `sinkWindow` (the sink under the window, the hob not under one and on another run) and `wardrobesAcross` (no stretch of a wardrobe wall left open for 600 mm or more, the lofts as wide as the wardrobes). On the old rules the kitchen put the hob under the window the M. Bedroom (2) left 3 ft bare beside its wardrobe and Bedroom 2 3.6 ft past its door (seen in v3 on this plan); with the fixes all 4 expectations hold.
+
+## 27. The 6-seater across its bay, the walkway in front of the sofa (11 Dec 2026)
+
+**Seen.** Evergreen Type F2 in v4 for visitors. The 6-seater stood across its near-square dining bay (11.8 x 10 ft), half a foot off its middle (PD: "It just needs to be turned by 90 degrees and placed in the middle of that square space it is in ... Indian homes do prefer to have 6-seaters, right? Unless it's a very small house, it doesn't make sense to remove that"). The 3-seater's back stood 2 ft from the dining set, so the way to the passage ran in front of the sofa (PD: "move the three-seater sofa a little ahead, closer to the TV, so that there is walking space to the passage between the sofa and the dining table ... the walking space is always behind the sofa, not in front of the sofa. In front of the sofa, you use the walking space to only sit").
+
+**Why.** In an open living space the set took its direction from the open rectangle round it, which ran through both parts of the space (north to south), and was centred on its planned place, not in the part it stands in. Nothing kept a walkway between a free-standing sofa's back and the dining set behind it.
+
+**Should.**
+- The dining set stands in the middle of its bay (the builder's part it stands in, less the sitting's side of a sofa in it), its long side along the bay's longer side; a bay within 5% of square leaves the direction to the open rectangle. If that place narrows a walkway or stands at a door, the set stands as before, never a smaller set for it (`js/space_rules.js`, `bayOf`, `placeDining`).
+- A free-standing sofa with the dining set behind it keeps the walkway's 3 ft between them: the sofa slides toward its TV with its table, chair and rug, as far as the TV's distances allow (6 ft from the sofa to the unit, 2.5 ft in front of the unit) and no further than needed; still short, the dining set steps away from the sofa half a foot at a time while it keeps its 2 ft for the chairs, off the doors and every walkway as wide (`walkBehindSofa`). Here: the sofa 0.5 ft nearer the TV, the set 0.5 ft back, 3.1 ft between them.
+- The theme's own dining set (`js/rules_complete.js`, `livingSet`) is tried where the rules laid theirs, then up to 2 ft from it, half a foot at a time, nearest first: centred in its bay, Aston Park E3a's 6-seater stood on the main door's floor and stands a foot west.
+
+**Later the same day.** PD: "Move the sofa further closer to the TV ... It can even be like 7 ft". The sofa with the dining set behind it now comes toward its TV to `tv.nearFt` (7 ft, sofa front to the TV's face; SKU Creator's rules, sent from the next catalogue release), within the 6 ft to the TV unit and the clearances, and only as far as every walkway keeps its width. The clearances match what is published: 30 inches from the coffee table to the TV console, 12 to 18 inches from the sofa to the table (Wayfair, Real Homes), and Sony's 4K guide puts a 43-inch TV's everyday distance at 6.1 ft from the eyes. On F2 it stops at 7.9 ft: the foyer is beside the TV wall and the bedrooms' passage opens behind the sofa's line next to Bedroom 3's wall, so the one 3 ft way between them runs in front of the sofa, between the coffee table and the TV unit, and 0.8 ft brought the table within 2.85 ft of the unit (the design check then slid the sofa 2.5 ft off the TV's middle). Behind the sofa, Bedroom 3's corner leaves under 2 ft. PD's call (11 Dec 2026, "Go with 1, keep it centred"): the sofa stays centred on the TV, as near as the walkways allow, and the way to the passage runs in front of the TV where the plan leaves no other; the sofa never moves off the TV's middle to put the walkway behind it.
+
+**Holds it.** Case 27 (`evergreen-f2`, its plan in `engine/case-plans/`): `diningBay`, a 6-seater along its bay's longer side within 1 ft of its middle; `walkBehindSofa`, 3 ft between the sofa's back and the dining set; `livingSet`. On the old rules it fails both: the set across its part, 1.1 ft off its middle, and 2.0 ft behind the sofa.
+
 ## 26. Wall units not continuous over the counter, a cutout over the fridge (21 Nov 2026)
 
 **Seen.** Aston Park Type E7 in v4 for visitors. On the hob's wall the wall units stopped at the chimney and 212 mm stood open to the corner unit's return, the loft row broken over it, and 82 mm stood open on the chimney's other side. On the sink's wall a wall filler and the loft's side panel hung 118 mm past the last base unit, 45 mm into the fridge. PD: "The entire cabinetry, wall cabinets at the top, should be continuous, right, just like the base units. Why is it not continuous?" and "above the refrigerator, there is a cutout kind of thing ... it can end before the refrigerator starts".

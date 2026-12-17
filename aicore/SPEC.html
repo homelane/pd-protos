@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICore · Product spec</title>
+<meta name="description" content="One structured store for briefs, designs, quotes, BOMs, plans, the catalogue and Homebook's events, filled from the apps, so the whole system can be queried at once.">
+<meta name="spec-project" content="AICore">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-10-21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>AICore</h1>
+  <p class="lede">Each app keeps its own data in its own shape, so nothing can be asked across them: not by a person, not by an AI. AICore reads Homebook, SpaceCraft and the catalogue into one structured database with one Brief and one Design record, the base for the single design engine.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>15 Oct 2026</b></span>
+    <span class="chip">Run <code>npm run rebuild</code> in AICore</span>
+    <span class="chip">Query <code>npm run sql -- "…"</code></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">31</div><div class="l">tables, plus 7 views</div></div>
+    <div class="card"><div class="n">5</div><div class="l">sources read (Homebook, SpaceCraft v3 and v4, samples, catalogue)</div></div>
+    <div class="card"><div class="n">1,659</div><div class="l">design units across 32 design versions</div></div>
+    <div class="card"><div class="n">572</div><div class="l">Homebook events, personal data removed</div></div>
+    <div class="card"><div class="n">5/5</div><div class="l">tests passing</div></div>
+  </div>
+  <ul>
+    <li>Reads the apps into one database in about 3 seconds, and again any time: a run that finds nothing new changes nothing.</li>
+    <li>Every row says which app it came from, which record, and which run wrote it.</li>
+    <li>Keeps every brief capture (sample, meeting, website, designer, agent) and works out the current brief, naming the capture behind every field.</li>
+    <li>Keeps every design version: the working state, each locked quotation and each version Homebook received, unit by unit, in mm, with the room, SKU and the shade it shows.</li>
+    <li>Answers questions across apps with one SQL query, and hands out a Brief or Design record in a fixed format.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>A home's brief sits in SpaceCraft's samples, in Homebook's events and in a saved home's copy, and they disagree (on 15 Oct the white styles came from one of them). A design lives in SpaceCraft as canvas state with no stable ids and no catalogue release; Homebook gets a priced copy; Timeline gets a quote. To ask "which homes are over budget, in which styles, from which meeting" you would have to read five apps by hand.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>PD</td><td>Asks questions across the whole system in SQL (an AI query next)</td></tr>
+      <tr><td>The single design engine (next)</td><td>Reads a Brief record, writes Design records</td></tr>
+      <tr><td>The apps (later)</td><td>Hand each other Brief and Design records instead of their own shapes</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li>Built around Homebook and SpaceCraft, as HomeLane builds around its Roster and SpaceCraft; AICore reads, it never writes back (PD, 15 Oct 2026).</li>
+    <li>Nothing is lost: the source record is kept beside the clean columns, and versions are never overwritten.</li>
+    <li>No personal data: phones, emails and payment identifiers are dropped on the way in.</li>
+    <li>No white: styles and shades carry the no-white rule, the current brief never takes a white style or finish (PD, 15 Oct 2026).</li>
+    <li>Customers say yes or no to photos: style picks are photos they said yes to, never a material by name.</li>
+    <li>Tenants from day one: every top-level record belongs to a brand (HomeLane, DesignCafe).</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul><li>The store and its schema</li><li>The pipeline from Homebook, SpaceCraft v3 and v4, the samples and the catalogue export</li><li>The current brief</li><li>Brief and Design records</li><li>Read-only SQL</li></ul></div>
+    <div class="box"><h3>Out, for now</h3><ul><li>The single design engine (next)</li><li>Timeline, website, SKU Creator evidence and v5 as sources</li><li>An AI query</li><li>Writing back to any app</li><li>Live sync from Homebook's stream</li></ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-10-16"><td>Engine</td><td>Each design version is priced with the customer's current brief (the aicore.brief.v1 record) on the whole canvas run headless; npm run reprice lists the saved designs whose price moved on today's release, and why (v_reprice)</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>src/sources/engine.mjs</code>, <code>schema/011_reprice.sql</code>, <code>src/cli.mjs</code></td><td>Ben-T-03 and Ben-T-04 now price exactly as their SpaceCraft files open in the canvas</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Engine</td><td>Every SpaceCraft design version priced by the single design engine on today's catalogue release, from its Design record, with its BOM size, beside what the app had saved</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/sources/engine.mjs</code>, <code>schema/009_engine.sql</code></td><td>A design read in and handed back as a Design record prices exactly as its SpaceCraft file (tested). Most saved quotes are below today's price, by up to ₹…</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Store</td><td>Unit and room ids from SpaceCraft (design_unit.uid, design_room.rid, plan_room.rid) and the release a version was priced on (design_version.release_no), from saves, locks and Homebook's design.version</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>schema/010_ids.sql</code>, <code>src/sources/homes.mjs</code>, <code>src/sources/homebook.mjs</code></td><td>Empty until SpaceCraft saves a home again</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Store</td><td>One Postgres schema in numbered migrations, every table and view commented</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>schema/</code>, <code>src/db.mjs</code></td><td>PGlite now; the same SQL runs on Postgres</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Store</td><td>Provenance on every row: source app, source id, content hash, run</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/load.mjs</code></td><td>Plus ingest runs, per-table stats and issues</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Store</td><td>Cross-system ids: a home known as Ben-T-3020000002 in Homebook and tmp-open-kitchen in SpaceCraft is one home</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>external_ref</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Pipeline</td><td>Catalogue: release, SKUs, the SKU in each release, styles and shades marked white and matte</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/sources/catalogue.mjs</code></td><td>From the export SpaceCraft runs on</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Pipeline</td><td>Homebook: customers, homes, every event, brief captures, sent designs, quotes and lines, BOMs and cut panels</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/sources/homebook.mjs</code></td><td>Read-only GETs; personal fields dropped</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Pipeline</td><td>SpaceCraft: sample briefs, floor plans (versions, rooms, openings, lessons), saved homes (options, working and locked versions, units, pieces, room decor, quotes)</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/sources/</code></td><td>v3 and v4 libraries; feet to mm; each unit's room worked out from the plan</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Pipeline</td><td>Re-runs change nothing unless a source changed; versions are written once</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>test/aicore.test.mjs</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Brief</td><td>The current brief per customer from every capture, with the capture behind each field; white styles and finishes never taken</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/consolidate.mjs</code></td><td>Fixes Homebook's merge that loses which meeting said what</td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Records</td><td>Brief and Design records in a fixed format (JSON Schema), built from the store</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>contracts/</code>, <code>src/records.mjs</code></td><td><code>npm run record</code></td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Query</td><td>Read-only SQL and the schema with its comments; views for homes, latest designs and quotes, units with their shade, the no-white audit, SKU use, brief sources</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td><code>src/cli.mjs</code>, <code>schema/008_views.sql</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-15"><td>Engine</td><td>The single design engine: v4 runs v3's engine files (links, not copies); pricing, the quote, budget fit, BOM and cut list run from a Design record (SpaceCraft Alterego/engine) for v3, v4, v5, AICore and the website (its estimates, 16 Oct)</td><td><span class="status">Built</span></td><td class="when">15 Oct</td><td></td><td>PD: consolidation first</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Pipeline</td><td>Timeline plans, the website's lead steps and page events (no phone numbers), SKU Creator's versions, evidence, approval trail, releases and rate card (over its API); the website's estimates and Timeline's plan of record as views over Homebook events. v5 keeps no sessions to read</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>src/sources/timeline.mjs</code>, <code>website.mjs</code>, <code>skucreator.mjs</code>, <code>schema/012_more_sources.sql</code></td><td>51 lead steps, 1,669 page events, 327 SKUs with 2,145 evidence rows and 1,344 approval events; a second run changes nothing</td></tr>
+      <tr data-status="partial" data-since="2026-10-16"><td>Query</td><td>npm run ask: a question in plain words; Claude reads the store's own map (every table, view and column with its comment), writes read-only SQL, AICore runs it in a read-only transaction (one statement, no writes, 15 s, 200 rows), and the answer names its queries</td><td><span class="status">Partial</span></td><td class="when">16 Oct</td><td><code>src/ask.mjs</code></td><td>Guard tested (writes, two statements, a delete inside WITH refused). Not yet answered live: both keys on this Mac were refused by the API (401) on 16 Oct. Key from ANTHROPIC_API_KEY, AICore/.env, or a local proxy (AICORE_CLAUDE_URL)</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Pipeline</td><td>Live sync from Homebook: npm run sync re-reads only the homes whose events changed (Homebook's live feed against what AICore holds), and removes what a journey reset or restored save point took back with what it made; npm run watch stays on Homebook's push stream and syncs as events land. Events carry Homebook's order of arrival</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>src/sync.mjs</code>, <code>src/sources/homebook.mjs</code>, <code>schema/013_sync.sql</code></td><td>Tested on a stand-in Homebook, never the shared sandbox. The store is locked while open, so a watcher and other commands never open it together</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+  <h3>Fill the store</h3>
+  <p>Any time, from AICore: <code>npm run ingest</code> (or <code>rebuild</code> to start clean).</p>
+  <div class="flow">
+    <div class="node"><small>catalogue</small>SKUs, styles</div><span class="arrow">→</span>
+    <div class="node"><small>homebook</small>homes, events, briefs, sent designs</div><span class="arrow">→</span>
+    <div class="node"><small>samples</small>sample briefs</div><span class="arrow">→</span>
+    <div class="node"><small>plans</small>floor plans</div><span class="arrow">→</span>
+    <div class="node"><small>homes</small>SpaceCraft designs</div><span class="arrow">→</span>
+    <div class="node"><small>AICore</small>current briefs</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Pipeline</td><td>Each source, in order</td><td>Reads its app, upserts rows by id, skips what is unchanged</td><td>ingest_run, ingest_stat, ingest_issue</td></tr>
+      <tr><td>2</td><td>Pipeline</td><td>consolidate</td><td>Works out each customer's current brief</td><td>brief, with provenance</td></tr>
+      <tr><td>3</td><td>PD</td><td><code>npm run status</code></td><td>Sees what changed and any issues</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Ask across the apps</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>PD</td><td><code>npm run describe</code></td><td>Reads what every table and column means</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>PD</td><td><code>npm run sql -- "…"</code></td><td>A read-only query, for example every home with its brief budget and booked quote (<code>v_home</code>)</td><td>Nothing</td></tr>
+      <tr><td>3</td><td>PD or an app</td><td><code>npm run record</code></td><td>A Brief or Design record as JSON</td><td>Nothing</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Schema</td><td>31 tables in 8 migrations: core and provenance, catalogue, identity and ledger, brief, plan, design, quote and BOM, views</td><td><code>schema/</code></td></tr>
+      <tr><td>Loader</td><td>Upsert by id, content hash, versions written once, JSON columns encoded, stats by source</td><td><code>src/load.mjs</code></td></tr>
+      <tr><td>Sources</td><td>One per app; read-only</td><td><code>src/sources/</code></td></tr>
+      <tr><td>Current brief</td><td>Later captures win, lists add up, no white</td><td><code>src/consolidate.mjs</code></td></tr>
+      <tr><td>Records</td><td>aicore.brief.v1 and aicore.design.v1</td><td><code>contracts/</code>, <code>src/records.mjs</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>The store</td><td><code>.data/aicore</code> (git-ignored)</td><td>generated: rebuilt from the apps</td></tr>
+      <tr><td>Schema, contracts</td><td><code>schema/</code>, <code>contracts/</code></td><td>source</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Homebook sandbox (:5280)</td><td>IN</td><td>Homes, events, briefs, designs, quotes, BOMs</td><td><code>GET /api/orders</code>, <code>/api/orders/:id?full=1</code>, <code>/api/orders/:id/events</code></td></tr>
+      <tr><td>SpaceCraft v3 and v4</td><td>IN</td><td>Saved homes, plan libraries, sample briefs</td><td>Files: <code>spacecraft-homes</code>, <code>spacecraft-plans</code>, <code>prototype-4/.data/library</code>, <code>prototype-3/data/personas.js</code></td></tr>
+      <tr><td>SKU Creator</td><td>IN</td><td>The catalogue release</td><td>Its export, <code>SpaceCraft Alterego/prototype-3/data/hl_catalogue.js</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>cd AICore
+npm run rebuild
+npm run status
+npm run sql -- "select * from v_home"
+npm test</code></pre>
+  <ul>
+    <li>No server, no port. <code>AICORE_DATA</code> moves the store; <code>HOMEBOOK_URL</code> points at another ledger.</li>
+    <li>If Homebook is down, its source logs an issue and the others still run.</li>
+    <li><code>npm run test:all</code> at the root runs AICore's tests too.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">15 Oct</td><td>Consolidate first: one store, the brief and design records, the pipeline; the single engine after</td><td>PD</td></tr>
+      <tr><td class="when">15 Oct</td><td>Our order ledger is called Homebook (was Roster); the core is called AICore</td><td>PD</td></tr>
+      <tr><td class="when">15 Oct</td><td>AICore reads the apps and never writes back; Homebook stays the record of events</td><td>Claude, on PD's brief</td></tr>
+      <tr><td class="when">15 Oct</td><td>No personal data in AICore; tenant on every top-level record</td><td>Claude, on Protos rules</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>When the engine lands, does AICore become where designs are written first, with the apps reading from it? PD's call.</li>
+    <li>Which sources next: Timeline, the website, SKU Creator's evidence? PD's call.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-10-21"><span class="d">21 Oct 2026</span><span>A rebuild works out the current briefs before the engine prices the designs (and again at the end), so it prices each design with its customer's brief as a later ingest does; before, a rebuild had none yet. With SpaceCraft's fix to opening a home with no customer, the engine prices the release gate's four hand-off designs to the rupee of SpaceCraft's Send, every run.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>A design record opens as its file does: it now keeps the wardrobe and TV styles room by room (design_version.styles was never written), the brief styles it was styled to (levers.brief_styles, so the canvas does not restyle it), and the quotation lock holding a working design (held), so nothing is re-laid on a locked one. Found when 02's dressing-room wardrobes came back in the brief's style from the record.</span></li>
+    <li data-date="2026-10-17"><span class="d">17 Oct 2026</span><span>A design record carries what a SpaceCraft design now holds (schema 015, the homes source, records.mjs, contracts/design.v1): each unit's own fitting height and a wardrobe's internals, each room's lacquered glass panelling and false ceiling SKU, and the budget strictness it was designed at. The record test prices lakeside-3bhk-hl-4821 to the rupee again (it was ₹… apart).</span></li>
+    <li data-date="2026-10-17"><span class="d">17 Oct 2026</span><span>The brief contract (contracts/brief.v1.schema.json) carries two more needs: appliances (the appliance roles or words they said yes to) and internals (the order wardrobe bays fill), so a brief in the shared format designs exactly as SpaceCraft's own customer for the richer test-home briefs (PD). The design record does not yet carry SpaceCraft's new per-unit and per-room state (curtain heights, wardrobe internals, glass panelling, ceilings), so one saved home prices apart from its record: the test of that fails until it does.</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>Live sync from Homebook (npm run sync, npm run watch): only the homes whose events changed are re-read, and a reset's take-backs are removed. The store is now locked while a process has it open.</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>npm run ask: questions in plain words answered from read-only SQL Claude writes over the store's own map. The read-only guard is tested; a live answer waits on a working key (both on this Mac returned 401).</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>Three more sources: Timeline's saved plans, the website's lead steps and page events (phones and emails dropped), and SKU Creator over its API (evidence, approvals, version states, releases, the rate card). Views for the website's estimates and Timeline's plan of record on Homebook.</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>Migrations 010 (unit and room ids, the release on a design version) and 011 (v_reprice, npm run reprice). The engine source now hands the engine each customer's full current brief. npm run status and describe no longer close the store before their query finishes.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>The single design engine in AICore: the <code>engine</code> source prices every SpaceCraft design version (11) on release 24 into engine_price and engine_unit_price, with its BOM sheets. Design records now carry sizes to a hundredth of a mm and each room of the design's own plan by its place (two rooms can share a label), so a design priced from its record matches its SpaceCraft file to the rupee on all 13 homes; a test checks it.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>AICore built: the schema (31 tables, 7 views), the pipeline from Homebook, SpaceCraft v3 and v4, the samples and the catalogue, the current brief with provenance, Brief and Design records, read-only SQL. First run: 9 Homebook homes and 572 events, 17 homes, 32 design versions, 1,659 units, 28 brief captures to 13 briefs, 28 quotes, 10 BOMs with 2,870 cut panels; a second run changes nothing.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li>The single design engine (see the tracker).</li>
+    <li>Saved SpaceCraft designs from before the no-white rule are still white (<code>v_white_audit</code>).</li>
+    <li>SpaceCraft records no catalogue release on a design; units and rooms have no stable ids.</li>
+    <li>Twelve old demo-kit units have no SKU.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 15 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

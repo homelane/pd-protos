@@ -1,0 +1,37 @@
+{
+  "name": "hl-aeo-web",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "node scripts/check.mjs",
+    "verify": "astro build && node scripts/check.mjs && node scripts/journeys.mjs",
+    "journeys": "node scripts/journeys.mjs",
+    "test": "node --test test/*.test.mjs",
+    "vercel:build": "node scripts/vercel-build.mjs homelane && node scripts/vercel-build.mjs designcafe",
+    "vercel:deploy": "npx vercel@65 deploy --prebuilt --prod --cwd .vercel-deploy/homelane && npx vercel@65 deploy --prebuilt --prod --cwd .vercel-deploy/designcafe",
+    "dev:dc": "BRAND=designcafe SITE_DATA_DIR=.data-dc ROSTER_LEDGER=off astro dev --root ../web-dc",
+    "build:dc": "BRAND=designcafe astro build",
+    "check:dc": "BRAND=designcafe node scripts/check.mjs",
+    "verify:dc": "BRAND=designcafe astro build && BRAND=designcafe node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.7",
+    "@astrojs/react": "^7.0.1",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "^11.0.18",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.3.8",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sharp": "^0.35.5",
+    "three": "^0.186.1"
+  }
+}

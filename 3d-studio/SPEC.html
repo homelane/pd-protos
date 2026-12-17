@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Studio Alterego · Product spec</title>
+<meta name="description" content="HomeLane beds in 3D, made real by the bed rulebook: V2's 3D creator forked out, V2 untouched.">
+<meta name="spec-project" content="3D Studio Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-11-23">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>3D Studio Alterego: HomeLane beds, made real</h1>
+  <p class="lede">SKU Creator V2 makes a 3D model of most items, but its models are built for the catalogue and the factory, not for a customer looking at a bed or a sofa. The studio takes V2's 3D creator out on its own, so the models can be made far more real without touching V2.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>18 Nov 2026</b></span>
+    <span class="chip">Run <code>npm start</code></span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5285</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">3</div><div class="l">looks per item: V2's, the studio's, real</div></div>
+    <div class="card"><div class="n">476k</div><div class="l">triangles in a dressed queen bed (V2's: 18k)</div></div>
+    <div class="card"><div class="n">21</div><div class="l">tests passing</div></div>
+    <div class="card"><div class="n">0</div><div class="l">lines of V2 changed</div></div>
+  </div>
+  <ul>
+    <li>Reads V2's live items, their versions, photos and shades over V2's API. Never a price or a cost.</li>
+    <li>Draws them with its own copy of V2's geometry, the copy to make more real.</li>
+    <li>Dresses beds for a real look: puffed upholstery, a made bed, real fabric textures.</li>
+    <li>Draws bought items to their photos on Claude, on V2's key.</li>
+    <li>Modular units always show V2's own model, drawn from the geometry their factory files come from.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Principles</h3>
+  <ul>
+    <li>A fork, V2 untouched (PD, 18 Nov 2026). V2 keeps its own 3D working; the studio changes only its own copies.</li>
+    <li>Modular units are never redrawn: their 3D and their cut list come from one geometry.</li>
+    <li>Results reach V2 only as a change set a person approves there. The studio never approves or publishes.</li>
+    <li>Claude on V2's key (PD, 18 Nov 2026), every call counted in V2's 3D ledger, capped per run.</li>
+    <li>Bedding and styling are shown as styling, never as part of what is sold.</li>
+  </ul>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-11-18"><td>Fork</td><td>Its own folder and server, forked from SKU Creator V2's 3D platform; V2 not changed</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>src/server.ts</code></td><td>127.0.0.1:5285; runs on V2's node_modules</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Read</td><td>V2's live items, versions, photos and shade colours over V2's API, as "3D Studio"; nothing priced kept</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>src/v2.ts</code></td><td>needs V2 running</td></tr>
+      <tr data-status="dropped" data-since="2026-11-18"><td>Looks</td><td>Three looks per item: V2's own model, the studio's geometry, dressed real</td><td><span class="status">Dropped</span></td><td class="when">2026-11-18</td><td class="where"><code>src/server.ts</code></td><td>modular units: V2's only</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Geometry</td><td>Its own copy of V2's geometry (every design type), to make more real</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>geometry/</code></td><td>V2's 17 geometry tests pass on it</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Checks</td><td>Each model checked as V2 checks it: builds, finite, size against the listing, GLB size, triangles</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>src/build.ts</code></td><td>the real look skips the triangle cap</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Kept</td><td>Models, thumbnails and the check report kept by version, look and the studio's code revision</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>.data/models</code></td><td>a code change makes them again</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Real</td><td>Any bed dressed: puffed upholstery, mattress, quilted comforter turned down, pillows, cushions, knit throw; velvet sheen, cotton, quilting and knit textures</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/dress.ts</code></td><td>no Claude; bedding chosen to go with the frame</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Real</td><td>Scanned fabrics (Poly Haven, CC0): velvet, cotton sateen, quilted cotton, teddy fleece and six more, each with colour, normal, roughness and crease-shading maps at 2K, tinted to the SKU's colour, at their real size</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/fabrics.ts</code></td><td>npm run real:fetch, 146 MB, not in git</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Real</td><td>A quilted comforter cover: the scanned weave with soft stitched seams in one map</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/fabrics.ts quilted</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Real</td><td>Pillows and cushions: piping on the true seam, dog-eared corners, folds from the corners and along the seams, a slept-in hollow</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/mesh.ts pillow</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Real</td><td>Baked room shading: creases, gaps and the turn-down's shadow stored on the model, so any viewer shows them</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/ao.ts</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Screen</td><td>The viewer lit by a photographed room (Poly Haven, CC0), AgX tone mapping</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Real</td><td>Four levels of each bed (full 28 MB, room 11, light 4.6, tiny 2.6 MB), each by the same rules within its own budget, and a page comparing them under one camera (/compare)</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/</code></td><td>the full one is 20 to 31 MB</td></tr>
+      <tr data-status="planned" data-since=""><td>Real</td><td>Each bed's own fabric matched from its store photos</td><td><span class="status">Planned</span></td><td class="when"></td><td class="where"><code>real/</code></td><td>a Claude call per bed</td></tr>
+      <tr data-status="planned" data-since=""><td>Real</td><td>Tufting buttons drawing the fabric in, piped headboard edges, a cloth-simulated comforter</td><td><span class="status">Planned</span></td><td class="when"></td><td class="where"><code>real/</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Scope</td><td>Beds only: V2's 610 live beds, each in the real look; nothing else listed or served</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>src/server.ts beds</code></td><td>PD: keep the models we are creating, nothing else</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Rules</td><td>The bed rulebook: the numbers every bed is built with and 22 rules in plain words, each checked on what a dressing made</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/rules.ts</code></td><td>must or should</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Rules</td><td>Every bed checked before it is kept; a failed must marks it failed; over the budget, drawn again at lower detail</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/dress.ts</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Rules</td><td>docs/bed-rules.md written from the rulebook; a test refuses it out of date, and refuses numbers copied into the dressing</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/doc.ts</code></td><td>npm run rules:doc</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Rules</td><td>The rulebook over V2's beds: a sample, every one, or one</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>real/beds/check.ts</code></td><td>npm run real:check</td></tr>
+      <tr data-status="dropped" data-since="2026-11-18"><td>Real</td><td>Sofas, wardrobes' fronts and the rest dressed for a real look</td><td><span class="status">Dropped</span></td><td class="when">2026-11-18</td><td class="where"><code>real/</code></td><td>next, per PD</td></tr>
+      <tr data-status="dropped" data-since="2026-11-18"><td>Claude</td><td>Bought items drawn to their photos on Claude, up to 20 a run, capped, on V2's key, spend in V2's ledger</td><td><span class="status">Dropped</span></td><td class="when">2026-11-18</td><td class="where"><code>src/runs.ts</code></td><td>API built; no button on the screen yet</td></tr>
+      <tr data-status="dropped" data-since="2026-11-18"><td>Back to V2</td><td>A run's results proposed to V2's New as one change set, for a person to approve there; only design types V2 has</td><td><span class="status">Dropped</span></td><td class="when">2026-11-18</td><td class="where"><code>src/runs.ts</code></td><td>API built; real GLBs can't go back until V2 takes a GLB</td></tr>
+      <tr data-status="built" data-since="2026-11-18"><td>Screen</td><td>One screen: beds by search and kind; the bed in 3D, made real; every rule's result, its size and checks, its photos; GLB download</td><td><span class="status">Built</span></td><td class="when">2026-11-18</td><td class="where"><code>web/</code></td><td>works at phone width</td></tr>
+      <tr data-status="built" data-since="2026-11-23"><td>Into V2</td><td>Every live bed made real at the light level, checked by the rulebook, its size compared with V2's own model, and uploaded to V2 as "3D Studio", where it is shown in place of V2's model and reaches SpaceCraft with V2's next export; undone from V2's Activity</td><td><span class="status">Built</span></td><td class="when">2026-11-23</td><td class="where"><code>real/beds/push.ts</code>, <code>npm run real:push</code></td><td>PD: "let V2 keep uploaded GLBs and swap in real beds"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <ul>
+    <li>SKU Creator V2 (127.0.0.1:4192): items, versions, photos and shades read; change sets proposed. Its token and its geometry package are used in place.</li>
+    <li>Nothing else. SpaceCraft still gets its models from V2.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-11-23"><span class="d">23 Nov 2026</span><span>The room styles' bed library (PD: "less is more"): only the 44 beds the styles use keep a real model in V2; the other 280 uploads were taken back in V2's Activity (PD's call, once the seven lines were picked). 35 of the 44 are real; the six Apex beds come out about 280 mm wider than V2's model (a dressing fault to fix) and three sheesham beds are over budget even at the room level (real:push -- --room, added).</span></li>
+    <li data-date="2026-11-23"><span class="d">23 Nov 2026</span><span>The real beds into V2 and SpaceCraft (PD: "let V2 keep uploaded GLBs and swap in real beds"): npm run real:push makes each live bed at the light level, checks it, and uploads it to V2, which now keeps uploaded models and shows them in place of its own.</span></li>
+    <li data-date="2026-11-18"><span class="d">18 Nov 2026</span><span>The rulebook over all 610 of V2's live beds: 608 met every must; the two Ardenwood sheesham beds were over the budget (1.19 million triangles: 212 carved lattice pieces each given an upholstered pad's dome). Flat wooden pieces now get a small bevel and a flat face; both pass (610 of 610).</span></li>
+    <li data-date="2026-11-18"><span class="d">18 Nov 2026</span><span>Light versions to compare (PD: "show me two or three options of the light versions ... compared to the heavy one"): BED.levels in the rulebook (full, room, light, tiny: texture size, frame and bedding detail, budget), the dressing made at any level, 2-byte indices; /compare shows the four under one camera from four views. Across a room the four look the same; close up, light softens the knit and tiny loses the quilt's crispness and the velvet's pile. None reaches SpaceCraft yet: that needs the route chosen.</span></li>
+    <li data-date="2026-11-18"><span class="d">18 Nov 2026</span><span>Beds only, and the bed rulebook (PD: "just keep the models that we are creating right now and nothing else ... write a set of structure rules and a system so that whenever somebody else creates a bed, it follows all of this"): the studio lists and serves V2's 610 live beds in the real look only; the other looks and the Claude runs are parked in the code. real/beds/rules.ts holds every number the dressing uses and 22 rules, each checked on every bed before it is kept; docs/bed-rules.md is written from it. Run over a sample of 24 beds it found three things, all fixed: kids' beds counted as doubles, king pillows outside a range set too narrow, and a sheesham bed over the triangle budget (now drawn again at lower detail).</span></li>
+    <li data-date="2026-11-18"><span class="d">18 Nov 2026</span><span>More photo realism on the bed (PD: "If it is fabric, then the fabric needs to also have that. The pillow also needs to have it"; the download agreed): 10 scanned fabrics and a room's light from Poly Haven (CC0), tinted to each SKU; a quilted cover; pillow piping on the true seam (it showed through the face before), corner folds; baked room shading, smoothed; the viewer lit by the photographed room. The bouclé scan is a checked bouclé, so the front cushion is teddy fleece; the throw keeps the generated chunky knit.</span></li>
+    <li data-date="2026-11-18"><span class="d">18 Nov 2026</span><span>Forked from V2's 3D platform (PD: "separate the 3D Module creator ... or fork a separate version. I want the tool to be able to do more real 3Ds"): its own folder, server and screen; its own copy of the geometry; three looks per item; any bed dressed real; Claude runs on V2's key with proposals back to V2.</span></li>
+  </ul>
+</section>
+
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

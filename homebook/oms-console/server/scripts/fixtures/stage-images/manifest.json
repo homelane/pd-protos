@@ -1,0 +1,59 @@
+{
+ "about": "Screenshots of Roster and InsitePro's R2P screens on the sandbox, standing in for site and factory photos until real ones are taken. server/src/filemaker.js puts them, captioned, on a home's photos.uploaded and site.visit events.",
+ "screens": {
+  "roster-build-04.jpg": "Roster, the home's R2P to delivery stage",
+  "roster-planning.jpg": "Roster, production planning (Control Tower)",
+  "roster-photos-04.jpg": "Roster, the home's photos",
+  "roster-files-04.jpg": "Roster, the home's files",
+  "ip-today.jpg": "InsitePro, the project manager's day",
+  "ip-site-04.jpg": "InsitePro, the site view",
+  "ip-site-03.jpg": "InsitePro, the site view"
+ },
+ "byKind": {
+  "masking": [
+   "ip-site-03.jpg",
+   "ip-site-04.jpg"
+  ],
+  "measurement": [
+   "ip-site-04.jpg",
+   "ip-today.jpg"
+  ],
+  "service_check": [
+   "roster-planning.jpg",
+   "ip-site-04.jpg"
+  ],
+  "receive_delivery": [
+   "roster-build-04.jpg",
+   "ip-site-04.jpg",
+   "ip-today.jpg"
+  ],
+  "segregation": [
+   "ip-site-04.jpg",
+   "roster-build-04.jpg",
+   "ip-today.jpg",
+   "roster-photos-04.jpg"
+  ],
+  "install_visit": [
+   "ip-site-04.jpg",
+   "ip-today.jpg",
+   "roster-build-04.jpg"
+  ],
+  "installation": [
+   "ip-site-04.jpg",
+   "roster-build-04.jpg"
+  ],
+  "qc": [
+   "roster-files-04.jpg",
+   "ip-site-04.jpg"
+  ],
+  "handover": [
+   "roster-files-04.jpg",
+   "roster-photos-04.jpg"
+  ],
+  "default": [
+   "ip-site-04.jpg",
+   "roster-build-04.jpg",
+   "roster-planning.jpg"
+  ]
+ }
+}

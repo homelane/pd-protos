@@ -55,10 +55,13 @@
     const rooms = layer.find('.room').map(r=>{ const sv=r.getAttr('services')||{};
       return { id:r.getAttr('scid'), name:roomName(r), type:r.getAttr('rtype')||'room',
         size_ft:(r.width()/FT).toFixed(1)+' x '+(r.height()/FT).toFixed(1),
-        services:Object.keys(sv).filter(k=>sv[k]), paint:r.getAttr('paint')||null }; });
+        services:Object.keys(sv).filter(k=>sv[k]), paint:r.getAttr('paint')||null, walls:wallsOf(r) }; });
+    // one room drawn as parts joined by an open wall (an L-shaped bedroom: "M. Bedroom" and "M. Bedroom (2)")
+    rooms.forEach(o=>{ const j=new Set(); Object.values(o.walls).forEach(w=>w.openings.forEach(e=>{ if(/^open/.test(e.type) && e.to_room && e.to_room!==o.name) j.add(e.to_room); })); if(j.size) o.joined_with=[...j]; });
     const modular = layer.find('.modular').map(g=>{ const def=MODULES[g.getAttr('modType')]||{};
       const o = { id:g.getAttr('scid'), module_id:g.getAttr('modType'), name:def.n, room_id:rid(g), wall:WALL_NAME[modSide(g)],
         width_mm:Math.round(g.getAttr('wft')*304.8), price:Math.round(g.getAttr('price')||0) };
+      { const r=roomOf(g), sd=modSide(g); if(r && sd){ const c=along(g, r, sd), h=halfLen(g); o.from_mm=Math.round(Math.max(0, c-h)/FT*304.8); o.to_mm=Math.round((c+h)/FT*304.8); } }
       if(def.hl) o.code = def.hl.code;
       if(isAppliance(def)) o.brand = (g.getAttr('brands')||{})[def.d2] || null;
       else { o.finish = g.getAttr('finish'); if(!(hl() && def.d2==='hlslab')) o.grade = g.getAttr('grade'); }
@@ -77,10 +80,30 @@
     };
   }
 
+  // each wall of a room: its length and its doors, windows and openings, measured along it (top and bottom walls from their
+  // left end, left and right walls from their top end), a door kept on the room next door that stands in this wall too
+  // (PD, 13 Dec 2026: "We just want to even identify where the door is": the chat asked which wall the bedroom's door was on)
+  function wallsOf(r){
+    const rx=r.x(), ry=r.y(), rw=r.width(), rh=r.height(), tol=2*(typeof WALL_HALF==='number' ? WALL_HALF : 3)+2, mm=p=>Math.round(p/FT*304.8), out={};
+    const line={ T:['y', ry, 'x', rx, rw], B:['y', ry+rh, 'x', rx, rw], L:['x', rx, 'y', ry, rh], R:['x', rx+rw, 'y', ry, rh] };
+    const all=[]; layer.find('.room').forEach(q=>(q.openings||[]).forEach(o=>{ const sd=o.getAttr('side'), off=o.getAttr('off'), w=o.getAttr('wpx');
+      const pt=sd==='T' ? { x:q.x()+off, y:q.y() } : sd==='B' ? { x:q.x()+off, y:q.y()+q.height() } : sd==='L' ? { x:q.x(), y:q.y()+off } : { x:q.x()+q.width(), y:q.y()+off };
+      all.push({ o, q, horiz:sd==='T' || sd==='B', pt, w }); }));
+    Object.keys(line).forEach(sd=>{ const [ax, v, al, a0, len]=line[sd], horiz=sd==='T' || sd==='B';
+      const ops=all.filter(x=>x.horiz===horiz && Math.abs(x.pt[ax]-v)<=tol && x.pt[al]>a0-1 && x.pt[al]<a0+len+1).map(x=>{ const c=x.pt[al]-a0, t0=x.o.getAttr('openType')||'door', t=t0==='door' && x.o.getAttr('open') ? 'open (no door: the room goes on)' : t0;
+        const e={ type:t, from_mm:mm(Math.max(0, c-x.w/2)), to_mm:mm(Math.min(len, c+x.w/2)) }; if(x.q!==r) e.to_room=roomName(x.q);
+        else { const nb=layer.find('.room').find(z=>z!==r && Math.abs((horiz ? (sd==='T' ? z.y()+z.height() : z.y()) : (sd==='L' ? z.x()+z.width() : z.x()))-v)<=tol
+          && (horiz ? (x.pt.x>z.x() && x.pt.x<z.x()+z.width()) : (x.pt.y>z.y() && x.pt.y<z.y()+z.height()))); if(nb) e.to_room=roomName(nb); }
+        if(t==='door' && x.o.getAttr('slide')) e.sliding=true; return e; })
+        .filter((e, i, A)=>A.findIndex(f=>f.type===e.type && Math.abs(f.from_mm-e.from_mm)<20 && Math.abs(f.to_mm-e.to_mm)<20)===i);   // one opening kept on both rooms: once
+      out[WALL_NAME[sd]]={ length_mm:mm(len), openings:ops }; });
+    return out;
+  }
+
   /* ---------------- the catalogue + instructions (frozen per conversation) ---------------- */
   function catalogueText(){
     const mm = ft => Math.round(ft*304.8);
-    const mods = (window.MOD_ORDER||Object.keys(MODULES)).filter(id=>MODULES[id]).map(id=>{ const d=MODULES[id];
+    const mods = (window.MOD_ORDER||Object.keys(MODULES)).filter(id=>MODULES[id] && !MODULES[id].discontinued && !(window.SCV3_SUNSET && SCV3_SUNSET.old(id))).map(id=>{ const d=MODULES[id];
       const fam = d.hl ? (d.hl.group+' / '+d.hl.role) : (d.kind||'');
       const size = d.kind==='run' ? ('run, sized to the wall, depth '+mm(d.depthFt)) : (mm(d.wFt||0)+' x '+mm(d.depthFt||0)+' x '+mm(d.heightFt||0));
       const price = d.d2==='hl' ? (rs(d.price)+' at premium') : d.pricePerFt ? (rs(d.pricePerFt)+'/ft by grade') : d.price ? (rs(d.price)+' by grade') : 'by grade';
@@ -136,7 +159,9 @@
     { k:'puja',      ask:/puja|pooja|mandir|temple|prayer/,                                                            item:/mandir|puja|pooja|shrine/, mod:/puja|pooja|shrine|mandir/ },
     { k:'tv',        ask:/\btv\b|television|entertainment|media unit|tv wall/,                                         item:/\btv\b|television|led tv|qled|oled/, mod:/tv unit|tvwall|tv wall|tvpanel|tv panel|preset/ },
     { k:'wardrobe',  ask:/wardrobe|almirah|closet|\bloft|cupboard/,                                                     mod:/wardrobe|^loft\/loft[12]|loft frame/ },
-    { k:'kitchen',   ask:/kitchen|base (unit|cabinet)|wall (unit|cabinet)|tall unit|pantry|pull.?out|corner unit|drawer unit|counter|backsplash|handleless|gola|shutter/, room:'Kitchen' },
+    // a kitchen unit asked for by what it holds or does (PD, 12 Dec 2026: "where is the cylinder unit here?" brought no
+    // kitchen units, and the chat said the catalogue had none, though V3 makes them)
+    { k:'kitchen',   ask:/kitchen|base (unit|cabinet)|wall (unit|cabinet)|tall unit|pantry|pull.?out|corner|drawer unit|counter|backsplash|handleless|gola|shutter|cylinder|\bgas\b|\blpg\b|blind corner|carousel|magic corner|cargo|wicker|basket|bottle|cutlery|tandem|lift.?up|loft|sink unit|hob unit|janitor|larder/, room:'Kitchen' },
     { k:'appliance', ask:/fridge|refrigerator|\bhob\b|stove|cooktop|chimney|oven|microwave|\botg\b|dishwasher|washing machine|dryer|geyser|water heater|purifier|\bsink\b|induction/,
                      item:/appliances|fridge|refrigerator|\bhob\b|cooktop|chimney|oven|microwave|\botg\b|dishwasher|washing machine|dryer|geyser|purifier|\bsink\b|induction/, appl:true },
     { k:'lights',    ask:/light|lamp|chandelier|pendant|\bfans?\b|\bac\b|air ?con/,                                     item:/lighting|light|lamp|chandelier|pendant|ceiling fan|\bfan\b|air condition|split ac|\bac\b/ },
@@ -155,7 +180,9 @@
   // a family a line: its name, room and kind, and the id of each width (swap_module takes an id)
   function moduleLines(pick){
     const fam = new Map();
-    (window.MOD_ORDER||Object.keys(MODULES)).forEach(id=>{ const d=MODULES[id]; if(!d || isPart(id, d) || !pick(id, d)) return;
+    // never what the catalogue no longer offers: a discontinued unit, or on V3 an old kitchen unit (js/v3_units.js sunset).
+    // (MOD_ORDER is the page's own constant, not on window: so every module is read here, and those filtered)
+    (window.MOD_ORDER||Object.keys(MODULES)).forEach(id=>{ const d=MODULES[id]; if(!d || d.discontinued || (window.SCV3_SUNSET && SCV3_SUNSET.old(id)) || isPart(id, d) || !pick(id, d)) return;
       const key=((d.hl||{}).code ? String(d.hl.code).replace(/-\d{3,4}(?=$|-)/,'') : d.n)+'|'+(d.room||'');
       if(!fam.has(key)) fam.set(key, []); fam.get(key).push([id, d]); });
     return [...fam.values()].map(list=>{ const [id0, d0]=list[0], f=d0.hl ? (d0.hl.group+' / '+d0.hl.role) : (d0.kind||'');
@@ -193,6 +220,10 @@
           if(K.room && d.room!==K.room) return false;
           if(K.k==='kitchen' && isAppliance(d)) return false;
           return !rooms.length || !d.room || rooms.includes(d.room) || d.room==='Walls' || K.room===d.room; });
+        // the families that carry the words asked first, so a long kitchen list never cuts the one asked for
+        const ws=String(text||'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3 && !/^(where|what|which|here|there|this|that|with|unit|units|kitchen|please|show|want|need|have|corner|corners)$/.test(w)).map(w=>w.replace(/s$/, ''));
+        const hit=l=>{ const t=l.toLowerCase(); return ws.filter(w=>t.includes(w)).length; };
+        if(ws.length) lines.sort((p, q)=>hit(q)-hit(p));
         if(lines.length) out.push(`${K.k} units (name | room | family | widths in mm (id) | size | price):\n${lines.slice(0, 60).join('\n')}${lines.length>60 ? `\n(${lines.length-60} more families: find_items)` : ''}`);
       }
       // loose pieces: ranked, at most `per`
@@ -228,6 +259,22 @@
     const all=hits.concat(mods).sort((x,y)=>y[0]-x[0]).slice(0, 25).map(x=>x[1]);
     return `find_items "${a.query}"${a.kind && a.kind!=='any' ? ` (${a.kind})` : ''}: ${all.length ? all.length+' found' : 'nothing found'}${all.length ? '\n'+all.join('\n') : ''}`;
   }
+  // find_units: the kitchen's unit families matched to what the designer means (js/unit_intent.js), each with where its
+  // rules would put it in this kitchen: the unit it takes the place of (its id here), or why it cannot go there
+  // a search Claude asked for: a kitchen unit sought by where it goes to the unit rules, anything else to the catalogue
+  const look = a => (a.kind==='kitchen' && a.place && window.SCUnitIntent && SCUnitIntent.PLACES.includes(a.place)) ? findUnits(a) : findItems(a);
+  function findUnits(a){
+    const U=window.SCUnitIntent; if(!U) return 'find_units: not available here';
+    if(a.need==null){ const q=String(a.query||''); a=Object.assign({}, a, { need:q, row:/\bwall\b|overhead|over the/i.test(q) ? 'wall' : /\btall\b|pantry|larder|oven/i.test(q) ? 'tall' : /\bloft\b/i.test(q) ? 'loft' : 'any' }); }
+    let room=null; try{ room=need(a.room_id, 'room'); }catch(e){}
+    if(!room) room=layer.find('.room').find(r=>r.getAttr('rtype')==='kitchen') || null;
+    const hits=U.find({ need:a.need, row:a.row, place:a.place }, room);
+    const lines=hits.map(h=>{ const f=h.family, sp=h.spot, ids=f.ids.slice(0, 6).map(id=>`${Math.round(MODULES[id].wFt*304.8)} (${id})`).join(', ');
+      const at=!sp ? '' : sp.ok ? `here ${U.PLACE_WORDS[sp.place] || 'beside the corner'}: place_unit module_id ${sp.id} takes the place of ${MODULES[sp.at.getAttr('modType')].n} (${sp.at.getAttr('scid')}, ${Math.round(sp.ft*304.8)} mm) as ${sp.family.d.n}${sp.notes.length ? `; ${sp.notes.join('; ')}` : ''} (rules ${sp.rules.join(', ')})`
+        : `here ${U.PLACE_WORDS[a.place] || a.place}: cannot, ${sp.why}`;
+      return `${f.d.n} | ${ids} | ${h.describe}${at ? ' | '+at : ''}`; });
+    return `find_units "${a.need}" (${a.row}, ${a.place})${room ? ` in ${roomName(room)}` : ''}: ${lines.length ? lines.length+' families\n'+lines.join('\n') : 'nothing matches; the nearest by name: '+findItems({ query:a.need, kind:'kitchen' })}`;
+  }
   // the system prompt's catalogue: what stays the same through a chat
   function catalogueBase(){
     const fin = FINISH_ORDER.map(k=>`${k}: ${FINISHES[k].n}`).join(', ');
@@ -250,7 +297,50 @@
     return `You are the design assistant inside SpaceCraft, HomeLane's home-interiors design tool. A HomeLane designer is chatting with you while working on a customer's home. Each message gives you the current design as JSON (rooms, modular units, loose furniture, services, totals) followed by the designer's request.
 
 Turn the request into edits the tool can apply, using only the operations in the response schema:
-- swap_module: replace one modular unit with another catalogue module. Stay in the same family (wardrobe for wardrobe, base cabinet for base cabinet, wall cabinet for wall cabinet) unless the designer clearly asks for something else. The new unit takes the old one's place on the same wall.
+- swap_module: change a unit's facade on the same carcass (PD's rule, 13 Dec 2026). The carcass a person laid stays: the new module must be the same kind of unit (base for base, wall for wall, tall for tall, wardrobe for wardrobe) and made at exactly the old one's width. Drawers to shutters, a 2-shutter to a 1-shutter, a plain door to glass: all facade changes. A module not made at that width is not offered; the tool refuses it.
+- resize_unit: change one carcass's width (mm), a separate step from a facade change. One carcass at a time, never pushing another unit along: to make a 400 and a 600 side by side into 500 and 500, first shrink the 600 to 500 with toward_id the 400 (so the freed space is on its side), then widen the 400 to 500. The tool refuses a widening with no free space beside it and says to shrink the neighbour first. Only resize when the person asks for sizes to change.
+- run_wardrobe: lay a wardrobe run along one wall of a room, made to the space, with its lofts and the fillers where it
+  meets a wall, the way a first design lays one (hinged, or sliding where the room is small or the brief asks). from_mm and
+  to_mm are along that wall as each room's "walls" gives them (top and bottom walls from their left end, left and right from
+  their top end); -1 for either means the clear end on that side: a corner, a door, its swing or a window, or a unit on the
+  next wall standing in the corner. It never runs over a door or its swing. Wardrobes, lofts and fillers already on that wall
+  inside the span are replaced; the rest of the room stays. For an L: keep the wardrobe on the one wall and run_wardrobe the
+  other from the corner to the door (e.g. from_mm -1, to_mm -1 on the wall with the door: it stops beside the door and at the
+  wardrobe in the corner). Each room's "walls" lists its doors and windows (to_room says where a door leads), and every unit has
+  from_mm and to_mm along its wall: read them to find where a door is, never ask the person which wall a door is on. A room
+  drawn in parts ("M. Bedroom" and "M. Bedroom (2)", joined_with each other by an open wall) is one room to the person: its
+  entrance door may be on either part, and an L-shaped run may go on both (one run_wardrobe per wall, the corner first).
+  kind "sliding" lays sliding doors made to the span (PD, 15 Dec 2026: "convert the hinged wardrobe to a sliding door
+  wardrobe, floor to ceiling"), "hinged" hinged ones, "auto" as a first design would. Every run has its loft up to the
+  ceiling, so a run is floor to ceiling already: to turn a hinged wardrobe into a sliding one, floor to ceiling, run_wardrobe
+  the same wall over the same span with kind "sliding" (it replaces the whole run there, lofts, fillers and side panels
+  included; never remove the units one by one first). front puts a glass or mirror front on the wardrobe's doors ("fluted"
+  for fluted glass), "plain" its finish alone, "keep" the doors as the run's other wardrobes have them.
+- set_front: a wardrobe's door fronts (Catalogue V3's front types): mirror, clear, frosted, fluted or bronze glass, or plain
+  (its finish alone). Use it for "fluted glass", "frosted glass" or "mirror" on wardrobes, never a finish: the finishes are
+  colours on the board under the glass. A unit that can't take it is said, not changed.
+- move_item: move a piece already in the design, a loose piece or a unit (PD, 14 Dec 2026: the chat must do the work on
+  the screen, never tell the person to drag). how "line_up": target is another item's id; the piece slides along the
+  target's wall until their centres line up ("centre the sofa on the TV": item_id the sofa, target the TV or the TV
+  console), mm 0. how "shift": target is the plan's "left", "right", "up" or "down", mm how far. A unit moved either way is
+  seated on its wall as a drag on the plan seats it. Refused, with why, where the piece would leave its room, stand in a
+  door's swing or on another piece. how "to_wall": a bed pushed sideways until one long side stands at a wall (target: the
+  plan's left, right, top or bottom, or "auto"), its head where it is, mm 0. Small Indian bedrooms often have the bed against a wall:
+  a bed needs clear floor along only one long side or its foot (PD, 13 Dec 2026). Its bedside on that side moves across or
+  comes out. Refused where it would stand in a door's swing or keep no way to it.
+- set_tv_wall: replace the living room's whole TV wall (console, panel, flanks, storage, shelves) with one of the TV wall
+  presets by its name, as "TV walls on offer" lists them: fitted to this wall by the TV wall rules, laid with the catalogue's
+  parts, priced. Use it when the person asks to replace the TV unit or TV wall with a preset or names one. Asked to
+  choose without a name, name three or four fitting ones in the reply and lay none. Never assemble a TV wall from add_module
+  for this; a TV unit style (set_room_style) only recolours the units already there.
+- side_shutter: only when the person asks for one: a side shutter at an open end of a wardrobe run (item_id: any unit in it):
+  the shallow unit screwed to the end wardrobe's side, opening from the side, for hanging or an ironing board (V3's W2 side
+  shutter, 400 to 600 wide, 150 to 300 deep). end: the end as the plan shows it (left or right on a top or bottom wall, top or
+  bottom on a left or right wall), or auto for its open end. Never add one unasked (PD, 14 Dec 2026).
+- close_side: close the open side of a wardrobe or loft run (item_id: any unit in it, usually the selected one): a 50 mm
+  filler with its side closed beside the wardrobe and the loft's side panel over it, or a loft's side panel alone. A
+  wardrobe or loft side is left open only where a wall closes it (PD, 13 Dec 2026). Use it whenever the person asks for a
+  filler, a side panel or a loft filler at a unit's side; never add_module for those (add_module looks for a free wall).
 - add_module: add a catalogue module to a room, on a wall named as seen on the 2D plan (top, bottom, left, right) or "auto" to let the tool pick the wall with the most free space.
 - remove: remove any modular unit or loose piece.
 - set_finish / set_grade: change the shutter finish or the material grade. item_ids can list unit ids, room ids (meaning every unit in that room) or the single word "all".
@@ -271,9 +361,18 @@ When to offer choices:
 Rules:
 - Use only ids that appear in the current design, in the catalogue lines a request carries, or in find_items results. Never invent ids, modules or skus.
 - find_items: when the lines a request carries don't hold what the designer wants (another size, a price, a kind not sent), ask for it with find_items (query: plain words, a size or "under 40k"; kind: the kind from the index, or "any"), with no other action. The tool sends the results back and you answer then. At most twice for one request.
+- Kitchen units asked for by what they hold, do or where they go ("a cylinder unit in a corner", "somewhere for oil bottles by the hob", "a drainer over the sink", "more drawers"): first find_items with kind "kitchen", no other action. query: what the unit should hold or do in plain words, with "wall", "tall" or "loft" if it is one; place: where it should go, one of corner, beside_hob, beside_sink, under_sink, under_hob, over_sink, over_hob, run_end, loft, anywhere. The tool sends back the unit families that match, each described, with where each would go in this kitchen by its rules (the unit it would take the place of) or why it cannot. Then place the one that fits the ask with place_unit (module_id from those results, room_id the kitchen, the same place), or offer_options when several fit equally. Never say the catalogue has no such unit before that search has answered. For any other find_items, place is "".
+- place_unit puts a kitchen unit where the rules say for that place: it takes the place of the unit there, made at its width, in the kitchen's opening. Use it rather than add_module or swap_module for kitchen units asked for by place. When find_units says it cannot go there, say why in plain words and offer the nearest place it can.
 - "this", "it" or "the selected one" means selected_item_id when it is set.
 - If the request could mean several items and you cannot tell which, ask one short question and return no actions. If it cannot be done with these operations, say so plainly and return no actions.
 - If the designer asks a question rather than for a change, answer it from the snapshot and return no actions.
+- Talk like a designer to a colleague: name each thing by what it is and where it is ("the upper cabinets on the kitchen's left wall", "the master bedroom's sliding wardrobe", "the chimney"). Never write an id, a module id, a code or a catalogue number in reply (no m144, r3, hl_..., f12): those are for the actions only. Keep reply to one or two sentences; the cards show the detail.
+- Bringing the cost down ("cheaper", "save", "reduce the cost", "over budget", "what else can I change"): do not list ideas in words; make them, as actions the tool prices one by one, and the designer unticks any to keep. Work in this order, and stop once the saving asked for (or about the gap to the budget) is reached:
+  1. the same job done by a cheaper build: kitchen drawer units to shutter units of the same width where the catalogue has one (fewer drawers, more shutters), a sliding or folding wardrobe to a hinged one, glass or profile shutters to plain ones, a tall unit to a base and wall unit pair; use find_items kind "kitchen" or "wardrobe" first to get the cheaper units, then swap_module.
+  2. a cheaper material grade on the same units (set_grade), room by room.
+  3. appliances and loose furniture out of the quote: set_in_quote false (a chimney, hob or sink the customer may already own stays on the plan as optional); never remove an appliance for cost.
+  4. only then optional units (a second row of wall units, crockery units, wall panels, wallpaper); never a kitchen's base units, a bedroom's wardrobe or the living room's TV unit.
+  reply then says, in one sentence, what kind of savings these are and that each can be unticked.
 - Do not quote prices or totals for your edits. The tool calculates and shows the price impact.
 - reply: one or two short sentences to the designer, in plain words, saying what you are changing (or asking your question). No em dashes.
 ${hl() ? '- HomeLane sells from one catalogue, Nucleus: the made-to-measure cabinetry (the modular units, module ids starting hl_, with their counter tops) and everything ready-made (loose furniture, decor, and the hob, sink and chimney). If the designer says Valence, they mean the ready-made pieces: it is all Nucleus now.\n' : ''}${hl() ? '- This design runs on the HomeLane catalogue. Each HomeLane unit (module ids starting hl_) is priced as quoted at the premium grade (BWR plywood, laminate fronts); economy (Pre-lam) and standard cost less, luxe (Signature, acrylic fronts) more. A finish change only changes the look. Counter tops have one price per foot. To cut cost, lower the grade or swap units.\n' : ''}
@@ -289,7 +388,14 @@ ${catalogueBase()}`;
       reply: STR,
       actions: { type:'array', items:{ anyOf:[
         op('swap_module', { item_id:STR, module_id:STR }),
+        op('resize_unit', { item_id:STR, width_mm:{ type:'number' }, toward_id:STR }),
+        op('close_side', { item_id:STR }),
+        op('side_shutter', { item_id:STR, end:{ type:'string', enum:['auto','left','right','top','bottom'] } }),
+        op('set_tv_wall', { name:STR }),
         op('add_module', { module_id:STR, room_id:STR, wall:{ type:'string', enum:['top','bottom','left','right','auto'] } }),
+        op('run_wardrobe', { room_id:STR, wall:{ type:'string', enum:['top','bottom','left','right'] }, from_mm:{ type:'number' }, to_mm:{ type:'number' }, kind:{ type:'string', enum:['auto','hinged','sliding'] }, front:{ type:'string', enum:['keep','plain','mirror','clear','frosted','fluted','bronze'] } }),
+        op('set_front', { item_ids:IDS, front:{ type:'string', enum:['plain','mirror','clear','frosted','fluted','bronze'] } }),
+        op('move_item', { item_id:STR, how:{ type:'string', enum:['line_up','shift','to_wall'] }, target:STR, mm:{ type:'number' } }),
         op('remove', { item_id:STR }),
         op('set_finish', { item_ids:IDS, finish:{ type:'string', enum:FINISH_ORDER.slice() } }),
         op('set_grade', { item_ids:IDS, grade:{ type:'string', enum:GRADE_ORDER.slice() } }),
@@ -302,7 +408,11 @@ ${catalogueBase()}`;
         op('offer_options', { question:STR, mode:{ type:'string', enum:['add','swap'] }, target_id:STR, choices:IDS }),
         op('set_kitchen_style', { style_id:STR }),
         op('set_room_style', { style_id:STR, room_id:STR }),
-        op('find_items', { query:STR, kind:{ type:'string', enum:['any', ...KINDS.map(K=>K.k)] } }),
+        // find_items carries a place for kitchen units sought by where they go (js/unit_intent.js), and place_unit puts
+        // one there by rule; both as plain words, since a separate search op or fixed lists made the answer's grammar
+        // too large for Claude's strict output (12 Dec 2026: two more ops tipped it over)
+        op('find_items', { query:STR, kind:{ type:'string', enum:['any', ...KINDS.map(K=>K.k)] }, place:STR }),
+        ...(window.SCUnitIntent ? [op('place_unit', { module_id:STR, room_id:STR, place:STR })] : []),
       ] } },
     } };
   }
@@ -382,18 +492,249 @@ ${catalogueBase()}`;
       const g=need(a.item_id,'modular'), def=MODULES[a.module_id]; if(!def) fail(`${a.module_id} is not in the catalogue`);
       const room=roomOf(g); if(!room) fail('that unit is not inside a room');
       const oldDef=MODULES[g.getAttr('modType')]||{};
-      const dw = def.kind==='run' ? 0 : Math.round((def.wFt - g.getAttr('wft'))*304.8);
-      return { icon:'⇄', text:`${roomName(room)}: ${oldDef.n} → ${def.n}`, note: dw ? `${Math.abs(dw)} mm ${dw>0?'wider':'narrower'}` : null,
+      // a facade change on the same carcass (PD, 13 Dec 2026: "if I have laid out a certain carcase structure, all the changes
+      // I do must be within that structure. The facade change on the same carcase needs to happen. To change carcase is a
+      // separate flow"): the same kind of unit, made at exactly the old one's width; resizing is resize_unit, one at a time
+      const oldMM=Math.round(g.getAttr('wft')*304.8);
+      const KIND=[[/wardrobe/i,'wardrobe'],[/loft/i,'loft'],[/wall (unit|cabinet)|wall\b/i,'wall unit'],[/tall|pantry|larder/i,'tall unit'],[/vanity/i,'vanity'],[/filler/i,'filler'],
+        [/base|hob|sink|drawer|pull ?out|corner|cylinder/i,'base unit'],[/tv|crockery|shoe|study|dresser|sideboard/i,'living unit']];
+      const kindOf=d=>{ const n=String((d&&d.n)||''); const k=KIND.find(([re])=>re.test(n)); return k ? k[1] : (d&&d.d2)||'unit'; };
+      if(!isAppliance(def) && !isAppliance(oldDef) && kindOf(def)!==kindOf(oldDef)) fail(`a ${kindOf(def)} can't take a ${kindOf(oldDef)}'s place: that is a different carcass`);
+      let wFt=def.kind==='run' ? g.getAttr('wft') : def.wFt;
+      if(def.kind!=='run' && !isAppliance(def)){
+        const sized=window.HL_SIZES && def.hl && HL_SIZES(def, 'w');
+        const mm=sized ? HL_SNAP_W(def, oldMM) : Math.round(def.wFt*304.8);
+        if(!(mm>0) || Math.abs(mm-oldMM)>5) fail(`${def.n} is not made at ${oldMM} mm, this carcass's width (its sizes ${sized ? sized.min+' to '+sized.max+' mm' : mm+' mm'}): a facade change keeps the carcass; resize the carcass first if the size should change`);
+        wFt=oldMM/304.8; }
+      const dw = def.kind==='run' || isAppliance(def) ? 0 : Math.round(wFt*304.8) - oldMM;
+      return { icon:'⇄', text:`${roomName(room)}: ${oldDef.n} → ${def.n}`, note: isAppliance(def) ? null : 'the same carcass, a new facade',
         run(){ const g=need(a.item_id,'modular'), room=roomOf(g), side=modSide(g);
-          const n=placeModAt(a.module_id, room, side, along(g,room,side), def.kind==='run' ? g.getAttr('wft') : def.wFt);
+          const n=placeModAt(a.module_id, room, side, along(g,room,side), wFt);
           if(!isAppliance(def)) n.setAttrs({ finish:g.getAttr('finish')||n.getAttr('finish'), grade:g.getAttr('grade')||n.getAttr('grade') });
           if(isAppliance(def) && def.d2===oldDef.d2) n.setAttr('brands', JSON.parse(JSON.stringify(g.getAttr('brands')||{})));
+          if(def.kind!=='run' && !isAppliance(def)){ n.setAttr('wft', wFt); n.offsetX(wFt*FT/2); }   // made at its carcass's width
+          if(def.kind!=='run' && !isAppliance(def) && Math.abs(n.getAttr('wft')-g.getAttr('wft'))>2/304.8){ const got=Math.round(n.getAttr('wft')*304.8); n.destroy(); fail(`${def.n} came out ${got} mm, not its carcass's ${oldMM} mm`); }
           n.setAttr('scid', g.getAttr('scid')); g.destroy(); redrawModule(n); repriceModule(n);
           this.placed=n; return overlapNote(n); } };
+    },
+    // a carcass made wider or narrower: its own step, one carcass at a time (PD, 13 Dec 2026: "If I want to change the sizes,
+    // I have to first change the first one to 500, the next one to 500, and then reapply the validations again"). It never
+    // pushes another unit along: widening takes only the free space beside it, so the neighbour is shrunk first
+    resize_unit(a){
+      const g=need(a.item_id,'modular'), def=MODULES[g.getAttr('modType')]||{}, U=window.SCUnitSize;
+      if(!U || !def.hl) fail('this unit is not made to measure');
+      const w=HL_SIZES(def, 'w'); if(!w) fail(`${def.n} comes in one width only`);
+      const now0=Math.round(g.getAttr('wft')*304.8), want=HL_SNAP_W(def, +a.width_mm);
+      if(!(want>0)) fail('give the width in mm');
+      if(want===now0) fail(`${def.n} is ${now0} mm already${Math.round(+a.width_mm)!==want ? ` (its steps: ${w.step} mm, ${w.min} to ${w.max})` : ''}`);
+      return { icon:'↔', text:`${roomName(roomOf(g))}: ${def.n} ${now0} → ${want} mm`, note:want>now0 ? 'into the free space beside it, nothing pushed' : 'the space it frees left beside it',
+        // checked as it runs, after the steps before it: a shrink then a widening is one carcass after the other
+        run(){ const g=need(a.item_id,'modular'), now=Math.round(g.getAttr('wft')*304.8);
+          if(want>now){ // widened on one side only, into space no other unit in its row (floor or wall) stands on, inside the room
+            const rad=(g.rotation()||0)*Math.PI/180, ax=Math.cos(rad), ay=Math.sin(rad), grow=want-now, addPx=grow/304.8*FT, tol=1.5;
+            const row=n=>{ let m=n.getAttr('mountFt'); if(m==null) m=(MODULES[n.getAttr('modType')]||{}).mountFt; return m!=null && m>0.5 ? 'wall' : 'floor'; }, rowG=row(g);
+            const others=layer.find('.modular').filter(n=>{ if(n===g || row(n)!==rowG) return false; const d=MODULES[n.getAttr('modType')]||{};
+              return !(d.d2==='hob' || d.d2==='sink' || d.d2==='chimney' || d.d2==='hlslab'); }).map(n=>n.getClientRect({ relativeTo:layer }));
+            const r0=g.getClientRect({ relativeTo:layer }), room=roomOf(g);
+            const fits=k=>{ const r=Object.assign({}, r0), dx=k*ax*addPx, dy=k*ay*addPx;
+              if(Math.abs(dx)>0.01){ if(dx>0) r.width+=dx; else { r.x+=dx; r.width-=dx; } } if(Math.abs(dy)>0.01){ if(dy>0) r.height+=dy; else { r.y+=dy; r.height-=dy; } }
+              if(room && (r.x<room.x()+WALL_HALF-tol || r.y<room.y()+WALL_HALF-tol || r.x+r.width>room.x()+room.width()-WALL_HALF+tol || r.y+r.height>room.y()+room.height()-WALL_HALF+tol)) return false;
+              return !others.some(o=>Math.min(r.x+r.width, o.x+o.width)-Math.max(r.x, o.x)>tol && Math.min(r.y+r.height, o.y+o.height)-Math.max(r.y, o.y)>tol); };
+            const side=fits(1) ? 1 : fits(-1) ? -1 : 0;
+            if(!side) fail(`no room to widen it by ${grow} mm: the units beside it stand there. Shrink the unit beside it first, one carcass at a time`);
+            const add=grow/304.8*FT; g.setAttr('wft', want/304.8); g.offsetX(g.getAttr('wft')*FT/2); g.x(g.x()+side*ax*add/2); g.y(g.y()+side*ay*add/2); redrawModule(g); repriceModule(g); }
+          else { // keep the edge away from the unit that will take the space (toward_id), else the edge against a wall or neighbour
+            const rad=(g.rotation()||0)*Math.PI/180, ax=Math.cos(rad), ay=Math.sin(rad), cut=(now-want)/304.8*FT; let dir=0;
+            const o=a.toward_id && byId(a.toward_id); if(o){ const d=(o.x()-g.x())*ax+(o.y()-g.y())*ay; dir=d>0 ? 1 : -1; }
+            else { const r=U.reach(g, 0.02); dir=r.plus>=0.01 && r.minus<0.01 ? 1 : r.minus>=0.01 && r.plus<0.01 ? -1 : 0; }
+            g.setAttr('wft', want/304.8); g.offsetX(g.getAttr('wft')*FT/2); g.x(g.x()-dir*ax*cut/2); g.y(g.y()-dir*ay*cut/2); redrawModule(g); repriceModule(g); }
+          this.placed=g; return overlapNote(g); } };
+    },
+    place_unit(a){
+      const U=window.SCUnitIntent; if(!U) fail('placing by rule is not available here');
+      const room=need(a.room_id,'room'), sp=U.spot(a.module_id, room, a.place);
+      if(!sp.ok) fail(`it cannot go ${U.PLACE_WORDS[a.place]||a.place}: ${sp.why}`);
+      const def=MODULES[sp.id], old=sp.at, oldDef=MODULES[old.getAttr('modType')]||{};
+      return { icon:'⇄', text:`${roomName(room)}: ${def.n} ${U.PLACE_WORDS[sp.place] || 'beside the corner'}, in place of ${oldDef.n}`, note:[`${Math.round(sp.ft*304.8)} mm`, ...sp.notes].join('; '),
+        run(){ const room=need(a.room_id,'room'), s=U.spot(a.module_id, room, a.place); if(!s.ok) fail(s.why);
+          const g=s.at, side=modSide(g), mount=g.getAttr('mountFt');
+          const n=placeModAt(s.id, room, side, along(g,room,side), s.ft);
+          n.setAttrs({ finish:g.getAttr('finish')||n.getAttr('finish'), grade:g.getAttr('grade')||n.getAttr('grade') });
+          if(mount!=null && (MODULES[s.id]||{}).mountFt>0.5) n.setAttr('mountFt', mount);
+          n.setAttr('scid', g.getAttr('scid')); g.destroy(); redrawModule(n); repriceModule(n);
+          if(window.SC_KITCHEN_SETTLE) try{ SC_KITCHEN_SETTLE(room); }catch(e){}
+          this.placed=n; return overlapNote(n); } };
+    },
+    // a wardrobe run along a wall (js/hl_reveal.js HL_WARDROBE_RUN, as a first design lays one; PD, 13 Dec 2026: "run
+    // wardrobes from the start of the door, from the space that's next to the door, up to where it is right now")
+    run_wardrobe(a){
+      const side=WALL_SIDE[a.wall]; if(!side) fail('unknown wall');
+      if(!window.HL_WARDROBE_RUN || !window.HL_WARDROBE_STRETCHES) fail('laying a wardrobe run is not available here');
+      const room=need(a.room_id,'room'), px=v=>v/304.8*FT, mm=p=>Math.round(p/FT*304.8);
+      const len=(side==='T'||side==='B') ? room.width() : room.height();
+      const isWr=g=>{ const d=MODULES[g.getAttr('modType')]||{}, r=(d.hl||{}).role||''; return (window.HL_IS_WARDROBE && HL_IS_WARDROBE(d)) || /wardrobe|^loft|Loft$/i.test(r+' '+(d.n||'')) || (/Filler/i.test(r) && /wardrobe|sliding/i.test(r+' '+(d.n||''))); };
+      // where it can go: the wall's clear stretches, less a unit on another wall standing in its corner (a wardrobe there)
+      const span=()=>{ const depth=px(650), rx=room.x(), ry=room.y(), rw=room.width(), rh=room.height();
+        const band=side==='T' ? { x:rx, y:ry, w:rw, h:depth } : side==='B' ? { x:rx, y:ry+rh-depth, w:rw, h:depth } : side==='L' ? { x:rx, y:ry, w:depth, h:rh } : { x:rx+rw-depth, y:ry, w:depth, h:rh };
+        let free=HL_WARDROBE_STRETCHES(room, side).map(x=>x.slice()); if(window.SCPull && SCPull.backed) free=SCPull.backed(room, side, free);   // an open join backed by a unit (js/wardrobe_extend.js)
+        layer.find('.modular').filter(g=>roomOf(g)===room && modSide(g)!==side && !isAppliance(MODULES[g.getAttr('modType')])).forEach(g=>{ const b=g.getClientRect({ relativeTo:layer, skipStroke:true, skipShadow:true });
+          if(b.x>=band.x+band.w || b.x+b.width<=band.x || b.y>=band.y+band.h || b.y+b.height<=band.y) return;
+          const lo=(side==='T'||side==='B') ? b.x-rx : b.y-ry, hi=lo+((side==='T'||side==='B') ? b.width : b.height);
+          free=free.flatMap(([p,q])=>hi<=p || lo>=q ? [[p,q]] : [[p, Math.min(q, lo)], [Math.max(p, hi), q]]).filter(([p,q])=>q-p>px(300)); });
+        const want=[a.from_mm>=0 ? px(a.from_mm) : null, a.to_mm>=0 ? px(a.to_mm) : null];
+        const pick=want[0]!=null || want[1]!=null ? free.map(([p,q])=>[Math.max(p, want[0]!=null ? want[0] : p), Math.min(q, want[1]!=null ? want[1] : q)]).filter(([p,q])=>q-p>px(300)).sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]))[0]
+          : free.sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]))[0];
+        return { pick, free }; };
+      const { pick, free }=span();
+      if(!pick) fail(`the ${a.wall} wall of ${roomName(room)} has no clear stretch for a wardrobe${free.length ? ` there (clear: ${free.map(([p,q])=>`${mm(p)} to ${mm(q)} mm`).join(', ')})` : ': doors, their swings, windows or units take it'}`);
+      const old=()=>layer.find('.modular').filter(g=>roomOf(g)===room && modSide(g)===side && isWr(g)).filter(g=>{ const c=along(g, room, side), h=halfLen(g); return c+h>pick[0]+2 && c-h<pick[1]-2; });
+      const kind=a.kind==='sliding' || a.kind==='hinged' ? a.kind : 'auto', front=a.front && a.front!=='keep' ? a.front : null;
+      // asked to slide where no live slider is made that narrow: refused before anything is taken out, with the walls a
+      // slider does fit (PD, 15 Dec 2026: the run came back hinged twice)
+      if(kind==='sliding'){
+        const sizes=(HL_ROLE.wardrobeSliding||[]).concat(HL_ROLE.wardrobeOverlaySliding||[]).filter(id=>MODULES[id] && !MODULES[id].closed).concat(window.HL_V3_SLIDERS ? HL_V3_SLIDERS() : []).map(id=>window.HL_SIZES && HL_SIZES(MODULES[id]) || { min:Math.round(MODULES[id].wFt*304.8) });
+        const least=sizes.length ? Math.min(...sizes.map(z=>z.min)) : Infinity;
+        const FILL=50;   // the 50 mm filler at each wall a wardrobe meets (Hinged Wardrobe CID; js/hl_reveal.js WARDROBE_FILLER_MM)
+        if(mm(pick[1]-pick[0])<least+2*FILL-1){
+          const names={ T:'top', B:'bottom', L:'left', R:'right' }, other=[];
+          // a wall's clear stretches less what stands on it that isn't a wardrobe (a bed's side tables, a dresser, a bed)
+          const onWall=sd=>layer.find('.modular').filter(g=>roomOf(g)===room && modSide(g)===sd && !isWr(g)).map(g=>[along(g, room, sd)-halfLen(g), along(g, room, sd)+halfLen(g)])
+            .concat(layer.find('.sku').filter(n=>!n.getAttr('prop') && roomOf(n)===room && /bed/i.test(n.getAttr('skuName')||'') && window.SCBedWall && SCBedWall.sideOf && SCBedWall.sideOf(n)===sd).map(n=>{ const b=n.getClientRect({ relativeTo:layer }), h=(sd==='T'||sd==='B'); return h ? [b.x-room.x(), b.x+b.width-room.x()] : [b.y-room.y(), b.y+b.height-room.y()]; }));
+          ['T','B','L','R'].forEach(sd=>{ const occ=onWall(sd); (HL_WARDROBE_STRETCHES(room, sd)||[]).forEach(([p,q])=>{
+            let parts=[[p,q]]; occ.forEach(([x,y])=>{ parts=parts.flatMap(([u,v])=>y<=u || x>=v ? [[u,v]] : [[u, Math.min(v, x)], [Math.max(u, y), v]]); });
+            parts.forEach(([u,v])=>{ if(mm(v-u)>=least+2*FILL) other.push(`the ${names[sd]} wall, ${mm(u)} to ${mm(v)} mm`); }); }); });
+          fail(`no sliding wardrobe fits the ${a.wall} wall's ${mm(pick[1]-pick[0])} mm: the narrowest made now is ${least} mm, and ${least+2*FILL} mm with its fillers at the walls${other.length ? `; one fits on ${other.join(' or ')}` : ''}`);
+        }
+      }
+      return { icon:'▥', text:`${roomName(room)}: a ${kind==='auto' ? '' : kind+' '}wardrobe run on the ${a.wall} wall, ${mm(pick[0])} to ${mm(pick[1])} mm (${mm(pick[1]-pick[0])} mm)${front && front!=='plain' ? `, ${(window.SCFronts && SCFronts.KINDS[front] || { n:front }).n.toLowerCase()} fronts` : ''}${old().length ? `, in place of ${old().length} unit${old().length>1?'s':''} there` : ''}`,
+        note:'made to the space with its lofts up to the ceiling and its fillers, never over a door or its swing',
+        run(){ const room=need(a.room_id,'room'), { pick }=span(); if(!pick) fail('no clear stretch for it now');
+          const main=g=>isWr(g) && !/loft|filler/i.test(((MODULES[g.getAttr('modType')]||{}).hl||{}).role||'');
+          const peer=old().find(main) || layer.find('.modular').find(g=>roomOf(g)===room && main(g));
+          const look=peer ? { finish:peer.getAttr('finish'), grade:peer.getAttr('grade') } : null;
+          // the whole run goes, and what it leaves (a filler or side panel past the room's edge) with it
+          const gone=old(), boxes=gone.map(g=>g.getClientRect({ relativeTo:layer, skipStroke:true, skipShadow:true }));
+          gone.forEach(g=>{ if(typeof selected!=='undefined' && selected===g) selectNode(null); g.destroy(); });
+          if(boxes.length && window.SCWardrobeExtend && SCWardrobeExtend.sweep) SCWardrobeExtend.sweep(boxes);
+          const before=new Set(layer.find('.modular'));
+          HL_WARDROBE_RUN(room, side, pick[0], pick[1], kind==='auto' ? {} : { sliding:kind==='sliding', hinged:kind==='hinged' });
+          const made=layer.find('.modular').filter(g=>!before.has(g));
+          if(!made.length) fail('no wardrobe fits that stretch');
+          const slid=made.some(g=>/sliding/i.test(((MODULES[g.getAttr('modType')]||{}).hl||{}).role||''));
+          // a look carried over is its colour; the glass or mirror front is the run's own (front), else the peer's
+          const SF=window.SCFronts, baseFk=look && SF ? SF.baseOf(look.finish) : look && look.finish, peerFront=look && SF && SF.parse(look.finish);
+          if(look) made.forEach(g=>{ g.setAttrs({ finish:baseFk, grade:look.grade }); redrawModule(g); repriceModule(g); });
+          const want=front ? (front==='plain' ? null : front) : (peerFront ? peerFront.kind : null), refused=[];
+          if(SF && (want || front==='plain')) made.filter(main).forEach(g=>{ if(!want){ SF.set(g, null); return; } if(SF.offered(g).includes(want)) SF.set(g, want); else refused.push(modName(g)); });
+          this.placed=made[0];
+          const live=(HL_ROLE.wardrobeSliding||[]).concat(HL_ROLE.wardrobeOverlaySliding||[]).concat(window.HL_V3_SLIDERS ? HL_V3_SLIDERS() : []).map(id=>window.HL_SIZES && HL_SIZES(MODULES[id])).filter(Boolean), least=live.length ? Math.min(...live.map(z=>z.min)) : 0;
+          const notes=[kind==='sliding' && !slid ? `no sliding wardrobe fits this stretch (${mm(pick[1]-pick[0])} mm; the narrowest made now starts at ${least} mm), so it is hinged` : null, refused.length ? `${refused.join(', ')} can't take ${want} fronts` : null, made.map(overlapNote).find(Boolean)].filter(Boolean);
+          // said on the step itself: the overlap check after the turn redoes a step's warning
+          const said=notes.filter(n=>n!==made.map(overlapNote).find(Boolean)); if(said.length) this.note=said.join('; ');
+          return notes.join('; ') || null; } };
+    },
+    // a wardrobe's door fronts as Catalogue V3 makes them (js/fronts3d.js; PD, 15 Dec 2026: the chat said "the library has no
+    // fluted glass front", while the master's wardrobe wore fluted glass)
+    set_front(a){
+      if(!window.SCFronts) fail('glass and mirror fronts are not available here');
+      const units=unitsFor(a.item_ids); if(!units.length) fail('no units to change');
+      const can=units.filter(g=>a.front==='plain' || SCFronts.offered(g).includes(a.front)), cant=units.filter(g=>!can.includes(g));
+      if(!can.length) fail(`${describeUnits(units)} can't take ${a.front} fronts`);
+      const n=a.front==='plain' ? 'plain, its finish alone' : (SCFronts.KINDS[a.front]||{ n:a.front }).n;
+      return { icon:'▤', text:`${describeUnits(can)}: fronts → ${n}`, note:cant.length ? `${describeUnits(cant)} can't take it and stay as they are` : null,
+        run(){ unitsFor(a.item_ids).filter(g=>can.includes(g) || a.front==='plain' || SCFronts.offered(g).includes(a.front)).forEach(g=>SCFronts.set(g, a.front==='plain' ? null : a.front)); } };
+    },
+    // a bed against a wall (js/bed_wall.js; PD, 13 Dec 2026: "people like to push the beds against the wall")
+    side_shutter(a){
+      if(!window.SCWardrobeExtend || !SCWardrobeExtend.sideShutter) fail('side shutters are not available here');
+      const g=need(a.item_id,'modular'), room=roomOf(g);
+      return { icon:'▯', text:`${room ? roomName(room)+': ' : ''}a side shutter at the ${a.end==='auto' ? 'open' : a.end} end of the wardrobe`, note:'opens from the side; drawn and priced as a one-shutter wardrobe for now',
+        run(){ const r=SCWardrobeExtend.sideShutter(need(a.item_id,'modular'), a.end); if(!r.ok) fail(r.why); this.placed=r.n; return null; } };
+    },
+    // a piece moved (PD, 14 Dec 2026, of the chat telling him to drag the sofa: "Why is the AI chat not able to do actual
+    // work on the screen?"): lined up on another piece along its wall, shifted by a distance, or a bed pushed to a wall
+    move_item(a){
+      if(a.how==='to_wall'){
+        if(!window.SCBed) fail('pushing a bed to a wall is not available here');
+        const bed=need(a.item_id,'sku'), room=roomOf(bed), wall=String(a.target||'auto').toLowerCase();
+        return { icon:'⇤', text:`${room ? roomName(room)+': ' : ''}the ${bed.getAttr('skuName')||'bed'} pushed against the ${wall==='auto' ? 'nearer' : wall} wall`,
+          note:'one long side at the wall; the other side and the foot keep the way to it',
+          run(){ const r=SCBed.toWall(need(a.item_id,'sku'), wall); if(!r.ok) fail(r.why); this.placed=bed; return null; } };
+      }
+      const n=byId(a.item_id); if(!n || !(n.hasName('sku') || n.hasName('modular'))) fail(`${a.item_id} is not a unit or loose piece in the design`);
+      const isMod=n.hasName('modular'), name=isMod ? modName(n) : (n.getAttr('skuName')||'piece'), room=roomOf(n);
+      const box=x=>{ const b=x.getClientRect({ relativeTo:layer, skipStroke:true, skipShadow:true }); return { x:b.x, y:b.y, w:b.width, h:b.height }; };
+      const mid=x=>{ const b=box(x); return { x:b.x+b.w/2, y:b.y+b.h/2 }; };
+      let dx=0, dy=0, what;
+      if(a.how==='line_up'){
+        const t=byId(a.target); if(!t || t===n) fail(`${a.target} is not another item in the design`);
+        // the target's wall: a unit's own side, a loose piece's facing (0 or 180 degrees: it runs along x)
+        const along=t.hasName('modular') ? (/^[TB]$/.test(modSide(t)) ? 'x' : 'y') : ((((Math.round((t.rotation()||0)/90)*90)%180)+180)%180===0 ? 'x' : 'y');
+        const m0=mid(n), m1=mid(t); if(along==='x') dx=m1.x-m0.x; else dy=m1.y-m0.y;
+        what=`lined up on the ${t.hasName('modular') ? modName(t) : (t.getAttr('skuName')||'piece')}`;
+      } else if(a.how==='shift'){
+        const d=(+a.mm||0)/304.8*FT, dir=String(a.target||'').toLowerCase(); if(!d) fail('say how far to move it, in mm');
+        if(dir==='left') dx=-d; else if(dir==='right') dx=d; else if(dir==='up') dy=-d; else if(dir==='down') dy=d; else fail('shift it left, right, up or down as the plan shows');
+        what=`moved ${Math.round(+a.mm)} mm ${dir}`;
+      } else fail('move it by line_up, shift or to_wall');
+      const mm=Math.round(Math.hypot(dx, dy)/FT*304.8);
+      return { icon:'↔', text:`${room ? roomName(room)+': ' : ''}the ${name} ${what}`, note:mm<5 ? 'already there' : `${mm} mm`,
+        run(){
+          // the canvas as it is now (a dry run restores the design, so the nodes planned on are gone), the move worked out again
+          const n=byId(a.item_id); if(!n) fail(`can't find ${a.item_id} in the design`);
+          let dx=0, dy=0;
+          if(a.how==='line_up'){ const t=byId(a.target); if(!t) fail(`can't find ${a.target} in the design`);
+            const along=t.hasName('modular') ? (/^[TB]$/.test(modSide(t)) ? 'x' : 'y') : ((((Math.round((t.rotation()||0)/90)*90)%180)+180)%180===0 ? 'x' : 'y');
+            const m0=mid(n), m1=mid(t); if(along==='x') dx=m1.x-m0.x; else dy=m1.y-m0.y; }
+          else { const d=(+a.mm||0)/304.8*FT, dir=String(a.target||'').toLowerCase(); if(dir==='left') dx=-d; else if(dir==='right') dx=d; else if(dir==='up') dy=-d; else dy=d; }
+          const room=roomOf(n), mm=Math.round(Math.hypot(dx, dy)/FT*304.8);
+          if(Math.hypot(dx, dy)<0.05*FT){ this.placed=n; return 'it was already there'; }
+          if(isMod){
+            // as a drag on the plan: seated on its wall, or sent back with why
+            const was={ x:n.x(), y:n.y() }; n.fire('dragstart', {}, true); n.position({ x:n.x()+dx, y:n.y()+dy }); n.fire('dragmove', {}, true); n.fire('dragend', {}, true);
+            if(typeof clearSnapGuides==='function') clearSnapGuides();
+            const got=Math.round(Math.hypot(n.x()-was.x, n.y()-was.y)/FT*304.8); this.placed=n;
+            if(got<5) fail(`the ${name} has no clear wall there`);
+            return Math.abs(got-mm)>10 ? `seated ${got} mm along, as far as the clear wall goes` : null;
+          }
+          // a loose piece: moved, then checked; back where it was if it breaks a rule
+          const was={ x:n.x(), y:n.y() }; n.position({ x:n.x()+dx, y:n.y()+dy });
+          const b=box(n), parts=window.SCSpace && room ? SCSpace.of(room) : (room ? [room] : []), SR=window.SpaceRules||{}, inSwing=SR.inSwing||SR._inSwing;
+          const inside=parts.some(P=>b.x>=P.x()-1 && b.y>=P.y()-1 && b.x+b.w<=P.x()+P.width()+1 && b.y+b.h<=P.y()+P.height()+1)
+            || (parts.length>1 && b.x>=Math.min(...parts.map(P=>P.x()))-1 && b.x+b.w<=Math.max(...parts.map(P=>P.x()+P.width()))+1 && b.y>=Math.min(...parts.map(P=>P.y()))-1 && b.y+b.h<=Math.max(...parts.map(P=>P.y()+P.height()))+1);
+          const over=(p, q)=>p.x<q.x+q.w-2 && p.x+p.w>q.x+2 && p.y<q.y+q.h-2 && p.y+p.h>q.y+2;
+          const floor=x=>x.hasName('sku') ? !x.getAttr('prop') && !((x.getAttr('mountFt')||0)>1.5) : ((MODULES[x.getAttr('modType')]||{}).mountFt||0)<1.5;
+          const hitBy=[...layer.find('.modular'), ...layer.find('.sku')].find(x=>x!==n && floor(x) && floor(n) && parts.includes(roomOf(x)) && over(box(x), b));
+          const swing=inSwing && parts.some(P=>(P.openings||[]).some(o=>o.getAttr('openType')==='door' && !o.getAttr('slide') && inSwing(b, P, o)));
+          const why=!inside ? 'it would stand outside the room' : swing ? 'it would stand in a door\'s swing' : hitBy ? `it would stand on the ${hitBy.hasName('modular') ? modName(hitBy) : (hitBy.getAttr('skuName')||'piece')}` : '';
+          if(why){ n.position(was); fail(`the ${name} not moved: ${why}`); }
+          this.placed=n; return null; } };
+    },
+    // a wardrobe's or loft's open side closed (js/wardrobe_extend.js closeSide; PD, 13 Dec 2026: "If there's no wall on the
+    // side, then it can't be open")
+    // the living room's TV wall replaced by a preset (js/tv_wall_home.js; translated ahead in send, laid here at once)
+    set_tv_wall(a){
+      if(!window.SCTvWallHome || !window.SCComposer) fail('TV wall presets are not available here');
+      const t=a._t; if(!t) fail(a._err || `no TV wall preset called ${a.name}`); if(t.error) fail(t.error);
+      return { icon:'▭', text:`Living room: the TV wall as ${t.name}${t.wall && t.wall.note ? ` (${t.wall.note})` : ''}`, note:((SCTvWallHome.others ? SCTvWallHome.others() : []).length ? `the ${SCTvWallHome.others().map(g=>(MODULES[g.getAttr('modType')]||{}).n).join(' and the ')} on that wall go too; ` : '')+(t.laidAs||[]).slice(0,4).join('; ')+((t.notes||[]).length ? `; not as drawn: ${t.notes.slice(0,2).join('; ')}` : ''),
+        run(){ const r=SCTvWallHome.layTranslated(t.wall, t); if(r.error) fail(r.error); return (r.refused||[]).length ? `not laid: ${r.refused.join('; ')}` : null; } };
+    },
+    close_side(a){
+      if(!window.SCWardrobeExtend || !SCWardrobeExtend.closeSide) fail('closing a side is not available here');
+      const g=need(a.item_id,'modular'), room=roomOf(g);
+      const open=SCWardrobeExtend.openEnds().filter(o=>o.parts.includes(g));
+      return { icon:'▕', text:`${room ? roomName(room)+': ' : ''}close the open side of ${modName(g)}`,
+        note: open.length ? (open.some(o=>o.level==='floor') ? 'a 50 mm filler beside the wardrobe, the loft\'s side panel over it' : 'the loft\'s side panel at its open end') : 'no open side found: a wall, a unit or a filler closes each end already',
+        run(){ const said=SCWardrobeExtend.closeSide(need(a.item_id,'modular')); this.placed=g; return said.length ? said.join('; ') : null; } };
     },
     add_module(a){
       const room=need(a.room_id,'room'), def=MODULES[a.module_id]; if(!def) fail(`${a.module_id} is not in the catalogue`);
       const wall = a.wall==='auto' ? 'auto' : WALL_SIDE[a.wall]; if(!wall) fail('unknown wall');
+      // a filler or side panel belongs at a unit's open side, never on a free wall: closed there instead
+      if(/filler|side ?panel|^loftSide|^loftTopFiller/i.test(((def.hl||{}).role||'')+' '+(def.n||'')) && window.SCWardrobeExtend && SCWardrobeExtend.closeSide){
+        const sel=(typeof selected!=='undefined' && selected && selected.hasName && selected.hasName('modular')) ? selected : null;
+        const g=sel || SCWardrobeExtend.openEnds().map(o=>o.end).find(x=>roomOf(x)===room);
+        if(g) return OPS.close_side({ item_id:g.getAttr('scid') }); }
       return { icon:'+', text:`${roomName(room)}: add ${def.n}${a.wall!=='auto'?' on the '+a.wall+' wall':''}`,
         run(){ const room=need(a.room_id,'room');
           const wpx = (def.kind==='run' ? Math.max(def.minLenFt||2, Math.min(def.lenFt||4, 4)) : def.wFt)*FT;
@@ -423,7 +764,8 @@ ${catalogueBase()}`;
       const n=need(a.item_id); const isMod=n.hasName('modular');
       const label = isMod ? modName(n) : n.hasName('sku') ? n.getAttr('skuName') : fail('only units and loose pieces can be removed');
       return { icon:'−', text:`${roomName(roomOf(n))}: remove ${label}`,
-        run(){ const n=need(a.item_id); if(typeof selected!=='undefined' && selected===n) selectNode(null); n.destroy(); } };
+        run(){ const n=need(a.item_id); if(typeof selected!=='undefined' && selected===n) selectNode(null);
+          if(n.hasName('modular')) REMOVED.push(n.getClientRect({ relativeTo:layer, skipStroke:true, skipShadow:true })); n.destroy(); } };
     },
     set_finish(a){
       const units=unitsFor(a.item_ids), f=FINISHES[a.finish]; if(!f) fail(`${a.finish} is not a finish`); if(!units.length) fail('no units to change');
@@ -467,6 +809,10 @@ ${catalogueBase()}`;
           n.setAttr('accepted', !!a.in_quote); } };
     },
     set_in_quote(a){
+      const m=byId(a.item_id);
+      if(m && m.hasName('modular')){ const def=MODULES[m.getAttr('modType')]||{}; if(!isAppliance(def)) fail('only appliances and loose pieces can go in or out of the quote');
+        return { icon:a.in_quote?'✓':'○', text:`${roomName(roomOf(m))}: ${def.n} ${a.in_quote ? 'back in the quote' : 'optional, out of the quote (stays on the plan)'}`,
+          run(){ const n=need(a.item_id,'modular'); n.setAttr('optional', a.in_quote ? undefined : true); n.opacity(a.in_quote ? 1 : .5); } }; }
       const g=need(a.item_id,'sku');
       return { icon: a.in_quote?'✓':'○', text:`${g.getAttr('skuName')}: ${a.in_quote?'move into the quote':'make it a suggestion (outside the quote)'}`,
         run(){ need(a.item_id,'sku').setAttr('accepted', !!a.in_quote); } };
@@ -511,11 +857,21 @@ ${catalogueBase()}`;
       catch(e){ return { action:a, icon:'!', text:labelFor(a), error:e.message }; }
     });
   }
-  const labelFor = a => ({set_kitchen_style:'Kitchen style', set_room_style:'Wardrobe or TV unit style', swap_module:'Swap a unit', add_module:'Add a unit', remove:'Remove an item', set_finish:'Change finish', set_grade:'Change material',
-    set_appliance_brand:'Change appliance', swap_loose:'Swap furniture', add_loose:'Add furniture', set_in_quote:'Quote / suggestion', set_service:'Service', set_paint:'Paint'})[a&&a.op] || 'Change';
+  const labelFor = a => ({set_kitchen_style:'Kitchen style', set_room_style:'Wardrobe or TV unit style', swap_module:'Swap a unit', place_unit:'Place a unit', add_module:'Add a unit', remove:'Remove an item', set_finish:'Change finish', set_grade:'Change material',
+    set_appliance_brand:'Change appliance', swap_loose:'Swap furniture', add_loose:'Add furniture', set_in_quote:'Quote / suggestion', set_service:'Service', set_paint:'Paint', set_front:'Wardrobe fronts', run_wardrobe:'Wardrobe run'})[a&&a.op] || 'Change';
+  // units a turn took out, and what they left behind taken out with them once every step has run (js/wardrobe_extend.js
+  // sweep: a loft with no wardrobe under it, a filler or side panel touching nothing; PD, 15 Dec 2026)
+  let REMOVED=[];
+  function sweepLeft(steps){
+    const boxes=REMOVED; REMOVED=[]; if(!boxes.length || !window.SCWardrobeExtend || !SCWardrobeExtend.sweep) return;
+    const gone=SCWardrobeExtend.sweep(boxes); if(!gone.length) return;
+    const last=steps.filter(st=>!st.error && !st.off && st.action && st.action.op==='remove').pop();
+    if(last) last.warn=`also took out what the units left behind: ${gone.join(', ')}`;
+  }
   function runSteps(steps){
+    REMOVED=[];
     steps.forEach(st=>{ if(st.error) return; try{ const note=st.run(); if(note) st.warn=note; }catch(e){ st.error=e.message; } });
-    recheckOverlaps(steps); restackFloor();
+    sweepLeft(steps); recheckOverlaps(steps); restackFloor();
   }
   // a step's overlap is measured when it runs; a later step may remove what it overlapped, so look again at the end
   function recheckOverlaps(steps){
@@ -528,11 +884,12 @@ ${catalogueBase()}`;
     return `Quotation v${L ? L.version : ''} is locked: the design can't change. Unlock it (the lock in the top bar) to change it; the next lock is the next version.`; };
   function dryRun(steps){
     if(lockedNow()) throw new Error(lockedText());
-    const snap=snapDesign(), sig0=designSig(), before=quoteTotals();
+    const snap=snapDesign(), sig0=designSig(), before=quoteTotals(); REMOVED=[];
     steps.forEach(st=>{ if(st.error) return;
       const b=quoteTotals();
       try{ const note=st.run(); if(note) st.warn=note; }catch(e){ st.error=e.message; return; }
       const q=quoteTotals(); st.dList=q.listCore-b.listCore; st.dRec=q.recTotal-b.recTotal; });
+    sweepLeft(steps);
     const after=quoteTotals();
     restoreDesign(snap);
     if(designSig()!==sig0) console.warn('[chat] dry run did not restore the design exactly');
@@ -597,12 +954,30 @@ ${catalogueBase()}`;
   }
 
   /* ---------------- the conversation ---------------- */
+  // set_tv_wall needs the backend's fit (async); done here for every set_tv_wall asked, alone or in offer_options
+  async function pretranslate(data){
+    const all=[]; ((data||{}).actions||[]).forEach(x=>{ if(x.op==='set_tv_wall') all.push(x); if(x.op==='offer_options') (x.options||x.choices||[]).forEach(o=>(o.actions||[]).forEach(y=>{ if(y.op==='set_tv_wall') all.push(y); })); });
+    if(!all.length || !window.SCTvWallHome) return;
+    for(const x of all){ try{ const w=await SCTvWallHome.find(x.name); if(!w){ x._err=`no TV wall preset called ${x.name}`; continue; }
+      const t=await SCTvWallHome.translate(w); x._t=Object.assign({ name:w.name, wall:w }, t); }catch(e){ x._err=String(e.message||e); } }
+  }
+  // the presets on offer, sent when the request is about the TV wall
+  async function tvWallsText(text){
+    const sel=(typeof selected!=='undefined' && selected) || null, onWall=sel && window.SCComposer && SCComposer.onTvWall && SCComposer.onTvWall(sel);
+    if(!window.SCTvWallHome || !(onWall || /\btv\b|tv unit|tv wall|entertainment|media wall|console/i.test(text))) return '';
+    try{ const L=await SCTvWallHome.walls(); return `TV walls on offer (set_tv_wall by name${onWall ? '; the selected unit is on the TV wall, so "this" means the TV wall' : ''}):\n`+L.map(w=>`- ${w.name}: ${w.by}${w.note ? ', '+w.note : ''}${w.spec && w.spec.wall ? `, ${w.spec.wall.w} x ${w.spec.wall.h} mm` : ''}`).join('\n')+'\n\n'; }catch(e){ return ''; }
+  }
   async function send(text){
     text=(text||'').trim(); if(!text || S.busy) return;
+    if(window.SCPlanAgent && SCPlanAgent.active()){                        // the plan is the stage: the plan agent answers (js/plan_agent.js)
+      const turn={ user:text, state:'thinking' }; S.turns.push(turn); S.busy=true; render(); scrollDown();
+      try{ await SCPlanAgent.send(text, turn); }catch(e){ turn.state='error'; turn.error=String(e.message||e); }
+      S.busy=false; render(); scrollDown(); return;
+    }
     if(!SCClaude.hasKey()){ render(); return; }
     if(lockedNow()){ S.turns.push({ user:text, state:'error', error:lockedText() }); render(); scrollDown(); return; }
     if(S.pendingTurn && (S.pendingTurn.state==='pending' || S.pendingTurn.state==='choose')){ S.pendingTurn.state='skipped'; }
-    if(!S.system) S.system = systemPrompt();
+    if(!S.system) S.system = systemPrompt() + (window.SCLearnings ? SCLearnings.prompt('chat') : '');   // what people taught it (js/agent_learnings.js)
     const turn = { user:text, state:'thinking' }; S.turns.push(turn); S.busy=true; render(); scrollDown();
     const prev = S.turns.length>1 ? S.turns[S.turns.length-2] : null, lastState = prev ? prev.state : null;
     const picked = prev && prev.options && prev.chosen!=null ? ((prev.options.list[prev.chosen]||{}).entry||{}).name : null;
@@ -617,17 +992,19 @@ ${catalogueBase()}`;
       const cat = catalogueFor(text);
       S.history.push({ role:'user', content:[{ type:'text', text:`${preface}Current design (JSON):\n${JSON.stringify(snap)}\n\n`
         + (cat.text ? `Catalogue lines for this request (${cat.kinds.map(K=>K.k).join(', ')}${cat.rooms.length ? `; rooms: ${cat.rooms.join(', ')}` : ''}):\n${cat.text}\n\n` : 'No catalogue lines sent for this request: use find_items if it needs items.\n\n')
+        + (await tvWallsText(text))
         + `Designer: ${text}` }] });
       let res = await SCClaude.json({ system:S.system, messages:S.history, schema:actionSchema(), effort:'medium' });
       S.history.push({ role:'assistant', content:res.content });            // verbatim: keeps the history append-only
-      for(let look=0; look<2; look++){                                       // Claude asked the catalogue: search here, send the lines back
+      for(let round=0; round<2; round++){                                       // Claude asked the catalogue: search here, send the lines back
         const asks=((res.data||{}).actions||[]).filter(a=>a.op==='find_items'); if(!asks.length) break;
         turn.looking=asks.map(a=>a.query).join('; '); render();
-        S.history.push({ role:'user', content:[{ type:'text', text:asks.map(findItems).join('\n\n')+'\n\nNow answer the designer\'s request with these.' }] });
+        S.history.push({ role:'user', content:[{ type:'text', text:asks.map(look).join('\n\n')+'\n\nNow answer the designer\'s request with these.' }] });
         res = await SCClaude.json({ system:S.system, messages:S.history, schema:actionSchema(), effort:'medium' });
         S.history.push({ role:'assistant', content:res.content });
       }
       delete turn.looking;
+      await pretranslate(res.data);
       ingest(turn, Object.assign({}, res.data, { actions:((res.data||{}).actions||[]).filter(a=>a.op!=='find_items') }));
     }catch(err){
       turn.state='error'; turn.error=SCClaude.explain(err);
@@ -637,8 +1014,17 @@ ${catalogueBase()}`;
     S.busy=false; render(); scrollDown();
   }
   // a model answer onto a turn: choices to pick from (offer_options), else edits to apply
+  // ids are for actions, never for people (PD, 13 Dec 2026: "What is M? ... That's not how the conversation should be")
+  function plainWords(t){
+    const name=id=>{ const n=byId(id); if(!n) return null; return n.hasName('room') ? roomName(n) : n.hasName('modular') ? modName(n).toLowerCase() : String(n.getAttr('skuName')||'').toLowerCase(); };
+    return String(t||'')
+      .replace(/\s*\([^()]*\b[mrf]\d+\b[^()]*\)/g, '')                                           // "(the 1530 set m144 to m151 ...)" goes
+      .replace(/\b([mrf]\d+)\b/g, (w, id)=>name(id) || w)
+      .replace(/\bhl_[\w-]+/g, w=>(MODULES[w] && MODULES[w].n) || 'a unit').replace(/\s{2,}/g, ' ').trim();
+  }
   function ingest(turn, data){
-    turn.reply = String(data.reply||'').trim() || 'Done.';
+    turn.reply = plainWords(String(data.reply||'').trim()) || 'Done.';
+    const ss=turn.reply.match(/[^.!?]+[.!?]+(\s|$)/g); if(ss && ss.length>2) turn.reply=ss.slice(0,2).join('').trim();   // the cards carry the detail
     const acts=data.actions||[], opt=acts.find(a=>a.op==='offer_options');
     if(opt){
       turn.options=planChoices(opt); turn.steps=[]; turn.dropped=acts.filter(a=>a!==opt).length;     // one set of choices a turn; other edits wait for the next
@@ -647,7 +1033,12 @@ ${catalogueBase()}`;
       return turn;
     }
     turn.steps = planSteps(acts);
-    if(turn.steps.some(s=>!s.error)){ const m=dryRun(turn.steps); turn.before=m.before; turn.after=m.after; turn.state='pending'; S.pendingTurn=turn; }
+    if(turn.steps.some(s=>!s.error)){ let m=dryRun(turn.steps);
+      // asked to save: a change that turns out to cost more is left out (unticked, saying why), never offered as a saving
+      if(/cheap|save|saving|cost|reduce|budget|lower|less|afford/i.test(turn.user||'')){
+        const up=turn.steps.filter(st=>!st.error && (st.dList||0)>500); up.forEach(st=>{ st.off=true; st.note='costs more, so left out; tick it to keep it anyway'; });
+        if(up.length) m=dryRun(turn.steps.map(x=>x.off ? Object.assign({}, x, { error:'left out' }) : x)); }
+      turn.before=m.before; turn.after=m.after; turn.state='pending'; S.pendingTurn=turn; }
     else turn.state = turn.steps.length ? 'invalid' : 'answer';
     return turn;
   }
@@ -656,11 +1047,11 @@ ${catalogueBase()}`;
     if(lockedNow()){ t.state='error'; t.error=lockedText(); render(); return; }
     const snap=snapDesign();
     t.steps.forEach(st=>{ delete st.dList; delete st.dRec; });
-    const before=quoteTotals();
-    t.steps.forEach(st=>{ if(st.error) return; const b=quoteTotals();
+    const before=quoteTotals(); REMOVED=[];
+    t.steps.forEach(st=>{ if(st.error || st.off) return; const b=quoteTotals();
       try{ const note=st.run(); if(note) st.warn=note; }catch(e){ st.error=e.message; return; }
       const q=quoteTotals(); st.dList=q.listCore-b.listCore; st.dRec=q.recTotal-b.recTotal; });
-    recheckOverlaps(t.steps); restackFloor(); selectNode(null); updateSummary(); layer.batchDraw();
+    sweepLeft(t.steps); recheckOverlaps(t.steps); restackFloor(); selectNode(null); updateSummary(); layer.batchDraw();
     t.before=before; t.after=quoteTotals(); t.state='applied';
     S.lastApplied={ turn:t, snap, sig:designSig() };
     if(typeof refresh3DIfActive==='function') refresh3DIfActive();
@@ -681,6 +1072,9 @@ ${catalogueBase()}`;
   #scChatFab{ position:absolute; right:18px; bottom:18px; z-index:31; display:flex; align-items:center; gap:8px; border:none; border-radius:100px; padding:11px 17px 11px 14px;
     background:linear-gradient(135deg,#31508f,#284180); color:#fff; font:800 12.5px Inter,Arial,sans-serif; box-shadow:0 10px 26px -8px rgba(40,65,128,.6); cursor:pointer; }
   #scChatFab:hover{ filter:brightness(1.07); } #scChatFab svg{ width:17px; height:17px; }
+  #scChat .step .tk{ flex:none; margin:3px 2px 0 0; accent-color:#284180; cursor:pointer; } #scChat .step.off{ opacity:.45; } #scChat .step.off .st{ text-decoration:line-through; }
+  #scChat .step .mk{ flex:none; width:17px; height:17px; border-radius:50%; background:#E71C24; color:#fff; font:800 10px/17px Inter,Arial; text-align:center; margin:2px 2px 0 0; }
+  #scChat .step.off .mk{ background:#b9bec8; }
   #scChat{ position:absolute; right:18px; bottom:18px; z-index:32; width:392px; max-width:calc(100% - 36px); height:min(600px, calc(100% - 36px)); display:flex; flex-direction:column;
     background:#fff; border:1px solid #e5e8ef; border-radius:18px; box-shadow:0 24px 60px -18px rgba(20,30,60,.45); font-family:Inter,Arial,sans-serif; color:#1b2230; overflow:hidden; }
   #scChat .h{ display:flex; align-items:center; gap:10px; padding:13px 14px 12px; border-bottom:1px solid #eef0f4; background:linear-gradient(180deg,#f8faff,#fff); }
@@ -764,15 +1158,20 @@ ${catalogueBase()}`;
     ta.addEventListener('input', grow);
     ta.addEventListener('keydown', e=>{ e.stopPropagation(); if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); go(); } });
     sendBtn.onclick=go;
+    root.addEventListener('mouseover', e=>{ const r=e.target.closest('.step[data-mk]'); focusMark(r && r.dataset.mk!=='' ? +r.dataset.mk : null); });
+    root.addEventListener('mouseleave', ()=>focusMark(null));
     root.addEventListener('click', e=>{
       const b=e.target.closest('[data-do]'); if(!b) return;
       const i=+b.dataset.i, d=b.dataset.do;
       if(d==='apply') applyTurn(i); else if(d==='discard') discardTurn(i); else if(d==='undo') undoTurn(i); else if(d==='pick') chooseOption(i, +b.dataset.j);
       else if(d==='sug'){ send(b.textContent); }
+      else if(d==='tick'){ const t=S.turns[i], st=t && t.steps[+b.dataset.j]; if(t && st && t.state==='pending'){ st.off=!b.checked;
+          const m=dryRun(t.steps.map(x=>x.off ? Object.assign({}, x, { error:'left out' }) : x)); t.before=m.before; t.after=m.after; render(); } }
+      else if(d==='pa'){ const t=S.turns[i], f=t && t.do && t.do[b.dataset.k]; if(f){ b.disabled=true; Promise.resolve(f(b)).catch(err=>console.warn('[plan agent]', err)).then(()=>{ render(); scrollDown(); }); } }
     });
     render(); focusInput();
   }
-  function close(){ if(root) root.style.display='none'; const f=document.getElementById('scChatFab'); if(f) f.style.display='flex'; }
+  function close(){ if(root) root.style.display='none'; layer.find('.chatMark').forEach(n=>n.destroy()); layer.batchDraw(); const f=document.getElementById('scChatFab'); if(f) f.style.display='flex'; }
   function focusInput(){ const ta=root&&root.querySelector('textarea'); if(ta) setTimeout(()=>ta.focus(),30); }
   function scrollDown(){ const b=root&&root.querySelector('.body'); if(b) b.scrollTop=b.scrollHeight; }
 
@@ -792,7 +1191,11 @@ ${catalogueBase()}`;
     const rows=t.steps.map(st=>{
       const d = st.error ? '' : (st.dList ? `<span class="sd ${st.dList>0?'up':'dn'}">${signed(st.dList)}</span>`
         : st.dRec ? `<span class="sd zero">${signed(st.dRec)} suggestion</span>` : `<span class="sd zero">no price change</span>`);
-      return `<div class="step${st.error?' bad':''}"><span class="si">${esc(st.icon||'•')}</span><div class="st">${esc(st.text)}
+      const tick = t.state==='pending' && !st.error && t.steps.filter(x=>!x.error).length>1
+        ? `<input type="checkbox" class="tk" data-do="tick" data-i="${i}" data-j="${t.steps.indexOf(st)}" ${st.off?'':'checked'} title="Untick to leave this out">` : '';
+      const words=String(st.text||'').replace(/\s*\((?=[^()]*(\d|[A-Z]{2}-))[^()]*(\([^()]*\)[^()]*)*\)/g, '').replace(/Â/g, '').replace(/\s{2,}/g, ' ');
+      const num = t.state==='pending' && !st.error && nodesOf(st.action).length ? `<span class="mk">${t.steps.indexOf(st)+1}</span>` : '';
+      return `<div class="step${st.error?' bad':''}${st.off?' off':''}" data-mk="${t.state==='pending' ? t.steps.indexOf(st) : ''}">${tick}${num}<span class="si">${esc(st.icon||'•')}</span><div class="st">${esc(words)}
         ${st.error?`<div class="sn">Skipped: ${esc(st.error)}</div>`:''}${!st.error&&st.note?`<div class="sn">${esc(st.note)}</div>`:''}${!st.error&&st.warn?`<div class="sw">${esc(st.warn)}</div>`:''}</div>${d}</div>`; }).join('');
     let foot='';
     const ok=t.steps.some(s=>!s.error);
@@ -828,13 +1231,20 @@ ${catalogueBase()}`;
   function render(){
     if(!root) return;
     const body=root.querySelector('.body'), inBox=root.querySelector('.in');
-    if(keyMode || !SCClaude.hasKey()){
+    const planStage=!!(window.SCPlanAgent && SCPlanAgent.active());
+    { const hb=root.querySelector('.h .t'), ta=root.querySelector('textarea');                // the header and hint say the stage
+      if(hb) hb.innerHTML=planStage ? '<b>Plan</b><span>Get the plan right, then design it</span>' : '<b>Design chat</b><span>Ask for changes in plain words</span>';
+      if(ta) ta.placeholder=planStage ? (PlanStage.status()==='draft' ? 'e.g. Make the utility 7 by 4' : 'e.g. Design this home') : 'e.g. Make the kitchen walnut'; }
+    if(keyMode || (!SCClaude.hasKey() && !planStage)){
       body.innerHTML=`<div class="keyw">${SCClaude.keyFormHTML('scChatKey')}</div>`; inBox.style.display='none';
       SCClaude.wireKeyForm(document.getElementById('scChatKey'), ()=>{ keyMode=false; render(); focusInput(); });
       updateCtx(); return;
     }
     inBox.style.display='';
-    if(!S.turns.length){
+    if(!S.turns.length && planStage){
+      body.innerHTML=`<div class="empty"><b>The plan first</b>Ask me to check it against the sheet, fix what is off, resize a room, add a door or window, lock it, then design it.
+        <div class="sugs">${['Check the plan', 'Fix them', 'Lock the plan'].map(s=>`<button class="sug" data-do="sug" data-i="0">${esc(s)}</button>`).join('')}</div></div>`;
+    } else if(!S.turns.length){
       const sg=suggestions();
       body.innerHTML=`<div class="empty"><b>What should change?</b>${sg.length?'Ask in plain words. You will see each change and its price before anything is applied.':'Run <span style="color:#E71C24;font-weight:700">Design reveal</span> first, then ask me to change units, finishes, furniture or services.'}
         ${sg.length?`<div class="sugs">${sg.map(s=>`<button class="sug" data-do="sug" data-i="0">${esc(s)}</button>`).join('')}</div>`:''}</div>`;
@@ -843,12 +1253,62 @@ ${catalogueBase()}`;
         let a='';
         if(t.state==='thinking') a=t.looking ? `<div class="a"><div class="txt">Looking in the catalogue: ${esc(t.looking)}…</div></div>` : `<div class="a"><div class="txt dots"><span></span><span></span><span></span></div></div>`;
         else if(t.state==='error') a=`<div class="a err"><div class="txt">${esc(t.error)}</div></div>`;
+        else if(t.state==='card') a=`<div class="a"><div class="txt">${esc(t.reply)}</div>${t.cardFn ? t.cardFn(i) : ''}</div>`;
         else a=`<div class="a"><div class="txt">${esc(t.reply)}</div>${t.options ? choicesHTML(t,i) : t.steps&&t.steps.length?stepsHTML(t,i):''}</div>`;
-        return `<div class="u">${esc(t.user)}</div>${a}`; }).join('');
+        return `${t.user ? `<div class="u">${esc(t.user)}</div>` : ''}${a}`; }).join('');
     }
     const sb=root.querySelector('.send'); if(sb) sb.disabled=S.busy;
+    try{ markPlan(); }catch(e){ console.warn('[chat] marks', e); }
     updateCtx();
   }
+  // what each waiting change is about, marked on the plan (PD, 13 Dec 2026: "a way to see what unit it is talking about on the
+  // floor plan itself ... a red line or a highlighter around it"): a red outline and the change's number round every unit or
+  // piece it touches; pointing at a change in the chat brings its marks forward
+  function nodesOf(a){
+    if(!a) return [];
+    const ids=[].concat(a.item_id||[], a.item_ids||[]).filter(Boolean);
+    const out=[];
+    ids.forEach(id=>{ if(id==='all') return; const n=byId(id); if(!n) return;
+      out.push(n); });                                                                  // a whole room's change: the room, marked once
+    if(!out.length && a.room_id){ const r=byId(a.room_id); if(r) out.push(r); }
+    return out;
+  }
+  let marked=null;
+  function markPlan(){
+    layer.find('.chatMark').forEach(n=>n.destroy());
+    const t=S.turns.slice().reverse().find(x=>x.state==='pending'); marked=t||null;
+    if(t) t.steps.forEach((st, k)=>{ if(st.error) return;
+      nodesOf(st.action).forEach(n=>{ const r=n.getClientRect({ relativeTo:layer }), z=1/(stage.scaleX()||1), pad=4*z, off=!!st.off, room=n.hasName('room');
+        const g=new Konva.Group({ name:'chatMark', listening:false }); g.setAttr('k', k);
+        const col=off ? '#9aa1ad' : room ? '#284180' : '#E71C24';          // a unit red; a whole room's change royal blue and dashed, so units stay clear
+        g.add(new Konva.Rect({ x:r.x-pad, y:r.y-pad, width:r.width+2*pad, height:r.height+2*pad, stroke:col, strokeWidth:room ? 2 : 3, strokeScaleEnabled:false,
+          dash:off||room ? [7*z, 5*z] : null, cornerRadius:3*z, fill:off||room ? null : 'rgba(231,28,36,.16)', shadowColor:'#fff', shadowBlur:room ? 0 : 4, shadowOpacity:.9 }));
+        const bx=room ? r.x+8*z : r.x-pad, by=room ? r.y+8*z : r.y-pad;
+        g.add(new Konva.Circle({ x:bx, y:by, radius:10*z, fill:col, stroke:'#fff', strokeWidth:2, strokeScaleEnabled:false }));
+        g.add(new Konva.Text({ x:bx-10*z, y:by-6.5*z, width:20*z, align:'center', text:String(k+1), fontSize:12*z, fontStyle:'bold', fill:'#fff' }));
+        layer.add(g); g.moveToTop(); }); });
+    layer.batchDraw();
+    if(t && t!==shown){ shown=t; inView(); }
+  }
+  // the marks brought out from under the chat, once a set of changes arrives: the plan slides (never zooms) so they sit in the
+  // canvas beside it
+  let shown=null;
+  function inView(){
+    const M=layer.find('.chatMark'); if(!M.length || !root) return;
+    const B=M.map(g=>g.getClientRect()), x0=Math.min(...B.map(b=>b.x)), y0=Math.min(...B.map(b=>b.y)), x1=Math.max(...B.map(b=>b.x+b.width)), y1=Math.max(...B.map(b=>b.y+b.height));
+    const box=stage.container().getBoundingClientRect(), ch=root.getBoundingClientRect();
+    const free={ l:0, t:0, r:Math.max(160, ch.left-box.left-16), b:box.height };                // the canvas left of the chat
+    const fits=x0>=free.l+8 && x1<=free.r-8 && y0>=free.t+60 && y1<=free.b-60; if(fits) return;
+    const dx=(free.l+free.r)/2-(x0+x1)/2, dy=(free.t+free.b)/2-(y0+y1)/2;
+    stage.position({ x:stage.x()+dx, y:stage.y()+dy }); stage.batchDraw();
+  }
+  // the same marks for the one-wall view (PD, 15 Dec 2026: "see the set of changes ... through the one-wall structure ... along
+  // with the 2D"): each waiting change's units, its number, whether it is ticked, and the change in focus (js/wall_view.js)
+  let focusK=null;
+  function marks(){ const t=marked; if(!t || t.state!=='pending') return [];
+    const out=[]; t.steps.forEach((st, k)=>{ if(st.error) return; nodesOf(st.action).forEach(n=>out.push({ n, k, off:!!st.off, room:!!(n.hasName && n.hasName('room')), dim:focusK!=null && focusK!==k })); }); return out; }
+  function focusMark(k){ focusK=k==null ? null : k; layer.find('.chatMark').forEach(g=>{ const on=k==null || g.getAttr('k')===k; g.opacity(on ? 1 : .2); if(on && k!=null) g.moveToTop(); }); layer.batchDraw(); }
+
   // "talking about": the selected unit/piece, so "make this walnut" is unambiguous
   function updateCtx(){
     if(!root) return; const c=root.querySelector('.ctx');
@@ -862,7 +1322,10 @@ ${catalogueBase()}`;
   window.selectNode = function(n){ const r=_select.apply(this, arguments); try{ updateCtx(); }catch(e){} return r; };
 
   mount();
-  window.SCChat = { open, close, send, newChat, designSnapshot, systemPrompt, actionSchema, catalogueFor, findItems,
+  // a message the agent posts on its own (js/plan_agent.js): the chat opens on it
+  function post(t){ S.turns.push(t); if(!root || root.style.display==='none') open(); else render(); scrollDown(); return t; }
+  const isOpen=()=>!!(root && root.style.display!=='none');
+  window.SCChat = { open, close, send, newChat, post, isOpen, marks, designSnapshot, systemPrompt, actionSchema, catalogueFor, findItems, findUnits, look, planSteps, runSteps,
     // test hooks: run a model answer through the same plan / dry-run / apply path, without the API
     _ingest(text, data){ const t={ user:text }; S.turns.push(t); ingest(t, data); render(); return t; },
     _choose(j, i){ chooseOption(i==null?S.turns.length-1:i, j); },

@@ -1,0 +1,30 @@
+{
+  "about": "Real work-in-progress photos from HomeLane homes, standing in for the photos InsitePro and the vendor app will upload for a home. Re-encoded without metadata; no people, names or addresses in them. They show real customers' homes, so git ignores the JPEGs and tracks only this manifest. scripts/site-photos.js files them on a test home's ledger beside the visit or vendor job each belongs to, as that app would.",
+  "homes": {
+    "Ben-T-3020000004": [
+      {
+        "app": "vendor",
+        "on": { "type": "service.done", "id": "SVE" },
+        "album": "Electrical work",
+        "by": { "vendorFor": "SVE" },
+        "photos": [{ "file": "living-electrical-ceiling.jpg", "room": "Living", "caption": "Electrical points and the ceiling, ready for your units" }]
+      },
+      {
+        "app": "insitepro",
+        "on": { "type": "site.visit", "purpose": "install_visit" },
+        "album": "Installation visit",
+        "by": { "role": "project_manager" },
+        "photos": [
+          { "file": "kitchen-units-in.jpg", "room": "Kitchen", "caption": "Kitchen: base and wall units in; the clean-up comes next" },
+          { "file": "living-partition.jpg", "room": "Living", "caption": "Living: the partition, in place" },
+          { "file": "living-to-kitchen.jpg", "room": "Living", "caption": "From the living room into the kitchen" },
+          { "file": "living-tv-unit.jpg", "room": "Living", "caption": "Living: the TV unit, before its top goes on" },
+          { "file": "bedroom-wardrobe.jpg", "room": "Bedroom", "caption": "Bedroom: the wardrobe, shutters on" },
+          { "file": "bedroom-shutter-going-on.jpg", "room": "Bedroom", "caption": "Bedroom: a shutter going on" },
+          { "file": "bedroom-wardrobe-shelves.jpg", "room": "Bedroom", "caption": "Bedroom: inside the wardrobe" },
+          { "file": "bedroom-loft.jpg", "room": "Bedroom", "caption": "Bedroom: inside the loft" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,757 @@
+[
+  {
+    "n": 37,
+    "at": "2026-09-26T10:30:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "D. Pillai (project manager)",
+      "D. Patel (installation manager)",
+      "R. Gowda (carpenter)",
+      "M. Ali (countertop vendor)"
+    ],
+    "title": "Site visit with Amma during installation",
+    "summary": "She brought his mother to the site on Saturday morning, having told D. Pillai the night before. She checked the ten replacement panels herself, heard from M. Ali why the quartz counter has a joint near the sink, and watched Amma try the puja unit and a loaded kitchen drawer. The dust in the puja corner and whether the tangerine panel will scratch were the two open points.",
+    "customerSaid": [
+      "This is exactly what I was scared of. I thought, here we go again.",
+      "Why is there a joint here, near the sink? I thought the counter would be one piece.",
+      "Can I write that down? Deep clean before handover.",
+      "Will the orange panel scratch? It's shiny.",
+      "Honestly, after the panels I came here a little nervous. I'm going home happy."
+    ],
+    "wants": [
+      "Every promise in writing",
+      "The puja corner spotless before the handover",
+      "Amma's daily vessels at waist height",
+      "A clear list of what's left so she can plan the move"
+    ],
+    "worries": [
+      "The counter joint near the sink letting water in",
+      "Dust in the puja corner",
+      "Full drawers being too heavy for Amma's wrists",
+      "The tangerine panel scratching with the daughter's toys",
+      "Replacement panels not matching"
+    ],
+    "decided": [
+      "Amma's heavy everyday vessels, and the rasam vessel, go in the middle drawer under the hob",
+      "The tangerine panel question goes to the designer in the app"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Deep clean of the whole house, puja unit first, before the handover",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "deep clean done Thu 8 Oct, puja unit first"
+      },
+      {
+        "byRole": "vendor",
+        "name": "M. Ali",
+        "what": "Fill the counter joint with colour-matched resin and polish it so it can't be seen from standing",
+        "by": "2026-09-27",
+        "kept": true,
+        "keptNote": "at the inspection she could feel the line with a fingernail but not see it"
+      },
+      {
+        "byRole": "installation_manager",
+        "name": "D. Patel",
+        "what": "Mirror Monday, handles Tuesday, plumber and final alignment Wednesday; installation complete by Wed 30 Sep",
+        "by": "2026-09-30",
+        "kept": true,
+        "keptNote": "D. Pillai confirmed installation complete on the call Wed 30 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Call on Wednesday to fix the inspection",
+        "by": "2026-09-30",
+        "kept": true,
+        "keptNote": "called Wed 30 Sep, 17:45"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "He remembered the ramp. She doesn't believe anybody remembers anything she says.",
+        "tone": "praise"
+      },
+      {
+        "role": "installer",
+        "name": "R. Gowda",
+        "said": "Olle kelsa maadtiddira (Amma: you are doing good work).",
+        "tone": "praise"
+      },
+      {
+        "role": "vendor",
+        "name": "M. Ali",
+        "said": "That's actually a good answer.",
+        "tone": "praise"
+      },
+      {
+        "role": "installation_manager",
+        "name": "D. Patel",
+        "said": "Asked for the hob and chimney manuals; gave a clear day-by-day list of what's left.",
+        "tone": "neutral"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "The replacement panels (7 kitchen fronts, 3 master wardrobe shutters) were fitted Tue 22 Sep and she could not tell them apart",
+      "The quartz counter is two straight pieces; the joint sits where the L turns, one narrow pull-out from the sink",
+      "The kitchen front edge is rounded for Amma",
+      "Plank ramps over every threshold during the work for Amma's stick",
+      "Puja light is in the ceiling in front of the unit; the switch is away from the door swing at Amma's hand height",
+      "Amma's rasam vessel goes in the middle drawer under the hob",
+      "Hob and chimney arrived Thu 24 Sep; she said she would send D. Patel photos of the manuals the same day"
+    ]
+  },
+  {
+    "n": 38,
+    "at": "2026-09-26T12:05:00+05:30",
+    "channel": "app",
+    "with": [
+      "HomeLane assistant",
+      "A. Fernandes (designer)"
+    ],
+    "title": "Will the tangerine panel scratch?",
+    "summary": "She asked whether the tangerine panel on the TV wall would scratch with her daughter's toys. The assistant answered from the care note and handed it to A. Fernandes, who explained what can and can't mark a gloss panel and offered a clear protective film for the first month, to go on after the deep clean.",
+    "customerSaid": [
+      "Will the tangerine panel on the TV unit scratch with my daughter's toys?",
+      "Yes please! That's exactly what I wanted to hear. And thank you for the detail, really."
+    ],
+    "wants": [
+      "The tangerine panel protected through the move"
+    ],
+    "worries": [
+      "Toys scratching the gloss tangerine panel"
+    ],
+    "decided": [
+      "A clear protective film on the tangerine panel after the deep clean, peeled off after about a month"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Clear protective film on the tangerine panel after the deep clean, before the handover",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "film put on Fri 9 Oct morning; on at the handover"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Remind her when to peel the film",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "reminded at the handover and in the app: after Diwali"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "Thank you for the detail, really.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "The tangerine accent is a gloss panel above hand height; the lower TV wall is matte smoked walnut",
+      "Care for the tangerine panel: soft damp microfibre, then dry; no scrubbers, powders or alcohol sprays",
+      "The TV wall is her husband's favourite"
+    ]
+  },
+  {
+    "n": 39,
+    "at": "2026-09-28T09:42:00+05:30",
+    "channel": "app",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "The dripping utility tap",
+    "summary": "From the site photos she spotted a dripping tap in the utility right above the washing machine point and asked whose job it was. D. Pillai said it was HomeLane's to sort, added it to the plumber's Wednesday list and promised to check how water runs on the sloping floor. On Wednesday he sent photos: tap fixed, water runs to the drain except one small spot by the wall.",
+    "customerSaid": [
+      "Is that ours or the builder's?",
+      "Perfect, thank you. Wednesday it is."
+    ],
+    "wants": [
+      "No water near the washing machine"
+    ],
+    "worries": [
+      "Water collecting on the sloping utility floor"
+    ],
+    "decided": [
+      "The plumber fixes the utility tap on Wed 30 Sep along with the kitchen sink and vanities"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Plumber fixes the utility tap on Wed 30 Sep; check the water runoff and send a photo",
+        "by": "2026-09-30",
+        "kept": true,
+        "keptNote": "tap fixed and tested Wed 30 Sep morning; photos sent at 12:20"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Perfect, thank you.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "The utility floor slopes; one small spot by the wall holds a little water, nothing near the washing machine (the builder's floor, not a snag)"
+    ]
+  },
+  {
+    "n": 40,
+    "at": "2026-09-30T17:45:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "Installation complete; inspection set",
+    "summary": "D. Pillai called on the Wednesday he had promised: installation complete, handles on, plumber done. He asked her to inspect on Thu 1 Oct at 11:00 with a list and her husband, explained that a snag is anything not as the drawing says, and said he would give the snag, deep clean and handover dates only after seeing her list.",
+    "customerSaid": [
+      "You said Wednesday, it's Wednesday.",
+      "The drawing is the rule. I like that.",
+      "I'm a product manager. Finding problems is my whole job."
+    ],
+    "wants": [
+      "Dates she can rely on, not dates that change later"
+    ],
+    "worries": [],
+    "decided": [
+      "Inspection Thu 1 Oct, 11:00, with her husband and A. Fernandes",
+      "Amma comes at the handover, not the inspection, to spare her knees"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Be on site from 10:30 on Thu 1 Oct with A. Fernandes for the inspection",
+        "by": "2026-10-01",
+        "kept": true,
+        "keptNote": "inspection held Thu 1 Oct, 11:00"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Give the snag, deep clean and handover dates after seeing her list",
+        "by": "2026-10-02",
+        "kept": true,
+        "keptNote": "all three dates given on the call Fri 2 Oct"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "I appreciate that. Honestly.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Installation complete Wed 30 Sep 2026; all handles went on Tue 29 Sep",
+      "A snag is a defect or miss against the drawing; a change is something different",
+      "Her husband was back from Pune on the night of Wed 30 Sep"
+    ]
+  },
+  {
+    "n": 41,
+    "at": "2026-10-01T11:00:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "D. Pillai (project manager)",
+      "A. Fernandes (designer)"
+    ],
+    "title": "Inspection: two snags, both in the master bedroom",
+    "summary": "She and her husband walked every room with D. Pillai and A. Fernandes, opening every shutter and drawer. They were delighted by the blue kitchen and the puja unit, and she could not see the counter joint. She found two snags, both logged on the spot with photos: S1, a master bedroom wardrobe drawer missing its handle, and S2, marks and a paint chip on the master bedroom skirting.",
+    "customerSaid": [
+      "This blue! Arre, look at this blue.",
+      "Ali-ji wins. I owe him a chai.",
+      "Where's the handle?",
+      "Two snags. That's my list. I was ready for twenty.",
+      "You don't just say things. That's why I trust you.",
+      "Husband: We said fifteen, not seventeen, and it's under fifteen."
+    ],
+    "wants": [
+      "An after photo for every snag",
+      "Handover before the move on Tue 13 Oct, and Amma's puja before Navratri",
+      "The daughter sees her wardrobe for real only at the handover"
+    ],
+    "worries": [
+      "Another missing handle, after the six lost in transit"
+    ],
+    "decided": [
+      "S1 and S2 logged",
+      "Amma and the daughter see the finished house at the handover",
+      "Move planned for Tue 13 Oct"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Call on Fri 2 Oct, 18:30 (a holiday), with dates for the snags, the deep clean and the handover",
+        "by": "2026-10-02",
+        "kept": true,
+        "keptNote": "called Fri 2 Oct at 18:30"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Close every snag with an after photo in the app",
+        "by": "2026-10-05",
+        "kept": true,
+        "keptNote": "S1 and S2 closed Sat 3 Oct with photos"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Put the drawing reference on S1 so the right handle is fitted",
+        "by": "2026-10-02",
+        "kept": true,
+        "keptNote": "the matching wardrobe handle was fitted Sat 3 Oct"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "I've heard your voice every second Monday.",
+        "tone": "praise"
+      },
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "You don't just say things. That's why I trust you.",
+        "tone": "praise"
+      },
+      {
+        "role": "vendor",
+        "name": "M. Ali",
+        "said": "Ali-ji wins. I owe him a chai.",
+        "tone": "praise"
+      },
+      {
+        "role": "installer",
+        "name": "R. Gowda",
+        "said": "They're all in a line. That's satisfying.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "S1: master bedroom, wide wardrobe, bottom drawer, handle missing (logged Thu 1 Oct)",
+      "S2: master bedroom skirting along the wardrobe wall and towards the window, scuff marks and one paint chip (logged Thu 1 Oct)",
+      "Only the master bedroom skirting was marked; the kitchen had no snags",
+      "The final design stayed under the husband's fifteen-lakh line",
+      "Her husband had not seen the house since the masking; the TV wall is his favourite",
+      "The Koramangala carpenter left shutters in the parking in the rain; the husband came expecting the worst"
+    ]
+  },
+  {
+    "n": 42,
+    "at": "2026-10-02T18:30:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "Snag dates, deep clean and the handover proposed",
+    "summary": "On the Gandhi Jayanti holiday, as promised, D. Pillai gave three dates: both snags closed by Mon 5 Oct, the deep clean on Thu 8 Oct, and the handover on Sat 10 Oct at 11:00. She confirmed the move for Tue 13 Oct and asked how to book the building's service lift for the packers.",
+    "customerSaid": [
+      "You said six-thirty, it's six-thirty-one.",
+      "That's before Navratri. Amma will be so happy.",
+      "Do I need to book the lift in the building?"
+    ],
+    "wants": [
+      "The handover before Navratri",
+      "A smooth move on Tue 13 Oct"
+    ],
+    "worries": [
+      "Packers marking the new units"
+    ],
+    "decided": [
+      "Handover Sat 10 Oct, 11:00, all four of the family",
+      "Move Tue 13 Oct",
+      "She books the service lift through the Wing 4 facility office"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Both snags closed by Mon 5 Oct, with after photos",
+        "by": "2026-10-05",
+        "kept": true,
+        "keptNote": "both closed Sat 3 Oct, two days early"
+      },
+      {
+        "byRole": "installer",
+        "name": "R. Gowda",
+        "what": "Fit the S1 handle and go round every handle in the house once more",
+        "by": "2026-10-05",
+        "kept": true,
+        "keptNote": "done Sat 3 Oct; all others fine"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Deep clean on Thu 8 Oct, then the film on the tangerine panel",
+        "by": "2026-10-08",
+        "kept": true,
+        "keptNote": "deep clean Thu 8 Oct; film on Fri 9 Oct"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Handover on Sat 10 Oct at 11:00",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "handed over Sat 10 Oct, signed 11:38"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Send the facility office's number that night and release HomeLane's lift booking after Thursday",
+        "by": "2026-10-02",
+        "kept": true,
+        "keptNote": "number sent Fri 2 Oct; she booked the lift for Tue 13 Oct"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "You've only told me good news since the panels.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "The handle for S1 was in the labelled box at site; it was a missed step, not a missing part",
+      "The service lift is booked through the Wing 4 facility office, not the security desk",
+      "Move-in planned for Tue 13 Oct 2026; the lease ends 31 Oct"
+    ]
+  },
+  {
+    "n": 43,
+    "at": "2026-10-03T14:58:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant",
+      "D. Pillai (project manager)"
+    ],
+    "title": "Snags closed early; handover date in writing",
+    "summary": "On Sat 3 Oct the assistant posted both snags closed with after photos, and D. Pillai added that R. Gowda had checked every handle in the house and the painter had done the full stretch of skirting. On Sun 4 Oct the assistant confirmed the handover in writing: Sat 10 Oct, 11:00, signed by OTP.",
+    "customerSaid": [
+      "Two days early! Thank you.",
+      "Noted, thank you. All four of us will be there.",
+      "Husband: Under-promise, over-deliver."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [
+      "All four of the family come to the handover"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Handover on Sat 10 Oct at 11:00 (confirmed in writing Sun 4 Oct)",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "handed over Sat 10 Oct, signed 11:38"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Two days early! Thank you.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "Both snags closed Sat 3 Oct 2026, two days before the promised Mon 5 Oct",
+      "Handover confirmed in writing Sun 4 Oct: Sat 10 Oct, 11:00, OTP to the phone on the order"
+    ]
+  },
+  {
+    "n": 44,
+    "at": "2026-10-05T18:00:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "Last fortnightly call: ready for handover, Amma's lamp",
+    "summary": "The third fortnightly call: snags closed, deep clean booked for Thu 8 Oct, film on Friday, and D. Pillai's own walk-through on Friday afternoon with her inspection list. He asked who would come to the handover; all four will, and Amma wants to light a lamp in the puja unit first. He said yes, on a brass plate on the platform, and that he would keep a chair by the unit and the doors open for her.",
+    "customerSaid": [
+      "Amma wants to light a lamp in the puja unit. On Saturday, first thing, before we see anything else.",
+      "Honestly, you remember everything about her.",
+      "For the first time since July I'm not worried about anything."
+    ],
+    "wants": [
+      "Amma lights the first lamp in the puja unit at the handover"
+    ],
+    "worries": [
+      "Whether a lamp could harm the wood"
+    ],
+    "decided": [
+      "All four of the family come to the handover",
+      "The lamp sits on Amma's brass plate on the platform, not straight on the shelf"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "A chair by the puja unit and its doors open when Amma arrives",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "chair and open doors ready at the handover"
+      },
+      {
+        "byRole": "installer",
+        "name": "R. Gowda",
+        "what": "Clear film on the tangerine panel on Friday morning, after the clean has dried",
+        "by": "2026-10-09",
+        "kept": true,
+        "keptNote": "on at the handover"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Walk the whole house himself on Fri 9 Oct with her inspection list",
+        "by": "2026-10-09",
+        "kept": true,
+        "keptNote": "walked it on the evening of Fri 9 Oct; every line closed"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Visitors' parking inside for their car on Sat 10 Oct",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "two visitors' slots inside the gate, names with the guard"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Honestly, you remember everything about her.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Service lift booked for Tue 13 Oct, 08:00 to 13:00, in their name",
+      "Her husband flies back on Friday night for the handover",
+      "Amma brings her own lamp, her mother's brass plate, her stool and matchbox",
+      "The handover is signed by OTP on the phone number on the order"
+    ]
+  },
+  {
+    "n": 45,
+    "at": "2026-10-10T11:00:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "D. Pillai (project manager)",
+      "A. Fernandes (designer)",
+      "S. Ghosh (design manager)",
+      "R. Gowda (carpenter)"
+    ],
+    "title": "Handover",
+    "summary": "Amma lit the first lamp in the puja unit before anything else, and the daughter showed everyone her mauve wardrobe. The family walked every room, got the keys, the welcome kit and the 10-year warranty, and she signed with the OTP at 11:38. She and her husband thanked every person by name; the one bad day they named was the Thursday the panels came crushed, fixed in five days.",
+    "customerSaid": [
+      "The blue is exactly what I saw that first Saturday.",
+      "For the first time in my life, my list is empty.",
+      "You never once made me ask twice.",
+      "The only bad day was the Thursday the panels came. But it was fixed in five days, and nothing else moved.",
+      "Husband: You called before we had to.",
+      "Amma: Navaratri munche, hosa maneyalli deepa (before Navratri, a lamp in the new house)."
+    ],
+    "wants": [
+      "Sunday rasam in the blue kitchen with the team invited"
+    ],
+    "worries": [],
+    "decided": [
+      "Handover signed by OTP at 11:38 on Sat 10 Oct",
+      "The film comes off the tangerine panel after Diwali",
+      "Move Tue 13 Oct; Amma's first daily puja Wed 14 Oct"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Both snags closed before the handover",
+        "by": "2026-10-05",
+        "kept": true,
+        "keptNote": "both snags closed Sat 3 Oct"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Handover on Sat 10 Oct at 11:00",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "handed over on the day, signed 11:38"
+      },
+      {
+        "byRole": "design_manager",
+        "name": "S. Ghosh",
+        "what": "10-year warranty on what was made and fitted; service requests through the app or WhatsApp",
+        "by": "2036-10-10",
+        "kept": null,
+        "keptNote": "runs to Oct 2036"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Help on moving day if the packers have trouble or anything gets marked",
+        "by": "2026-10-13",
+        "kept": true,
+        "keptNote": "not needed: \"Not one scratch\" (Tue 13 Oct)"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "You called before we had to.",
+        "tone": "praise"
+      },
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "You never once made me ask twice. When I was scared after the panels, you didn't tell me not to be scared, you showed me.",
+        "tone": "praise"
+      },
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "The blue. The puja shelf. The study table I fought my husband for. And 'not losing it, slimming it'.",
+        "tone": "praise"
+      },
+      {
+        "role": "design_manager",
+        "name": "S. Ghosh",
+        "said": "You moved the payment to a Tuesday and didn't make it a big thing; you explained the factory dates without a single surprise.",
+        "tone": "praise"
+      },
+      {
+        "role": "installer",
+        "name": "R. Gowda",
+        "said": "Hung every door in this house, made Amma a stool out of a paint tin, and hung the new panels the same day they came.",
+        "tone": "praise"
+      },
+      {
+        "role": "installer",
+        "name": "R. Gowda",
+        "said": "Amma: the shelf is at the right height, I didn't bend, my knees thank you.",
+        "tone": "praise"
+      },
+      {
+        "role": "installation_manager",
+        "name": "D. Patel",
+        "said": "Put planks on every door for Amma and told me where the heavy vessels should go.",
+        "tone": "praise"
+      },
+      {
+        "role": "vendor",
+        "name": "M. Ali",
+        "said": "The joint I couldn't find.",
+        "tone": "praise"
+      },
+      {
+        "role": "inside_sales",
+        "name": "T. Iyer",
+        "said": "I was ready for a sales answer, and T. Iyer explained the drawers and the soft-close in plain words and said, come and touch it.",
+        "tone": "praise"
+      },
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "Met us at the lift in the basement that first Saturday and had already asked about a way in for Amma's stick.",
+        "tone": "praise"
+      },
+      {
+        "role": "measurement_executive",
+        "name": "S. Hegde",
+        "said": "Found the column at the measurement, so we found out on a wall and not in a factory.",
+        "tone": "praise"
+      },
+      {
+        "role": "community_manager",
+        "name": "P. Naidu",
+        "said": "I never had to message even once, which is a compliment.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "Handed over Sat 10 Oct 2026, signed by OTP at 11:38",
+      "Warranty: 10 years from Sat 10 Oct 2026 on what HomeLane made and fitted",
+      "Keys returned: two sets of the main door, the balcony and the utility keys",
+      "Amma lit the first lamp in the puja unit at the handover, before Navratri",
+      "The daughter keeps her art box on the bottom shelf of her mauve wardrobe",
+      "Peel the tangerine panel's film after Diwali, from one corner, no knife",
+      "The family invited the team for Sunday rasam"
+    ]
+  },
+  {
+    "n": 46,
+    "at": "2026-10-10T12:05:00+05:30",
+    "channel": "app",
+    "with": [
+      "HomeLane assistant",
+      "S. Ghosh (design manager)",
+      "A. Fernandes (designer)",
+      "D. Pillai (project manager)"
+    ],
+    "title": "Warranty, moving day and a 9",
+    "summary": "After the handover the assistant sent the warranty and how to raise a service request, and her husband checked that a drawer losing its soft-close is covered. The family moved in on Tue 13 Oct without a scratch. Asked the NPS question that evening, she gave a 9, docking one point for the panels crushed in transit.",
+    "customerSaid": [
+      "Amma hasn't stopped smiling.",
+      "Packers done. Everything is in. Not one scratch.",
+      "9. The blue kitchen and Amma's puja unit are exactly what we wanted, and D. Pillai called before we had to, every single time. One point less for the crushed panels in transit, though even that was fixed in five days and nothing else moved."
+    ],
+    "wants": [],
+    "worries": [
+      "Husband: whether a drawer that stops closing softly would cost them anything"
+    ],
+    "decided": [
+      "Moved in Tue 13 Oct"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Sort any mark from moving day from a photo",
+        "by": "2026-10-13",
+        "kept": true,
+        "keptNote": "not needed: \"Not one scratch\" (Tue 13 Oct)"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "D. Pillai called before we had to, every single time.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "NPS 9 on Tue 13 Oct 2026, one point off for the panels crushed in transit",
+      "Service requests: the Service option in the app, or a message with a photo on the app or WhatsApp",
+      "A drawer or door that stops closing softly is covered by the warranty",
+      "The family moved in on Tue 13 Oct 2026"
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+---
+// The tool blocks (estimate, planner, readiness, payments, studio visit, looks) as
+// page content. The page answers in full and shows the first question; tapping an
+// answer opens the assistant with it, and the conversation carries on there.
+// Every option is also a link to the tool's page, for crawlers and for no JavaScript.
+import Rich from '../Rich.astro';
+import Fact from '../Fact.astro';
+import { getEntry } from 'astro:content';
+import { fact } from '../../lib/facts';
+import { shared } from '../../lib/shared';
+import readiness from '../../lib/rules/readiness.json';
+import Photo from '../Photo.astro';
+import { Picture } from 'astro:assets';
+import planData from '../../data/spacecraft-plans.json';
+import { BRAND } from '../../brand';
+const planImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/plans/*', { eager: true });
+const planImg = (file: string) => Object.entries(planImages).find(([k]) => k.endsWith(`/${file}`))![1].default;
+
+const { b, first } = Astro.props;
+const Heading = first ? 'h1' : 'h2';
+const s = await shared();
+const studio = (await getEntry('studios', b.studio ?? 'bengaluru-hsr-layout'))!.data;
+const t12 = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''}${h >= 12 ? 'pm' : 'am'}`; };
+const [design, build, warranty] = await Promise.all([fact('design_days'), fact('delivery_days'), fact('warranty_years')]);
+
+const BHK = [1, 2, 3, 4].map((n) => ({ n, label: n === 4 ? '4+ BHK' : `${n} BHK` }));
+const MOVE = [
+  { id: 'm3', label: 'In 3 months' },
+  { id: 'm4', label: 'In 4 months' },
+  { id: 'm6', label: 'In 6 months' },
+  { id: 'asap', label: 'As soon as I can' },
+];
+const scope = b.scope ?? 'home';
+const bhkQ = scope === 'kitchen' ? 'How big is the home the kitchen is in?' : 'How big is your home?';
+const looks = ['kitchen', 'wardrobe'].flatMap((r) => s.looks.filter((l) => l.room === r).slice(0, 4));
+// A brand without personal estimates (src/brand.ts) promises a brief, not numbers
+const EST = BRAND.estimates
+  ? { eyebrow: 'Your estimate', list: ['The tier that fits how you will use the home', 'Real numbers for a home like yours, as soon as you share your number', 'Homes of your size that we have designed, and what each would cost'], meta: 'Two quick questions, then your numbers. Your answers stay on this device.' }
+  : { eyebrow: 'Your brief', list: ['The tier that fits how you will use the home', `What homes like yours cost with ${BRAND.name}, from our published ranges`, `Your ${BRAND.person} turns the brief into an itemised proposal`], meta: 'Two quick questions. Your answers stay on this device.' };
+---
+{b.type === 'estimator' && (
+  <section class="section" id="estimate">
+    <div class="wrap grid-2" style="align-items:start;gap:32px">
+      <div>
+        <p class="eyebrow">{EST.eyebrow}</p>
+        <Heading><Rich text={b.heading} /></Heading>
+        <p class="lede"><Rich text={b.sub} /></p>
+        <ul class="ask-list">{EST.list.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="ask-card">
+        <p class="q">{bhkQ}</p>
+        <div class="chips">{BHK.map((o) => <a class="chip" href="/estimate" data-assistant="estimate" data-slot="bhk" data-answer={o.n} data-scope={scope}>{o.label}</a>)}</div>
+        <p class="meta">{EST.meta}</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'gate' && (
+  <section class="section subtle" id="estimate">
+    <div class="wrap grid-2" style="align-items:start;gap:32px">
+      <div>
+        <p class="eyebrow">Real numbers</p>
+        <h2><Rich text={b.heading} /></h2>
+        <p class="lede"><Rich text={b.body} /></p>
+      </div>
+      <div class="ask-card">
+        <p class="q">{bhkQ}</p>
+        <div class="chips">{BHK.map((o) => <a class="chip" href="/estimate" data-assistant="estimate" data-slot="bhk" data-answer={o.n} data-scope={scope}>{o.label}</a>)}</div>
+        <p class="meta">Real numbers show as soon as you share your number.</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'answerFirst' && (
+  <section class="section subtle" id="estimate" style="padding-top:40px">
+    <div class="wrap grid-2" style="align-items:start;gap:32px">
+      <div>
+        <p class="eyebrow">Plan from your date</p>
+        <Heading><Rich text={b.heading} /></Heading>
+        <p class="lede"><Rich text={b.sub} /></p>
+        <ul class="af-points">
+          <li>Design and sign-off: <Fact f={design} /></li>
+          <li>Making and installing: <Fact f={build} /> for most items, guaranteed in the quote terms</li>
+          <li>A <Fact f={warranty} /> warranty on what we make</li>
+        </ul>
+      </div>
+      <div class="ask-card">
+        <p class="q">When do you get the keys?</p>
+        <div class="chips">
+          <a class="chip" href="/plan-your-move-in" data-assistant="plan" data-slot="keys" data-answer="have">I have them</a>
+          <a class="chip" href="/plan-your-move-in" data-assistant="plan" data-first="keys">I have a date</a>
+        </div>
+        <p class="meta">Then your move-in date, and you get the whole plan. <a href="/estimate" data-assistant="estimate">Or start from what it costs.</a></p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'lookPicker' && (
+  <section class="section" id="looks" style="padding-top:40px">
+    <div class="wrap">
+      <p class="eyebrow">Start with what you like</p>
+      <Heading><Rich text={b.heading} /></Heading>
+      <p class="lede measure"><Rich text={b.sub} /></p>
+      <div class="ask-looks">
+        {looks.map((l, i) => (
+          <a href="/option-c#looks" data-assistant="looks" data-look={l.id} data-label="I like this one">
+            <Photo src={l.img} alt={l.alt.split('. ')[0]} sizes="(min-width: 900px) 25vw, 50vw" eager={first && i < 4} priority={first && i === 0} />
+            <span>I like this</span>
+          </a>
+        ))}
+      </div>
+      <a class="btn btn-primary" href="/option-c#looks" data-assistant="looks">Say yes or no to each</a>
+    </div>
+  </section>
+)}
+
+{b.type === 'planner' && (
+  <section class="section" id="plan">
+    <div class="wrap grid-2" style="align-items:start;gap:32px">
+      <div>
+        <p class="eyebrow">Plan your move-in</p>
+        <Heading><Rich text={b.heading} /></Heading>
+        <p class="lede"><Rich text={b.sub} /></p>
+        <ul class="ask-list">
+          <li>When to visit a studio, and when to book</li>
+          <li>When we need the keys</li>
+          <li>Whether your date works, and the earliest it could be</li>
+          <li>Dates for your calendar, and reminders on WhatsApp if you want them</li>
+        </ul>
+      </div>
+      <div class="ask-card">
+        <p class="q">When do you want to move in?</p>
+        <div class="chips">{MOVE.map((o) => <a class="chip" href="/plan-your-move-in" data-assistant="plan" data-slot="moveIn" data-answer={o.id}>{o.label}</a>)}</div>
+        <p class="meta">Then two more questions. No number needed.</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'readiness' && (
+  <section class="section" id="ready">
+    <div class="wrap" style="max-width:860px">
+      <p class="eyebrow">Home readiness check</p>
+      <Heading><Rich text={b.heading} /></Heading>
+      <p class="lede"><Rich text={b.sub} /></p>
+      <div class="ask-card">
+        {Object.entries(readiness.stages).map(([key, st]) => (
+          <Fragment>
+            <h3>{st.label}</h3>
+            <ul class="ask-list">{readiness.items.filter((i) => i.stage === key).map((i) => <li><b>{i.q}</b> <span class="meta">{i.why}</span></li>)}</ul>
+          </Fragment>
+        ))}
+        <div class="btn-row" style="margin-top:8px">
+          <a class="btn btn-primary" href="/is-my-home-ready" data-assistant="ready">Check my home</a>
+        </div>
+        <p class="meta" style="margin-top:10px">Five quick questions. You get a to-do list, with deadlines from your own dates.</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'paymentCalendar' && (
+  <section class="section" id="payments">
+    <div class="wrap grid-2" style="align-items:start;gap:32px">
+      <div>
+        <p class="eyebrow">Payment calendar</p>
+        <Heading><Rich text={b.heading} /></Heading>
+        <p class="lede"><Rich text={b.sub} /></p>
+      </div>
+      <div class="ask-card">
+        <p class="q">When do you want to move in?</p>
+        <div class="chips">{MOVE.map((o) => <a class="chip" href="/what-do-i-pay-and-when" data-assistant="payments" data-slot="moveIn" data-answer={o.id}>{o.label}</a>)}</div>
+        <p class="meta">Each payment gets a date. Amounts in rupees show once you share your number.</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'studioVisit' && (
+  <section class="section" id="visit">
+    <div class="wrap grid-2" style="align-items:start;gap:32px">
+      <div>
+        <p class="eyebrow">Studio visit</p>
+        <Heading><Rich text={b.heading} /></Heading>
+        <p class="lede"><Rich text={b.sub} /></p>
+        <ul class="ask-list">{studio.visit.map((v) => <li>{v}</li>)}</ul>
+      </div>
+      <div class="ask-card">
+        <p class="q">Where would you like to meet?</p>
+        <div class="chips">
+          <a class="chip" href="/studio-visit" data-assistant="visit" data-slot="mode" data-answer="studio">At {studio.name}</a>
+          <a class="chip" href="/studio-visit" data-assistant="visit" data-slot="mode" data-answer="video">On a video call</a>
+        </div>
+        <p class="meta">Then a day and a time. {studio.area} is open {studio.hours.days.toLowerCase()}, {t12(studio.hours.opens)} to {t12(studio.hours.closes)}.</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{b.type === 'dollhouse' && (
+  <section class="section" id="floorplan">
+    <div class="wrap">
+      <p class="eyebrow">See your home in 3D</p>
+      <Heading><Rich text={b.heading} /></Heading>
+      <p class="lede measure"><Rich text={b.sub} /></p>
+      <div class="btn-row" style="margin:8px 0 24px">
+        <a class="btn btn-primary" href="/see-your-home-in-3d" data-assistant="home3d">Upload your floor plan</a>
+      </div>
+      <h2 style="font-size:1.2rem">Or open one our {BRAND.person}s have traced</h2>
+      <div class="ask-plans">
+        {planData.plans.map((p, i) => (
+          <a href="/see-your-home-in-3d" data-assistant="home3d" data-slot="plan" data-answer={p.id} data-label={p.name}>
+            <Picture src={planImg(p.image)} alt={`Floor plan: ${p.name}`} widths={[320, 640]} sizes="(min-width: 900px) 30vw, 100vw" formats={['avif', 'webp']} loading={first && i === 0 ? 'eager' : 'lazy'} />
+            <span>{p.name}</span>
+            <span class="meta" style="font-weight:400">{p.rooms} rooms, {p.doors} doors, {p.windows} windows</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

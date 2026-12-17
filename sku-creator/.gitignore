@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+server/.data/
+server/storage/
+# the storefront prototype's built pages (npm run storefront makes them: cards, models, photos)
+storefront/site/data/
+storefront/site/models/
+storefront/site/shots/
+storefront/site/photos/

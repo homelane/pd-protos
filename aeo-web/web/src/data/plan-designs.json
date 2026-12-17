@@ -1,0 +1,26 @@
+{
+ "_about": "Designs our designers laid out on a traced plan, shown under the plan's 3D in the assistant: what a tier pays for on that plan. Hand-kept: each was rendered from SpaceCraft (design reveal for a customer's brief on the plan, nothing saved) and its images live in src/assets/designs/. Prices never go here.",
+ "plan-whatsapp-image-2026-04-21-at-23-34-03-lbr53": [
+  {
+   "tier": "comfort",
+   "title": "What Comfort looks like on this plan",
+   "images": [
+    {
+     "file": "lakeside-comfort-home.jpg",
+     "alt": "The whole home in 3D, designed in Comfort: kitchen, wardrobes, TV wall and furniture in place"
+    },
+    {
+     "file": "lakeside-comfort-kitchen.jpg",
+     "alt": "The kitchen from above: matte Meadow Green base units, Blonde Wood wall units and lofts, a speckled grey counter"
+    }
+   ],
+   "looks": [
+    "Kitchen: Meadow Green and Blonde Wood, matte",
+    "Master wardrobes: Greige Oak with a mirror",
+    "Child's room: Driftwood Grey",
+    "TV wall: Blonde Wood"
+   ],
+   "units": 108
+  }
+ ]
+}

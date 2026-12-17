@@ -1,0 +1,13 @@
+# runtime: the copy of v1 measured in phase 0 (database, storage, SpaceCraft stand-in), snapshots and logs
+phase0/work/
+node_modules/
+dist/
+.data/
+phase2/work/
+phase3/work/
+phase4/work/
+phase5/work/
+phase6/work/
+tools/.continuous/
+tools/.perf/
+nucleus/work/

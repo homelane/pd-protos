@@ -1,0 +1,79 @@
+{
+  "about": "The catalogue's departments (PD, 8 Nov 2026: \"a certain visual structure of different categories separately\"). Each department takes category codes, or prefixes of them: a category goes to the department with the longest code that takes it, so decor.wallpapers goes to Walls and ceilings and the rest of decor to Decor. A category no department takes lands in the one marked fallback. A group is a category code; its name is the one here, else made from the code's words. Edit this file to change the structure: the server reads it again when it changes, no restart.",
+  "departments": [
+    {
+      "key": "kitchen", "name": "Kitchen", "order": 1,
+      "takes": ["kitchen"],
+      "groups": { "kitchen.floor-standing-handles-kitchen": "Kitchen units, floor standing, with handles" }
+    },
+    {
+      "key": "wardrobes", "name": "Wardrobes and lofts", "order": 2,
+      "takes": ["bedroom-wardrobe", "loft"],
+      "groups": { "bedroom-wardrobe.hinged-wardrobes": "Hinged wardrobes", "bedroom-wardrobe.sliding-wardrobes": "Sliding wardrobes", "loft": "Lofts" }
+    },
+    {
+      "key": "storage", "name": "Storage", "order": 3,
+      "takes": ["storage-other-modules"],
+      "groups": {
+        "storage-other-modules": "Storage modules", "storage-other-modules.entertainment-modules": "Entertainment units", "storage-other-modules.pooja-units": "Pooja units",
+        "storage-other-modules.storage-partition-units": "Storage partitions", "storage-other-modules.study-and-wfh-modules": "Study and work from home", "storage-other-modules.other": "Other storage"
+      }
+    },
+    {
+      "key": "vanities", "name": "Bathroom vanities", "order": 4,
+      "takes": ["vanity"],
+      "groups": { "vanity.suspended-vanity-modules": "Suspended vanities" }
+    },
+    {
+      "key": "walls", "name": "Walls and ceilings", "order": 5,
+      "takes": ["ceiling", "services.ceiling-wall-panels", "decor.wall-cladding", "decor.wallpapers"],
+      "groups": { "ceiling.wall-panelling": "Wall panelling", "services.ceiling-wall-panels": "Ceiling and wall panels" }
+    },
+    {
+      "key": "furniture", "name": "Furniture", "order": 6,
+      "takes": ["furniture"],
+      "groups": { "furniture.mattress": "Mattresses", "furniture.kids": "Kids' furniture", "furniture.decor": "Decor pieces", "furniture.mandirs": "Mandirs" }
+    },
+    {
+      "key": "decor", "name": "Decor", "order": 7,
+      "takes": ["decor"],
+      "groups": { "decor.starry-sky-optic-fiber-lights": "Starry sky fibre optic lights" }
+    },
+    {
+      "key": "curtains", "name": "Curtains and blinds", "order": 8,
+      "takes": ["decor.curtains-blinds"],
+      "groups": { "decor.curtains-blinds": "Curtains and blinds" }
+    },
+    {
+      "key": "appliances", "name": "Appliances", "order": 9,
+      "takes": ["appliances"],
+      "groups": { "appliances.tap": "Taps", "appliances.oven": "Ovens", "appliances.fan": "Fans", "appliances.small": "Small appliances", "appliances.appliances-installation-skus": "Appliance installation" }
+    },
+    {
+      "key": "services", "name": "Services", "order": 10,
+      "takes": ["services"],
+      "groups": {
+        "services.ww-installation": "Woodwork installation", "services.support-category": "Support", "services.counter-top-material": "Counter top materials",
+        "services.electrical-gas-piping-services": "Electrical and gas piping", "services.switches-sockets-plates": "Switches, sockets and plates"
+      }
+    },
+    {
+      "key": "custom", "name": "Custom work", "order": 11,
+      "takes": ["custom"],
+      "groups": {
+        "custom.b2b": "B2B", "custom.upvc": "UPVC", "custom.custom-carpentry": "Carpentry", "custom.custom-labour": "Labour", "custom.custom-materials": "Materials",
+        "custom.custom-curtains-blinds": "Curtains and blinds", "custom.custom-shower-cubicle": "Shower cubicle"
+      }
+    },
+    {
+      "key": "hardware", "name": "Hardware", "order": 12,
+      "takes": ["miscellaneous-hardware"],
+      "groups": { "miscellaneous-hardware.hl-beds": "HL beds", "miscellaneous-hardware.jaali-offerings": "Jaali" }
+    },
+    {
+      "key": "other", "name": "Other", "order": 13, "fallback": true,
+      "takes": ["uncategorised"],
+      "groups": { "uncategorised": "Not yet in a category", "uncategorised.uncategorised": "Not yet in a category" }
+    }
+  ]
+}

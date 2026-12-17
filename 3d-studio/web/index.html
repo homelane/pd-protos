@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Studio</title>
+<style>
+  :root { --bg: #f4f1ec; --panel: #fffdf9; --fg: #26221e; --muted: #7a7068; --line: #e2d9cd; --accent: #8e4a2b; --ok: #3d7a4a; --bad: #b2412f; --stage: #ddd5ca; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; grid-template-rows: 52px 1fr; height: 100vh; }
+  header { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 16px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  header .right { margin-left: auto; display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--bad); margin-right: 4px; }
+  .dot.on { background: var(--ok); }
+  aside { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+  .filters { padding: 12px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+  input, select, button { font: inherit; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; background: #fff; color: var(--fg); }
+  button { cursor: pointer; }
+  button.primary { background: var(--fg); color: #fff; border-color: var(--fg); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .count { color: var(--muted); font-size: 12px; }
+  ul#list { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
+  ul#list li { padding: 9px 12px; border-bottom: 1px solid var(--line); cursor: pointer; display: grid; gap: 2px; }
+  ul#list li:hover { background: #faf6f0; }
+  ul#list li.on { background: #f1e7dc; }
+  .code { font: 12px ui-monospace, Menlo, monospace; color: var(--muted); }
+  .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+  .chip { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.real { border-color: var(--accent); color: var(--accent); }
+  main { display: grid; grid-template-columns: 1fr 300px; min-height: 0; min-width: 0; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; grid-template-rows: minmax(360px, 62vh) auto; overflow: auto; } .side { border-left: 0; border-top: 1px solid var(--line); overflow: visible; } }
+  @media (max-width: 700px) { body { grid-template-columns: 1fr; grid-template-rows: 52px auto 1fr; height: auto; } aside { max-height: 45vh; } header .sub { display: none; } }
+  .stage { position: relative; background: var(--stage); min-height: 0; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stage .bar { position: absolute; left: 12px; top: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { height: 32px; border-radius: 999px; background: var(--panel); }
+  .seg button.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+  .stage .msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; text-align: center; padding: 20px; }
+  [hidden] { display: none !important; }
+  .side { border-left: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 14px; display: grid; gap: 14px; align-content: start; }
+  .side h2 { font-size: 15px; margin: 0; }
+  .side h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .photos img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 13px; }
+  .checks li::before { content: '✓ '; color: var(--ok); }
+  .checks li.bad::before { content: '✗ '; color: var(--bad); }
+  .checks li.warn::before { content: '! '; color: #a8761b; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .area { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-top: 6px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .num { background: #f7f1ea; border-radius: 8px; padding: 8px; }
+  .num b { display: block; font-size: 16px; }
+  .num span { font-size: 11px; color: var(--muted); }
+  .note { font-size: 12px; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>3D Studio</h1><span class="sub">HomeLane beds, made real, by the bed rulebook.</span>
+  <div class="right"><span><i class="dot" id="v2dot"></i>V2</span><span id="rulesv"></span></div>
+</header>
+<aside>
+  <div class="filters">
+    <input id="q" placeholder="Search by name or code" autocomplete="off">
+    <select id="category"><option value="">Every bed</option></select>
+    <div class="count" id="count"></div>
+  </div>
+  <ul id="list"></ul>
+</aside>
+<main>
+  <div class="stage">
+    <canvas id="c"></canvas>
+    <div class="msg" id="msg">Pick a bed</div>
+  </div>
+  <div class="side" id="side"><p class="note">Pick a bed on the left. Each is V2's own bed, its frame rebuilt in detail and dressed by the bed rulebook: scanned fabrics, a made bed, the room's shading. Every rule is checked before a bed is kept.</p></div>
+</main>
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js", "three/addons/": "/vendor/jsm/" } }</script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

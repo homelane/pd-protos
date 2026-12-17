@@ -1,0 +1,176 @@
+[
+  {
+    "n": 15,
+    "file": "2026-07-27-scheduling_call.txt",
+    "at": "2026-07-27T12:15:00+05:30",
+    "kind": "scheduling_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "designer_1"
+    ],
+    "durationMin": 5,
+    "excerpt": "Friday, the thirty-first, at ten thirty in the morning. S. Hegde, our measurement executive, comes with me, with one helper and a ladder.",
+    "themes": [
+      "site measurement",
+      "site access",
+      "electrical points",
+      "his mother",
+      "in writing"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 16,
+    "file": "2026-07-31-measurement.txt",
+    "at": "2026-07-31T10:30:00+05:30",
+    "kind": "measurement",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_mother_in_law",
+      "designer_1",
+      "measurement_executive"
+    ],
+    "durationMin": 65,
+    "excerpt": "And this is exactly why we measure before anything is made. Today it's a number on my sheet. On installation day it would have been a saw.",
+    "themes": [
+      "measurement",
+      "column",
+      "crockery unit",
+      "window sill",
+      "hob",
+      "utility floor",
+      "beam",
+      "puja corner",
+      "puja light",
+      "elder-friendly",
+      "side table"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 18,
+    "file": "2026-08-08-design_session.txt",
+    "at": "2026-08-08T16:00:00+05:30",
+    "kind": "design_session",
+    "mode": "video",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "customer_mother_in_law",
+      "customer_daughter",
+      "designer_1"
+    ],
+    "durationMin": 40,
+    "excerpt": "I've looked at a hundred home loan files at work. This is the first time in my life a measurement made something cheaper. We said fifteen, not seventeen. We're under fourteen.",
+    "themes": [
+      "design v4",
+      "crockery 450",
+      "puja shelf",
+      "side table",
+      "hob moved",
+      "loft under the beam",
+      "budget",
+      "order value",
+      "masking"
+    ],
+    "mood": "delighted"
+  },
+  {
+    "n": 20,
+    "file": "2026-08-19-masking.txt",
+    "at": "2026-08-19T11:00:00+05:30",
+    "kind": "masking",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "customer_mother_in_law",
+      "designer_1",
+      "project_manager"
+    ],
+    "durationMin": 45,
+    "excerpt": "If something goes wrong on site, you'll hear it from me first, before you see it, and before you have to ask. And what we decide, I put in the app the same day.",
+    "themes": [
+      "masking",
+      "first meeting with the PM",
+      "elder-friendly",
+      "puja corner",
+      "no loose wires",
+      "tangerine accent",
+      "site sequence",
+      "masking payment"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 22,
+    "file": "2026-08-21-sign_off.txt",
+    "at": "2026-08-21T18:30:00+05:30",
+    "kind": "sign_off",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "designer_1"
+    ],
+    "durationMin": 7,
+    "excerpt": "If anything changes after that, a panel has to be remade, the order has to be re-planned, and that costs time, maybe a couple of weeks.",
+    "themes": [
+      "sign-off",
+      "wardrobe handles",
+      "tangerine accent",
+      "study table drawer",
+      "R2P"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 23,
+    "file": "2026-08-24-payment_call.txt",
+    "at": "2026-08-24T12:00:00+05:30",
+    "kind": "payment_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "design_manager"
+    ],
+    "durationMin": 9,
+    "excerpt": "Of course. Tuesday is completely fine. I'll send the link now so you have it, and you pay it tomorrow, whenever it suits you.",
+    "themes": [
+      "R2P",
+      "production payment",
+      "order value",
+      "factory time",
+      "salary date",
+      "carpenter worry",
+      "PM handover"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 26,
+    "file": "2026-08-26-intro_call.txt",
+    "at": "2026-08-26T17:30:00+05:30",
+    "kind": "intro_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "customer_mother_in_law",
+      "project_manager"
+    ],
+    "durationMin": 9,
+    "excerpt": "While we're working, my team puts a small ramp at every threshold, a plank with a slope, so her stick rolls over instead of catching.",
+    "themes": [
+      "site plan",
+      "false ceiling and electrical",
+      "check-in cadence",
+      "elder-friendly",
+      "no loose wires",
+      "ramps",
+      "handover before Navratri"
+    ],
+    "mood": "calm"
+  }
+]

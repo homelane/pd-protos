@@ -1,0 +1,23 @@
+---
+// Question as the heading, a direct answer first, then detail.
+import Rich from '../Rich.astro';
+import { anchor } from '../../lib/anchor';
+const { b } = Astro.props;
+const id = anchor(b.question);
+---
+<section class="section">
+  <div class="wrap answer">
+    <h2 id={id}><Rich text={b.question} /></h2>
+    <p class="short"><Rich text={b.answer} /></p>
+    {b.points && <ul>{b.points.map((p: string) => <li><Rich text={p} /></li>)}</ul>}
+    {b.table && (
+      <div class="table-wrap">
+        <table>
+          <caption>{b.table.caption}</caption>
+          <thead><tr>{b.table.head.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{b.table.rows.map((r: string[]) => <tr>{r.map((c) => <td><Rich text={c} /></td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    )}
+  </div>
+</section>

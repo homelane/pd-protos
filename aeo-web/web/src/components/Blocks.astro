@@ -1,0 +1,60 @@
+---
+// The block library dispatcher. Every page is an ordered list of blocks from
+// the content layer. Blocks ship no JavaScript; the assistant runs the tools.
+import Hero from './blocks/Hero.astro';
+import PageHead from './blocks/PageHead.astro';
+import Answer from './blocks/Answer.astro';
+import Tiers from './blocks/Tiers.astro';
+import NotIncluded from './blocks/NotIncluded.astro';
+import Timeline from './blocks/Timeline.astro';
+import Steps from './blocks/Steps.astro';
+import Payments from './blocks/Payments.astro';
+import Proof from './blocks/Proof.astro';
+import Gallery from './blocks/Gallery.astro';
+import Studio from './blocks/Studio.astro';
+import Compare from './blocks/Compare.astro';
+import Faq from './blocks/Faq.astro';
+import Prose from './blocks/Prose.astro';
+import Links from './blocks/Links.astro';
+import Cta from './blocks/Cta.astro';
+import Notice from './blocks/Notice.astro';
+import AskBlock from './blocks/AskBlock.astro';
+import Story from './blocks/Story.astro';
+import StudioNetwork from './blocks/StudioNetwork.astro';
+import CityStudios from './blocks/CityStudios.astro';
+import Areas from './blocks/Areas.astro';
+import Glance from './blocks/Glance.astro';
+import { checkedOn } from '../lib/shared';
+
+interface Props {
+  blocks: any[];
+  page: { path: string; kind: string; breadcrumb: { label: string; href: string }[]; reviewedOn: string; reviewer: { id: string; name: string; role: string; status: string; shown: boolean } };
+}
+const { blocks, page } = Astro.props;
+
+// Tool blocks are page content with their first question; the assistant (in the
+// layout) runs every tool. No next-step cards: the assistant offers the next step.
+const map: Record<string, any> = {
+  hero: Hero, pageHead: PageHead, answer: Answer, tiers: Tiers, notIncluded: NotIncluded, timeline: Timeline, steps: Steps,
+  payments: Payments, proof: Proof, gallery: Gallery, studio: Studio, compare: Compare, faq: Faq, prose: Prose,
+  links: Links, cta: Cta, notice: Notice, story: Story,
+  studioNetwork: StudioNetwork, cityStudios: CityStudios, areas: Areas, glance: Glance,
+  estimator: AskBlock, gate: AskBlock, answerFirst: AskBlock, lookPicker: AskBlock, planner: AskBlock,
+  readiness: AskBlock, paymentCalendar: AskBlock, studioVisit: AskBlock, dollhouse: AskBlock,
+};
+---
+{blocks.map((b, i) => {
+  const C = map[b.type];
+  return <C b={b} first={i === 0} page={page} />;
+})}
+{/* Every page says who reviewed it and when: the page head says it up top; a page that opens with a hero or a tool says it at the end */}
+{!blocks.some((b) => b.type === 'pageHead') && (
+  <section class="page-reviewed">
+    <div class="wrap">
+      <p class="reviewed">
+        {page.reviewer.shown && <span>Reviewed by <a href={`/reviewers/${page.reviewer.id}`}><b>{page.reviewer.name}</b></a>, {page.reviewer.role}</span>}
+        <span>Updated {checkedOn(page.reviewedOn)}</span>
+      </p>
+    </div>
+  </section>
+)}

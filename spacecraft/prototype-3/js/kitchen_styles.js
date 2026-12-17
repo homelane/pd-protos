@@ -84,6 +84,37 @@
         hl:c.hl_code || null, tex:c.tex || null, texMm:c.tex_mm || 600 };   // a Core Finish Sheet shade: its code, and HomeLane's image of it (js/hl_catalogue.js shutterMat)
     });
   }
+  // the counter: granite in every kitchen, never a black one, and a person may change it to quartz (PD, 12 Dec 2026: "the
+  // baseline countertop as granite, which can be replaced with quartz"; 11 Dec 2026: no black stone unless it is asked for).
+  // The style's own stone where it is that stone and neither black nor white, else the catalogue's grey granite or a greige
+  // quartz (V3's looks, js/kitchen_build.js). Granite and quartz are priced alike, at the counter rate, so the change moves no price
+  const STONE={ granite:{ n:'Speckled Grey Granite', hex:'#8f8d8b' }, quartz:{ n:'Greige Quartz', hex:'#d8d2c6' } };
+  const darkHex=hex=>{ const n=parseInt(String(hex||'').slice(1),16); if(isNaN(n)) return false; return (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/2.55<30; };
+  const deeper=(hex, k)=>'#'+[16, 8, 0].map(b=>Math.round(((parseInt(hex.slice(1),16)>>b)&255)*k).toString(16).padStart(2, '0')).join('');
+  function stoneKey(kind, s){
+    const c=s && s.counter; if(c && c.stone===kind && c.hex && !c.ballpark && !darkHex(c.hex) && !nearWhite(c.hex)){ register(s); return key(s, 'counter'); }
+    const k='stone:'+kind; if(!FINISHES[k] && STONE[kind]){ const t=STONE[kind];
+      FINISHES[k]={ n:t.n, col:t.hex, edge:deeper(t.hex, 0.8), col3:parseInt(t.hex.slice(1),16), glassTint:(FINISHES.white||{}).glassTint, glass3:(FINISHES.white||{}).glass3,
+        gloss:false, wood:false, mirror:false, glass:false, stone:kind, fcode:null, ballpark:null, style:null, role:'counter' }; }
+    return k; }
+  if(typeof FINISHES!=='undefined') ['granite','quartz'].forEach(k=>stoneKey(k, null));     // a saved counter's stone draws before any style loads
+  // which stone a counter keeps: quartz where a person chose it (the first design never lays quartz), else granite
+  const stoneOf=g=>{ const f=FINISHES[g.getAttr('finish')]||{}; return g.getAttr('stonePick')==='quartz' && f.stone==='quartz' ? 'quartz' : 'granite'; };
+  function setStone(kind){
+    if(typeof selected==='undefined' || !selected || kitchenRole(selected)!=='counter' || !STONE[kind]) return;
+    if(locked()){ toast('The quotation is locked: unlock it to change the counter.', 4500); return; }
+    const K=roomOf(selected), s=current('kitchen');
+    layer.find('.modular').filter(g=>kitchenRole(g)==='counter' && roomOf(g)===K).forEach(g=>{ g.setAttr('stonePick', kind==='quartz' ? 'quartz' : null); g.setAttr('finish', stoneKey(kind, s)); redrawModule(g); repriceModule(g); });
+    updateSummary(); layer.batchDraw(); if(typeof renderProps==='function') renderProps();
+    if(typeof refresh3DIfActive==='function') refresh3DIfActive(); if(window.SCHomes && SCHomes.changed) SCHomes.changed();
+    toast(`The counter in ${FINISHES[stoneKey(kind, s)].n}, at the same price. Ctrl+Z undoes it.`, 4500);
+  }
+  // the selected counter's panel: Granite or Quartz, in place of the shade buttons
+  if(typeof window.modularProps==='function'){ const _mp=window.modularProps;
+    window.modularProps=function(g){ const h=_mp.apply(this, arguments); if(!window.HL_MODE || kitchenRole(g)!=='counter') return h;
+      const cur=(FINISHES[g.getAttr('finish')]||{}).stone||'granite';
+      const row=`<div class="prop-row"><span class="k">Stone</span><span class="seg">${['granite','quartz'].map(k=>`<button class="sb ${k===cur?'on':''}" onclick="SCStyles.setStone('${k}')">${k==='granite' ? 'Granite' : 'Quartz'}</button>`).join('')}</span></div>`;
+      return h.replace(/<div class="prop-row"><span class="k">Finish<\/span>[\s\S]*?<\/span><\/div>/, row); }; }
   // a saved design may carry a style the catalogue no longer has: it draws in a neutral shade, named for what it is
   function ensure(k){
     if(!k || FINISHES[k] || !/^ks:/.test(k)) return;
@@ -103,7 +134,11 @@
     const r=h.role||'', lofty=/Loft/.test(h.group||'') || /^loft/.test(r);
     if(lofty && !inKitchen(g)) return null;                                                            // lofts and their closures are shared parts: a kitchen loft
     if(!lofty && h.room!=='Kitchen') return null;                                                      // over a wardrobe is the wardrobe's (wardrobeRole)
-    if(/shelfOpen|openWallShelf|Open/.test(r)) return 'accent';
+    // an open shelf in the kitchen is in the wall row's finish, a loft over the tall units (as deep as they are) in theirs
+    // (PD, 12 Dec 2026: the units around the tall unit "following their own design and pattern without adherence to the
+    // rest of the space"; js/kitchen_kit.js tallSide keeps them so as the kitchen is changed)
+    if(/shelfOpen|openWallShelf|Open/.test(r)) return ((d.mountFt||0)>2.5 || (h.mount_mm||0)>800) ? 'wall' : 'base';
+    if((h.group==='Loft' || /^loft|Loft/.test(r)) && ((g.getAttr('dft')||d.depthFt||0)*304.8)>=450) return 'tall';
     if(h.group==='Loft' || /^loft|Loft/.test(r)) return 'loft';
     if(h.group==='Tall') return 'tall';
     if(h.group==='Wall') return 'wall';
@@ -171,7 +206,9 @@
       let role;
       if(room==='kitchen') role=kitchenRole(g);
       else { const r=roomOf(g); if(!sides.has(r)) return; role=roleIn(room, g, sides.get(r)); }
-      if(!role) return; const r=shadeFor(s, role); if(!r) return;
+      if(!role) return;
+      if(role==='counter'){ g.setAttr('finish', stoneKey(stoneOf(g), s)); redrawModule(g); repriceModule(g); n.counter=(n.counter||0)+1; return; }
+      const r=shadeFor(s, role); if(!r) return;
       g.setAttr('finish', key(s, r)); redrawModule(g); repriceModule(g); n[role]=(n[role]||0)+1; });                      // a finish prices a unit (glass, gloss, marble)
     remember(s, room, rooms||[], opts);
     updateSummary(); layer.batchDraw();
@@ -179,7 +216,7 @@
     if(window.SCHomes && SCHomes.changed) SCHomes.changed();
     const total=Object.values(n).reduce((a,b)=>a+b,0), where=rooms && rooms.length ? rooms.map(r=>r.getAttr('roomLabel')||'a room').join(', ') : '';
     if(!opts.quiet){
-      if(room==='kitchen') toast(total ? `Kitchen in <b>${esc(s.name)}</b>: ${total} unit${total>1?'s':''} repainted${n.counter ? ', the counter in '+esc(s.counter.name) : ''}. Ctrl+Z undoes it.`
+      if(room==='kitchen') toast(total ? `Kitchen in <b>${esc(s.name)}</b>: ${total} unit${total>1?'s':''} repainted${n.counter ? ', the counter in '+esc((FINISHES[(layer.find('.modular').find(g=>kitchenRole(g)==='counter')||{ getAttr:()=>'' }).getAttr('finish')]||{}).n || s.counter.name) : ''}. Ctrl+Z undoes it.`
         : 'There is no kitchen cabinetry here to paint yet: Design reveal first.', 5500);
       else toast(total ? `${room==='wardrobe' ? 'Wardrobes' : 'TV wall'} in <b>${esc(s.name)}</b> (${esc(where)}): ${total} unit${total>1?'s':''} repainted${room==='wardrobe' && rooms.length>1 ? '. Select a bedroom to style just that one' : ''}. Ctrl+Z undoes it.`
         : `Nothing here takes a ${ROOM_NAME[room].toLowerCase()} style yet: Design reveal first.`, 6000);
@@ -490,8 +527,20 @@
   }
   // a backsplash, read from its words: tile, subway, hexagon, brick, patterned, glass, marble; the colour named in it
   const _splash={};
+  // the five kitchen styles' backsplashes (js/kitchen_build.js, 11 Dec 2026), by the words SKU Creator's style names them in:
+  // each drawn as the tile dado of that kind, to its true size; band, panel and overHood the parts js/kitchen_build.js draws
+  // on it (the printed band, the patterned panel behind the hob, the splash carried up over the hood)
+  const SPLASH_LOOK=[
+    [/brown large[- ]format/, { kind:'slab', col:'#86654c', veins:1 }],   // V3's house kitchen (PD, 15 Dec 2026: a darker brown, larger tiles)
+    [/finger til/, { kind:'kitkat', col:'#cbbfae', overHood:true }],
+    [/encaustic/, { kind:'encaustic', col:'#2f4f6b', ground:'#efe6d2', overHood:true }],
+    [/veined quartz slab/, { kind:'slab', col:'#e6dfd2', overHood:true }],
+    [/quartz slab/, { kind:'slab', col:'#d8d2c6', veins:2, overHood:true }],
+    [/square tiles?.*band/, { kind:'square', col:'#e4d6bb', band:'#8a2a24', panel:'ks_burnt_umber', overHood:true }],
+  ];
   function splashMat(text){
     text=String(text||'').toLowerCase(); if(_splash[text]) return _splash[text];
+    const look=SPLASH_LOOK.find(([re])=>re.test(text)); if(look) return (_splash[text]=dadoMat(null, null, look[1]));
     const col=/black/.test(text) ? '#232120' : /grey|gray/.test(text) ? '#8d9399' : /blue/.test(text) ? '#3d5f8f' : /beige/.test(text) ? '#d8c8aa' : /cream/.test(text) ? '#efe6d2' : /pastel/.test(text) ? '#e8d2cc' : '#f3f2ee';
     const glass=/glass/.test(text), marble=/marble/.test(text), pattern=/pattern/.test(text);
     const t=_canvasTex('splash:'+text, (x,S)=>{
@@ -528,15 +577,19 @@
     ks_burnt_umber:{ kind:'encaustic', col:'#2f4f6b', ground:'#efe6d2' },   // heritage: blue and cream encaustic
     ks_classic_blue:{ kind:'stack', col:'#9fb8c9' },               // coastal: soft blue long subway, stacked
     ks_moody_citrus:{ kind:'subway', col:'#3d3f42', grout:'#bfbab0' },      // industrial: charcoal subway, light grout
+    // the five kitchen styles (js/kitchen_build.js), as SKU Creator will send them once approved
+    ks_japandi_indian:{ kind:'kitkat', col:'#cbbfae', overHood:true }, ks_indian_classic:{ kind:'encaustic', col:'#2f4f6b', ground:'#efe6d2', overHood:true },
+    ks_modern_indian:{ kind:'slab', col:'#e6dfd2', overHood:true }, ks_minimal_indian:{ kind:'slab', col:'#d8d2c6', veins:2, overHood:true },
+    ks_simple_indian:{ kind:'square', col:'#e4d6bb', band:'#8a2a24', panel:'ks_burnt_umber', overHood:true },
   };
   const _rgb=h=>{ const n=parseInt(h.slice(1), 16); return [n>>16&255, n>>8&255, n&255]; }, _hex=a=>'#'+a.map(c=>Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0')).join('');
   const _tone=(h, k)=>_hex(_rgb(h).map(c=>k>=0 ? c+(255-c)*k : c*(1+k)));
   function dadoCanvas(W, H, draw){ const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; draw(x, W, H, rnd);
     const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8; if('colorSpace' in t) t.colorSpace=THREE.SRGBColorSpace; else if('encoding' in t) t.encoding=THREE.sRGBEncoding; return t; }
   const MMF=1/304.8;
-  function dadoMat(hex, styleId){
+  function dadoMat(hex, styleId, own){
     const base=/^#[0-9a-f]{6}$/i.test(hex||'') ? hex.toLowerCase() : '#c8bfb1';
-    const d=DADO_BY_STYLE[styleId] || { kind:'stack', col:_tone(base, 0.35) }, k=`${d.kind}|${d.col}|${d.ground||''}|${d.grout||''}`; if(_dado[k]) return _dado[k];
+    const d=own || DADO_BY_STYLE[styleId] || { kind:'stack', col:_tone(base, 0.35) }, k=`${d.kind}|${d.col}|${d.ground||''}|${d.grout||''}|${d.veins!=null ? d.veins : ''}|${d.band||''}|${d.panel||''}|${d.overHood ? 1 : ''}`; if(_dado[k]) return _dado[k];
     const col=d.col, grout=d.grout || _tone(col, -0.28), PX=2;   // 2 px to a mm
     let tex, tx, ty, rough=0.35, env=0.6;
     const tileRect=(x, X, Y, w, h, c, rnd, gl)=>{ x.fillStyle=_tone(c, (rnd()-0.5)*0.12); x.fillRect(X, Y, w, h);
@@ -550,7 +603,7 @@
           x.strokeStyle='rgba(0,0,0,0.08)'; x.lineWidth=2; x.strokeRect(X+1, Y+1, w-2, w-2); } }); }
     else if(d.kind==='slab'){ const W=600*PX/2, H=1200*PX/2; tx=600*MMF; ty=1200*MMF; rough=0.15; env=0.8;   // (1 px to a mm here: a slab is large)
       tex=dadoCanvas(W, H, (x, W, H, rnd)=>{ x.fillStyle=col; x.fillRect(0, 0, W, H); const vein=_tone(col, -0.45);
-        for(let v=0;v<6;v++){ let px=rnd()*W, py=-10, ang=Math.PI/2+(rnd()-0.5)*0.8; const w0=0.6+rnd()*1.6, a0=0.18+rnd()*0.3; x.lineCap='round';
+        for(let v=0;v<(d.veins!=null ? d.veins : 6);v++){ let px=rnd()*W, py=-10, ang=Math.PI/2+(rnd()-0.5)*0.8; const w0=0.6+rnd()*1.6, a0=0.18+rnd()*0.3; x.lineCap='round';
           for(let s2=0;s2<120 && py<H+10;s2++){ const nx=px+Math.cos(ang)*12, ny=py+Math.sin(ang)*12; ang+=(rnd()-0.5)*0.3; x.strokeStyle=`rgba(${_rgb(vein).join(',')},${a0.toFixed(2)})`; x.lineWidth=w0;
             for(const ox of [-W, 0, W]){ x.beginPath(); x.moveTo(px+ox, py); x.lineTo(nx+ox, ny); x.stroke(); } px=nx; py=ny; } }
         x.strokeStyle='rgba(0,0,0,0.12)'; x.lineWidth=1; x.strokeRect(0.5, 0.5, W-1, H-1); }); }
@@ -565,9 +618,12 @@
           x.strokeStyle=_tone(d.ground, -0.2); x.lineWidth=2; x.strokeRect(X+1, Y+1, s0-2, s0-2); } }); }
     else if(d.kind==='subway'){ const w=150*PX, h=75*PX, W=w*2, H=h*4; tx=W/PX*MMF; ty=H/PX*MMF; rough=0.22; env=0.8;
       tex=dadoCanvas(W, H, (x, W, H, rnd)=>{ x.fillStyle=grout; x.fillRect(0, 0, W, H); for(let r=0;r<4;r++) for(let i=-1;i<2;i++) tileRect(x, i*w+(r%2 ? w/2 : 0)+2, r*h+2, w-4, h-4, col, rnd, true); }); }
+    else if(d.kind==='square'){ const s0=300, W=s0*2; tx=ty=W*MMF; rough=0.16; env=0.7;   // glazed 300 mm squares, two by two (1 px to a mm)
+      tex=dadoCanvas(W, W, (x, W, H, rnd)=>{ x.fillStyle=grout; x.fillRect(0, 0, W, W); for(let r=0;r<2;r++) for(let i=0;i<2;i++) tileRect(x, i*s0+1.5, r*s0+1.5, s0-3, s0-3, col, rnd, true); }); }
     else { const w=75*PX, h=300*PX, n=6, W=w*n, H=h; tx=W/PX*MMF; ty=H/PX*MMF; rough=0.25; env=0.75;   // stack: long tiles upright in straight columns
       tex=dadoCanvas(W, H, (x, W, H, rnd)=>{ x.fillStyle=grout; x.fillRect(0, 0, W, H); for(let i=0;i<n;i++) tileRect(x, i*w+2, 2, w-4, h-4, col, rnd, true); }); }
     const m=new THREE.MeshStandardMaterial({ map:tex, roughness:rough, metalness:0 }); m.envMapIntensity=env; m.userData.tile=tx; m.userData.tileX=tx; m.userData.tileY=ty; m.userData.dado=true;
+    if(d.band){ m.userData.band=d.band; m.userData.ground=d.col; } if(d.panel) m.userData.panel=d.panel; if(d.overHood) m.userData.overHood=true;   // drawn by js/kitchen_build.js
     return (_dado[k]=m);
   }
 
@@ -594,7 +650,7 @@
   // the places a style names, for lists (the finder, design chat)
   const places=s=>(ROLES[roomOfS(s)]||[]).filter(r=>s[r]).map(r=>({ role:r, label:ROLE_LABEL[roomOfS(s)][r], shade:s[r] }));
 
-  window.SCStyles={ picks, list, offered, all:()=>list('all'), get:byId, isWhite, apply, current, rank, forBrief, follow, mend, reapply, roleOf:kitchenRole, roleIn, roomOf:roomOfS, places,
+  window.SCStyles={ setStone, stoneKey, picks, list, offered, all:()=>list('all'), get:byId, isWhite, apply, current, rank, forBrief, follow, mend, reapply, roleOf:kitchenRole, roleIn, roomOf:roomOfS, places,
     ROOM_NAME, PATTERN, swatch, splashMat, dadoMat, register, registerAll, ensure, key, shadeFor, splashArea };
   registerAll();
   if(window.HL_READY) Promise.resolve(window.HL_READY).then(registerAll).catch(()=>{});

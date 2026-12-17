@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Alterego · Product spec</title>
+<meta name="description" content="Production planning for modular work: which projects go to which factory and machine today, the combined machine programs for the day's shared sheets, and each project's new BOM and cut list back to Homebook.">
+<meta name="spec-project" content="Factory Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-12-11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Factory Alterego: the factory planner</h1>
+  <p class="lede">Modular projects reach the factory one at a time, each cut on its own sheets, with no single view of which should go first or what boards are on hand. The planner picks the day's projects by priority, factory, machine and board stock, nests them together, writes the combined machine programs and sends each project's new BOM and cut list back to Homebook.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>12 Nov 2026</b></span>
+    <span class="chip">Run <code>npm start</code></span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5270</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">10</div><div class="l">test projects in the test batch</div></div>
+    <div class="card"><div class="n">37 / 44</div><div class="l">sheets cut together vs project by project (first batch of the test day)</div></div>
+    <div class="card"><div class="n">1,980</div><div class="l">V2 modules it can draw</div></div>
+    <div class="card"><div class="n">10</div><div class="l">tests passing</div></div>
+  </div>
+  <ul>
+    <li>Reads every project from Homebook: ready to produce (R2P), the move-in and dispatch dates, its factory, its locked design's modules.</li>
+    <li>Scores each project: days late against dispatch (₹… a day), urgency, days waiting since R2P, and a person's escalation or hold.</li>
+    <li>Gives each, highest first, a factory that serves its city and a nesting machine with room, tried by nesting the day with it, if its boards are in stock (MSL) or have arrived (just in time); else says why and raises a purchase.</li>
+    <li>Nests the day's panels across projects, board by board, and writes one Homag (.mpr) or Biesse (.cix) program per shared sheet, plus the drilling centre's programs and a label per part. KDT reads both formats.</li>
+    <li>Builds each project's new BOM and cut list from where its parts landed and sends it to Homebook as the next BOM version; Homebook files its BOM, cut list and cutting plan from it.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>A modular project's BOM and cut list are made in SpaceCraft for that project alone. The factory cuts many projects a day on shared sheets, picks which go first by dates and board stock, and runs Homag, Biesse and KDT machines that each read their own program files. Today none of that is planned in one place, and the BOM the factory actually cuts never goes back to the order.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>Production planner</td><td>Plans the day, escalates or holds a project, makes the batch and sends it to Homebook</td></tr>
+      <tr><td>Factory (MA Interiors, Avayukta)</td><td>Keeps its machines and their day's capacity; runs the batch's programs and labels</td></tr>
+      <tr><td>Stores</td><td>Keeps board stock (MSL levels, just-in-time arrivals) and orders what the plan raises</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li>Modular only (PD, 12 Nov 2026): loose furniture and services stay out; PVC skirting is a run item, bought by the run and cut on site (PD, 12 Nov 2026), never nested.</li>
+    <li>A separate application, connected (PD, 12 Nov 2026): V2's catalogue and geometry are read, never written; Homebook gets new versions, never edits.</li>
+    <li>Every choice says why, and nothing assumed is shown as fact: the machines and capacities are assumed until each factory gives its own list, and the formats are our reading until matched to a real program.</li>
+    <li>A late day costs ₹… (PD, 17 Oct 2026).</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul><li>Priority, factory and machine choice for the day</li><li>MSL and just-in-time board stock, arrivals, purchases and top-ups</li><li>Combined nesting programs and drilling centre programs, labels</li><li>New BOM and cut list versions to Homebook</li></ul></div>
+    <div class="box"><h3>Out, for now</h3><ul><li>Beam saw files (Cut Rite PTX), edge band programs</li><li>Hold-down tabs, onion skin and lead-ins on the nest</li><li>Grooves and cut-outs (V2's model has holes only)</li><li>Real stock from SAP; other cities' factories</li></ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-11-12"><td>Projects</td><td>Projects read from Homebook: R2P, move-in and dispatch dates, its factory, the locked design's modules, the last BOM version</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/homebook.ts</code></td><td>The sandbox on 5280 by default (<code>FACTORY_LEDGER</code>)</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Parts</td><td>Each modular line drawn by V2's geometry at its size: its panels with board, finish, edge band, grain and every hole; PVC skirting listed apart</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/parts.ts</code>, <code>src/v2.ts</code></td><td>A slot V2 states no board for takes the module's carcass board, said on the part</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Plan</td><td>The day's choice: score by lateness, urgency, waiting and escalation; a factory serving the city and a nesting machine with room (by nesting); boards in stock or arrived; reasons for every project</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/planner.ts</code></td><td>Earlier batches the same day take their machine time first</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Stock</td><td>MSL boards (on hand, minimum, top up to, lead time) and just-in-time boards (arrivals); purchases for what a project waits for, top-ups for MSL drawn low</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/store.ts</code>, Board stock screen</td><td>Entered by hand: no SAP feed yet</td></tr>
+      <tr data-status="partial" data-since="2026-11-12"><td>Machine files</td><td>A program per shared sheet (Homag .mpr, Biesse .cix): face A holes where each part lies, then each part cut out; the drilling centre's programs for edge and face B holes; labels and a sheet list</td><td><span class="status">Partial</span></td><td class="when">12 Nov</td><td><code>src/programs.ts</code></td><td>Not run on a machine. Cut-out macros, tool numbers, direction and depth are our reading (<code>NEST_ASSUMPTIONS</code>); no hold-down tabs</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Batches</td><td>A batch kept by day with every file, a README and a zip; each project's share of each shared sheet</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/batch.ts</code>, <code>.data/batches/</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Homebook</td><td>Each project's new BOM version with its cut list and shared cut plan, its factory, and the files made, sent with stable ids; Homebook files its own BOM, cut list and cutting plan from it</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>writesFor</code>, <code>pushBatch</code> in <code>src/batch.ts</code></td><td>Tried on a throwaway sandbox, never the shared one</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Screens</td><td>Today (plan, machines, boards to order, make the batch), Projects (escalate or hold), Board stock, Factories and machines, Rules, Batches (files, BOMs, send to Homebook)</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>web/index.html</code>, <code>src/server.ts</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Test batch</td><td>Ten synthetic modular projects in a throwaway Homebook, stock and priorities through the forms, the day planned, made, sent and read back</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/seed.ts</code>, <code>src/demo.ts</code></td><td><code>npm run demo</code></td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Configuration</td><td>Machine types (stage, how a cutting machine cuts, whether it reads programs, a typical rate), factories with their working pattern (shifts, hours, days a week, cities served), each factory's route (the stages its panels go through, the days each adds) and its machines (type, make, format, rate an hour, efficiency, shifts); a machine's day and each stage's day worked out and shown on the route</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/store.ts</code>, <code>/api/config</code>, Factories and route screen</td><td>Rates and shifts assumed until the factories give theirs</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Route capacity</td><td>A project goes to a factory only with room at every stage of its route: cutting by nesting the day with it, edge banding and drilling in panels, assembly and packing in modules; what waits says which stage is full. A beam-saw route cuts by pattern and sends every hole to the drilling centre</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/planner.ts</code>, <code>sheetPattern</code> in <code>src/programs.ts</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Programme</td><td>Each project on its 45, 55 or 75-day programme from All-Set-Go (by work mix, or set by a person); handover due at the earliest of the programme's end, the date the customer was told and move-in less the buffer; dispatch by and start by from the days at site and the factory's route; late, start now, at risk or on track; open escalations in Homebook add to its priority. The Due screen lists every project by days to spare</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>dueOf</code>, <code>programmeOf</code> in <code>src/planner.ts</code>, Due screen</td><td>The work-mix rule is a simple reading of Timeline's SOP (other lines beyond modular), not Timeline's network</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Sheet drawings</td><td>Every shared sheet drawn to scale per machine, each part coloured by its project with its name, size and the holes drilled on the nest, the origin and trim marked; on the Batches screen pick a project to see only its sheets; a printable sheets.html kept with the batch</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/drawing.ts</code>, Batches screen</td><td>A check sheet for people, not a program</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Forecast</td><td>The day's plan run day by day over a horizon (14 days): each project's slot (the day it is cut, at which factory), its dispatch and its handover to the customer against the handover it is due, the days it slips and their cost; boards drawn from stock and purchases arriving as the days go; factories closed on their days off and machines down</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/schedule.ts</code>, Due screen</td><td>Greedy by priority day by day, not an optimiser; the customer's date is a forecast, not a commitment</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Buffer rules</td><td>A project's own factory is the one Homebook gave it, else every factory home to its city. It waits there up to a number of days; past that, or when waiting makes it late, another factory takes it only if it hands over sooner by enough, within the extra days on the road, and in another region only as allowed (never, late only, always). The reserve opens to late or escalated projects. Never split across factories. Every move and every refusal says which rule; all are rows on the Rules screen</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>plan</code> in <code>src/planner.ts</code>, <code>src/schedule.ts</code>, Rules screen</td><td>Board stock is one pool across factories for now</td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Regions and downtime</td><td>Each factory's region, the cities it is home to and the cities it can reach as a backup with extra days on the road; a machine marked down for some days (a breakdown, maintenance)</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td>Factories and route screen</td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-12"><td>Board counts and the verifier agent</td><td>Ten stock and machine scenarios run through the forecast: every board, every day, on hand, arrived, cut, left, ordered and on order, with the handovers. Checked by code (carried, never below zero, the cut recounted from the day's nests, MSL topped up, waiting projects ordered for, nothing over-ordered) and by a verifier agent on Claude that works the counts out on its own and lists every difference; its spend logged and capped</td><td><span class="status">Built</span></td><td class="when">12 Nov</td><td><code>src/scenarios.ts</code>, <code>src/verifier.ts</code>, <code>npm run scenarios</code></td><td>Claude key in ~/.protos/claude.env; $10 cap by default</td></tr>
+      <tr data-status="planned" data-since="2026-11-12"><td>Stock by factory</td><td>Each factory's own board stock and arrivals, and the days to move boards between factories, counted when a project moves</td><td><span class="status">Planned</span></td><td class="when">12 Nov</td><td></td><td></td></tr>
+      <tr data-status="partial" data-since="2026-11-12"><td>Saw files</td><td>Each saw's sheets for the day as one PTX file (Pattern Exchange, V1.09, the format Magi-Cut publishes and HOLZMA saws read through HolzLink or CADLink): from our own nest, each sheet ripped into strips, crosscut, recut where a part is narrower than its strip; sheets cut alike as one pattern in books; each part's label with its drilling programs. Every file is replayed cut by cut by an independent reader before it is kept; a cutting list (CSV) for a factory that optimises itself. Both factories default to beam saws, every hole on the drilling centre (MPR at MA Interiors, CIX at Avayukta)</td><td><span class="status">Partial</span></td><td class="when">12 Nov</td><td><code>src/saw.ts</code>, <code>src/ptxcheck.ts</code>, <code>npm run saw:check</code></td><td>Not yet loaded on a saw. Kerf, trims, book height assumed. A Selco saw reads Biesse XML (XML Link), not published: Avayukta's format waits on one of its files</td></tr>
+      <tr data-status="built" data-since="2026-11-22"><td>BOM and cut list with the boards counted</td><td>A run from a cut list counts the sheets of each board from its nest and writes the BOM and cut list back with them: bom.csv (each project's share of the shared sheets and its sheets on its own, parts and area, edge band in metres, pieces not cut on the saw, then the run's whole sheets of each board) and cutlist-placed.csv (the planner's own columns, one row a piece, with its sheet, sheet size and position). A BOM uploaded beside the cut list (optional, CSV, its columns found by name) is written back in its own columns: board lines get the counted sheets with the first quantity kept beside them, other lines go through, boards it lacks are added. Edge band on all four edges is assumed until a factory BOM is seen.</td><td><code>src/bom.ts</code>, <code>src/filerun.ts</code></td></tr>
+      <tr data-status="planned" data-since="2026-11-12"><td>Machine files</td><td>Biesse XML for Selco saws and edge bander programs</td><td><span class="status">Planned</span></td><td class="when">12 Nov</td><td></td><td>Waits on the factories' own files</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+  <h3>Plan and cut a day</h3>
+  <p>Each morning, by the production planner.</p>
+  <div class="flow">
+    <div class="node"><small>Homebook</small>Projects ready to produce</div><span class="arrow">→</span>
+    <div class="node"><small>Planner</small>Priority, factory, machine, boards</div><span class="arrow">→</span>
+    <div class="node"><small>Planner</small>Batch: shared sheets, programs, labels</div><span class="arrow">→</span>
+    <div class="node"><small>Homebook</small>New BOM and cut list per project</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Stores</td><td>Board stock</td><td>Boards on hand and arriving are kept up to date</td><td>The app's store</td></tr>
+      <tr><td>2</td><td>Planner</td><td>Projects</td><td>Escalates a project or holds one, with who and why</td><td>The app's store</td></tr>
+      <tr><td>3</td><td>Planner</td><td>Today</td><td>Plans the day: who goes where, who waits and why, boards to order</td><td>Nothing until the batch</td></tr>
+      <tr><td>4</td><td>Planner</td><td>Today</td><td>Makes the batch</td><td>The batch's files; stock drawn; purchases raised</td></tr>
+      <tr><td>5</td><td>Planner</td><td>Batches</td><td>Sends it to Homebook</td><td><code>bom.version</code>, <code>factory.assigned</code>, <code>factory_file.synced</code>; Homebook's <code>file.stored</code></td></tr>
+      <tr><td>6</td><td>Factory</td><td>Its machines</td><td>Loads the sheet programs, prints the labels, drills the rest after edge banding</td><td><span class="pill planned">Planned</span> production start back to Homebook</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Catalogue</td><td>V2's live modules, from its no-cost snapshot</td><td><code>src/catalogue.ts</code></td></tr>
+      <tr><td>Parts</td><td>A line as panels with holes, by V2's geometry</td><td><code>src/parts.ts</code></td></tr>
+      <tr><td>Planner</td><td>Scores, factories, machines, boards, purchases</td><td><code>src/planner.ts</code></td></tr>
+      <tr><td>Nesting</td><td>V2's nester on 2440 x 1220, a part's frame on the sheet</td><td><code>src/nesting.ts</code></td></tr>
+      <tr><td>Programs</td><td>Sheet programs, drilling programs (V2's writer)</td><td><code>src/programs.ts</code></td></tr>
+      <tr><td>Batch</td><td>Files, BOMs, stock drawn, events for Homebook</td><td><code>src/batch.ts</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>V2's modular catalogue (no costs)</td><td><code>.data/catalogue.json</code></td><td>generated (<code>npm run catalogue</code>)</td></tr>
+      <tr><td>Factories, machines, stock, rules, priorities, batches index</td><td><code>.data/state.json</code></td><td>runtime</td></tr>
+      <tr><td>Batches' files</td><td><code>.data/batches/&lt;id&gt;/</code></td><td>runtime</td></tr>
+      <tr><td>The test batch's run</td><td><code>.data/demo/</code></td><td>runtime</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>SKU Creator V2</td><td>IN</td><td>Live modules, their slots and the vocabulary; the geometry, cut list, drilling, nester and machine program code</td><td><code>GET /snapshot/latest</code> (no auth, no costs); V2's packages run in this process</td></tr>
+      <tr><td>Homebook</td><td>IN</td><td>Active homes, their tasks, dates, factory and design</td><td><code>GET /api/orders</code>, <code>/api/orders/:id?full=1</code>, <code>/events</code></td></tr>
+      <tr><td>Homebook</td><td>OUT</td><td>New BOM version, factory, files made</td><td><code>POST /api/events</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code>npm run catalogue   # once, with V2 running: its live modules
+npm start           # 127.0.0.1:5270, Homebook's sandbox on 5280
+npm run demo        # the test batch on a throwaway Homebook (-- --keep to look at it)
+npm test</code></pre>
+  <ul>
+    <li>Runs on V2's own tsx: V2's folder needs its installs.</li>
+    <li>The demo never touches the shared sandbox. Pointing <code>npm start</code> at 5280 and sending a batch writes BOM versions to those homes: take a save point first.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">12 Nov</td><td>A separate application connected to V2 and Homebook; modular only; the factory's re-made BOM and cut list go back to Homebook as a new version</td><td>PD</td></tr>
+      <tr><td class="when">12 Nov</td><td>PVC skirting is a run item, never nested</td><td>PD (the run rule)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>Each factory's machines, capacities, tool tables and one real nesting program per machine (the factories')</li>
+    <li>The priority weights and the delivery-and-installation days (PD's)</li>
+    <li>Real stock: SAP's MSL levels and open purchase orders</li>
+    <li>Whether a factory's BOM version should wait for a person's approval before Homebook gets it</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-12-11"><span class="d">11 Dec 2026</span><span>A board's three emptiest sheets planned onto two together (PD: "build the joint re-nest of a board's last two sheets"). On Ben-H's 21141 prelam board OptiPlanning cut 31 parts on two sheets (93.2% with a head cut, 88.3% cut in columns); ours took three, filling the fullest sheet first. We could lay each of its sheets alone, but none of 176 first sheets our ways made left parts that went on one sheet. Now the parts are split in two and moved or swapped across, size by size, until each sheet holds its own, with the full head cut search where the quick one stalls; tried only where three sheets fill two to 94% or less. The knapsack also counts in 0.1 mm, so two 327 mm parts fill a 658.4 mm section exactly. The board now takes two sheets, as OptiPlanning's does. First 10 jobs: 530 sheets against 526 (was 531), the same on 8; the 4 over are Ben-H's 25 mm boards the factory ran with fewer parts (3) and a Ben-F ply board (1). The first 10 take about 7 minutes (was 6).</span></li>
+    <li data-date="2026-12-10"><span class="d">10 Dec 2026</span><span>Strips filled as a knapsack on a board's last parts (PD: "run the first 10 files through ... diagnose where we are getting it wrong"). Of the first 10 jobs' 8 extra sheets, 3 were boards the factory's file optimised only in part; 3 of the other 5 were strips the widest-first filler left short (OptiPlanning: two 495 mm strips of exactly 1,910 mm) and are now the factory's count. First 10 jobs: 531 sheets against 526 (was 534), the same on 8; still one over on a ply board Cut Rite cut with a stacked 713 mm piece, and on a prelam board OptiPlanning packed at 93% with deeper nesting. The first 10 take about 6 minutes (was 4).</span></li>
+    <li data-date="2026-12-09"><span class="d">9 Dec 2026</span><span>Head cuts (PD: "build head cuts next", after the benchmark showed most of what was left was small boards the factory cut on one sheet with a cut across first). A sheet may be cut across at the first part's length and each part ripped on its own: PTX pattern type 2 as Magi-Cut's guide (V1.09) sets it out, MAIN the head cut, a HEAD record for the part beyond, no retrim at the cut as Cut Rite cuts it, RULE2 on; a new head cut rule, the reader replays both parts, the drawings show the cut. Searched on a board's last 60 parts. Benchmark, 20 jobs: 1,163 sheets against the factories' 1,155 (1,175 without head cuts), the same on 16 jobs, more on 4, every nest keeping the rules; the largest job (1,175 parts) now 122, as Cut Rite. The benchmark now says where the factory's file optimised fewer parts than the cut list (one job, 536 of 573). Still one sheet over on a ply board Cut Rite packs at 89% with a cut at 1443 mm (ours finds 11 of its 12 parts). The full benchmark takes about five and a half minutes, two of them the head search. 34 tests.</span></li>
+    <li data-date="2026-12-09"><span class="d">9 Dec 2026</span><span>Grained boards turned before ripping, and the benchmark (PD: a job took 55 sheets where the factory's saw software took 54; "I have a lot of files that I want to pass through and check the efficacy"). The whole gap was one grained prelam, where Cut Rite turned 8 of 19 sheets and ours turned none: the grain turns with the board, so a board with grain now turns too, each grained part lying with its length along the stocked length (the grain rule checks it on turned sheets; the PTX writes GRAIN 2 on a turned pattern and the replay checks it). That job: 54 sheets, as Cut Rite. npm run benchmark runs every job in Zip files (20 so far, 11,399 parts) against the factory's own file, board by board, and keeps each run's totals as the score to beat: 1,175 sheets against 1,155, the same on 8 jobs, more on 12, every nest keeping the rules. What is left is mostly small boards the factory cut on one sheet with a head cut, not yet made here. 33 tests.</span></li>
+    <li data-date="2026-11-22"><span class="d">22 Nov 2026</span><span>The BOM and cut list written back with the boards counted (PD: "generate the number of boards when a BOM and cut list is added, and then regenerate the BOM and cut list with the number of boards as an output"; the BOM optional). Every run from a cut list now writes bom.csv and cutlist-placed.csv; Optimise takes an optional BOM after the cut list and shows each project's sheets, shared and on its own. On the five real projects: 225 sheets shared against 258 cut project by project, each project's share in its BOM, 2,563 cut list rows written back with their sheets. 33 tests.</span></li>
+    <li data-date="2026-11-14"><span class="d">14 Nov 2026</span><span>Each sheet ripped along the board or turned first (PD: "yes, build it", after the like-for-like comparison showed the whole gap to Cut Rite was three boards ripped along where Cut Rite and OptiPlanning turned the sheet). The nester packs a board sheet by sheet, each sheet along or turned, and repacks its emptiest few sheets onto one fewer; only boards with no grain are turned, and only in a beam saw's batch. A turned sheet is a PTX pattern of type 1 ("turn board before ripping"), replayed by the checker on the board turned, drawn 1220 x 2440 as Cut Rite draws it, and counted on Optimise's board table. Five real projects: 225 sheets as Cut Rite (OptiPlanning 226; ours were 228), 208 cutting cycles (214 and 175; ours were 209), Crystal 1187 3 to 2 sheets, 21061 13 to 12, Frosty White 68 to 67. The comparison now takes about two minutes. The run README says why the PTX goes into the saw's link software and never as a .saw. 32 tests.</span></li>
+    <li data-date="2026-11-13"><span class="d">13 Nov 2026</span><span>The run flow and its showcase (PD: "a button that helps us start a run... choose from a list of available projects once the system is connected. Or you can also upload manually... and a dummy flow that I can showcase to users"). Optimise opens on Start a run: where the projects come from (Homebook when connected, or a cut list uploaded as the Homag or Biesse project planner exports it), pick them (the system or a person; for a cut list, which saw cuts it and whether the optimisation agent improves the nest), then the files: PTX, cutting list, labels, drawings in HTML and PDF, a README and a zip, after every cut rule and the saw file's replay. Try with sample projects walks the same steps on a synthetic cut list of the ten test homes (<code>npm run sample</code>). The optimisation agent on the five real projects: Crystal 1187 from 3 sheets to 2, board 21061 from 13 cycles to 12, Frosty White left as it was (no better layout found); 227 sheets and 207 cycles in all, $0.76. 31 tests.</span></li>
+    <li data-date="2026-11-13"><span class="d">13 Nov 2026</span><span>Two screens and an optimisation agent (PD: "the interface is also simple, without too many tabs"; "instead of the creator function for the agent, give it the validation function"). Seven tabs became Optimise (the projects ready to produce with their due dates and forecast; the system picks or a person ticks; one button; the run with its files, folded drawings and Send to Homebook; past runs) and Settings (stock and sheet sizes, factories and machines, planning rules, each folded). One step behind both: <code>src/optimise.ts</code>, <code>POST /api/optimise</code>, <code>npm run optimise</code>; a project asked for that cannot go says why. The agent no longer nests from nothing: it is shown the platform's nest and re-lays a few sheets; the change is put in place and the whole board checked by every rule and the saw file, and kept only if it is better. 29 tests.</span></li>
+    <li data-date="2026-11-13"><span class="d">13 Nov 2026</span><span>One rulebook, for code and agents alike, and fewer cutting cycles (PD: "bake in this entire structure completely, both as part of the rule-based system and if it's an agent being deployed"; "then let's pick up the cutting cycles"). <code>src/rules.ts</code> holds the cut rules (one board a sheet, sheet size, saw settings, strips, pieces, rows, parts in a row, grain, sizes, every part once; books, waste and the file replay on the saw file) and the stock rules; the same words are the agents' instructions and the same ids name the code's checks, and a test holds the three together. Every nest passes <code>checkNest</code> before a batch writes a file, whoever made it. The nesting agent (Claude) answers in the nest's own structure, laid out by the platform and checked the same way; an answer that breaks a rule gets one repair and is otherwise never used; the Rules screen chooses who nests. The verifier now reads the rulebook's stock rules and names them by id: all ten scenarios agree with the code. The cutting-cycles pass repeats sheet patterns as the parts allow, never at a sheet more: 209 cycles on the five projects, against Cut Rite's 214 and OptiPlanning's 175. The nesting agent on the five projects' 59 boards of up to 150 parts (750 parts): every answer kept every rule (7 after one repair), 109 sheets against the platform's 110 and Cut Rite's 109, its saw file clean; the 1,182- and 280-part boards were left to the platform, two more for the budget, and one answer ran out of room. The agents' spend reached $10.20 of the $10 cap (four boards run at once); the budget now counts failed calls and boards in flight. 28 tests.</span></li>
+    <li data-date="2026-11-13"><span class="d">13 Nov 2026</span><span>The nester (PD: "yes, the nester"). The shelf packer laid parts in rows the full height of their strip; the new one cuts as a beam saw does, in up to four phases: strips, pieces crosscut from them, recut rows in a piece, and parts cut along a row (PTX phase 4 and its waste, 94, as the Interface Guide's example has them; RULE1 says the depth). Each sheet is filled with the strips that leave least over, and several orders are tried, a batch 200 more from a fixed seed. Five real projects: 228 sheets, from 258, against Cut Rite's 225 and OptiPlanning's 226; equal on 61 of 64 boards. The saw file replays clean, the checker now reads rows and the fourth phase, the drawings show every cut, and each saw's form takes its cut depth. 22 tests.</span></li>
+    <li data-date="2026-11-13"><span class="d">13 Nov 2026</span><span>The factory's sheet sizes and saw settings (PD: "fix 5 and 6"). The nest ran every board on 8 x 4 with a 4 mm blade; it now runs each board on its stocked sheet (Hazel Cambric 7.3 mm and PLPB 12 mm at 2440 x 1800, from MA's Cut Rite board list) and each saw's settings from the factories' own files: a 4.4 mm blade, 10 mm trims, strips no narrower than 55 mm (a narrower part is recut), books up to 45 mm high (two 18 mm sheets, not three). Editable: sheet sizes on Board stock, saw settings on each beam saw's form. Positions are kept to the saw file's 0.1 mm in the nest and the check. The five-project comparison: 258 sheets, from 267, against Cut Rite's 225; every board now on the factory's own sheet size. 21 tests.</span></li>
+    <li data-date="2026-11-13"><span class="d">13 Nov 2026</span><span>Comparison with Cut Rite and OptiPlanning (PD: "run the same data through our platform ... is it equally or better optimised ... are we getting the file correctly"). <code>npm run compare</code> takes a Nucleus cut list through the batch's own nest, PTX writer and check, sheet drawings and cutting list, and reads the factories' counts from their own files. On the five-project test: 267 sheets against Cut Rite's 225 and OptiPlanning's 226, so not yet as good; the gaps are listed. First fix: the PTX writer now takes every size and running total at the format's 0.1 mm, after its check caught a strip running 0.1 mm past the board on parts sized 633.65. 20 tests.</span></li>
+    <li data-date="2026-11-12"><span class="d">12 Nov 2026</span><span>Board counts and the verifier agent (PD: "give me the count of boards on a given day, keeping the MSL and JIT stock in mind ... try different permutations ... build an agent that is a verifier ... with the Claude key"). Ten scenarios, a ledger per board per day, a code check and a verifier agent on Claude. The code check found the orders wrong and they are fixed: a board several projects waited for was ordered as if each had the stock to itself, a part delivery on its way was ignored, and an MSL board was ordered only the shortfall, never back to its top-up. Orders are now worked out once a day per board. 19 tests.</span></li>
+    <li data-date="2026-11-12"><span class="d">12 Nov 2026</span><span>Saw files (PD: "can we do this work that we generally do with Cut Rite or OptiPlanning ... with our own software"; "do extensive testing"). The PTX format is published (Magi-Cut's Interface Guide, V1.09) and other optimisers write it for HOLZMA saws, so the patterns come from our own nest: rip, crosscut, recut, books for sheets cut alike, labels naming the drilling programs. An independent reader replays every cut; tested on 400 random cutting lists (18,453 parts, 4,985 sheets, 7,910 recuts, each part where the nest put it), books, the format's rules, and wrong files it must catch. Both factories now default to beam saws. The demo's batch: 45 patterns on MA's 51 sheets (4 as books), 8 at Avayukta, both clean. 18 tests.</span></li>
+    <li data-date="2026-11-12"><span class="d">12 Nov 2026</span><span>Forecast and buffer rules (PD: "will this be able to determine the timeline of the customer"; "no slot available for the next 2-3 days ... which other factory can I push this to? A whole set of buffer rules"). The plan run 14 days ahead gives every project its cut day, factory, dispatch and handover against its due date. Buffer rules on the Rules screen: wait for its own factory up to 2 days, move only if it hands over at least 1 day sooner, at most 3 extra days on the road, another region only when late at home, the reserve for late or escalated projects. Factories have a region and backup reach; machines can be marked down. The test batch adds a synthetic backup factory in Pune and MA's nesting machine down three days: T7 and T3 move to Avayukta, Pune is refused as no sooner. 12 tests.</span></li>
+    <li data-date="2026-11-12"><span class="d">12 Nov 2026</span><span>Sheet drawings (PD: "add the sheets visually per factory batch based on projects covered, so that visual check can be done by human"). Each machine's sheets drawn to scale, parts coloured by project, holes on the nest shown; a project picked shows only its sheets; sheets.html kept with every batch and in its zip. 10 tests.</span></li>
+    <li data-date="2026-11-12"><span class="d">12 Nov 2026</span><span>Configuration and the programme (PD: "add factory and machine types as a configuration, capacity, and more ... easy to understand the route"; "which projects are due for completion under the 45/55-day plan and which one needs prioritisation"). Machine types, factories with shifts and hours, a route per factory with lead days, machines with rate, efficiency and shifts, each stage's day shown on the route; the plan checks every stage. Each project's programme, handover due (programme, promise told or move-in), dispatch by, start by and state; open escalations in Homebook weigh in. The test batch now has promises, escalations and 45, 55 and 75-day projects. 10 tests.</span></li>
+    <li data-date="2026-11-12"><span class="d">12 Nov 2026</span><span>Built (PD: a separate application that knows MSL and just-in-time boards, picks the day's projects by priority, factory and machine, writes combined MPR or CIX files and keeps them, and sends the re-made modular BOM and cut list back to Homebook). Ten synthetic projects on a throwaway Homebook: four went in the first batch across MA Interiors (Homag) and Avayukta (Biesse), 37 sheets against 44 project by project, 193 files; each got BOM version 2 in Homebook, which filed its own BOM, cut list and cutting plan from it. 7 tests.</span></li>
+  </ul>
+</section>
+
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

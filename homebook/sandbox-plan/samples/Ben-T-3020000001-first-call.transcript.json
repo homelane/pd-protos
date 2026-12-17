@@ -1,0 +1,40 @@
+{
+ "orderId": "Ben-T-3020000001",
+ "kind": "first_call",
+ "mode": "call",
+ "synthetic": true,
+ "voices": "macOS say: Rishi and Tara (en_IN)",
+ "durationSec": 32.8,
+ "segments": [
+  {
+   "speaker": "inside_sales",
+   "start": 0.0,
+   "end": 6.22,
+   "text": "Hello, this is the HomeLane team calling about the estimate you filled in yesterday. Is this a good time?"
+  },
+  {
+   "speaker": "customer",
+   "start": 6.62,
+   "end": 11.74,
+   "text": "Yes, go ahead. We just got possession of a two BHK, and we want the kitchen and wardrobes done first."
+  },
+  {
+   "speaker": "inside_sales",
+   "start": 12.14,
+   "end": 20.15,
+   "text": "Understood. Your estimate came to six point four to eight point eight lakh. Would you like to visit the Whitefield studio on Sunday?"
+  },
+  {
+   "speaker": "customer",
+   "start": 20.55,
+   "end": 25.59,
+   "text": "Sunday works. We want something warm and low maintenance. Nothing high gloss, please."
+  },
+  {
+   "speaker": "inside_sales",
+   "start": 25.99,
+   "end": 32.44,
+   "text": "Noted. A designer will walk you through finishes on Sunday at eleven. I will send the confirmation now."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+---
+import '../styles/hl.css';
+import '../styles/internal.css';
+interface Props { title: string }
+const { title } = Astro.props;
+const nav = [
+  { href: '#decisions', label: 'Decisions' },
+  { href: '#flow', label: 'Personas and flow' },
+  { href: '#facts', label: 'Facts and sources' },
+  { href: '#pages', label: 'Pages' },
+  { href: '#tools', label: 'Test tools' },
+  { href: '#checks', label: 'Checks' },
+];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+    <style is:global>
+      .ibar { background: #10131C; color: #E9EAEE; position: sticky; top: 0; z-index: 20; }
+      .ibar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 56px; padding-top: 8px; padding-bottom: 8px; }
+      .ibar b { letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; color: var(--color-meadow-yellow); }
+      .ibar a { color: #E9EAEE; text-decoration: none; font-size: .875rem; }
+      .ibar a:hover { text-decoration: underline; }
+      .ibar .end { margin-left: auto; }
+      .isec { padding: 40px 0; border-top: 1px solid var(--border); scroll-margin-top: 64px; }
+      .report { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: .8125rem; line-height: 1.5; white-space: pre; }
+      .stat { font-size: 2rem; font-weight: 900; color: var(--heading); line-height: 1; }
+      .opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      td .pill { margin: 2px 4px 2px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="ibar">
+      <div class="wrap">
+        <b>Internal · PD only · not customer facing</b>
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a class="end" href="/">Open the customer site →</a>
+      </div>
+    </div>
+    <main id="main"><slot /></main>
+  </body>
+</html>

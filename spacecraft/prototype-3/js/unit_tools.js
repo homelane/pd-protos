@@ -40,10 +40,10 @@
   const solidMod=g=>{ const d=defOf(g); return !['hob','sink','chimney','hlslab','hlvtop','hlboard','hlcurtain'].includes(d.d2); };   // a curtain or blind hangs at the window: it never stops a unit
   // what a footprint would hit: catalogue units that share its height (not the one being replaced), and on the
   // floor, furniture (not props, not rugs)
-  function hits(box, vspan, skip){
+  function hits(box, vspan, skip, e){                                                        // e: px two may overlap (2, about 23 mm, unless said)
     const mods=layer.find('.modular').filter(g=>!skip.includes(g) && solidMod(g)).filter(g=>{ const [a,b]=spanN(g); return a<vspan[1]-0.05 && b>vspan[0]+0.05; });
     const floor=vspan[0]<1.5 ? layer.find('.sku').filter(n=>!skip.includes(n) && !n.getAttr('prop') && !((n.getAttr('mountFt')||0)>1.5)) : [];
-    return mods.concat(floor).filter(n=>overlap(box, boxOf(n), 2));
+    return mods.concat(floor).filter(n=>overlap(box, boxOf(n), e==null ? 2 : e));
   }
 
   // the room's openings it may not stand in: a doorway (and the floor in front of a sliding door or an opening),
@@ -87,7 +87,7 @@
   const familyOf=id=>{ const f=FAMILY.find(([,re])=>re.test(id||'')); if(f) return f[0];
     const n=String(((SKUS[id]||{}).name) || ((SKU_META[id]||{}).n) || '').toLowerCase(), g=BY_NAME.find(([,re])=>re.test(n)); return g ? g[0] : null; };
   // closed to new designs in the catalogue (SKU Creator's catalogue): kept where it stands, never offered as a swap
-  const closedPiece=k=>!!(((window.SKU_META||{})[k]||{}).hl||{}).closed;
+  const closedPiece=k=>!!((((typeof SKU_META!=='undefined' ? SKU_META : window.SKU_META)||{})[k]||{}).hl||{}).closed;   // (SKU_META is the page's own, not on window)
   const pieceId=n=>{ const k=n.getAttr('skuId'), o=SKUS[k]; return (o && o.id) || k; };
   const pieceKeys=()=>{ const seen=new Set(), out=[];                                      // one key per piece (the reveal may point one id at another)
     Object.keys(SKUS).forEach(k=>{ const o=SKUS[k]; if(!o || o.discontinued || closedPiece(k) || /^prop_/.test(k) || ['_placement','Props'].includes(o.cat)) return; const id=o.id||k;
@@ -116,8 +116,12 @@
       // be on the facade, not the structure itself"): its alternates are the box's other facades, one unit each, in the
       // kitchen's opening, not every unit of its class (361 for a base unit)
       const kf=window.SC_KITCHEN_FACADES ? SC_KITCHEN_FACADES(h.id) : null;
-      const pool=only ? only.map(o=>Object.assign({}, HL_CATALOGUE.items.find(x=>x.id===o.id), { facade:o.label })).filter(x=>x.id)      // the kitchen's opening: named units
-        : kf ? kf.others.map(o=>Object.assign({}, HL_CATALOGUE.items.find(x=>x.id===o.id), { facade:o.label })).filter(x=>x.id)
+      // a facade V3 makes is V3's unit (js/v3_units.js: in MODULES with its catalogue record, not in the catalogue's items);
+      // looked up in the items alone, every V3 layout was refused as "not a facade of this box" (PD, 12 Dec 2026: "I'm not
+      // able to select the two-drawer system for this particular unit ... We need this interchangeability to be there")
+      const itemOf=id=>HL_CATALOGUE.items.find(x=>x.id===id) || (MODULES[id] && MODULES[id].v3 && MODULES[id].hl ? Object.assign({}, MODULES[id].hl, { id }) : null);
+      const pool=only ? only.map(o=>Object.assign({}, itemOf(o.id), { facade:o.label })).filter(x=>x.id)      // the kitchen's opening: named units
+        : kf ? kf.others.map(o=>Object.assign({}, itemOf(o.id), { facade:o.label })).filter(x=>x.id)
         : HL_CATALOGUE.items.filter(x=>x.id!==h.id && classOf(x)===cls);
       const list=pool.filter(x=>MODULES[x.id] && !MODULES[x.id].discontinued && !x.discontinued && !x.closed).map(x=>{
         // auto-fit (PD, 6 Dec 2026: "it just shrunk in width completely ... It should ideally auto-fit in width and length
@@ -133,6 +137,12 @@
         const by=ok ? null : (()=>{ const p=spots[0]; if(room && !inRoom(p.box, room)) return 'outside the room'; const h=hits(p.box, vsp, [g])[0];   // what stops it, said
           if(h) return `hits ${(defOf(h).hl||{}).code || defOf(h).n || 'a piece'}`; return blocked(p.box, room, vsp) ? 'in front of a door or window' : null; })();
         const dw=carry && Math.abs(wMm-Wmm)<=25 ? 0 : wMm-Wmm, line=lineOf(x.role)===sameLine;
+        // carcass first, facade on it (PD, 13 Dec 2026: "if I have laid out a certain carcase structure, all the changes I do
+        // must be within that structure ... To change carcase is a separate flow"): Replace offers a facade on this carcass,
+        // made at its width (within one 5 mm step); another width is another carcass, sized first with the width field
+        const same=Math.abs(wMm-Wmm)<=5;
+        if(!same) return { id:x.id, name:x.facade || x.name, code:x.code, w:wMm, d:x.d_mm, h:x.h_mm, price, delta:price-now, tags:TAGS(x), fits:false, at:null, icon:x.icon, canRec:false,
+          fit:`Another carcass: made ${wMm} mm, this one is ${Wmm} mm. Change its width first, then the facade`, score:-200 - Math.abs(wMm-Wmm)/10 };
         const fit = ok ? (dw===0 ? (carry ? `Same width: made ${carry} wide` : 'Same width') : dw<0 ? `${-dw} mm narrower: leaves a gap` : 'Wider: fits the space') : (dw>0 ? `Wider by ${dw} mm: no room for it here` : `Does not fit here${by ? `: ${by}` : ''}`);
         return { id:x.id, name:x.facade ? `${x.facade}${carry ? `, ${carry} wide` : ''}` : carry && window.HL_NAME ? HL_NAME(dd, wFt) : x.name, code:x.code, w:wMm, d:dCarry || x.d_mm, h:x.h_mm, wft:carry ? wFt : null, dft:dCarry ? dFt : null, hft:hCarry ? hCarry/304.8 : null, price, delta:price-now, tags:TAGS(x).concat(line ? [] : [lineOf(x.role)==='gola' ? 'Other line: handleless' : 'Other line: with handles'], carry ? ['Made to measure'] : []),
           fits:!!ok, at:ok, fit, icon:x.icon, canRec:!!ok && line && dw>=0 && !PURPOSE.test(x.role),
@@ -180,6 +190,7 @@
     let n;
     // a unit that doesn't fit where the old one stood isn't laid over its neighbours: on 02's kitchen a 900 glass wall
     // unit swapped in for a 525 stood 188 mm inside the unit beside it (PD, 14 Oct 2026). Make room first
+    if(isMod(g) && a.fits===false && /^Another carcass/.test(a.fit||'')){ toast(`${esc(a.name)} is ${esc(a.fit.charAt(0).toLowerCase()+a.fit.slice(1))}.`, 7000); return; }
     if(isMod(g) && a.fits===false){ toast(`${esc(a.name)} doesn't fit here: ${esc(String(a.fit||'').toLowerCase()||'no room for it')}. Make room first (narrow or take out the unit beside it), then replace.`, 7000); return; }
     if(isMod(g)){
       const at=a.at || modPlacements(g, a.id, a.wft, a.dft)[0], attrs={ finish:g.getAttr('finish'), grade:g.getAttr('grade'), brands:Object.assign({}, g.getAttr('brands')||{}) }, rot=g.rotation(), was=defOf(g).n;
@@ -288,9 +299,13 @@
         + `<span class="ut-p ${a.delta>0?'up':a.delta<0?'dn':''}">${a.delta===0?'Same':(a.delta>0?'+':'-')+inr(a.delta)}</span></button>`).join('')
       + `</div>`;
   }
-  const _rp=window.renderProps;
-  window.renderProps=function(){ const r=_rp.apply(this, arguments); try{ if(listOpen && listOpen!==selected) listOpen=null; tools();
-      document.querySelectorAll('#prop .rf-l').forEach(l=>SC_LIST_SEARCH(l, { rows:'button', key:'apl' })); }catch(e){ console.warn('[unit tools]', e); } return r; };
+  // the Replace list a frame later, once however often the panel is drawn meanwhile (11 Dec 2026: a design laid piece by
+  // piece worked out the alternatives of every piece placed, freezing the page for seconds when a home opened)
+  const _rp=window.renderProps; let toolsT=0;
+  const toolsLater=()=>{ if(toolsT || window.SC_HEADLESS) return; toolsT=(window.requestAnimationFrame||setTimeout)(()=>{ toolsT=0;
+    try{ if(listOpen && listOpen!==selected) listOpen=null; const el=document.getElementById('prop'); if(el && !el.querySelector('.ut')) tools();
+      document.querySelectorAll('#prop .rf-l').forEach(l=>SC_LIST_SEARCH(l, { rows:'button', key:'apl' })); }catch(e){ console.warn('[unit tools]', e); } }); };
+  window.renderProps=function(){ const r=_rp.apply(this, arguments); toolsLater(); return r; };
 
   /* ---------------- made to measure: a unit's size, inside its SKU's ranges ---------------- */
   // A catalogue unit whose SKU allows a range of widths, heights or depths (js/hl_catalogue.js HL_SIZES) is made to the
@@ -320,6 +335,22 @@
     const inside=b=>!room || (b.x>=room.x()+wh-0.5 && b.y>=room.y()+wh-0.5 && b.x+b.w<=room.x()+room.width()-wh+0.5 && b.y+b.h<=room.y()+room.height()-wh+0.5);
     const free=sd=>{ let e=0; for(let ee=step; ee<=upto*FT+1e-6; ee+=step){ if(!inside(boxFor(sd, ee))) break;
       const b=boxFor(sd, ee+tol); if(hits(b, vs, [g]).length || blocked(b, room, vs)) break; e=ee; } return e/FT; };
+    return { plus:free(1), minus:free(-1) };
+  }
+  // the free space beside it to the millimetre (reach() steps 5 mm and keeps 2 px clear, about 23 mm at this scale: a
+  // 25 mm gap a neighbour freed read as 0 to 15 mm)
+  function reachExact(g, upto){
+    const f=frame(g), room=roomOf(g), W=g.getAttr('wft')*FT, D=g.getAttr('dft')*FT, vs=spanN(g), step=1/MMF*FT, wh=typeof WALL_HALF==='number' ? WALL_HALF : 3;
+    const boxFor=(sd, ee)=>{ const off=sd*ee/2; return boxAt(g.x()+f.ax*off, g.y()+f.ay*off, W+ee, D, f.rot); };
+    const inside=b=>!room || (b.x>=room.x()+wh-0.5 && b.y>=room.y()+wh-0.5 && b.x+b.w<=room.x()+room.width()-wh+0.5 && b.y+b.h<=room.y()+room.height()-wh+0.5);
+    // a unit it already touches (a corner unit a hair over its end) blocks it only where widening goes further into it
+    const near=layer.find('.modular').filter(n=>n!==g && solidMod(n)).filter(n=>{ const [p, q]=spanN(n); return p<vs[1]-0.05 && q>vs[0]+0.05; });
+    // measured without the outline's stroke (about 8 mm a side at this scale: a 25 mm gap read as 16)
+    const bare=n=>{ const r=n.getClientRect({ relativeTo:layer, skipStroke:true, skipShadow:true }); return { x:r.x, y:r.y, w:r.width, h:r.height }; };
+    const area=(a, b)=>Math.max(0, Math.min(a.x+a.w, b.x+b.w)-Math.max(a.x, b.x))*Math.max(0, Math.min(a.y+a.h, b.y+b.h)-Math.max(a.y, b.y));
+    const box0=boxFor(1, 0), base=new Map(near.map(n=>[n, area(box0, bare(n))]));
+    const free=sd=>{ let e=0; for(let ee=step; ee<=upto*FT+1e-6; ee+=step){ const b=boxFor(sd, ee);
+      if(!inside(b) || near.some(n=>area(b, bare(n))>base.get(n)+0.05) || blocked(b, room, vs)) break; e=ee; } return e/FT; };
     return { plus:free(1), minus:free(-1) };
   }
   // what is made to it, on its wall: a loft on it (and the loft's base, top filler and side panels), and a counter
@@ -405,7 +436,7 @@
   // the closures of the lofts laid again, made again to their new lofts (a top filler with no filler space left goes)
   function reclose(closures, swap){
     let gone=0; closures.forEach(n=>{ const d=defOf(n), to=swap.get(d.closureOf); if(!to || to===d.closureOf) return;
-      const id=window.HL_CLOSURE ? HL_CLOSURE(d.hl.role, to) : null; if(id) relaid(n, id); else { n.destroy(); gone++; } });
+      const id=window.HL_CLOSURE ? HL_CLOSURE(d.hl.role, to, null, window.HL_JOINERY_CEIL ? HL_JOINERY_CEIL(roomOf(n)) : null) : null; if(id) relaid(n, id); else { n.destroy(); gone++; } });
     return gone;
   }
   function changed(g){
@@ -413,6 +444,23 @@
     if(window.SCHomes && SCHomes.changed) SCHomes.changed(); if(selected===g) renderProps();
   }
   const mmOf=v=>{ const t=String(v||'').trim(); if(/['"′″]|ft|in\b/.test(t) && typeof parseFt==='function'){ const ft=parseFt(t); return isNaN(ft) ? NaN : ft*MMF; } return parseFloat(t.replace(/[^\d.]/g,'')); };
+  // the units it stands with on its wall, touching end to end from it on one side (sd +1 or -1), and the free wall
+  // beyond the last of them: widening a unit in a run pushes them along (PD, 12 Dec 2026: "We need to test what the
+  // manual journey of placing volumes and resizing them is": a unit between two others could not be widened at all)
+  function chainOf(g, f, sd, need){
+    const side=modSide(g), room=roomOf(g), vs=spanN(g), tol=0.1*FT, out=[]; let cur=g;
+    for(let k=0; k<40; k++){ const c=along(cur, f), w=cur.getAttr('wft')*FT/2, edge=c+sd*w;
+      const nx=layer.find('.modular').find(n=>!out.includes(n) && n!==g && modSide(n)===side && roomOf(n)===room && Math.round(n.rotation())===Math.round(g.rotation())
+        && !defOf(n).closureOf && !defOf(n).toWidth && !TOPS.test(defOf(n).d2) && spanN(n)[0]<vs[1]-0.05 && spanN(n)[1]>vs[0]+0.05
+        && Math.abs((along(n, f)-sd*n.getAttr('wft')*FT/2)-edge)<tol);
+      if(!nx) break; out.push(nx); cur=nx; }
+    const last=out[out.length-1]; return { units:out, free:last ? reach(last, need)[sd>0 ? 'plus' : 'minus'] : 0 };
+  }
+  function shove(units, f, d){
+    const done=new Set(); units.forEach(n=>{ const c=along(n, f), w=n.getAttr('wft')*FT/2;
+      [n, ...riders(n, f, c-w, c+w)].forEach(m=>{ if(done.has(m)) return; done.add(m); m.position({ x:m.x()+f.ax*d, y:m.y()+f.ay*d }); }); });
+    return done.size;
+  }
   // made to a width (mm): it widens into the free side (both, when both are free), shrinks away from a neighbour
   function setWidth(g, wish){
     if(locked()) return refuse(); const w=sizesOf(g), d=defOf(g); if(!w || !live(g)) return;
@@ -420,18 +468,41 @@
     const f=frame(g), c=along(g, f), W=g.getAttr('wft')*FT, a0=c-W/2, b0=c+W/2, now=Math.round(W/FT*MMF);
     let want=HL_SNAP_W(d, mm), note=want!==Math.round(mm) ? ` (its steps: ${w.step} mm${mm<w.min ? `; ${w.min} at the least` : mm>w.max ? `; ${w.max} at the most` : ''})` : '';
     if(want===now){ toast(`It is ${now} mm wide already${note}.`, 3000); return; }
-    let a1=a0, b1=b0;
-    if(want<now){ const r=reach(g, 0.02), cut=(now-want)/MMF*FT;                            // shrink away from the side it stands against
-      if(r.minus<0.01 && r.plus>=0.01) b1=b0-cut; else if(r.plus<0.01 && r.minus>=0.01) a1=a0+cut; else { a1=a0+cut/2; b1=b0-cut/2; } }
-    else { const r=reach(g, (want-now)/MMF), room=(r.plus+r.minus)*MMF;
+    // one carcass at a time, nothing pushed along (PD, 13 Dec 2026: "If I want to change the sizes, I have to first change
+    // the first one to 500, the next one to 500, and then reapply the validations again"): a widening takes only the free
+    // space beside it; a shrink frees its space on the side of the narrower neighbour, the one likely to grow into it
+    let a1=a0, b1=b0, pushed=0, freed='';
+    if(want<now){ const r=reach(g, 0.02), cut=(now-want)/MMF*FT;
+      const nb=sd=>{ const e=along(g, f)+sd*W/2; return layer.find('.modular').filter(n=>n!==g && isMod(n) && modSide(n)===modSide(g) && roomOf(n)===roomOf(g) && Math.round(n.rotation())===Math.round(g.rotation())
+        && spanN(n)[0]<spanN(g)[1]-0.05 && spanN(n)[1]>spanN(g)[0]+0.05 && Math.abs((along(n, f)-sd*n.getAttr('wft')*FT/2)-e)<0.1*FT)[0]; };
+      const P=r.plus<0.01, M=r.minus<0.01;                                                   // touching on that side
+      let keep;                                                                                  // the edge that stays: -1 its start, 1 its end
+      if(M && !P) keep=-1; else if(P && !M) keep=1;
+      else if(P && M){ const np=nb(1), nm=nb(-1), gain=now-want;
+        // the neighbour that can be made that much wider takes it (a pull-out made only at 150 or 300 can't); of two, the narrower
+        const can=n=>{ if(!n) return false; const dn=defOf(n), w0=Math.round(n.getAttr('wft')*MMF); if(!(window.HL_SIZES && HL_SIZES(dn, 'w'))) return false; const s=HL_SNAP_W(dn, w0+gain, 'down'); return s && s>w0 && Math.abs(s-(w0+gain))<=5; };
+        const cp=can(np), cm=can(nm), wp=np ? np.getAttr('wft') : Infinity, wm=nm ? nm.getAttr('wft') : Infinity;
+        keep=cp && !cm ? -1 : cm && !cp ? 1 : wp<=wm ? -1 : 1;
+        const by=keep<0 ? np : nm; if(by) freed=` The ${now-want} mm it frees is beside the ${esc(defOf(by).n||'unit')}: widen that one into it.`; }
+      if(keep===-1) b1=b0-cut; else if(keep===1) a1=a0+cut; else { a1=a0+cut/2; b1=b0-cut/2; } }
+    else { const r0=reachExact(g, (want-now)/MMF), slack=1.5/MMF;                          // a millimetre and a half is drawing, not a clash
+      const r={ plus:r0.plus>0 || r0.minus===0 ? r0.plus+slack : 0, minus:r0.minus>0 || r0.plus===0 ? r0.minus+slack : 0 }; if(r0.plus===0 && r0.minus===0){ r.plus=0; r.minus=0; }
+      // a kitchen unit may take the fillers at its row's walls too: the row is laid end to end after, the fillers made again
+      // (PD, 13 Dec 2026: "the filler should readjust after it has done my work"; js/kitchen_kit.js HL_KITCHEN_REFILL)
+      if(window.HL_KITCHEN_SLACK){ const fp=HL_KITCHEN_SLACK(g, 1)/FT, fm=HL_KITCHEN_SLACK(g, -1)/FT; r.plus+=fp; r.minus+=fm; r0.plus+=fp; r0.minus+=fm; }
+      const room=(r.plus+r.minus)*MMF;
       if(room < want-now-0.5){ const fit=HL_SNAP_W(d, now+room, 'down');
-        if(!fit || fit<=now){ toast(`No room to widen it here: ${Math.round(room)} mm free beside it.`, 4000); return; }
-        note=` (${want} would not fit: ${Math.round(room)} mm free beside it)`; want=fit; }
+        if(!fit || fit<=now){ toast(`No room to widen it: ${Math.round((r0.plus+r0.minus)*MMF)} mm free beside it${window.HL_KITCHEN_BEFORE && HL_KITCHEN_BEFORE(g) ? ' (the run\'s fillers are at their 50 mm)' : ''}. Make the unit beside it narrower first: one carcass at a time, nothing is pushed along.`, 6000); return; }
+        note=` (${want} would not fit: ${Math.round((r0.plus+r0.minus)*MMF)} mm free beside it; make the unit beside it narrower first)`; want=fit; }
       const grow=(want-now)/MMF*FT, P=r.plus*FT, M=r.minus*FT;
       let gp=Math.min(P, grow/2), gm=Math.min(M, grow-gp); gp=Math.min(P, grow-gm);           // half each way when both are free
       a1=a0-gm; b1=b0+gp; }
+    const snap=window.HL_KITCHEN_BEFORE ? HL_KITCHEN_BEFORE(g) : null;
     const was=g.getAttr('price')||0, sel=selected, n=spanTo(g, a1, b1); if(sel===g && selected!==g) selectNode(g);      // a loft laid again selects itself
-    toast(`${esc(d.hl.code)} made ${want} mm wide${note}${n ? `; the ${n>1 ? n+' units' : 'unit'} made to it follow${n>1?'':'s'}` : ''}. ${inr(g.getAttr('price')-was)} ${g.getAttr('price')>=was?'more':'less'}. Ctrl+Z undoes it.`, 5000);
+    const refill=snap && window.HL_KITCHEN_REFILL ? HL_KITCHEN_REFILL(snap, g) : ''; if(refill){ freed=` In the run, ${refill}.`; }
+    if(sel===g && selected!==g && g.getLayer()) selectNode(g);
+    if(g.getLayer()){ const w2=Math.round(g.getAttr('wft')*MMF); if(Math.abs(w2-want)>1) want=w2; }   // the run's fillers may have had it take some back (never a filler over 100 mm)
+    toast(`${esc(d.hl.code)} made ${want} mm wide${note}${n ? `; the ${n>1 ? n+' units' : 'unit'} made to it follow${n>1?'':'s'}` : ''}${pushed ? `; ${pushed>1 ? 'the units' : 'the unit'} beside it moved along` : ''}. ${inr(g.getAttr('price')-was)} ${g.getAttr('price')>=was?'more':'less'}.${freed} Ctrl+Z undoes it.`, 5000);
     changed(g);
   }
   // made to a height or depth (mm), with the run it stands in; the lofts over them follow
@@ -492,7 +563,11 @@
     let hRow=null;
     if(R.h || counterUnit(g)){ hRow=document.createElement('div'); hRow.className='prop-row'; hRow.innerHTML=`<span class="k">Height</span><span class="v">${Math.round((g.getAttr('hft')||d.heightFt)*MMF)} mm</span>`; if(wRow) wRow.after(hRow); }
     if(R.w) field('w', wRow); if(R.h) field('h', hRow); if(R.d) field('d', dRow);
+    // a kitchen base unit's depth in mm, to its front (a V2 unit's own runs 25 mm on to its handles): one line for them all
+    if(counterUnit(g) && dRow && dRow.querySelector('.v')){ const dm=Math.round((g.getAttr('dft')||d.depthFt)*MMF), gap=d.v3 || !window.SCV3_FRONT_GAP ? 0 : SCV3_FRONT_GAP(d);
+      dRow.querySelector('.v').textContent=gap ? `${dm-gap} mm to its front` : `${dm} mm`; }
     const any=R.w || R.h || R.d, pr=window.HL_PRICE ? HL_PRICE(d, g.getAttr('wft'), g.getAttr('hft'), g.getAttr('dft'), g.getAttr('finish')) : { lines:[] };
+    if(d.v3tv && window.SCV3Price){ const x=SCV3Price.tv(g); if(x) pr.lines=[SCV3Price.note(x)]; }   // a TV unit: V3 by material, from its bays (js/v3_price.js)
     const side=window.HL_SIDE_PANELS && HL_SIDE_PANELS(g); if(side) pr.lines=pr.lines.concat(side.line);   // its side panels at open ends, in its price
     if(!any && !pr.lines.length) return;
     const now=Math.round(g.getAttr('wft')*MMF), r=!R.w || locked() ? { plus:0, minus:0 } : reach(g, Math.max(0, (R.w.max-now)/MMF));
@@ -502,7 +577,9 @@
       return `${AXN[a]} ${x.min} to ${x.max}${x.step>1 ? ` in ${x.step}s` : ''}`; };
     const box=document.createElement('div'); box.className='us';
     box.innerHTML=(any ? `<div class="us-n">Made to measure, mm: <b>${[span_('w', R.w), span_('h', R.h), span_('d', R.d)].filter(Boolean).join(' · ')}</b>. Catalogue ${[R.w || {}, R.h || {}, R.d || {}].map((x,i)=>x.built ? `${['W','H','D'][i]} ${x.built}` : '').filter(Boolean).join(', ')}.`
-        + (counterUnit(g) ? ' Height is the kitchen counter\'s: it goes for all its base units; depth is the counter\'s.' : gh>1 ? ` Height and depth go for the ${gh} side by side with it.` : '') + `</div>` : '')
+        + (counterUnit(g) ? (d.v3 || (window.SCV3 && SCV3.on && layer.find('.modular').some(n=>defOf(n).v3 && roomOf(n)===roomOf(g)))
+            ? ' Height and depth are the kitchen\'s: every base unit stands 852 mm to its top with its front 578 mm from the wall (V3\'s 560 mm box and its 18 mm front), so they are set for the kitchen, not unit by unit.'
+            : ' Height is the kitchen counter\'s: it goes for all its base units; depth is the counter\'s.') : gh>1 ? ` Height and depth go for the ${gh} side by side with it.` : '') + `</div>` : '')
       + (fit && fit>now ? `<button class="btn" data-us="fill" title="Widen it into the free wall beside it">&#8596; Fill the space · ${fit} mm</button>` : '')
       + (pr.lines.length ? `<div class="us-p">Price ${inr(g.getAttr('price')||0)}: ${pr.lines.map(esc).join('; ')}.</div>` : '');
     (hRow || wRow || dRow || el.querySelector('.pn')).after(box);
@@ -560,7 +637,7 @@
       m.position({ x:bx+f.ax*ca+f.fx*D1/2, y:by+f.ay*ca+f.fy*D1/2 }); redrawModule(m); repriceModule(m); made.push(m); }
     g.destroy(); return made;
   }
-  window.SCUnitSize={ remake, set:setWidth, size:setSize, fill, reach, sizes:sizesOf, range:rangeOf, group:runOf, merge:mergeUnits, loftsOver, span:spanTo };   // span: put g on [a, b] px along its wall, what is made to it following (no reach test: the caller knows the space is free)
+  window.SCUnitSize={ remake, set:setWidth, size:setSize, fill, reach, reachExact, sizes:sizesOf, range:rangeOf, group:runOf, merge:mergeUnits, loftsOver, span:spanTo };   // span: put g on [a, b] px along its wall, what is made to it following (no reach test: the caller knows the space is free)
 
   /* ---------------- copy and paste ---------------- */
   let clip=null, lastPasted=null;
@@ -611,7 +688,7 @@
   const sorted=list=>(list||[]).map(x=>JSON.stringify(x)).sort();
   const planOf=plan=>{ const rooms=plan.rooms||[];
     return [sorted(rooms), sorted((plan.openings||[]).map(o=>Object.assign({}, o, { room:rooms[o.room] ? roomKey(rooms[o.room]) : o.room })))]; };
-  const geomOf=plan=>{ const rooms=(plan.rooms||[]).map(r=>Object.assign({}, r, { services:null, paint:null, hlPaint:null, accent:null }));
+  const geomOf=plan=>{ const rooms=(plan.rooms||[]).map(r=>Object.assign({}, r, { services:null, paint:null, hlPaint:null, accent:null, structure:null }));
     return JSON.stringify(planOf({ rooms, openings:plan.openings })); };
   const sigOf=rec=>JSON.stringify([rec.plan.status, planOf(rec.plan), sorted(rec.design.modules), sorted(rec.design.skus), sorted(rec.design.rugs), rec.params]);
   function capture(){
@@ -662,7 +739,7 @@
       clearDesign();
       const F2=v=>(v/FT).toFixed(2), byKey=new Map((s.plan.rooms||[]).map(d=>[roomKey(d), d]));     // each room's paint, wallpaper and services, by where it is
       layer.find('.room').forEach(r=>{ const d=byKey.get([r.getAttr('roomLabel')||'', F2(r.x()), F2(r.y()), F2(r.width()), F2(r.height())].join('|'));
-        if(d) r.setAttrs({ services:d.services, paint:d.paint, hlPaint:d.hlPaint, accent:d.accent }); });
+        if(d){ r.setAttrs({ services:d.services, paint:d.paint, hlPaint:d.hlPaint, accent:d.accent, structure:d.structure||null }); if(window.SCStructure) SCStructure.draw(r); } });   // (its columns and beams: js/structure.js)
       if(s.params) currentParams=Object.assign({}, s.params);
       SCHomes.rebuildDesign({ design:s.design, notes:s.notes });
       if(typeof restackFloor==='function') restackFloor();
@@ -680,6 +757,7 @@
     if(d<0) return d===-1 ? 'one unit or piece removed' : `${-d} units and pieces removed`;
     const D=s=>JSON.stringify([sorted(s.design.modules), sorted(s.design.skus), sorted(s.design.rugs)]);
     if(D(a)!==D(b)) return 'a change to the units or furniture';
+    if(JSON.stringify((a.plan.rooms||[]).map(r=>r.structure||null))!==JSON.stringify((b.plan.rooms||[]).map(r=>r.structure||null))) return 'a change to the columns or beams';
     return 'a change to paint, wallpaper or services';
   }
   function undo(){
@@ -718,6 +796,8 @@
     else if(k==='v'){ if(clip){ stop(); paste(); } }
   }, true);
 
-  window.SCUnitTools={ alternates, replace:(g,i)=>replace(g, alternates(g).list[i]), copy, paste, undo, redo, steps:()=>({ back:U.back.length, fwd:U.fwd.length }), check, discontinued };
+  // one action in stages (a TV wall laid, then its console built in V3's bays a moment later): one step, not one per stage
+  async function hold(fn){ before(); clearTimeout(U.t); U.quiet++; try{ return await fn(); } finally { U.quiet--; check(); } }
+  window.SCUnitTools={ alternates, replace:(g,i)=>replace(g, alternates(g).list[i]), copy, paste, undo, redo, steps:()=>({ back:U.back.length, fwd:U.fwd.length }), check, hold, discontinued };
   paint();
 })();

@@ -1,0 +1,79 @@
+# What the container builds may read from Protos (containers/README.md). The build context is this whole folder, so
+# this list keeps keys, real customer data, runtime stores, installs and the heavy regenerable files out of every image.
+# It follows .gitignore; `npm run containers -- check` fails if a key or a real-data path is not left out here.
+
+# git, editors, Claude Code's per-machine state
+.git
+**/.DS_Store
+**/.claude
+x
+
+# installs, caches and builds (each image installs and builds its own)
+**/node_modules
+**/.vite
+**/.vite-build
+**/.cache
+**/dist
+**/.astro
+**/.ssr
+OMS Alterego/oms-console/preview
+tools/.logs
+tools/.adlc
+tools/.journeys
+tools/.release
+tools/.design-sync
+AEO Web Alterego/web/reports
+AEO Web Alterego/web/.vercel
+AEO Web Alterego/web/.vercel-deploy
+AEO Web Alterego/web/dist-dc
+
+# keys: never in an image (compose.yaml mounts them read-only at run time)
+**/.env
+**/.env.*
+!**/.env.example
+**/*claude-key*
+**/service-token
+**/pg.url
+**/*.pem
+**/*.key
+
+# runtime stores: each container keeps its own in a volume (compose.yaml)
+**/.data
+**/.data-*
+SKU Creator Alterego/server/storage
+OMS Alterego/oms-console/server/data/pg
+OMS Alterego/oms-console/server/data/files
+OMS Alterego/oms-console/server/data/sandbox/pg
+OMS Alterego/oms-console/server/data/sandbox/files
+Timeline Alterego/server/data/plans.json
+Timeline Alterego/server/data/assumptions.local.json
+# SKU Creator V2's working copies (its .gitignore): phase 0's clone of v1's database and export, the Nucleus copy run, perf scratch
+SKU Creator V2/phase0/work
+SKU Creator V2/nucleus/work
+SKU Creator V2/tools/.perf
+
+# real customer data: never in an image
+SpaceCraft Alterego/spacecraft-homes
+SpaceCraft Alterego/spacecraft-drawings
+Timeline Alterego/server/data/seed/quotes
+OMS Alterego/oms-console/server/scripts/fixtures/site-photos/*.jpg
+Factory Alterego/Homag Test 5 Projects file*
+Factory Alterego/Test 5 Projects BESSIE File*
+Nuc*[Dd]ump*
+DC[ _]Nucleus*
+HomelaneStore-production
+HomelaneStore-code.zip
+SKU Creator V2.zip
+
+# heavy and regenerable, or third-party pictures (mounted from this Mac where a container needs them)
+AEO Web Alterego/content-engine/data
+AEO Web Alterego/content-engine/report.html
+SpaceCraft Alterego/plan-corpus/*/images
+SpaceCraft Alterego/plan-corpus/*/gallery.html
+SpaceCraft Alterego/prototype-4/external/data/photos
+SpaceCraft Alterego/prototype-5/bench/.ml
+SpaceCraft Alterego/prototype-5/bench/latest
+SpaceCraft Alterego/deploy
+SpaceCraft Alterego/prototype-2
+SpaceCraft Alterego/prototype-3/data/room_budgets.js
+SpaceCraft Alterego/prototype-3/data/kitchen_kit.js

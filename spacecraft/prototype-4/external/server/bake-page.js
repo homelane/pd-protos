@@ -396,7 +396,15 @@
       for (let i = 0; i < 60 && still < 3; i++) { await sleep(500); const n = count(); still = n === last ? still + 1 : 0; last = n } }
     window.SC4X_STEP = 'glb'
     const lights = []; v3_scene.updateMatrixWorld(true); v3_scene.traverse((o) => { if (o.isPointLight || o.isSpotLight) { const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld).multiplyScalar(0.3048); lights.push({ kind: o.isSpotLight ? 'spot' : 'point', at: [p.x, p.y, p.z], color: '#' + o.color.getHexString(), power: o.intensity }) } })
-    const glb = writeGLB(v3_scene), rooms = roomsOf(), centre = _layoutCenter()
+    // the walls in the look the visitor sees (job.walls: room label -> { body, accent } colours, as the viewer paints them for a
+    // whole-home look: web/house3d.js paintLooks); a paper stays as it is. Put back after, as the scene's materials are shared
+    const repainted = []
+    if (job.walls) v3_scene.traverse((o) => { const u = o.userData || {}
+      if (!o.isMesh || Array.isArray(o.material) || (u.paint !== 'body' && u.paint !== 'accent') || !u.room || !u.room.getAttr) return
+      const w = job.walls[u.room.getAttr('roomLabel')], hex = w && (u.paint === 'body' ? w.body : w.accent); if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return
+      repainted.push([o, o.material]); o.material = o.material.clone(); o.material.color.set(hex) })
+    let glb; try { glb = writeGLB(v3_scene) } finally { for (const [o, m] of repainted) { o.material.dispose(); o.material = m } }
+    const rooms = roomsOf(), centre = _layoutCenter()
     if (typeof setView === 'function') setView('2d')
     return { glb: await b64(new Blob([glb])), meta: { rooms, centre, wallH: WALL_H, wallT: WALL_T, lights, ft: 0.3048, meshes: writeGLB.skipped.n, missing: missingN } }
   }

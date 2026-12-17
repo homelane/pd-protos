@@ -1,0 +1,912 @@
+{
+ "made": "2026-12-10",
+ "source": "Nucleus's front formulas (the Nucleus dump of 6 Nov 2026, SKU Creator V2's reader); widths and heights as sold (Atom)",
+ "loops": {
+  "K7": [
+   {
+    "key": "S",
+    "label": "1 shutter",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      600,
+      900
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "W1S",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-W1S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-36-2",
+        "x": "1",
+        "z": "36+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "widths": {
+     "min": 600,
+     "max": 900,
+     "usual": [
+      600,
+      800,
+      900
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "W2S",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-W2S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-36-2",
+        "x": "1",
+        "z": "36+1"
+       },
+       {
+        "name": "G Profile Plain Shutter Right",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-36-2",
+        "x": "(W/2)+1",
+        "z": "36+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "A",
+    "label": "1 glass shutter, aluminium frame",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      400,
+      450,
+      500
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "W1AGS",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter",
+        "type": "AS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(A|A)",
+    "label": "2 glass shutters, aluminium frame",
+    "widths": {
+     "min": 600,
+     "max": 900,
+     "usual": [
+      600,
+      800,
+      900
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "W2AGS",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter Left",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       },
+       {
+        "name": "Aluminium Shutter Right",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "O",
+    "label": "Open, removable shelves",
+    "widths": {
+     "min": 200,
+     "max": 900,
+     "usual": [
+      200,
+      250,
+      300
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      900
+     ]
+    },
+    "openings": {
+     "None": {
+      "code": "OW-1RS",
+      "fronts": []
+     }
+    }
+   },
+   {
+    "key": "OM",
+    "label": "Open, for a microwave",
+    "widths": {
+     "min": 600,
+     "max": 600,
+     "usual": [
+      600
+     ],
+     "heights": [
+      450
+     ],
+     "hRange": [
+      450,
+      450
+     ]
+    },
+    "openings": {
+     "None": {
+      "code": "OW-Microwave",
+      "fronts": []
+     }
+    }
+   }
+  ],
+  "K8": [
+   {
+    "key": "S",
+    "label": "1 shutter",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      400,
+      500,
+      600
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Gola": {
+      "code": "Gola-W1S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "widths": {
+     "min": 600,
+     "max": 900,
+     "usual": [
+      600,
+      800,
+      900
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Gola": {
+      "code": "Gola-W2S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "A",
+    "label": "1 glass shutter, aluminium frame",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      400,
+      450,
+      600
+     ],
+     "heights": [
+      600
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Gola": {
+      "code": "Gola-W1AGS",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter",
+        "type": "AS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(A|A)",
+    "label": "2 glass shutters, aluminium frame",
+    "widths": {
+     "min": 600,
+     "max": 900,
+     "usual": [
+      700,
+      800,
+      900
+     ],
+     "heights": [
+      600,
+      700
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Gola": {
+      "code": "Gola-W2AGS",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter Left",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       },
+       {
+        "name": "Aluminium Shutter Right",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "K9": [
+   {
+    "key": "S",
+    "label": "Chimney unit, 1 shutter",
+    "widths": {
+     "min": 450,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      600,
+      650,
+      700
+     ],
+     "hRange": [
+      550,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "WAQ1S",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-WAQ1S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-36-2",
+        "x": "1",
+        "z": "36+1"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-WAQ1S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(S|S)",
+    "label": "Chimney unit, 2 shutters",
+    "widths": {
+     "min": 650,
+     "max": 900,
+     "usual": [
+      650,
+      700,
+      900
+     ],
+     "heights": [
+      600,
+      700
+     ],
+     "hRange": [
+      550,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "WAQ2S",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-WAQ2S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-36-2",
+        "x": "1",
+        "z": "36+1"
+       },
+       {
+        "name": "G Profile Plain Shutter Right",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-36-2",
+        "x": "(W/2)+1",
+        "z": "36+1"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-WAQ2S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       },
+       {
+        "name": "Gola Plain Shutter Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-2",
+        "x": "(W/2)+1",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "K10": [
+   {
+    "key": "L",
+    "label": "L corner, 2 shutters",
+    "widths": {
+     "min": 650,
+     "max": 750,
+     "usual": [
+      650,
+      700,
+      750
+     ],
+     "heights": [
+      600,
+      650,
+      700
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "WLC2S",
+      "fronts": [
+       {
+        "name": "Plain Shutter L Corner Right",
+        "type": "PSLC",
+        "kind": "door",
+        "w": "W-D-2",
+        "h": "H-2",
+        "x": "D+1",
+        "z": "1"
+       },
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-D-20-2",
+        "h": "H-2",
+        "x": "D",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-WLC2S",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter L Corner Right",
+        "type": "GPRPSLC",
+        "kind": "door",
+        "w": "W-D-2",
+        "h": "H-36-2",
+        "x": "D+1",
+        "z": "36+1"
+       },
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-D-20-2",
+        "h": "H-36-2",
+        "x": "D",
+        "z": "36+1"
+       }
+      ]
+     },
+     "Gola": {
+      "code": "Gola-WLC2S",
+      "fronts": [
+       {
+        "name": "Gola Plain Shutter L Corner Right",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-D-2",
+        "h": "H-2",
+        "x": "D+1",
+        "z": "1"
+       },
+       {
+        "name": "Gola Plain Shutter Left",
+        "type": "GPS",
+        "kind": "door",
+        "w": "W-D-20-2",
+        "h": "H-2",
+        "x": "D",
+        "z": "1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "B:S",
+    "label": "Blind corner, 1 shutter",
+    "widths": {
+     "min": 700,
+     "max": 800,
+     "usual": [
+      700,
+      750,
+      800
+     ],
+     "heights": [
+      600,
+      650,
+      700
+     ],
+     "hRange": [
+      450,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "WBC-Left",
+      "fronts": [
+       {
+        "name": "Filler 1",
+        "type": "FL",
+        "kind": "return",
+        "w": "70",
+        "h": "H-2",
+        "x": "D",
+        "z": "1"
+       },
+       {
+        "name": "Filler 2",
+        "type": "FL",
+        "kind": "filler",
+        "w": "50",
+        "h": "H-2",
+        "x": "D",
+        "z": "1"
+       },
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-D-70-2",
+        "h": "H-2",
+        "x": "D+70+1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-WBC-Left",
+      "fronts": [
+       {
+        "name": "Filler 1",
+        "type": "FL",
+        "kind": "return",
+        "w": "70",
+        "h": "H-2",
+        "x": "W-(W-D-70-2)-72",
+        "z": "1"
+       },
+       {
+        "name": "Filler 2",
+        "type": "FL",
+        "kind": "filler",
+        "w": "50",
+        "h": "H-2",
+        "x": "W-(W-D-72)-72+18",
+        "z": "1"
+       },
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-D-70-2",
+        "h": "H-36-2",
+        "x": "W-(W-D-70-1)",
+        "z": "36+1"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "K11": [
+   {
+    "key": "T",
+    "label": "Lift-up, 1 shutter",
+    "widths": {
+     "min": 450,
+     "max": 900,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      300,
+      350,
+      400
+     ],
+     "hRange": [
+      300,
+      600
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "W1TL",
+      "fronts": [
+       {
+        "name": "Lift Up Plain Shutter",
+        "type": "LPS",
+        "kind": "lift",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-W1TL",
+      "fronts": [
+       {
+        "name": "G Profile Lift Up Plain Shutter",
+        "type": "GPRLPS",
+        "kind": "lift",
+        "w": "W-2",
+        "h": "H-36-2",
+        "x": "1",
+        "z": "36+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "TA",
+    "label": "Lift-up, glass in an aluminium frame",
+    "widths": {
+     "min": 450,
+     "max": 900,
+     "usual": [
+      450,
+      600,
+      700
+     ],
+     "heights": [
+      300,
+      350
+     ],
+     "hRange": [
+      300,
+      600
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "W1TLAG",
+      "fronts": [
+       {
+        "name": "Lift Up Aluminium Shutter",
+        "type": "LAS",
+        "kind": "lift",
+        "w": "W-2",
+        "h": "H-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "TT",
+    "label": "Two lift-ups, glass in aluminium frames",
+    "widths": {
+     "min": 600,
+     "max": 900,
+     "usual": [
+      600,
+      800,
+      900
+     ],
+     "heights": [
+      600,
+      700
+     ],
+     "hRange": [
+      600,
+      900
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "WDLAG-v1",
+      "fronts": [
+       {
+        "name": "Dual Liftup Alu Shutter Bottom",
+        "type": "DLASB",
+        "kind": "lift",
+        "w": "W-2",
+        "h": "(H/2)-2",
+        "x": "1",
+        "z": "1",
+        "glass": true
+       },
+       {
+        "name": "Dual Liftup Alu Shutter Top",
+        "type": "DLAST",
+        "kind": "lift",
+        "w": "W-2",
+        "h": "(H/2)-2",
+        "x": "1",
+        "z": "(H/2)+1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

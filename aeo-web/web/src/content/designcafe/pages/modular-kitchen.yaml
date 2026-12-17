@@ -1,0 +1,39 @@
+path: /modular-kitchen
+title: Modular kitchens, designed around how you cook | DesignCafe
+description: "Straight, parallel, L-shaped, U-shaped or with an island, planned around how you cook. A modular kitchen with DesignCafe typically costs {fact:price_kitchen}."
+kind: service
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Kitchens, href: /modular-kitchen }
+reviewedBy: kitchen-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: pageHead
+    eyebrow: Kitchens
+    heading: A kitchen planned around how you cook.
+    lede: "Straight, parallel, L-shaped, U-shaped or with an island, planned with your designer around your space and your routine. A modular kitchen typically costs {fact:price_kitchen}."
+    image: kitchen-with-breakfast-counter
+    imageAlt: "An L-shaped kitchen with fluted cabinets and a breakfast counter, from DesignCafe's DC Signature range"
+  - type: answer
+    question: What does a modular kitchen cost with DesignCafe?
+    answer: "A modular kitchen typically costs {fact:price_kitchen}, depending on its size, its layout, the finishes and the accessories inside it."
+    points:
+      - Smaller straight and parallel kitchens cost the least, L-shaped and U-shaped kitchens more, and premium kitchens with imported finishes and high-end appliances the most.
+      - The type, number and brand of appliances all add to the budget.
+  - type: answer
+    question: Which layout suits my kitchen?
+    answer: A straight kitchen suits a small space or a studio apartment; a parallel kitchen suits a narrow room, with counters on opposite walls; an L-shape uses a corner well and gives plenty of storage; a U-shape suits a larger kitchen; and an island suits an open layout.
+  - type: lookPicker
+    heading: Kitchens you might be drawn to
+    sub: Say yes or no to a few, and your designer starts from what you like.
+  - type: estimator
+    heading: Begin a brief for your kitchen
+    sub: Tell us how big your home is and how you cook. You see what kitchens like it cost with us.
+    scope: kitchen
+  - type: faq
+    heading: Kitchen questions
+    items:
+      - q: What are the kitchen cabinets made of?
+        a: "For wet areas DesignCafe uses boiling-water-proof (BWP) and high-moisture-resistant (HDHMR) plywood, and its gold plywood has a eucalyptus core that is naturally termite and borer proof. Every modular kitchen carries a {fact:warranty_years} warranty on the terms in your agreement."
+      - q: Can I see the finishes before I decide?
+        a: Yes. Our studios have kitchen concepts on display, so you can touch and feel the finishes yourself, and your designer helps you select the materials for your kitchen.

@@ -2,19 +2,26 @@
    PD, 21 Oct 2026: "why is the structure not starting with the system guiding me, basically like a chat-based interface,
    to get started?" ... "the chat has to be intelligent. It has to point people to almost rule-based stuff and only apply
    AI where really necessary."
-   - In place of the Open a home box (js/homes.js openHub('start')), and closeable like any panel: closed, the canvas
-     shows Start (js/homes.js paintEmpty).
+   - In place of the Open a home box (js/homes.js openHub('start')), and closeable like any panel. Since 11 Dec 2026 it
+     no longer opens at load (PD: "Either you start with a plan ... or you start blank. That's it"): the canvas shows those
+     two (js/homes.js paintEmpty), and this is behind its Open a saved home link and the customer button.
    - SpaceCraft greets the designer and offers the ways in: a customer's home, a new floor plan, a test plan, practice
      with a tour, the home they were on. Typed words go to the rules first: an ID opens that home (a new ID starts one),
      "practise", "new plan", a plan's name or a BHK, a new home's BHK, budget and society. Only words the rules can't
      place go to Claude (js/claude_client.js), for one of the same actions; without Claude it says what it can do.
-   - A new floor plan: whose home it is first (every session is a customer's home), then the plan reader (js/plantrace.js);
+   - A floor plan needs no project (PD, 11 Dec 2026: "It could either be that it has a project or it doesn't have a project.
+     It's okay"): Open a floor plan comes first and opens the file picker at once, or draws on an empty canvas.
+   - A new floor plan: a customer's ID if typed first, else none needed; then the plan reader (js/plantrace.js);
      a drawing dropped on the door is held and read once the home is open. With no customer ID (PD, 26 Oct 2026: "If I am
      adding a new floor plan, shouldn't it create a new customer ID, even a temporary one"), a new one is made here, NEW-
      and a code from the time, as a clean start makes one (js/homes.js): a plan dropped with no ID opens under it at once,
      and "no ID" or "a new customer" said at any point uses it. Typing their ID first still opens their home.
    - Beside it, the test plans the admins verified (js/test_plans.js), each with its drawing and the designs made ahead for
      it (data/ahead/index.json, js/ahead.js): one click opens it designed. Admins see the ones still to check too.
+   - A test project (PD, 11 Dec 2026: "a clean testing canvas where even without a customer ID I should be able to start,
+     test and save a project"): no customer, its own ID made here (TEST-, the date and time), on a test plan or a plan of
+     its own, opened empty for Design reveal on whichever catalogue is picked (V3 to test V3); it saves as any home does
+     and opens again by its ID, is never sent, and never teaches the plan library (js/homes.js isTest).
    Not in the headless engine. */
 (function(){
   if(window.SC_HEADLESS) return;
@@ -126,21 +133,40 @@
   // "I don't have the customer ID", "it's a new customer", "no id", "without an ID"
   const noId=low=>/\bnew (customer|client|lead)\b/.test(low) || (/\b(no|not|none|don'?t|dont|doesn'?t|haven'?t|hasn'?t|without)\b/.test(low) && /\b(id|ids|customer ?id|number)\b/.test(low));
   const startNew=()=>[['new', `New customer: ${newId()}`]];
+  // a test project's ID: TEST-, the date and the time to the second (one a second is enough by hand)
+  const testId=()=>{ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `TEST-${p(d.getDate())}${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+  async function testProjects(){ try{ return (await H().list()).filter(h=>/^TEST-/i.test(String(h.tempId||''))).sort((a, b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||''))); }catch(e){ return []; } }
   const say=(html, chips)=>{ S.log.push({ who:'sc', html, chips:chips||null }); paint(); };
   const mine=text=>{ S.log.push({ who:'me', html:esc(text) }); paint(); };
   function greet(){
     S.log=[]; S.want=null; S.file=null; S.details=null; S.newId=null;
     const last=recent()[0];
     say(`${hello()}${first() ? ', '+esc(first()) : ''}. What are we designing today?<small>Type a customer's ID, describe the home, or drop its floor plan here.</small>`,
-      [['home', 'A customer\'s home'], ['plan', 'A new floor plan'], ['test', 'Start on a test plan'], ['practice', 'Practise with a tour']].concat(last ? [['last', `Continue: ${last.name}`]] : []));
+      [['plan', 'Open a floor plan, no project needed'], ['home', 'A customer\'s home'], ['test', 'Start on a test plan'], ['testproj', 'Test project, no customer'], ['practice', 'Practise with a tour']].concat(last ? [['last', `Continue: ${last.name}`]] : []));
   }
   async function act(a, label){
     if(label) mine(label);
     if(a==='home'){ S.want='id'; say('Type their customer ID. A new ID starts a new home.'); focus(); return; }
+    // a floor plan needs no project (PD, 11 Dec 2026: "It could either be that it has a project or it doesn't have a
+    // project. It's okay"): it opens at once, its home made for it (an ID that says so, saved as you work); a customer's
+    // ID can come later from Start
     if(a==='plan'){ S.want='plan';
-      if(S.file) return openId(newId());                                                         // a plan and no ID: a new customer's home
-      say(`Drop the plan here (a builder's brochure page, a PDF or a photo of the drawing). It opens as a new customer's home, <b>${esc(newId())}</b>; if they have a customer ID, type it first. Claude reads the rooms; you check them; its first design follows.`, startNew()); focus(); return; }
+      if(S.file) return openId(newId());                                                         // a plan and no ID: opens at once
+      const pick=document.getElementById('fdPick'); if(pick){ pick.click(); }
+      say(`Pick the plan file (a builder's brochure page, a PDF or a photo of the drawing), or drop it here. It opens at once, no project needed; Claude reads the rooms and you check them.`, [['draw', 'Draw it on an empty canvas'], ['home', 'It is a customer\'s home: type their ID']]); focus(); return; }
+    if(a==='draw'){ S.want=null; const id=newId(); const r=await H().openById(id); if(r && r.ok){ S.newId=null; if(typeof setTool==='function') setTool('room'); setTimeout(()=>{ const e=document.getElementById('scEmpty'); if(e) e.remove(); }, 50); } return; }
     if(a==='new') return openId(newId());
+    if(a==='testproj'){ const P=await plans(), mine=await testProjects();
+      say(`A test project: no customer, its own ID, saved as you work. It opens empty on the catalogue picked in the top bar${window.SC_CATALOGUE_PICK==='v3' ? ' (V3 now)' : ''}; press Design reveal to design it. Pick its plan:`,
+        P.map(p=>['tx:'+p.id, p.name]).concat([['txplan', 'A plan of its own']]));
+      if(mine.length) say('Or open one of your test projects:', mine.slice(0, 6).map(h=>['id:'+h.tempId, `${h.tempId}${h.homeName && h.homeName!==h.tempId ? ', '+h.homeName : ''}`]));
+      return; }
+    if(a==='txplan'){ S.want='plan'; S.newId=testId(); if(S.file) return openId(S.newId);
+      say(`Drop the plan here (a brochure page, a PDF or a photo of the drawing), or draw it. It opens as test project <b>${esc(S.newId)}</b>, no customer.`, [['id:'+S.newId, 'Draw it on an empty canvas']]); focus(); return; }
+    if(a.startsWith('tx:')){ const p=(await plans()).find(x=>x.id===a.slice(3)); if(!p) return;
+      const t=H().tempFor({ id:p.id, kind:p.kind, name:p.name, bhk:bhkOf(p) }), id=testId();
+      say(`Opening test project ${esc(id)} on ${esc(p.name)}.`);
+      return go(()=>H().openTemp(Object.assign({}, t, { id, name:`${p.name}, test ${id.slice(5)}`, blank:true, plan:Object.assign({}, t.plan, { name:p.name }) }))); }
     if(a==='test'){ const P=await plans(); say(P.length ? 'These plans are checked against their drawings, and each opens designed. Pick one on the right, or here:' : 'No test plans yet: an admin adds them (Homes, Test plans).', P.slice(0,5).map(p=>['tp:'+p.id, p.name])); return; }
     if(a==='practice'){ say('A fresh practice home: pick a plan and a family, watch the design, then try five things. Ones you saved are there too.'); return go(()=>H().openById('practice')); }
     if(a==='last'){ const l=recent()[0]; if(l){ say(`Opening ${esc(l.name)}.`); return go(()=>H().openHome(l.id)); } }

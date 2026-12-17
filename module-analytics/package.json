@@ -1,0 +1,22 @@
+{
+  "name": "module-analytics-alterego",
+  "private": true,
+  "type": "module",
+  "description": "Module Analytics: every HomeLane and DesignCafe module in the Nucleus config dump, split and compared in text and numbers. Reads the dump as SKU Creator V2 staged it (read-only); no prices, no visuals; 127.0.0.1 only.",
+  "scripts": {
+    "snapshot": "node src/snapshot.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "construct": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/construct.mjs",
+    "read": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/read.mjs",
+    "merge": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/merge.mjs",
+    "deconstruct": "\"../SKU Creator V2/node_modules/.bin/tsx\" src/deconstruct.mjs",
+    "utilisation": "node src/utilisation.mjs",
+    "principles": "node src/principles.mjs",
+    "principles:page": "node src/principles-page.mjs",
+    "vercel:build": "node scripts/vercel-build.mjs",
+    "vercel:deploy": "npx vercel@65 deploy --prebuilt --prod --cwd .vercel-deploy",
+    "describe": "node src/describe.mjs",
+    "accessories": "node src/accessories.mjs"
+  }
+}

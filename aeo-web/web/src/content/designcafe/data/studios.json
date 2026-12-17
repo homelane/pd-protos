@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bengaluru-hsr-layout",
+    "name": "DesignCafe HSR Layout",
+    "city": "Bengaluru",
+    "area": "HSR Layout",
+    "street": "2nd Floor, 11, 17th Cross Rd, 7th Sector, HSR Layout",
+    "postalCode": "560102",
+    "region": "Karnataka",
+    "lat": 12.912255,
+    "lng": 77.636346,
+    "hours": {
+      "days": "Tuesday to Sunday",
+      "opens": "10:30",
+      "closes": "20:00"
+    },
+    "phoneFact": "phone",
+    "visit": [
+      "Seven kitchen concepts and twelve wardrobe styles, at full scale",
+      "Four TV units and a one-bedroom show flat",
+      "A designer who creates a personalised 3D design with an instant cost estimate",
+      "Bring your floor plan and whoever else is deciding"
+    ],
+    "nearby": [
+      "Koramangala",
+      "BTM Layout",
+      "Bellandur",
+      "Sarjapur Road",
+      "Electronic City"
+    ],
+    "source": "designcafe.com Bengaluru page schema (address, hours, 080-68065000) and experience centre page (\"7 Kitchen Concepts, 12 Wardrobe Styles, 1 BHK ShowFlat, 4 TV Units\")",
+    "sourceUrl": "https://www.designcafe.com/experience-centre/",
+    "checked": "2026-10-15",
+    "status": "awaiting",
+    "note": "Closed Mondays per the schema on designcafe.com."
+  }
+]

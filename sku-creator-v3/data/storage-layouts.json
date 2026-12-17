@@ -1,0 +1,1500 @@
+{
+ "made": "2026-12-11",
+ "source": "Nucleus's front formulas (the Nucleus dump of 6 Nov 2026, SKU Creator V2's reader); widths, heights (on the 32 mm grid, less Nucleus's 100 mm base) and depths as sold (Atom)",
+ "plinth": 100,
+ "depths": [
+  330,
+  380,
+  430,
+  560
+ ],
+ "loops": {
+  "W4": [
+   {
+    "key": "S",
+    "label": "1 shutter",
+    "top": "rails",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      400,
+      784,
+      816
+     ],
+     "sold": [
+      460,
+      500,
+      900,
+      910
+     ],
+     "depths": [
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B1S-S",
+      "fronts": [
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B1SPO-S",
+      "fronts": [
+       {
+        "name": "Push To Open Plain Shutter",
+        "type": "POPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B1S-S-DC",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-36-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "top": "rails",
+    "widths": {
+     "min": 600,
+     "max": 1200,
+     "usual": [
+      800,
+      900,
+      1200
+     ],
+     "heights": [
+      400,
+      784
+     ],
+     "sold": [
+      500,
+      800,
+      900,
+      910
+     ],
+     "depths": [
+      330,
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B2S-S",
+      "fronts": [
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B2SPO-S",
+      "fronts": [
+       {
+        "name": "Push To Open Plain Shutter Left",
+        "type": "POPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Push To Open Plain Shutter Right",
+        "type": "POPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B2S-S-DC",
+      "fronts": [
+       {
+        "name": "G Profile Plain Shutter Left",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-36-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "G Profile Plain Shutter Right",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-36-2",
+        "x": "(W/2)+1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "A",
+    "label": "1 glass shutter, aluminium frame",
+    "top": "rails",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      400,
+      784,
+      816
+     ],
+     "sold": [
+      500,
+      900,
+      910,
+      920
+     ],
+     "depths": [
+      430
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B1AGS-S",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter",
+        "type": "AS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-(0+2)",
+        "x": "1",
+        "z": "0+0+1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(A|A)",
+    "label": "2 glass shutters, aluminium frame",
+    "top": "rails",
+    "widths": {
+     "min": 650,
+     "max": 900,
+     "usual": [
+      700,
+      850,
+      900
+     ],
+     "heights": [
+      400,
+      784
+     ],
+     "sold": [
+      500,
+      900,
+      920
+     ],
+     "depths": [
+      430
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B2AGS-S",
+      "fronts": [
+       {
+        "name": "Aluminium Shutter Left",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-(0+2)",
+        "x": "1",
+        "z": "0+0+1",
+        "glass": true
+       },
+       {
+        "name": "Aluminium Shutter Right",
+        "type": "AS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+1",
+        "glass": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "D",
+    "label": "1 drawer",
+    "top": "rails",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      500,
+      600,
+      900
+     ],
+     "heights": [
+      208
+     ],
+     "sold": [
+      300,
+      320,
+      400,
+      410
+     ],
+     "depths": [
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B1DR-430D-S",
+      "fronts": [
+       {
+        "name": "DF",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(H-0-2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B1DRPO-430D-S-V1",
+      "fronts": [
+       {
+        "name": "Push To Open Drawer Facia",
+        "type": "PODF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(H-0-2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B1DR-430D-S-DC",
+      "fronts": [
+       {
+        "name": "G Profile Drawer Facia",
+        "type": "GPRDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "H-0-36-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D]e",
+    "label": "2 drawers, equal",
+    "top": "rails",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      400,
+      432
+     ],
+     "sold": [
+      500,
+      510,
+      520,
+      540
+     ],
+     "depths": [
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B2DR-430D-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/2)-2",
+        "x": "1",
+        "z": "0+0+((H-0)/2)+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/2)-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B2DRPO-430D-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "PODF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/2)-2",
+        "x": "1",
+        "z": "0+0+((H-0)/2)+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "PODF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/2)-2",
+        "x": "1",
+        "z": "0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D]e",
+    "label": "3 drawers, equal (chest of drawers)",
+    "top": "rails",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      400,
+      450,
+      600
+     ],
+     "heights": [
+      592,
+      624
+     ],
+     "sold": [
+      700,
+      720,
+      800,
+      900
+     ],
+     "depths": [
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B3DR-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/3)-2",
+        "x": "1",
+        "z": "0+0+(((H-0)/3)*2)+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/3)-2",
+        "x": "1",
+        "z": "0+0+((H-0)/3)+1"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/3)-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D/D]e",
+    "label": "4 drawers, equal (chest of drawers)",
+    "top": "rails",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      400,
+      450,
+      600
+     ],
+     "heights": [
+      784
+     ],
+     "sold": [
+      900,
+      920
+     ],
+     "depths": [
+      430
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B4DR-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/4)-2",
+        "x": "1",
+        "z": "0+0+(((H-0)/4)*3)+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/4)-2",
+        "x": "1",
+        "z": "0+0+(((H-0)/4)*2)+1"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/4)-2",
+        "x": "1",
+        "z": "0+0+((H-0)/4)+1"
+       },
+       {
+        "name": "4th Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/4)-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D/D/D]e",
+    "label": "5 drawers, equal (chest of drawers)",
+    "top": "rails",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      600,
+      875,
+      900
+     ],
+     "heights": [
+      784
+     ],
+     "sold": [
+      900
+     ],
+     "depths": [
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B5DR-560D-S",
+      "fronts": [
+       {
+        "name": "1std Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/5)-2",
+        "x": "1",
+        "z": "0+0+1+(((H-0)/5)*4)"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/5)-2",
+        "x": "1",
+        "z": "0+0+1+(((H-0)/5)*3)"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/5)-2",
+        "x": "1",
+        "z": "0+0+1+(((H-0)/5)*2)"
+       },
+       {
+        "name": "4th Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/5)-2",
+        "x": "1",
+        "z": "0+0+1+((H-0)/5)"
+       },
+       {
+        "name": "5th Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-0)/5)-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/S]",
+    "label": "1 drawer over 1 shutter",
+    "top": "rails",
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "usual": [
+      450,
+      500,
+      600
+     ],
+     "heights": [
+      592,
+      784,
+      816
+     ],
+     "sold": [
+      700,
+      800,
+      900,
+      910
+     ],
+     "depths": [
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B1S1DR-430D-S",
+      "fronts": [
+       {
+        "name": "Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "H-200"
+       },
+       {
+        "name": "Plain Shutter",
+        "type": "PS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-200-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B1S1DR-PO-430D-S",
+      "fronts": [
+       {
+        "name": "Push To Open Drawer Facia",
+        "type": "PODF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "H-200"
+       },
+       {
+        "name": "Push To Open Plain Shutter",
+        "type": "POPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-200-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "G-profile": {
+      "code": "GP-B1S1DR-S-DC",
+      "fronts": [
+       {
+        "name": "G Profile Drawer Facia",
+        "type": "GPRDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2-36",
+        "x": "1",
+        "z": "H-200"
+       },
+       {
+        "name": "G Profile Plain Shutter",
+        "type": "GPRPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-36-200-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/(S|S)]",
+    "label": "1 drawer over 2 shutters",
+    "top": "rails",
+    "widths": {
+     "min": 600,
+     "max": 900,
+     "usual": [
+      800,
+      850,
+      900
+     ],
+     "heights": [
+      688,
+      784,
+      816
+     ],
+     "sold": [
+      800,
+      900,
+      910,
+      920
+     ],
+     "depths": [
+      430
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B2S1DR-430D-S",
+      "fronts": [
+       {
+        "name": "Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "H-200"
+       },
+       {
+        "name": "Plain Shutter Left",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Plain Shutter Right",
+        "type": "PS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-200-2",
+        "x": "W/2+1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B2S1DR-PO-430D-S",
+      "fronts": [
+       {
+        "name": "Push To Open Drawer Facia",
+        "type": "PODF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "H-200"
+       },
+       {
+        "name": "Push To Open Plain Shutter Left",
+        "type": "POPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Push To Open Plain Shutter Right",
+        "type": "POPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-200-2",
+        "x": "(W/2)+1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "O",
+    "label": "Open, 0 to 3 shelves",
+    "top": "full",
+    "widths": {
+     "min": 300,
+     "max": 900,
+     "usual": [
+      300,
+      600,
+      900
+     ],
+     "heights": [
+      208,
+      400,
+      784
+     ],
+     "sold": [
+      300,
+      320,
+      500,
+      900
+     ],
+     "depths": [
+      330,
+      430,
+      560
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "None": {
+      "code": "BO-S",
+      "fronts": []
+     }
+    }
+   },
+   {
+    "key": "[D]O",
+    "label": "Open over 1 drawer",
+    "top": "full",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      500,
+      600,
+      900
+     ],
+     "heights": [
+      400,
+      432
+     ],
+     "sold": [
+      500,
+      510,
+      520
+     ],
+     "depths": [
+      430
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B1DR1O-430D-S-v1",
+      "fronts": [
+       {
+        "name": "Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(H-200-0-2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     },
+     "Push": {
+      "code": "B1DR1OPO-430D-S - v2",
+      "fronts": [
+       {
+        "name": "Push To Open Drawer Facia",
+        "type": "PODF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "(H-200-0-2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D]O",
+    "label": "Open over 2 drawers",
+    "top": "full",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "usual": [
+      600,
+      650,
+      700
+     ],
+     "heights": [
+      592,
+      624
+     ],
+     "sold": [
+      700,
+      720
+     ],
+     "depths": [
+      430
+     ],
+     "pieces": null
+    },
+    "openings": {
+     "Handle": {
+      "code": "B2DR1O-430D-S - v1",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-200-0)/2)-2",
+        "x": "1",
+        "z": "0+0+((H-200-0)/2)+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "DF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "((H-200-0)/2)-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "changed": [
+  {
+   "code": "B1S-S",
+   "front": "Plain Shutter",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B1S-S",
+   "front": "Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1SPO-S",
+   "front": "Push To Open Plain Shutter",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B1SPO-S",
+   "front": "Push To Open Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "GP-B1S-S-DC",
+   "front": "G Profile Plain Shutter",
+   "h": "H-F-36-2",
+   "now": "H-0-36-2"
+  },
+  {
+   "code": "GP-B1S-S-DC",
+   "front": "G Profile Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2S-S",
+   "front": "Plain Shutter Left",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B2S-S",
+   "front": "Plain Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2S-S",
+   "front": "Plain Shutter Right",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B2S-S",
+   "front": "Plain Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2SPO-S",
+   "front": "Push To Open Plain Shutter Left",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B2SPO-S",
+   "front": "Push To Open Plain Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2SPO-S",
+   "front": "Push To Open Plain Shutter Right",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B2SPO-S",
+   "front": "Push To Open Plain Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "GP-B2S-S-DC",
+   "front": "G Profile Plain Shutter Left",
+   "h": "H-F-36-2",
+   "now": "H-0-36-2"
+  },
+  {
+   "code": "GP-B2S-S-DC",
+   "front": "G Profile Plain Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "GP-B2S-S-DC",
+   "front": "G Profile Plain Shutter Right",
+   "h": "H-F-36-2",
+   "now": "H-0-36-2"
+  },
+  {
+   "code": "GP-B2S-S-DC",
+   "front": "G Profile Plain Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1AGS-S",
+   "front": "Aluminium Shutter",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B1AGS-S",
+   "front": "Aluminium Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2AGS-S",
+   "front": "Aluminium Shutter Left",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B2AGS-S",
+   "front": "Aluminium Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2AGS-S",
+   "front": "Aluminium Shutter Right",
+   "h": "H-((F+S)+2)",
+   "now": "H-(0+2)"
+  },
+  {
+   "code": "B2AGS-S",
+   "front": "Aluminium Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1DR-430D-S",
+   "front": "DF",
+   "h": "(H-(F+S)-2)",
+   "now": "(H-0-2)"
+  },
+  {
+   "code": "B1DR-430D-S",
+   "front": "DF",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1DRPO-430D-S-V1",
+   "front": "Push To Open Drawer Facia",
+   "h": "(H-(F+S)-2)",
+   "now": "(H-0-2)"
+  },
+  {
+   "code": "B1DRPO-430D-S-V1",
+   "front": "Push To Open Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "GP-B1DR-430D-S-DC",
+   "front": "G Profile Drawer Facia",
+   "h": "H-F-36-2",
+   "now": "H-0-36-2"
+  },
+  {
+   "code": "GP-B1DR-430D-S-DC",
+   "front": "G Profile Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2DR-430D-S",
+   "front": "1st Drawer Facia",
+   "h": "((H-(F+S))/2)-2",
+   "now": "((H-0)/2)-2"
+  },
+  {
+   "code": "B2DR-430D-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+((H-(F+S))/2)+1",
+   "now": "0+0+((H-0)/2)+1"
+  },
+  {
+   "code": "B2DR-430D-S",
+   "front": "2nd Drawer Facia",
+   "h": "((H-(F+S))/2)-2",
+   "now": "((H-0)/2)-2"
+  },
+  {
+   "code": "B2DR-430D-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2DRPO-430D-S",
+   "front": "1st Drawer Facia",
+   "h": "((H-(F+S))/2)-2",
+   "now": "((H-0)/2)-2"
+  },
+  {
+   "code": "B2DRPO-430D-S",
+   "front": "1st Drawer Facia",
+   "z": "F+((H-(F))/3)+1",
+   "now": "0+((H-(0))/3)+1"
+  },
+  {
+   "code": "B2DRPO-430D-S",
+   "front": "1st Drawer Facia",
+   "z": "0+((H-(0))/3)+1",
+   "now": "0+0+((H-0)/2)+1",
+   "why": "Nucleus's z (F+((H-(F))/3)+1) puts it at a third of the height, over the 2nd drawer (half the height): read at the half, as B2DR-430D-S"
+  },
+  {
+   "code": "B2DRPO-430D-S",
+   "front": "2nd Drawer Facia",
+   "h": "((H-(F+S))/2)-2",
+   "now": "((H-0)/2)-2"
+  },
+  {
+   "code": "B2DRPO-430D-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+1",
+   "now": "0+1"
+  },
+  {
+   "code": "B3DR-S",
+   "front": "1st Drawer Facia",
+   "h": "((H-(F+S))/3)-2",
+   "now": "((H-0)/3)-2"
+  },
+  {
+   "code": "B3DR-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+(((H-(F+S))/3)*2)+1",
+   "now": "0+0+(((H-0)/3)*2)+1"
+  },
+  {
+   "code": "B3DR-S",
+   "front": "2nd Drawer Facia",
+   "h": "((H-(F+S))/3)-2",
+   "now": "((H-0)/3)-2"
+  },
+  {
+   "code": "B3DR-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+((H-(F+S))/3)+1",
+   "now": "0+0+((H-0)/3)+1"
+  },
+  {
+   "code": "B3DR-S",
+   "front": "3rd Drawer Facia",
+   "h": "((H-(F+S))/3)-2",
+   "now": "((H-0)/3)-2"
+  },
+  {
+   "code": "B3DR-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "1st Drawer Facia",
+   "h": "((H-(F+S))/4)-2",
+   "now": "((H-0)/4)-2"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+(((H-(F+S))/4)*3)+1",
+   "now": "0+0+(((H-0)/4)*3)+1"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "2nd Drawer Facia",
+   "h": "((H-(F+S))/4)-2",
+   "now": "((H-0)/4)-2"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+(((H-(F+S))/4)*2)+1",
+   "now": "0+0+(((H-0)/4)*2)+1"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "3rd Drawer Facia",
+   "h": "((H-(F+S))/4)-2",
+   "now": "((H-0)/4)-2"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+((H-(F+S))/4)+1",
+   "now": "0+0+((H-0)/4)+1"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "4th Drawer Facia",
+   "h": "((H-(F+S))/4)-2",
+   "now": "((H-0)/4)-2"
+  },
+  {
+   "code": "B4DR-S",
+   "front": "4th Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "1std Drawer Facia",
+   "h": "((H-(F+S))/5)-2",
+   "now": "((H-0)/5)-2"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "1std Drawer Facia",
+   "z": "F+S+1+(((H-(F+S))/5)*4)",
+   "now": "0+0+1+(((H-0)/5)*4)"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "2nd Drawer Facia",
+   "h": "((H-(F+S))/5)-2",
+   "now": "((H-0)/5)-2"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+1+(((H-(F+S))/5)*3)",
+   "now": "0+0+1+(((H-0)/5)*3)"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "3rd Drawer Facia",
+   "h": "((H-(F+S))/5)-2",
+   "now": "((H-0)/5)-2"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+1+(((H-(F+S))/5)*2)",
+   "now": "0+0+1+(((H-0)/5)*2)"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "4th Drawer Facia",
+   "h": "((H-(F+S))/5)-2",
+   "now": "((H-0)/5)-2"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "4th Drawer Facia",
+   "z": "F+S+1+((H-(F+S))/5)",
+   "now": "0+0+1+((H-0)/5)"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "5th Drawer Facia",
+   "h": "((H-(F+S))/5)-2",
+   "now": "((H-0)/5)-2"
+  },
+  {
+   "code": "B5DR-560D-S",
+   "front": "5th Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1S1DR-430D-S",
+   "front": "Plain Shutter",
+   "h": "H-(F+S)-200-2",
+   "now": "H-0-200-2"
+  },
+  {
+   "code": "B1S1DR-430D-S",
+   "front": "Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1S1DR-PO-430D-S",
+   "front": "Push To Open Plain Shutter",
+   "h": "H-(F+S)-200-2",
+   "now": "H-0-200-2"
+  },
+  {
+   "code": "B1S1DR-PO-430D-S",
+   "front": "Push To Open Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "GP-B1S1DR-S-DC",
+   "front": "G Profile Plain Shutter",
+   "h": "H-F-36-200-2",
+   "now": "H-0-36-200-2"
+  },
+  {
+   "code": "GP-B1S1DR-S-DC",
+   "front": "G Profile Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2S1DR-430D-S",
+   "front": "Plain Shutter Left",
+   "h": "H-(F+S)-200-2",
+   "now": "H-0-200-2"
+  },
+  {
+   "code": "B2S1DR-430D-S",
+   "front": "Plain Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2S1DR-430D-S",
+   "front": "Plain Shutter Right",
+   "h": "H-(F+S)-200-2",
+   "now": "H-0-200-2"
+  },
+  {
+   "code": "B2S1DR-430D-S",
+   "front": "Plain Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2S1DR-PO-430D-S",
+   "front": "Push To Open Plain Shutter Left",
+   "h": "H-(F+S)-200-2",
+   "now": "H-0-200-2"
+  },
+  {
+   "code": "B2S1DR-PO-430D-S",
+   "front": "Push To Open Plain Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2S1DR-PO-430D-S",
+   "front": "Push To Open Plain Shutter Right",
+   "h": "H-(F+S)-200-2",
+   "now": "H-0-200-2"
+  },
+  {
+   "code": "B2S1DR-PO-430D-S",
+   "front": "Push To Open Plain Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1DR1O-430D-S-v1",
+   "front": "Drawer Facia",
+   "h": "(H-200-(F+S)-2)",
+   "now": "(H-200-0-2)"
+  },
+  {
+   "code": "B1DR1O-430D-S-v1",
+   "front": "Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B1DR1OPO-430D-S - v2",
+   "front": "Push To Open Drawer Facia",
+   "h": "(H-200-(F+S)-2)",
+   "now": "(H-200-0-2)"
+  },
+  {
+   "code": "B1DR1OPO-430D-S - v2",
+   "front": "Push To Open Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "B2DR1O-430D-S - v1",
+   "front": "1st Drawer Facia",
+   "h": "((H-200-(F+S))/2)-2",
+   "now": "((H-200-0)/2)-2"
+  },
+  {
+   "code": "B2DR1O-430D-S - v1",
+   "front": "1st Drawer Facia",
+   "z": "F+S+((H-200-(F+S))/2)+1",
+   "now": "0+0+((H-200-0)/2)+1"
+  },
+  {
+   "code": "B2DR1O-430D-S - v1",
+   "front": "2nd Drawer Facia",
+   "h": "((H-200-(F+S))/2)-2",
+   "now": "((H-200-0)/2)-2"
+  },
+  {
+   "code": "B2DR1O-430D-S - v1",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  }
+ ]
+}

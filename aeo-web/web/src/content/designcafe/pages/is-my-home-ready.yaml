@@ -1,0 +1,19 @@
+path: /is-my-home-ready
+title: Is my home ready for interiors? | DesignCafe
+description: Five questions about your home tell you what to sort out before we measure, and by when.
+kind: tool
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Is my home ready?, href: /is-my-home-ready }
+reviewedBy: project-lead
+reviewedOn: "2026-10-15"
+blocks:
+  - type: readiness
+    heading: Is my home ready for interiors?
+    sub: Five quick questions. You get a short list of what to sort out before we measure, with dates if you have planned your move-in.
+  - type: answer
+    question: Why does readiness matter?
+    answer: Once you book, our team measures and assesses your home, and the sizes in your first estimate are confirmed from those measurements. Site readiness is one of the things that can delay a project, so it helps to settle the home first.
+  - type: answer
+    question: What can delay the work?
+    answer: Changes in requirements, approval timelines, site readiness, material availability or unforeseen site conditions. If anything affects the timeline, your project manager tells you.

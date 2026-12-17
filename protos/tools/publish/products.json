@@ -1,0 +1,28 @@
+{
+  "repo": "priyadeepsinha-ship-it/pd-protos",
+  "products": [
+    { "title": "SpaceCraft", "local": "SpaceCraft Alterego", "public": "spacecraft" },
+    { "title": "SKU Creator V2", "local": "SKU Creator V2", "public": "sku-creator-v2" },
+    { "title": "SKU Creator V3", "local": "SKU Creator V3", "public": "sku-creator-v3" },
+    { "title": "SKU Creator", "local": "SKU Creator Alterego", "public": "sku-creator" },
+    { "title": "3D Studio", "local": "3D Studio Alterego", "public": "3d-studio" },
+    { "title": "Base Unit Lab", "local": "Base Unit Lab Alterego", "public": "base-unit-lab" },
+    { "title": "Factory", "local": "Factory Alterego", "public": "factory" },
+    { "title": "Homebook", "local": "OMS Alterego", "public": "homebook" },
+    { "title": "Timeline", "local": "Timeline Alterego", "public": "timeline" },
+    { "title": "AICore", "local": "AICore", "public": "aicore" },
+    { "title": "AEO Web", "local": "AEO Web Alterego", "public": "aeo-web" },
+    { "title": "CRO Experiments", "local": "CRO Experiments", "public": "cro-experiments" },
+    { "title": "AI Showcase", "local": "AI Showcase Alterego", "public": "ai-showcase" },
+    { "title": "Customer 360", "local": "Customer 360 Alterego", "public": "customer-360" },
+    { "title": "Conversation Recorder", "local": "Conversation Recorder", "public": "conversation-recorder" },
+    { "title": "Restyle", "local": "Restyle Alterego", "public": "restyle" },
+    { "title": "Catalogue Consolidation", "local": "Catalogue Consolidation Alterego", "public": "catalogue-consolidation" },
+    { "title": "Module Analytics", "local": "Module Analytics Alterego", "public": "module-analytics" },
+    { "title": "Nucleus Pricing", "local": "Nucleus Pricing Alterego", "public": "nucleus-pricing" },
+    { "title": "Atom Simple", "local": "Atom Simple Alterego", "public": "atom-simple" },
+    { "title": "Protos", "local": "", "public": "protos",
+      "paths": ["tools", "docs", "containers", "ER.html", "SPECS.html", "README.md", "package.json", ".gitignore", ".dockerignore"] }
+  ],
+  "start": { "default": "d6a053fb", "SpaceCraft": "f365aa9d" }
+}

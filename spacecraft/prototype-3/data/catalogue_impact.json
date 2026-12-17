@@ -1,5 +1,198 @@
 {
  "release": 62,
- "at": "2026-11-07T18:58:09.958Z",
- "homes": []
+ "at": "2026-12-14T10:25:49.691Z",
+ "homes": [
+  {
+   "id": "new-kitchen-2-2l",
+   "name": "Kitchen only, ₹2.2L",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000037-000",
+     "name": "AO Smith X5+ NEO UTC 5ltrs storage water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "new-kitchen-3-7l",
+   "name": "Kitchen only, ₹3.7L",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000037-000",
+     "name": "AO Smith X5+ NEO UTC 5ltrs storage water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "new-kitchen-8-2l",
+   "name": "Kitchen only, ₹8.2L",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000037-000",
+     "name": "AO Smith X5+ NEO UTC 5ltrs storage water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "test-11dec-183400",
+   "name": "TEST-11DEC-183400",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000026-000",
+     "name": "AO Smith UV DPUV (Dual pass UV Chamber)+UF Inline water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-11dec-213612",
+   "name": "A home, no project",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000032-000",
+     "name": "AO Smith P5 RO+Mintech 9Ltrs water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-11dec-222455",
+   "name": "A home, no project",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000026-000",
+     "name": "AO Smith UV DPUV (Dual pass UV Chamber)+UF Inline water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-12dec-003753",
+   "name": "A home, no project",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000000-000",
+     "name": "Kent Excell + Mineral RO+UV+UF+TDS Water Purifier (111003)",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-12dec-010858",
+   "name": "A home, no project",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000029-000",
+     "name": "AO Smith X6+ RO+Alkaline 5Ltr water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-12dec-090028",
+   "name": "A home, no project",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000035-000",
+     "name": "AO Smith P8 RO with Hot and Normal water storage(Ambient) + Warm water(45C) +Hot water(80C) 6.5ltr water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-12dec-175645",
+   "name": "A home, no project",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000029-000",
+     "name": "AO Smith X6+ RO+Alkaline 5Ltr water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "test-13dec-083928",
+   "name": "TEST-13DEC-083928",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000037-000",
+     "name": "AO Smith X5+ NEO UTC 5ltrs storage water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tmp-kitchen-10x10-before",
+   "name": "Kitchen test",
+   "designer": null,
+   "roster_id": null,
+   "locked": 0,
+   "items": [
+    {
+     "code": "HLS-APP-0010-000026-000",
+     "name": "AO Smith UV DPUV (Dual pass UV Chamber)+UF Inline water purifier",
+     "reason": "discontinued",
+     "since": 52,
+     "count": 1
+    }
+   ]
+  }
+ ]
 }

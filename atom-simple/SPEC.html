@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom Simple Alterego · Product spec</title>
+<meta name="description" content="A simpler Project Atom: last year's utilisation, the confirmed catalogue and the modules in 3D, structure with facade and internals apart, HomeLane and DesignCafe apart, on this Mac only.">
+<meta name="spec-project" content="Atom Simple Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-12-03">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Atom Simple Alterego: utilisation, the confirmed catalogue, the modules</h1>
+  <p class="lede">Project Atom (Catalogue Consolidation Alterego) has grown large. This is a simpler app beside it (PD, 2 Dec 2026): last year's R2P utilisation for HomeLane and DesignCafe apart, the catalogue sections PD has confirmed and nothing else, and every module in 3D with the structure shown with its facade and the internals as a section of their own. Projects and quantities only; it reads Atom's data and never writes it.</p>
+  <div class="chips"><span class="chip state-active"><b>Active</b></span><span class="chip">Updated <b>2 Dec 2026</b></span><span class="chip">Run <code>npm run build</code>, <code>npm start</code></span><span class="chip">127.0.0.1:5289</span></div>
+</header>
+<section id="glance">
+  <h2>At a glance</h2>
+  <p class="small">Figures are left out of this public copy.</p>
+</section>
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Principles</h3>
+  <ul>
+    <li>Simple: three pages, numbers first; no tuning, no scenarios, no archive (PD, 2 Dec 2026).</li>
+    <li>HomeLane and DesignCafe apart: a brand switch on every page, both side by side where it is small.</li>
+    <li>Projects and quantities only: no cost, margin, price, order value or rupee anywhere, checked by its tests.</li>
+    <li>The whole catalogue, each item A, B or none for each brand, chosen by the category team and kept on this server with the person's name and the time (PD, 2 Dec 2026). Only what PD has confirmed (<code>src/confirmed.mjs</code>) shows as decided; every other section is a proposal until the team chooses.</li>
+    <li>Structures for the new system with the universe of facades on each, from Nucleus's own allowances, with what homes chose (PD, 2 Dec 2026).</li>
+    <li>The structure sits with the facade; the internals are their own section. One rule for the numbers and the 3D (<code>src/split.mjs</code>, <code>web/split3d.js</code>): drawer boxes are internals, drawer fronts stay with the facade.</li>
+    <li>Reads Atom's files and imports its readers rather than copying them; changes nothing in Atom, and writes one file of its own (the choices), only from its page. Built from data that carries input costs and quote counts: 127.0.0.1 only, never deployed, no container, its data never in git. Opening it to the catalogue team is PD's call.</li>
+  </ul>
+  <h3>How it flows</h3>
+  <div class="flow"><div class="node"><small>Atom</small>Quote store, module records, working catalogue</div><div class="arrow">→</div><div class="node"><small>Build</small><code>npm run build</code>: each brand's utilisation, no values</div><div class="arrow">→</div><div class="node"><small>Server</small>127.0.0.1:5289, reads only</div><div class="arrow">→</div><div class="node"><small>Pages</small>Utilisation, Catalogue, Modules in 3D</div></div>
+</section>
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-12-03"><td>Modules</td><td>Each module's list price and material cost at every width step and at its smallest and largest size, split into structure and facade (every drawer whole, its box with its front, since 3 Dec) and internals (the inner set and its accessories), on its page; each module's range in the module lists; on this Mac and the Vercel copy</td><td><span class="status">Built</span></td><td class="when">2026-12-03</td><td class="where"><code>src/prices.mjs</code>, <code>web/app.js</code> priceBlock</td><td>prices in the reference configuration only, not each finish; DesignCafe modules have a cost but no list price; a pull-out's basket stays with the accessories, as Atom's prices keep them</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Deployed</td><td>A view-only copy on Vercel behind a work email on the access list and one shared password: every request through the password first, nothing served until it is set; the catalogue as it stood when built; the build checks every file and the data for costs, prices and customer details before anything goes up</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>scripts/vercel-build.mjs</code>, <code>src/gate.mjs</code></td><td>choices are made on this Mac only; a new deploy carries them</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Data</td><td>Build: last year's R2P quotes per brand from Atom's quote store, with Atom's own readers; homes, modules by room and group, listed size or made to measure, materials, hardware by kind, structure and facade pairs, inside sets; no rupee value read into the output</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>src/build.mjs</code></td><td>about 3 s; totals match Atom's year</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Utilisation</td><td>Homes: both brands side by side, by city and size of home, rooms with modules, pieces by room</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/app.js</code></td><td>order values left out</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Utilisation</td><td>Modules by room, per brand: groups with 3D cards, every module with its sizes</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Utilisation</td><td>Standard and made to measure, per brand: by room, by category, cabinet by cabinet</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Utilisation</td><td>Materials, per brand: eight categories, homes and quantities, rooms and modules that carry each</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="dropped" data-since="2026-12-02"><td>Catalogue</td><td>Confirmed sections only, read-only</td><td><span class="status">Dropped</span></td><td class="when">2026-12-02</td><td class="where"><code>src/catalogue.mjs</code></td><td>replaced the same day by the whole catalogue with choices</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Catalogue</td><td>The whole catalogue (13 categories): each item A, B or none for HomeLane and DesignCafe; confirmed sections as PD's decision, the rest as proposals; filters, search, pages of 100</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>src/catalogue.mjs</code>, <code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Catalogue</td><td>The team's choices kept on the server with the person's name and time, undo to the pre-work, recent choices, merged with Atom's page's (the later wins); only this page can write</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>src/choices.mjs</code>, <code>src/server.mjs</code></td><td><code>.data/choices.json</code>; typed names, no sign-in</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Catalogue</td><td>Download the whole catalogue as CSV with the tiers in force and who set them</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>src/catalogue.mjs</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Modules</td><td>Structures and every facade: 201 structures picked by Atom's kit on pieces; for each, every set of fronts Nucleus allows (both brands) by kind and opening, the finish families and series it takes, the glass on glass and aluminium fronts, last year's pieces and homes, as a matrix</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>src/facades.mjs</code>, <code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Modules</td><td>A structure in 3D alone; each set of fronts in 3D on it, recoloured by a finish homes chose on it or a glass</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/split3d.js</code></td><td>tints on Atom's canvas</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Pages</td><td>The brand switch in the heading of each page whose numbers change by brand (Modules by room, Standard and made to measure, Materials, Structure and facade as chosen, Internals); none on pages that show both brands. The header switch is gone</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/app.js</code></td><td>PD: the header switch did nothing</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Catalogue</td><td>Decorative laminates and fronts tiered at the lines saved in Atom (its abcLines, with Atom's tierPrep), the starting lines when none are saved; whose lines shown</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>src/server.mjs</code></td><td>no lines saved yet</td></tr>
+      <tr data-status="planned" data-since="2026-12-02"><td>Access</td><td>The catalogue team reaching it from their own machines, with a sign-in in place of typed names</td><td><span class="status">Planned</span></td><td class="when">2026-12-02</td><td class="where"></td><td>PD's call: it binds 127.0.0.1 today</td></tr>
+      <tr data-status="built" data-since="2026-12-03"><td>Modules</td><td>Structure and facade: each box with the fronts it was chosen with, every drawer and pull-out whole (its box with it), in 3D without its internals; its modules and the internals it came with; fittings of the box and fronts, drawer systems and channels with them</td><td><span class="status">Built</span></td><td class="when">2026-12-03</td><td class="where"><code>web/app.js</code>, <code>web/split3d.js</code></td><td>Atom's canvas, its controls trimmed</td></tr>
+      <tr data-status="built" data-since="2026-12-03"><td>Modules</td><td>Internals: each inside set (shelves, partitions, panels, and drawers or trays with no front of their own on the facade) in 3D, green in the box drawn faint; fittings inside (baskets, pull outs, inserts, corner units, bins)</td><td><span class="status">Built</span></td><td class="when">2026-12-03</td><td class="where"><code>web/app.js</code>, <code>web/split3d.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-03"><td>Modules</td><td>How a module comes apart in 3D (PD, 3 Dec 2026, for Atom's fly-by): Fly by and Take apart keep the structure and its inner set in place, slide each drawer out whole (front, handle and box on its runners), each pull-out whole the same way (a plain frame drawn where a basket is not among its parts, and said so), swing each shutter open on its hinges (the side its hinge cups are drilled on, else its name's, else the left, said as assumed), open each lift-up up on its top edge, fold each other flap down, fold each bifold (a dual lift-up) up, and leave fillers and blind panels on the box; a line under the canvas says how each module comes apart. One rule for the numbers and the 3D, served to the page as it is</td><td><span class="status">Built</span></td><td class="when">2026-12-03</td><td class="where"><code>src/split.mjs</code>, <code>web/split3d.js</code></td><td>Atom's canvas does the moving; the rule matches it on all 5,021 modules drawn; a G, Gola or C handleless channel stays with the box</td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Modules</td><td>One module view from every page: the whole module in 3D, its use, its sizes, what it carries, and links to its pair and inside set</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-12-02"><td>Checks</td><td>Tests: the split, how a module comes apart (B3DR, B1SPO, B2S1DR, and Atom's own canvas against the rule on every fifth module), the confirmed catalogue and the team's changes, no money in any answer, brands apart, no em or en dash, 127.0.0.1 and no writes</td><td><span class="status">Built</span></td><td class="when">2026-12-02</td><td class="where"><code>test/simple.test.mjs</code>, <code>test/apart.test.mjs</code></td><td></td></tr>
+      <tr data-status="planned" data-since="2026-12-02"><td>Catalogue</td><td>Decorative laminates and fronts, once PD confirms the laminate rule (a date in <code>src/confirmed.mjs</code>)</td><td><span class="status">Planned</span></td><td class="when">2026-12-02</td><td class="where"><code>src/confirmed.mjs</code></td><td>waits on PD</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-12-03"><span class="d">3 Dec 2026</span><span>Doors open on their hinges (PD: "The doors with shutters: why are they moving out and not moving along the hinge? Should it not open along the hinge, ideally?"), following Atom's canvas: each shutter swings open on the side its hinge cups are drilled on, else the side its name says, else the left, which the line under the canvas then calls assumed; lift-ups ("Lift Up": 102 fronts) open up on their top edge and other flaps fold down, and dual lift-ups (50 modules) fold up as bifolds (PD: "The dual units are bifolds, so we should get the bifolds"), as Atom reads them since the same evening (before, its canvas swung a lift-up sideways on an assumed left hinge); fillers and blind panels stay on the box. The check now compares each part's whole movement and each door's hinge side with Atom's canvas.</span></li>
+    <li data-date="2026-12-03"><span class="d">3 Dec 2026</span><span>How a module comes apart, as PD asked of Atom's fly-by ("if it's a drawer or a pullout, the flyby actually needs to be the mechanics of a pullout ... If it's a drawer, it needs to be the full unit, and the structure needs to be separated out"). Drawer boxes are no longer internals: each drawer goes out whole with its front, on Structure and facade, and the structure and its inner set stay. The rule (<code>src/split.mjs</code>) is now one file for the numbers and the 3D, served to the page; the Internals page keeps shelves, partitions, panels and inner drawers behind a shutter; drawer systems and channels sit with the box and fronts; a drawer's box is priced on the structure and facade side. Checked against Atom's own canvas on every module drawn: the same parts move together. Found on the way: Atom's canvas carried a G or Gola channel out with the drawer or pull-out under it; Atom changed its rig() the same day, and here the channel stays with the box too.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>Module prices: each module's list price and material cost by size on its page, and its range in the module lists, here and on the Vercel copy.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>The deployed copy opens only for the five people on its access list, each with their work email and the shared password.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>Deployed to Vercel, view only, behind one shared password set on the project.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>For everybody: no person named on the pages (confirmed sections say confirmed and when); a credit at the bottom right of every page says who built it and that it is not an official tool, only for the catalogue restructuring exercise.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>The page header and tab read Atom v1.1 (PD). The catalogue page opens with each brand's catalogue in total: items in A and B for HomeLane and for DesignCafe, how many sit in sections PD confirmed, kept current as the team chooses.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>The whole catalogue and the structures (PD: "build the entire catalogue with a choice between A, B, or none ... store those choices in the backend"; "pick and have a list of structures. And against each structure ... showcase the universe of facades"). Every category of Atom's working catalogue, each item A, B or none per brand, kept on this server with the person's name (<code>.data/choices.json</code>, Atom's own format; the later of this app's and Atom's page's wins), with undo, recent choices and a CSV. The 201 structures Atom's kit keeps on pieces, each with every set of fronts Nucleus allows on it (848 in all): kind, opening, finish families and series, glass, last year's use, in 3D with a finish or glass on the fronts. Found on the way: the kitchen wall box takes 32 sets of fronts in 7 kinds; its aluminium shutter takes clear, frosted, grey and bronze tinted, fluted and 57 lacquered glasses and a mirror, and homes chose clear, tinted and fluted most; DesignCafe's glass reaches its modules through finish series, HomeLane's mostly through finish types.</span></li>
+    <li data-date="2026-12-02"><span class="d">2 Dec 2026</span><span>Built (PD: "spawn a separate, simpler version of this that has all the utilisation data, the catalogue based on the utilisation data, and just the key sections that are confirmed and fixed ... the visual section of the modules and the structure ... the internals become a separate section of their own, and the structure sits with the facade only"). Utilisation per brand from Atom's quote store (totals match Atom's year exactly), the catalogue's two confirmed sections, and Structure and facade and Internals in 3D on Atom's canvas. Found on the way: no module was used by both brands last year; most cabinet pieces have nothing inside; in both brands the most chosen inside set is one drawer box, which Atom's own kit keeps with the facade.</span></li>
+  </ul>
+</section>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

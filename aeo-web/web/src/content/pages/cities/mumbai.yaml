@@ -1,0 +1,96 @@
+path: /cities/mumbai
+title: Home interiors in Mumbai, Thane and Navi Mumbai | HomeLane
+description: "HomeLane designs, makes and fits home interiors across Mumbai, Thane and Navi Mumbai. A 2BHK with standard finishes costs {fact:price_home_2bhk_mum}, and most of it is installed within {fact:delivery_days} of design sign-off."
+kind: city
+city: mumbai
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Mumbai, href: /cities/mumbai }
+reviewedBy: project-manager
+reviewedOn: "2026-10-14"
+blocks:
+  - type: pageHead
+    eyebrow: Mumbai, Thane and Navi Mumbai
+    heading: Home interiors in Mumbai
+    lede: "We design, make and fit kitchens, wardrobes and whole homes across Mumbai, Thane and Navi Mumbai. A 2BHK with standard finishes costs {fact:price_home_2bhk_mum}, and most of it is installed within {fact:delivery_days} of design sign-off. A large share of our Mumbai homes are {fact:mum_compact}, so every design starts from storage."
+    image: Kitchen_NavyModern
+    imageAlt: A navy and wood HomeLane modular kitchen
+  - type: glance
+    studiosIn: [mumbai]
+    studiosLabel: Studios in Mumbai, Thane and Navi Mumbai
+    facts: [price_home_2bhk_mum, delivery_days, warranty_years]
+  - type: cityStudios
+    heading: Our studios in Mumbai, Thane and Navi Mumbai
+    sub: Walk through full-size kitchens and wardrobes, compare finishes side by side, and watch a designer build your home in 3D. Walk in, or book a time.
+    cities: [mumbai]
+  - type: answer
+    question: How much do home interiors cost in Mumbai?
+    answer: "A 2BHK costs {fact:price_home_2bhk_mum} with standard finishes, or from {fact:price_home_2bhk_mum_budget} with budget finishes. A 3BHK costs {fact:price_home_3bhk_mum}, and a 4BHK starts at {fact:price_home_4bhk_mum}."
+    table:
+      caption: HomeLane's published ranges for Mumbai
+      head: [Home, Published range]
+      rows:
+        - ["2BHK, budget finishes", "From {fact:price_home_2bhk_mum_budget}"]
+        - ["2BHK, standard finishes", "{fact:price_home_2bhk_mum}"]
+        - ["2BHK, premium finishes", "From {fact:price_home_2bhk_mum_premium}"]
+        - [3BHK, "{fact:price_home_3bhk_mum}"]
+        - [4BHK, "From {fact:price_home_4bhk_mum}"]
+        - [Per sq ft, "{fact:price_sqft_mum}"]
+    points:
+      - These cover modular kitchens, wardrobes, TV units, a basic false ceiling and painting.
+      - Finishes, hardware and any civil or electrical work move the number most.
+      - Your own estimate, for your rooms, shows as soon as you share your number.
+  - type: estimator
+    heading: What will your Mumbai home cost?
+    sub: Tell me its size and how you will use it. You see Mumbai's published range at once, and numbers for your own rooms once you share your number.
+    scope: home
+  - type: answer
+    question: Will you work around my society's rules?
+    answer: "Yes. Most Mumbai buildings set work hours, lift bookings and rules for moving material in. We plan the installation around them from the start, in new towers, older buildings and homes you are still living in."
+    points:
+      - Bring your society's rules for interior work to the studio, if you have them.
+      - "Delays from society permissions, site readiness or access fall outside the {fact:delivery_days} guarantee, so we plan for them before production starts."
+  - type: answer
+    question: Will my interiors hold up in Mumbai's humidity?
+    answer: "Yes. Monsoon humidity here goes {fact:mum_humidity}, so every Mumbai home gets boards that resist water and termites, with edges sealed in the factory, as standard rather than as an upgrade. Hinges and runners are tested against corrosion from salt air."
+    points:
+      - "Cabinets and shutters carry a {fact:warranty_years} warranty against swelling and peeling."
+      - Your designer suggests finishes that wipe clean and handle the damp.
+  - type: answer
+    question: Can you make a small Mumbai flat work harder?
+    answer: "It is a large share of what we do here: {fact:mum_compact}. Storage goes up to the ceiling, sliding shutters save floor space in narrow bedrooms, and beds, dining tables and study desks fold or lift to give the room back."
+    points:
+      - Kitchens get pull-out organisers, corner units and tall pantries, so no corner is wasted.
+      - Bring the floor plan and your designer shows the layout in 3D at the studio.
+  - type: answer
+    question: What does the delivery guarantee cover?
+    answer: "Installation within {fact:delivery_days} covers {fact:delivery_terms}, once the milestone payment is made. If we miss the date we committed to, {fact:late_rent}."
+    points:
+      - It does not cover major civil work or carpentry made on site.
+      - Delays from society permissions, site readiness or access are excluded.
+      - "Painted (PU) doors take up to {fact:delivery_days_b}."
+  - type: planner
+    heading: When do you want to move in?
+    sub: I will work back from your date and tell you when to visit a studio, when to book and when the work happens.
+  - type: areas
+    heading: Where we work in and around Mumbai
+    intro: Our designers work across the city, Thane and Navi Mumbai, including these areas.
+    cities: [mumbai]
+  - type: faq
+    heading: More Mumbai questions
+    items:
+      - q: Can I pay in EMIs?
+        a: "Yes: {fact:emi}."
+      - q: Do you work on older flats and redevelopment buildings?
+        a: Yes. Many Mumbai homes we do are older flats being renovated, often while the family lives there, and new homes in redeveloped buildings. Your designer plans the work in stages around your society's rules.
+      - q: What does the warranty cover?
+        a: "Your {fact:warranty_years} warranty covers {fact:warranty_cover}. You also get {fact:service_visit}."
+      - q: Which studio should I visit?
+        a: The one nearest your home. Borivali is closest for the western suburbs, Chembur for the central and eastern suburbs, Belapur for Navi Mumbai, and Thane West or Kasheli for Thane.
+  - type: links
+    heading: Plan your Mumbai home
+    items:
+      - { label: How it works, href: /how-it-works, note: From the first visit to the day you move in }
+      - { label: What do I pay and when?, href: /what-do-i-pay-and-when, note: The four payments, on your dates }
+      - { label: Is my home ready?, href: /is-my-home-ready, note: What to sort out before we measure }
+      - { label: Modular or carpenter-made?, href: /guides/modular-vs-carpenter-kitchen, note: An honest side-by-side }

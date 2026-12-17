@@ -1,0 +1,587 @@
+{
+ "source": "homelane-catalogue-kb/data/ontology/graph.json",
+ "nodes": [
+  {
+   "id": "pl:spacecraft-pro",
+   "label": "Spacecraft-Pro",
+   "type": "ProductLine"
+  },
+  {
+   "id": "cat:bedroom-wardrobe",
+   "label": "Bedroom & Wardrobe",
+   "type": "Category"
+  },
+  {
+   "id": "cat:kitchen",
+   "label": "Kitchen",
+   "type": "Category"
+  },
+  {
+   "id": "cat:loft",
+   "label": "Loft",
+   "type": "Category"
+  },
+  {
+   "id": "cat:miscellaneous-hardware",
+   "label": "Miscellaneous & Hardware",
+   "type": "Category"
+  },
+  {
+   "id": "cat:storage-other-modules",
+   "label": "Storage & Other Modules",
+   "type": "Category"
+  },
+  {
+   "id": "cat:vanity",
+   "label": "Vanity",
+   "type": "Category"
+  },
+  {
+   "id": "sub:bedroom-wardrobe-floor-to-ceiling-wardrobes",
+   "label": "Floor to Ceiling Wardrobes",
+   "type": "Subcategory",
+   "category": "Bedroom & Wardrobe"
+  },
+  {
+   "id": "sub:bedroom-wardrobe-miscellaneous-bedroom-details",
+   "label": "Miscellaneous Bedroom Details",
+   "type": "Subcategory",
+   "category": "Bedroom & Wardrobe"
+  },
+  {
+   "id": "sub:bedroom-wardrobe-wardrobe-accessories",
+   "label": "Wardrobe Accessories",
+   "type": "Subcategory",
+   "category": "Bedroom & Wardrobe"
+  },
+  {
+   "id": "sub:bedroom-wardrobe-hinged-wardrobes",
+   "label": "Hinged Wardrobes",
+   "type": "Subcategory",
+   "category": "Bedroom & Wardrobe"
+  },
+  {
+   "id": "sub:bedroom-wardrobe-sliding-wardrobes",
+   "label": "Sliding Wardrobes",
+   "type": "Subcategory",
+   "category": "Bedroom & Wardrobe"
+  },
+  {
+   "id": "sub:bedroom-wardrobe-semi-modular-wardrobes",
+   "label": "Semi-Modular Wardrobes",
+   "type": "Subcategory",
+   "category": "Bedroom & Wardrobe"
+  },
+  {
+   "id": "sub:kitchen-kitchen-accessories",
+   "label": "Kitchen Accessories",
+   "type": "Subcategory",
+   "category": "Kitchen"
+  },
+  {
+   "id": "sub:kitchen-kitchen-new-modules",
+   "label": "Kitchen New Modules",
+   "type": "Subcategory",
+   "category": "Kitchen"
+  },
+  {
+   "id": "sub:kitchen-float-kitchen",
+   "label": "Float Kitchen",
+   "type": "Subcategory",
+   "category": "Kitchen"
+  },
+  {
+   "id": "sub:kitchen-floor-standing-handles-kitchen",
+   "label": "Floor Standing Handles Kitchen",
+   "type": "Subcategory",
+   "category": "Kitchen"
+  },
+  {
+   "id": "sub:kitchen-semi-modular-kitchen",
+   "label": "Semi Modular Kitchen",
+   "type": "Subcategory",
+   "category": "Kitchen"
+  },
+  {
+   "id": "sub:kitchen-utility-modules",
+   "label": "Utility Modules",
+   "type": "Subcategory",
+   "category": "Kitchen"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-e3-wall-panelling-pid",
+   "label": "E3 Wall Panelling - PID",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-hl-beds",
+   "label": "HL Beds",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-all-hardware-details",
+   "label": "All Hardware Details",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-invisible-beds",
+   "label": "Invisible Beds",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-mirror-c-i",
+   "label": "Mirror - C&I",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-retail-modules",
+   "label": "Retail Modules",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:miscellaneous-hardware-jaali-offerings",
+   "label": "Jaali Offerings",
+   "type": "Subcategory",
+   "category": "Miscellaneous & Hardware"
+  },
+  {
+   "id": "sub:storage-other-modules-pooja-units",
+   "label": "Pooja Units",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-bar-units",
+   "label": "Bar Units",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-entertainment-modules",
+   "label": "Entertainment Modules",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-crockery-modules",
+   "label": "Crockery Modules",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-storage-partition-units",
+   "label": "Storage Partition Units",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-foyer-modules",
+   "label": "Foyer Modules",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-surestep_hl",
+   "label": "SureStep_HL",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-moducurve-modules",
+   "label": "ModuCurve Modules",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:storage-other-modules-study-and-wfh-modules",
+   "label": "Study and WFH Modules",
+   "type": "Subcategory",
+   "category": "Storage & Other Modules"
+  },
+  {
+   "id": "sub:vanity-nera-collection",
+   "label": "Nera Collection",
+   "type": "Subcategory",
+   "category": "Vanity"
+  },
+  {
+   "id": "sub:vanity-suspended-vanity-modules",
+   "label": "Suspended Vanity Modules",
+   "type": "Subcategory",
+   "category": "Vanity"
+  },
+  {
+   "id": "sub:vanity-floor-standing-vanity-modules",
+   "label": "Floor Standing Vanity Modules",
+   "type": "Subcategory",
+   "category": "Vanity"
+  },
+  {
+   "id": "fin:laminate",
+   "label": "Laminate",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:acrylic",
+   "label": "Acrylic",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:pu",
+   "label": "PU",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:membrane",
+   "label": "Membrane",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:prelam",
+   "label": "Prelam",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:glass",
+   "label": "Glass",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:mirror",
+   "label": "Mirror",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:veneer",
+   "label": "Veneer",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:suede",
+   "label": "Suede",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:high-gloss",
+   "label": "High Gloss",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:ral",
+   "label": "RAL",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:thermo-laminate",
+   "label": "Thermo Laminate",
+   "type": "Finish"
+  },
+  {
+   "id": "fin:saint-gobain-lg",
+   "label": "Saint Gobain LG",
+   "type": "Finish"
+  },
+  {
+   "id": "mat:hdhmr",
+   "label": "HDHMR",
+   "type": "Material"
+  },
+  {
+   "id": "mat:mdf",
+   "label": "MDF",
+   "type": "Material"
+  },
+  {
+   "id": "mat:hdf",
+   "label": "HDF",
+   "type": "Material"
+  },
+  {
+   "id": "mat:particle-board",
+   "label": "Particle Board",
+   "type": "Material"
+  },
+  {
+   "id": "mat:bwr-plywood",
+   "label": "BWR Plywood",
+   "type": "Material"
+  },
+  {
+   "id": "shade:laminate-solid-suede-fluted",
+   "label": "Solid Suede Fluted",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:laminate-print-textured",
+   "label": "Print Textured",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:laminate-solid-textured",
+   "label": "Solid Textured",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:laminate-wooden-suede",
+   "label": "Wooden Suede",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:laminate-northern-lights-blue",
+   "label": "Northern Lights Blue",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:laminate-chalk-board",
+   "label": "Chalk Board",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:laminate-mahogany",
+   "label": "Mahogany",
+   "type": "Shade",
+   "finish": "Laminate"
+  },
+  {
+   "id": "shade:pu-flutera-classic",
+   "label": "Flutera Classic",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:pu-flutera-apex",
+   "label": "Flutera Apex",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:pu-flutera-arch",
+   "label": "Flutera Arch",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:pu-luna",
+   "label": "Luna",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:pu-aura",
+   "label": "Aura",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:pu-haveli",
+   "label": "Haveli",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:pu-jharoka",
+   "label": "Jharoka",
+   "type": "Shade",
+   "finish": "PU"
+  },
+  {
+   "id": "shade:membrane-innopan",
+   "label": "Innopan",
+   "type": "Shade",
+   "finish": "Membrane"
+  },
+  {
+   "id": "shade:membrane-renolite",
+   "label": "Renolite",
+   "type": "Shade",
+   "finish": "Membrane"
+  },
+  {
+   "id": "shade:ral-ral-shade-range-",
+   "label": "RAL Shade (range)",
+   "type": "Shade",
+   "finish": "RAL"
+  },
+  {
+   "id": "shade:acrylic-high-gloss-acrylic",
+   "label": "High Gloss Acrylic",
+   "type": "Shade",
+   "finish": "Acrylic"
+  },
+  {
+   "id": "shade:veneer-grainé-g1-g5",
+   "label": "Grainé G1-G5",
+   "type": "Shade",
+   "finish": "Veneer"
+  },
+  {
+   "id": "shade:glass-cane-glass",
+   "label": "Cane Glass",
+   "type": "Shade",
+   "finish": "Glass"
+  },
+  {
+   "id": "shade:glass-fluted-glass",
+   "label": "Fluted Glass",
+   "type": "Shade",
+   "finish": "Glass"
+  },
+  {
+   "id": "shade:glass-tinted-glass",
+   "label": "Tinted Glass",
+   "type": "Shade",
+   "finish": "Glass"
+  },
+  {
+   "id": "shade:glass-clear-glass",
+   "label": "Clear Glass",
+   "type": "Shade",
+   "finish": "Glass"
+  },
+  {
+   "id": "shade:mirror-plain-mirror",
+   "label": "Plain Mirror",
+   "type": "Shade",
+   "finish": "Mirror"
+  },
+  {
+   "id": "hw:blum",
+   "label": "Blum",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:hettich",
+   "label": "Hettich",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:hafele",
+   "label": "Hafele",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:tyrox",
+   "label": "Tyrox",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:hepo",
+   "label": "Hepo",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:ebco",
+   "label": "Ebco",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:avantech",
+   "label": "AvanTech",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:atlas",
+   "label": "Atlas",
+   "type": "Hardware"
+  },
+  {
+   "id": "hw:libra",
+   "label": "Libra",
+   "type": "Hardware"
+  }
+ ],
+ "applied_on": [
+  {
+   "source": "fin:laminate",
+   "target": "mat:hdhmr",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:laminate",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:laminate",
+   "target": "mat:particle-board",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:acrylic",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:acrylic",
+   "target": "mat:hdhmr",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:pu",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:membrane",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:prelam",
+   "target": "mat:particle-board",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:prelam",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:veneer",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:veneer",
+   "target": "mat:bwr-plywood",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:suede",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:suede",
+   "target": "mat:hdhmr",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:high-gloss",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:high-gloss",
+   "target": "mat:hdhmr",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  },
+  {
+   "source": "fin:thermo-laminate",
+   "target": "mat:mdf",
+   "rel": "APPLIED_ON_SUBSTRATE"
+  }
+ ]
+}

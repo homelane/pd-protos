@@ -12,7 +12,7 @@ const P3 = process.env.SC_ENGINE_SCRIPTS || path.join(ROOT, 'prototype-3')
 const SKIP = new Set(['js/view3d.js', 'js/walk3d.js', 'js/light3d.js', 'js/edit3d.js', 'js/photoreal.js', 'js/claude_client.js', 'js/chat.js',
   'js/finder.js', 'js/journey.js', 'js/real3d.js', 'js/look3d.js', 'js/catalogue_sync.js', 'js/catalogue_menu.js', 'js/drawings_export.js'])   // quote_summary.js loads (its page work is inside functions): SCQuote.rooms() is the two-level quote the customer app leads with (18 Oct 2026)   // plantrace.js stays: opening a home clears the last plan through it
 // files a copy may not have: Atom's room budget model is this Mac's only (engine/room-budgets.mjs); without it the old split
-const OPTIONAL = new Set(['data/room_budgets.js', 'data/kitchen_kit.js'])   // and the kitchen kit, from Atom's usage (6 Dec 2026): without it the kitchen panel has no boxes
+const OPTIONAL = new Set(['data/room_budgets.js', 'data/kitchen_kit.js', 'data/v3_catalogue.js', 'data/v3_kitchen.js'])   // and the kitchen kit, from Atom's usage (6 Dec 2026): without it the kitchen panel has no boxes; and SKU Creator V3's live units (engine/v3-catalogue.mjs, 11 Dec 2026): without them the kitchen is SpaceCraft's own units; and V3's drawn preview (data/v3_kitchen.js, 10 Dec 2026), left out of the deployed build like Atom's files
 const noop = () => {}
 // a stand-in is in no document: walking up its parents (Konva does, removing a layer's canvas) ends at once
 const NO_PARENT = new Set(['parentNode', 'parentElement', 'ownerDocument', 'nextSibling', 'previousSibling', 'firstChild', 'lastChild', 'offsetParent'])
@@ -72,6 +72,8 @@ function load(opts = {}) {
   ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx; ctx.top = ctx; ctx.parent = ctx
   vm.createContext(ctx)
   vm.runInContext(`window.SKU_GLB=new Proxy({}, { get:(t,k)=> (k in t ? t[k] : '') }); window.SKU_IMG={}; window.MODEL_GLB={}; window.SC_HEADLESS=true;`, ctx)   // a model not in the bundle decodes to nothing
+  // the catalogue picked as editor.html's first script picks it from the address (?catalogue=v3: V3's units in fresh designs)
+  { const c=new URLSearchParams(opts.search || '').get('catalogue'); if(c==='v3' || c==='v2') vm.runInContext(`window.SC_CATALOGUE_PICK=${JSON.stringify(c)};`, ctx) }
   ctx.__MODEL_SIZES = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'model-sizes.json'), 'utf8')).sizes } catch (e) { return {} } })()
   // the HomeLane logo, embedded, so a quotation or drawing made here carries it wherever it goes (18 Oct 2026)
   try { ctx.HL_LOGO_URI = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(P3, 'assets', 'hl_logo.svg')).toString('base64') } catch (e) {}

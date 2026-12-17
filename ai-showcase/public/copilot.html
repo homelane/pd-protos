@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio copilot</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><div class="top__in"><a class="home" href="/">← AI that does the work</a><h1>Studio copilot</h1><span class="tag">In the studio</span></div></header>
+<main class="page">
+  <div class="banner" hidden></div>
+  <p class="lede">A family’s first studio visit, played as it happened (about an hour of conversation, sped up). The copilot listens beside the sales champ and designer: it keeps the brief, puts looks on screen, catches every promise and suggests what to ask next. At the end it writes the follow-up.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">The visit</h2>
+        <div class="row"><button class="btn" id="play">Play</button><select id="speed"><option value="900">Normal</option><option value="350" selected>Fast</option><option value="90">Very fast</option></select><button class="btn ghost" id="wrap" disabled>Wrap up</button></div></div>
+      <p class="small muted" id="progress"></p>
+      <div class="transcript" id="lines"></div>
+    </div>
+    <div class="card" id="panel"><h2>Copilot</h2><p class="muted">Press play. The copilot updates as the conversation goes.</p></div>
+  </div>
+  <div class="card" id="after" style="margin-top:16px" hidden></div>
+  <p class="foot">A synthetic family and team. The looks are HomeLane’s catalogue; customers react to looks on screen, never to finishes by name.</p>
+</main>
+<script src="/common.js"></script>
+<script src="/plan.js"></script>
+<script src="/copilot.js"></script>
+</body>
+</html>

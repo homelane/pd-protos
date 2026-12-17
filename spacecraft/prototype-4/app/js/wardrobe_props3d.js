@@ -1,0 +1,1 @@
+../../../prototype-3/js/wardrobe_props3d.js

@@ -1,0 +1,461 @@
+{
+ "made": "2026-12-10",
+ "boxes": {
+  "rails": "Base box: flat top rails, back, on legs, Gola channel",
+  "full": "Base box: full top, back, on legs, Gola channel"
+ },
+ "source": "Nucleus's Gola front formulas: K1's box's from the Base Unit Lab's catalogue, K2's box's read with SKU Creator V2's reader from the Nucleus dump of 6 Nov 2026 (the most sold HomeLane module of each layout and hand); the set-width blind corner door written as E",
+ "rails": [
+  {
+   "key": "S",
+   "label": "1 shutter",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B1S",
+     "w": [
+      300,
+      600
+     ],
+     "fronts": [
+      {
+       "name": "Gola Plain Shutter",
+       "type": "GPS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "H-25",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/D]e",
+   "label": "2 drawers, equal",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B2DR",
+     "w": [
+      400,
+      1200
+     ],
+     "fronts": [
+      {
+       "name": "1st Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-38",
+       "x": "1",
+       "z": "H-24-((H/2)-38)"
+      },
+      {
+       "name": "2nd Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-13",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "(S|S)",
+   "label": "2 shutters",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B2S",
+     "w": [
+      600,
+      1200
+     ],
+     "fronts": [
+      {
+       "name": "Gola Plain Shutter Left",
+       "type": "GPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-25",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "Gola Plain Shutter Right",
+       "type": "GPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-25",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/D/D]g",
+   "label": "3 drawers, graduated",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B3DR",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "1st Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-32",
+       "x": "1",
+       "z": "H-24-((H/4)-32)"
+      },
+      {
+       "name": "2nd Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-32",
+       "x": "1",
+       "z": "(H/2)+14"
+      },
+      {
+       "name": "3rd Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-13",
+       "x": "1",
+       "z": "1"
+      }
+     ],
+     "changed": "a C channel under the top drawer (Nucleus: 2 mm), the top two fronts (H/4)-32 for Nucleus's (H/4)-20 (PD, 10 Dec 2026)"
+    }
+   }
+  },
+  {
+   "key": "[D/D]g",
+   "label": "2 drawers, graduated",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B1DR1GT",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "1st Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-20",
+       "x": "1",
+       "z": "H-24-((H/4)-20)"
+      },
+      {
+       "name": "2nd Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H*3/4)-30",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/O]",
+   "label": "1 drawer over open",
+   "openings": {
+    "Gola": {
+     "code": "Gola-OB-WB-1TD",
+     "w": [
+      400,
+      600
+     ],
+     "fronts": [
+      {
+       "name": "Gola Drawer FaciaTop",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-38",
+       "x": "1",
+       "z": "(H/2)+13"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/S]",
+   "label": "1 drawer over 1 shutter",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B1S1DR",
+     "w": [
+      400,
+      600
+     ],
+     "fronts": [
+      {
+       "name": "Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-20",
+       "x": "1",
+       "z": "H-24-((H/4)-20)"
+      },
+      {
+       "name": "Gola Plain Shutter",
+       "type": "GPS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "((H/4)*3)-30",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/(S|S)]",
+   "label": "1 drawer over 2 shutters",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B2S1DR",
+     "w": [
+      600,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-20",
+       "x": "1",
+       "z": "H-24-((H/4)-20)"
+      },
+      {
+       "name": "Gola Plain Shutter Left",
+       "type": "GPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "((H/4)*3)-30",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "Gola Plain ShutterRight",
+       "type": "GPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "((H/4)*3)-30",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "D",
+   "label": "1 drawer",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B1DR1IT",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Gola Drawer Facia",
+       "type": "GDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "H-25",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "full": [
+  {
+   "key": "P",
+   "label": "Bottle pull-out",
+   "openings": {
+    "Gola": {
+     "code": "Gola-B1SPO",
+     "fronts": [
+      {
+       "name": "Gola Pull Out Plain Shutter",
+       "type": "GPPS",
+       "kind": "pullout",
+       "w": "W-2",
+       "h": "H-25",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "B:S",
+   "label": "Blind corner, 1 shutter",
+   "openings": {
+    "Gola": {
+     "hands": {
+      "L": {
+       "code": "Gola-BBC1S-Left",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-25",
+         "x": "W-(W-D-92)-92",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-25",
+         "x": "W-(W-D-92)-92+T",
+         "z": "1"
+        },
+        {
+         "name": "Gola Plain Shutter Left",
+         "type": "GPS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-25",
+         "x": "W-(W-D-92)-1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "Gola-BBC1S-Right",
+       "fronts": [
+        {
+         "name": "Filler 1",
+         "type": "FL",
+         "kind": "filler",
+         "w": "90",
+         "h": "H-25",
+         "x": "(W-D-90)",
+         "z": "1"
+        },
+        {
+         "name": "Filler 2",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-25",
+         "x": "(W-D-90)+90",
+         "z": "1"
+        },
+        {
+         "name": "Gola Plain Shutter Right",
+         "type": "GPS",
+         "kind": "door",
+         "w": "W-D-92",
+         "h": "H-25",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     },
+     "fitted": {
+      "L": {
+       "code": "Gola-BBC1S-Left-450W-S",
+       "fronts": [
+        {
+         "name": "Blind Corner Panel",
+         "type": "PL",
+         "kind": "panel",
+         "w": "W-E",
+         "h": "H",
+         "x": "0",
+         "z": "0"
+        },
+        {
+         "name": "Filler",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-25",
+         "x": "W-E",
+         "z": "1"
+        },
+        {
+         "name": "Gola Plain Shutter Left",
+         "type": "GPS",
+         "kind": "door",
+         "w": "E-2",
+         "h": "H-25",
+         "x": "W-E+1",
+         "z": "1"
+        }
+       ]
+      },
+      "R": {
+       "code": "Gola-BBC1S-Right-450W-S",
+       "fronts": [
+        {
+         "name": "Blind Corner Panel",
+         "type": "PL",
+         "kind": "panel",
+         "w": "W-E",
+         "h": "H",
+         "x": "E",
+         "z": "0"
+        },
+        {
+         "name": "Filler",
+         "type": "FL",
+         "kind": "return",
+         "w": "70",
+         "h": "H-25",
+         "x": "E+T",
+         "z": "1"
+        },
+        {
+         "name": "Gola Plain Shutter Right",
+         "type": "GPS",
+         "kind": "door",
+         "w": "E-2",
+         "h": "H-25",
+         "x": "1",
+         "z": "1"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

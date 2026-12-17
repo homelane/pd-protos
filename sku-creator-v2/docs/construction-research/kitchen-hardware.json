@@ -1,0 +1,931 @@
+{
+  "generated": "2026-12-08",
+  "scope": "Public maker data for computing side-panel holes and drawer box sizes; null = not found/not published. 'computed' = arithmetic on published values; 'inferred' = layout reading, flagged.",
+  "makers": [
+    {
+      "maker": "Hettich",
+      "system": "InnoTech Atira on Quadro V6 (30 kg) runner",
+      "kind": "metal-side drawer",
+      "lengths": [
+        260,
+        300,
+        350,
+        420,
+        470,
+        520
+      ],
+      "holes_from_front_mm": {
+        "260": [
+          37,
+          197
+        ],
+        "300": [
+          37,
+          197
+        ],
+        "350": [
+          37,
+          197
+        ],
+        "420": [
+          37,
+          261
+        ],
+        "470": [
+          37,
+          293
+        ],
+        "520": [
+          37,
+          293
+        ]
+      },
+      "holes_basis": "Published: first hole 37 mm from cabinet body front edge, second hole at spacing b1 behind it (b1 per NL: 260/300/350 -> 160, 420 -> 224, 470/520 -> 256). Second-hole position = 37 + b1 is computed from the published 37 and b1. Drawing also shows 32 mm marks and screws o6.3x14 (system/euro screw) or o4x16 (chipboard). Hole diameter for the o6.3 system screw is not printed in the text layer (5 mm line-bored hole is the usual fit; not confirmed on this sheet).",
+      "system32": true,
+      "system32_note": "Horizontal: 37 mm first hole and b1 values 160/224/256 are all multiples of 32, so both holes sit on a 37 mm + 32 mm grid. Vertical position is set by the runner (dimension 9 printed beside 37 on the drawing; meaning not legible in text layer).",
+      "install_height_mm": {
+        "value": null,
+        "basis": "Drawing shows '9' next to the 37 mm hole and a '>= 36 / >= 39' minimum dimension; the text layer does not say what they measure. Not published in readable form."
+      },
+      "min_inside_depth_mm": {
+        "260": [
+          279,
+          288
+        ],
+        "300": [
+          315,
+          324
+        ],
+        "350": [
+          365,
+          374
+        ],
+        "420": [
+          435,
+          444
+        ],
+        "470": [
+          485,
+          494
+        ],
+        "520": [
+          535,
+          544
+        ],
+        "basis": "Table column X on the Quadro V6 sheet has two values per NL; which variant each column belongs to is not legible. The lower value matches Hettich's tender text 'space requirement' for the bordered drawer (e.g. 470 -> 485); DesignSide drawers state 488. Push to open on NL 260: 305/314."
+      },
+      "width_deduction_mm": {
+        "bottom_width": "LB - 2xEB - 51.5",
+        "rear_panel_width": "LB - 2xEB - 63",
+        "EB_by_side_thickness": {
+          "16": 12.5,
+          "18": 10.5,
+          "19": 9.5
+        },
+        "bottom_width_16mm_sides_computed": "LB - 76.5",
+        "rear_width_16mm_sides_computed": "LB - 88",
+        "bottom_length": "NL - 3 (steel or aluminium rear panel); NL + 10 (wooden rear panel)",
+        "drawer_length_trimmed": "NL - 7.7",
+        "basis": "Formulas published; the 16 mm values are computed from them (EB 12.5)."
+      },
+      "side_heights_mm": {
+        "H70": {
+          "space_requirement_height": 108
+        },
+        "H144": {
+          "space_requirement_height": 189
+        },
+        "H176": {
+          "space_requirement_height": "221 (TopSide) / 223 (DesignSide)"
+        },
+        "basis": "Heights and 'space requirement' from Hettich's own tender texts (Turkish). Front heights each suits: not published on pages read."
+      },
+      "loads_kg": [
+        30,
+        50
+      ],
+      "notes": "Quadro V6+ (50 kg): NL 300-620, b1 300->160, 350->192, 420->224, 470->256, 520->256, 620->352 plus b2 = 64; min depth X 315..635 / 324..644. Quadro 25 (Stop Control): NL 260-520, b1 160 (260-350), 256 (420-520). Push to open Silent (10/30/50 kg) also offered. Gap printed on runner sheet: 1.5 mm (Silent System), 4 mm (Push to open), 2.5-5 mm (Push to open Silent). Front adjustment shown as +/-2 and +/-1.5 mm on the Atira instruction (which axis is which not legible). Load to EN 15338 Level 3. Atira runners use the same drill positions as Quadro (per Hettich Australia brochure, secondary).",
+      "sources": [
+        "https://ihnlver43yzmlyywutd270y.blob.core.windows.net/medias/addon/montage/MTA_930835901_IT_IA_Quadro_GN_Verpackung.pdf",
+        "https://ihnlver43yzmlyywutd270y.blob.core.windows.net/medias/addon/montage/MTA_921842002_IA_gesamt.pdf",
+        "https://shop.hettich.com/tm_EN/Drawer-systems/InnoTech-Atira-drawer-system/Quadro-drawer-runners-for-InnoTech-Atira/Quadro-V6/Drawer-runner-Quadro-V6-for-Push-to-open-Silent%2C-NL-470-mm%2C-EB-12-5-%28cabinet-body-side-thickness-16-mm%29%2C-left-and-right/p/9243730",
+        "https://shop.hettich.com/hk_EN/Drawer-systems/InnoTech-Atira-drawer-system/InnoTech-Atira-rear-panel-options/Aluminium-rear-panel-InnoTech-Atira,-L-2000-mm-70-mm,-silver/p/77913",
+        "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_6.pdf",
+        "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_10.pdf",
+        "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_22.pdf",
+        "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_47.pdf"
+      ]
+    },
+    {
+      "maker": "Hettich",
+      "system": "AvanTech YOU on Actro YOU / Quadro YOU runners",
+      "kind": "metal-side drawer",
+      "lengths": [
+        270,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650
+      ],
+      "holes_from_front_mm": {
+        "270": [
+          37,
+          197
+        ],
+        "300": [
+          37,
+          197
+        ],
+        "350": [
+          37,
+          261
+        ],
+        "400": [
+          37,
+          261
+        ],
+        "450": [
+          37,
+          293
+        ],
+        "500": [
+          37,
+          293
+        ],
+        "550": [
+          37,
+          293
+        ],
+        "600": [
+          37,
+          293
+        ],
+        "650": [
+          37,
+          293
+        ]
+      },
+      "holes_basis": "Published: 'Positions for attaching Actro YOU / Quadro YOU drawer runner': 37 mm from cabinet body front edge, then hole spacing b1 (270/300 -> 160, 350/400 -> 224, 450-650 -> 256). Actro YOU XL adds b2: 450 -> 288, 500-600 -> 320, 650 -> 416. Screws o6x14 (system) or o4x16 (chipboard). 37 + b1 computed.",
+      "system32": true,
+      "system32_note": "37 mm setback and b1/b2 all multiples of 32. Hettich states Actro 5D, Actro YOU and Quadro YOU share the same cabinet body drill holes.",
+      "install_height_mm": {
+        "value": null,
+        "basis": "Drawing shows 19 and 9/32 vertical dimensions near the holes; not labelled in the text layer. Not published in readable form."
+      },
+      "min_inside_depth_mm": {
+        "rule": "LT = NL + 3",
+        "table_drawer": {
+          "270": [
+            273,
+            282,
+            291
+          ],
+          "300": [
+            303,
+            312,
+            321
+          ],
+          "350": [
+            353,
+            362,
+            371
+          ],
+          "400": [
+            403,
+            412,
+            421
+          ],
+          "450": [
+            453,
+            462,
+            471
+          ],
+          "500": [
+            503,
+            512,
+            521
+          ],
+          "550": [
+            553,
+            562,
+            571
+          ],
+          "600": [
+            603,
+            612,
+            621
+          ],
+          "650": [
+            653,
+            662,
+            671
+          ]
+        },
+        "basis": "Three columns per NL (drawer; and with/without Push to open Silent; internal drawer). Column-to-variant mapping is ambiguous in the text layer; NL + 3 is stated outright."
+      },
+      "width_deduction_mm": {
+        "bottom_width": "LB - 24",
+        "rear_panel_width": "LB - 24",
+        "bottom_length": "NL - 26 (H77); NL - 21 (other heights)",
+        "basis": "Published, LB = clear inside width."
+      },
+      "side_heights_mm": {
+        "77": null,
+        "101": null,
+        "139": null,
+        "187": null,
+        "251": null,
+        "basis": "Drawer heights published; rear panel heights 46 (H77), 54 (H101), 92 (H139), 140.5 (H187), 204.5 (H251)."
+      },
+      "loads_kg": {
+        "Actro YOU": [
+          10,
+          40,
+          70
+        ],
+        "Quadro YOU": [
+          10,
+          30
+        ]
+      },
+      "notes": "Actro YOU NL 270-650 (XL 450-650); Quadro YOU NL 270-600. Silent System, Push to open Silent, Easys. Push to open Silent gap 3-4 mm. Height adjustment +3 mm at the catch when used with wooden drawers. Catalogue edition 2020 (Hettich, via a reseller-hosted copy).",
+      "sources": [
+        "https://www.wurthmachinery.com/skin/common_files/files/specs/Hettich_AvanTech_YOU_2020_Catalog.pdf",
+        "https://hettich.com/fileadmin/Media_Center/Catalogue/Actro5D_Argfolder_update2023_EN.pdf"
+      ]
+    },
+    {
+      "maker": "Hettich",
+      "system": "Actro 5D (runner for wooden drawers)",
+      "kind": "undermount runner for wooden box",
+      "lengths": "250-750 (Actro 5D); Actro YOU 270-650; Quadro YOU 270-600",
+      "holes_from_front_mm": "Same cabinet body drill holes as AvanTech YOU / Actro YOU / Quadro YOU (see that entry)",
+      "system32": true,
+      "system32_note": "By Hettich's platform statement (same drill holes as Actro YOU); Actro 5D's own hole drawing was not read.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "width_note": "Wooden drawer width deduction for Actro 5D not found in readable Hettich sources. Hettich states wooden drawers have identical dimensions to AvanTech YOU drawers.",
+      "side_heights_mm": null,
+      "loads_kg": [
+        10,
+        40,
+        70
+      ],
+      "notes": "5-way adjustment: height +3, side +/-1.5, depth +/-2 (optional clip), tilt +4, radial +/-1.5 mm. Push to open Silent from 2.5 mm gap between fronts.",
+      "sources": [
+        "https://hettich.com/fileadmin/Media_Center/Catalogue/Actro5D_Argfolder_update2023_EN.pdf"
+      ]
+    },
+    {
+      "maker": "Hettich",
+      "system": "Sensys 8645i 110 deg hinge + cross mounting plate",
+      "kind": "hinge",
+      "lengths": null,
+      "holes_from_front_mm": {
+        "mounting_plate": [
+          37
+        ],
+        "mounting_plate_hole_spacing_vertical": 32
+      },
+      "system32": true,
+      "system32_note": "Cross mounting plate: hole line LR 37 mm, hole spacing 32 mm, o5x8 holes for euro screws (or o2.5 for chipboard screws). Linear plates also on a 20 mm hole line x 32 mm.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": null,
+      "hinge": {
+        "cup_diameter_mm": 35,
+        "cup_depth_mm": 12.8,
+        "cup_screw_patterns": [
+          "TH 52 x 5.5",
+          "TB 45 x 9.5",
+          "TS 48 x 6"
+        ],
+        "cup_distance_C_mm": "3.0-7.0 (overlay tables, secondary summary)",
+        "door_thickness_mm": "15-24 (inset article)",
+        "opening_angle_deg": 110,
+        "overlay_types": [
+          "full overlay",
+          "half overlay",
+          "inset"
+        ],
+        "adjustment": "overlay +/-2, depth +3/-2, height at plate (+/-2 on direct-adjust plate)",
+        "plate_distances_mm": [
+          0,
+          1.5,
+          3,
+          5
+        ],
+        "hinge_count_rule": "Hettich links a 'Number of hinges per door' PDF and calculator; contents not read"
+      },
+      "notes": "EN 15570 Level 3. Integrated Silent System.",
+      "sources": [
+        "https://shop.hettich.com/tj_EN/Hinges/Concealed-hinges/Sensys-fast-assembly-concealed-hinges/Hinges/Sensys-110%C2%B0-hinge-with-integrated-silent-system-%28Sensys-8645i%29%2C-nickel-plated%2C-inset%2C-Opening-angle-110%C2%B0%2C-TB-drilling-pattern-45-x-9-5-mm%2C-for-screwing-on-%28-%29/p/9071225",
+        "https://shop.hettich.com/pl_EN/Hinges/Concealed-hinges/Intermat-fast-assembly-concealed-hinges/Mounting-plates/Mounting-plates-for-Sensys-and-Intermat/Cross-mounting-plate-with-Direct-height-adjustment%2C-nickel-plated%2C-Hole-line-37-x-32-mm%2C-with-euro-screws-%28for-drilling-%C3%B85-x-8-mm%29%2C-distance-5-0-mm/p/9075063",
+        "https://issuu.com/hettich_australia/docs/sensys_and_intermat_hinge_systems"
+      ]
+    },
+    {
+      "maker": "Hafele",
+      "system": "Matrix Box P (UK catalogue 2023)",
+      "kind": "metal-side drawer",
+      "lengths": [
+        270,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650
+      ],
+      "holes_from_front_mm": {
+        "60mm side, NL 400-550": "37 first; rear spacings 224 and 288 printed",
+        "92mm side": "37 first; spacings 160 (NL 270), 224 (300-400), 256 / 288 (450-550 / 450-650) printed with a 0 datum"
+      },
+      "holes_basis": "Fixing positions for full extension runners: first hole 37 mm, rear-hole spacings printed as 160/224/256/288. Mapping of each spacing to each NL group is inferred from the layout of the drawing text; 37 and the spacing values are published.",
+      "system32": true,
+      "system32_note": "37 mm setback and all spacings multiples of 32. Hafele: 'The bottom drill holes in the 50 kg runner correspond to the series drilled holes'; the 35 kg runner has only one screw hole in height.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": {
+        "drawer": "NL + 3",
+        "internal_drawer_wooden_panel": "NL + 3",
+        "internal_drawer_VIS": "NL + 12"
+      },
+      "width_deduction_mm": {
+        "base_width": "ICW - 62",
+        "base_depth": "NL - 3",
+        "rear_panel_width": "ICW - 62",
+        "internal_drawer_width": "external cabinet width - 2 x side thickness - 62 (example 600 with 18 mm sides -> min 502)",
+        "basis": "Published (installation dimension 31 mm per side)."
+      },
+      "side_heights_mm": {
+        "60": null,
+        "92": null,
+        "basis": "Drawer side heights 60 and 92 mm; rear panel height 69 (92 side) or 157 (pan drawer with rail)."
+      },
+      "loads_kg": [
+        35,
+        50
+      ],
+      "notes": "35 kg: NL 270-500/550; 50 kg: NL 450-650. Smuso soft/self close; push-to-open fitting for 450/500 only (not for 270 mm 35 kg or 270/350/400 mm 50 kg). Front gap 1 mm noted with screw-on front positions. Front adjustable from above, removable without tools. Cutting: door-front pull-out height B = 82 mm; internal panel ICW - 10.",
+      "sources": [
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-16.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-17.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-18.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-19.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-20.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-22.pdf"
+      ]
+    },
+    {
+      "maker": "Hafele",
+      "system": "Matrix Box Single (UK catalogue 2023)",
+      "kind": "metal-side drawer",
+      "lengths": [
+        270,
+        300,
+        350,
+        400,
+        450,
+        500
+      ],
+      "holes_from_front_mm": "Drawing ruler shows 0, 32, 128, 160, 192, 224, 288, 320, 352, 384, 416; Hafele text: 'For screw fixing to side panel into 32 mm series drilled holes'",
+      "system32": true,
+      "system32_note": "Stated by Hafele (32 mm series drilled holes). First-hole setback not legible.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": {
+        "bottom_width": "ICW - 31",
+        "basis": "Published on drawing ('Bottom panel width = ICW-31')."
+      },
+      "side_heights_mm": {
+        "86": null,
+        "118": null,
+        "150": null
+      },
+      "loads_kg": [
+        20
+      ],
+      "notes": "Single-walled, self-closing nylon rollers, add-on soft close; +/-2 mm height adjustment at front bracket. Extension length = NL - 77 (e.g. 500 -> 413).",
+      "sources": [
+        "https://files.hafele.co.uk/CatalogFiles/www/23T10-170.pdf"
+      ]
+    },
+    {
+      "maker": "Hafele",
+      "system": "MatrixBox Slim / MatrixBox Premium / Matrix Runner UM (India range)",
+      "kind": "metal-side drawer",
+      "lengths": [
+        350,
+        400,
+        450,
+        500,
+        550
+      ],
+      "holes_from_front_mm": null,
+      "system32": null,
+      "system32_note": "Not published in sources I could open (Hafele India flipbooks returned 403).",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": {
+        "H1": 88,
+        "H2": 172,
+        "H3": 238,
+        "basis": "Search-engine summary of Hafele India MatrixBox Slim brochure; page itself not readable here. Unverified."
+      },
+      "loads_kg": [
+        40
+      ],
+      "notes": "Hafele Australia says Moovit MX was folded into Matrix. 'Alto' not found. Matrix Runner UM has an LGA certificate to DIN EN 15338 (secondary listing).",
+      "sources": [
+        "https://fliphtml5.com/kgcuq/mrbv/MatrixBox_Slim",
+        "https://hafeleindia.com/en/info/about-haefele/brand-products/moovit/395",
+        "https://www.hafele.com.au/en/info/about-haefele/haefele-s-own-ranges/haefele-matrix/94470/"
+      ]
+    },
+    {
+      "maker": "Hafele",
+      "system": "Metalla 540 / Metalla 310 110 deg hinges (UK catalogue 2023)",
+      "kind": "hinge",
+      "lengths": null,
+      "holes_from_front_mm": null,
+      "system32": "partly",
+      "system32_note": "Cruciform plate (Metalla 540) with pre-mounted euro screws, 4-point fixing; its 37/32 pattern is not legible on the pages read. Grass plate on the Hafele Tiomos page shows 37 and 32 32. Inline plate set for Metalla 310 shows '32' and '20'.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": null,
+      "hinge": {
+        "cup_diameter_mm": 35,
+        "cup_screw_pattern": "45 / 9.5",
+        "cup_distance_E_mm": "3.0-7.0",
+        "door_thickness_mm": "14-25 (540); 14-22/24 (310)",
+        "opening_angle_deg": "110 (also 155 zero-protrusion Metalla 310)",
+        "adjustment": "side +/-3, height +/-2 (via plate), depth +/-2 (Metalla 540)",
+        "hinge_count_rule": "not published on pages read"
+      },
+      "notes": "Overlay tables per plate distance 0/2/3/4 mm. Minimum gap table by door thickness.",
+      "sources": [
+        "https://files.hafele.co.uk/CatalogFiles/www/23T9-15A.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T9-20.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T9-24B.pdf",
+        "https://files.hafele.co.uk/CatalogFiles/www/23T9-56.pdf"
+      ]
+    },
+    {
+      "maker": "Tyrox (HomeLane brand; trademark held by Homevista Decor and Furnishings)",
+      "system": "Drawers / Slimbox",
+      "kind": "metal-side drawer",
+      "lengths": [
+        500
+      ],
+      "holes_from_front_mm": null,
+      "system32": null,
+      "system32_note": "Not published. tyrox.in shows no drawings, hole positions or downloads; 'Slimbox' is not named on the site.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": [
+        35
+      ],
+      "notes": "Published: 35 kg, depth 500 mm, 50,000 cycles, 120 h salt spray, powder coat, 10-year functional / 36-month surface warranty. Everything else not published. Since Tyrox is HomeLane's own brand, its vendor drawings should be requested internally.",
+      "sources": [
+        "https://www.tyrox.in/",
+        "https://www.tyrox.in/products/drawers/",
+        "https://trademarking.in/details/Tyrox-4615849.html"
+      ]
+    },
+    {
+      "maker": "Tyrox",
+      "system": "Telescopic channel",
+      "kind": "ball-bearing telescopic",
+      "lengths": null,
+      "holes_from_front_mm": null,
+      "system32": null,
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": null,
+      "notes": "Published: soft close, three ball-bearing strips, zinc plated, 50K+ cycles, 120 h salt spray. Lengths, load, width, hole positions not published.",
+      "sources": [
+        "https://www.tyrox.in/products/telescopic/"
+      ]
+    },
+    {
+      "maker": "Tyrox",
+      "system": "Hinge",
+      "kind": "hinge",
+      "lengths": null,
+      "holes_from_front_mm": null,
+      "system32": null,
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": [
+        7
+      ],
+      "hinge": {
+        "cup_diameter_mm": null,
+        "cup_distance_mm": null,
+        "mounting_plate": null,
+        "opening_angle_deg": 105,
+        "soft_close": true,
+        "load_per_hinge_kg": 7
+      },
+      "notes": "Nickel-plated steel, 48 h salt spray. Cup, boring distance, plate pattern not published.",
+      "sources": [
+        "https://www.tyrox.in/products/hinge/"
+      ]
+    },
+    {
+      "maker": "Blum",
+      "system": "TANDEMBOX antaro",
+      "kind": "metal-side drawer",
+      "lengths": "30 kg profile 270-550; 65 kg profile 450-650",
+      "holes_from_front_mm": null,
+      "holes_basis": "Blum's 'Cabinet profile fixing positions' page is a drawing; its dimensions are not in the text layer. Screws: chipboard o4x15 or system screw o6x14.5 (661.1450.HG). Blum Inc's 2004 US universal boring pattern shows a front row 37 mm from the front edge, o5 holes, 32 mm c/c, plus a 'centre row of holes required for TANDEMBOX' 224 mm behind it (so 37 and 261 mm, computed).",
+      "system32": "partly",
+      "system32_note": "Blum 2022 catalogue: 'Line drilling only with 578.4501M (30 kg)'. The 2004 US boring pattern needs a second (centre) row for TANDEMBOX and notes the bottom-drawer hole at 58.5 mm from the cabinet bottom is 'out of system hole' (system holes at 46.5 and 78.5) and must be drilled separately.",
+      "install_height_mm": {
+        "value": null,
+        "basis": "Metric install height not readable. 2004 US pattern (34-1/2 in base): profile holes measured from bottom of cabinet side, bottom drawer 58.5, others on system holes."
+      },
+      "min_inside_depth_mm": {
+        "rule": "NL + 3"
+      },
+      "width_deduction_mm": {
+        "values_printed": [
+          "LW - 75",
+          "LW - 87"
+        ],
+        "base_length": "NL - 24 (chipboard back) / NL - 22 (steel back)",
+        "basis": "Both LW formulas are published; I read LW - 87 with the 84 mm chipboard back and LW - 75 as the base/steel-back cut, but the text layer does not tie them unambiguously."
+      },
+      "side_heights_mm": {
+        "N": 69,
+        "M": 84,
+        "C": 171,
+        "D": 203,
+        "K": "116 (brochure, secondary)"
+      },
+      "loads_kg": [
+        30,
+        65
+      ],
+      "notes": "Front gap template 2.5 mm (MERIVOBOX and TANDEMBOX). BLUMOTION, TIP-ON BLUMOTION, SERVO-DRIVE options. Cabinet widths 275-1200.",
+      "sources": [
+        "https://publications.blum.com/2022/catalogue/en/309/",
+        "https://publications.blum.com/2022/catalogue/en/335/",
+        "https://publications.blum.com/2022/catalogue/en/346/",
+        "https://publications.blum.com/2024/catalogue/en/313/",
+        "https://publications.blum.com/2024/catalogue/en/291/",
+        "https://www.blum.com/au/en/products/boxsystems/tandembox/programme/",
+        "https://www.blum.com/in/en/products/boxsystems/tandembox/assembly/",
+        "https://woodweb.com/knowledge_base_images/ms/Process32_041204.pdf"
+      ]
+    },
+    {
+      "maker": "Blum",
+      "system": "LEGRABOX",
+      "kind": "metal-side drawer",
+      "lengths": "750 profile (40 kg) 270-600; 753 profile (70 kg) 450-650",
+      "holes_from_front_mm": null,
+      "system32": null,
+      "system32_note": "Fixing-position drawing not readable in text. A search summary of the 2022 catalogue shows 224, 32, 37, 32, 9 on a related page; mapping unconfirmed.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": {
+        "rule": "NL + 3"
+      },
+      "width_deduction_mm": {
+        "steel_back_base": "NL - 21 x LW - 35",
+        "steel_back_width": "LW - 31",
+        "chipboard_back": "NL - 10 and LW - 38 appear (mapping unconfirmed)"
+      },
+      "side_heights_mm": {
+        "M": 90.5,
+        "C": 177,
+        "F": 241,
+        "N": "exists (ZB7N), mm not read",
+        "K": "exists (ZB7K), mm not read"
+      },
+      "loads_kg": [
+        40,
+        70
+      ],
+      "notes": "BLUMOTION, TIP-ON BLUMOTION, SERVO-DRIVE.",
+      "sources": [
+        "https://publications.blum.com/2022/catalogue/en/238/",
+        "https://www.blum.com/in/en/products/boxsystems/legrabox/programme/",
+        "https://publications.blum.com/2022/catalogue/ko/207/"
+      ]
+    },
+    {
+      "maker": "Blum",
+      "system": "MERIVOBOX",
+      "kind": "metal-side drawer",
+      "lengths": [
+        270,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "holes_from_front_mm": {
+        "450 profile (40 kg)": "tokens on drawing: 37, then 160 / 192 / 224 / 256, vertical 32 and 18",
+        "453 profile (70 kg)": "tokens: 37, then 224 / 238 / 256 / 352 / 366 / 384, vertical 32 and 9"
+      },
+      "holes_basis": "Raw numbers from the 2022 'Cabinet profile fixing positions' page; which number belongs to which NL is not readable.",
+      "system32": "partly",
+      "system32_note": "40 kg: all tokens are 37 + multiples of 32 (on grid, inferred). 70 kg: 238 and 366 are 14 mm off 224/352, i.e. extra holes off the 32 grid (marked 'for greater lateral/vertical stability', can be chipboard screws).",
+      "install_height_mm": null,
+      "min_inside_depth_mm": {
+        "rule": "NL + 3"
+      },
+      "width_deduction_mm": null,
+      "side_heights_mm": {
+        "M": 91,
+        "heights": "N, M, K, E (back heights)"
+      },
+      "loads_kg": [
+        40,
+        70
+      ],
+      "notes": "Inner-drawer front piece cut LW - 126 (not a base deduction).",
+      "sources": [
+        "https://publications.blum.com/2022/catalogue/en/295/",
+        "https://publications.blum.com/2022/catalogue/en/264/",
+        "https://publications.blum.com/2022/catalogue/en/261/"
+      ]
+    },
+    {
+      "maker": "Blum",
+      "system": "MOVENTO / TANDEM (runners for wooden drawers)",
+      "kind": "undermount runner for wooden box",
+      "lengths": "MOVENTO 40 kg 250-600; 60 kg 700-750; 70 kg 450-650",
+      "holes_from_front_mm": null,
+      "system32": "partly",
+      "system32_note": "2004 US boring pattern: TANDEM uses system holes with 'upper/lower' runner holes, lower holes on bottom drawers only. MOVENTO metric hole drawing not read.",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "width_note": "A TANDEM planning snippet shows 'SKW = LW - 42'; SKW not defined in what I read, so not used.",
+      "side_heights_mm": null,
+      "loads_kg": [
+        40,
+        60,
+        70
+      ],
+      "notes": "Box-to-front and drawer box heights for TANDEM in the 2004 US pattern (102 mm/4 in and 203 mm/8 in boxes).",
+      "sources": [
+        "https://www.blum.com/sg/en/products/runnersystems/movento/programme/",
+        "https://woodweb.com/knowledge_base_images/ms/Process32_041204.pdf"
+      ]
+    },
+    {
+      "maker": "Blum",
+      "system": "CLIP top BLUMOTION hinge + cruciform 37/32 plate",
+      "kind": "hinge",
+      "lengths": null,
+      "holes_from_front_mm": {
+        "mounting_plate": [
+          37
+        ],
+        "mounting_plate_hole_spacing_vertical": 32
+      },
+      "system32": true,
+      "system32_note": "Cruciform mounting plate family '37/32' (first fixing 37 mm from front edge, 32 mm between fixings).",
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": null,
+      "hinge": {
+        "cup_diameter_mm": 35,
+        "cup_boring_depth_mm": 13,
+        "cup_screw_pattern": "45 mm (spec sheet, secondary)",
+        "boring_distance_mm": "3-7 (spec sheet, secondary)",
+        "opening_angle_deg": "110 (and others)",
+        "hinge_count_rule": "2 hinges for 4-6 kg doors, 3 for 6-12 kg (front width up to 600); add one hinge for widths up to 650; tall narrow doors may need a third"
+      },
+      "notes": "Plate heights 0/3 mm etc.",
+      "sources": [
+        "https://blum.com/us/en/products/hingesystems/clip-top-blumotion/assembly",
+        "https://ea.blum.com/en/number-of-hinges/",
+        "https://publications.blum.com/2022/catalogue/en/148/"
+      ]
+    },
+    {
+      "maker": "Ebco",
+      "system": null,
+      "kind": null,
+      "lengths": null,
+      "holes_from_front_mm": null,
+      "system32": null,
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": null,
+      "notes": "No Ebco technical data found in two searches; a reseller lists an 'Ebco Pro Motion tandem box S3' only.",
+      "sources": [
+        "https://home-run.co/products/ebco-pro-motion-tandem-box-s3-series-full-set"
+      ]
+    },
+    {
+      "maker": "Spitze by Everyday",
+      "system": null,
+      "kind": null,
+      "lengths": null,
+      "holes_from_front_mm": null,
+      "system32": null,
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": null,
+      "loads_kg": null,
+      "notes": "No published drawer-system data found.",
+      "sources": []
+    },
+    {
+      "maker": "Godrej (Locks & Architectural Fittings)",
+      "system": "Super Slim Ergo / Slim Ergo",
+      "kind": "metal-side drawer",
+      "lengths": "Super Slim Ergo 300-600 in 50 mm steps; Slim Ergo 400-550",
+      "holes_from_front_mm": null,
+      "system32": null,
+      "install_height_mm": null,
+      "min_inside_depth_mm": null,
+      "width_deduction_mm": null,
+      "side_heights_mm": {
+        "Super Slim Ergo": [
+          101,
+          148,
+          180
+        ],
+        "Slim Ergo": [
+          89,
+          121,
+          189
+        ]
+      },
+      "loads_kg": {
+        "Super Slim Ergo": 35,
+        "Slim Ergo": 40
+      },
+      "notes": "Max cabinet width 800 mm (Super Slim Ergo). From search summary of Godrej pages; not opened.",
+      "sources": [
+        "https://www.godrejenterprises.com/furniture/fittings/kitchen-fittings/drawer-system/p/super-slim-ergo-drawer-system-8-anthracite",
+        "https://godrejenterprises.com/p/furniture-furnishing-fittings/Slim-Ergo-96/Slim-Ergo-with-rail"
+      ]
+    }
+  ],
+  "standard_widths": {
+    "sleek_asian_paints": {
+      "base_unit_depth_mm": 560,
+      "base_unit_height_mm": [
+        700,
+        720
+      ],
+      "basket_pullout_widths_mm": [
+        450,
+        500,
+        600
+      ],
+      "narrow_pullout_widths_mm": [
+        170,
+        250,
+        300
+      ],
+      "corner_mm": [
+        "900x900",
+        "1100 x 560"
+      ],
+      "drawer_system": "Grass Nova Pro (40/70 kg, NL 350-600)",
+      "hinge_rule": "3 hinges suggested when shutter width > 450 and height 700/720",
+      "source": "https://www.asianpaints.com/content/dam/sleek-final/catalogues4/Kitchen%20Master%20Catalog.pdf"
+    },
+    "designcafe_blog": {
+      "base_body_height_mm": 870,
+      "depth_mm": 600,
+      "note": "Advises standard widths to cut waste; no drawer widths stated",
+      "source": "https://www.designcafe.com/blog/modular-kitchen-interiors/choosing-kitchen-base-cabinets/"
+    },
+    "livspace_magazine": {
+      "cabinet_widths_cm": "40-90",
+      "source": "https://www.livspace.com/in/magazine/kitchen-standard-kitchen-dimensions"
+    },
+    "homelane": "No public drawer-width standard found in search",
+    "godrej_interio": "No dimension tables on the page found",
+    "hettich_avantech_recommendation_tables_nominal_widths_mm": [
+      275,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200
+    ],
+    "blum_tandembox_cabinet_width_mm": "275-1200",
+    "uk_reference": {
+      "carcass_widths_mm": [
+        300,
+        400,
+        500,
+        600,
+        800,
+        1000
+      ],
+      "drawer_stack_widths_mm": [
+        500,
+        600
+      ],
+      "source": "https://homebuilding.co.uk/advice/kitchen-units"
+    },
+    "EN_1116": {
+      "status": "Paywalled. Scope confirmed (coordinating sizes for units, worktops, fronts and appliances; 2018 edition replaces 2004). Width series and heights not confirmed from open sources.",
+      "sources": [
+        "https://knowledge.bsigroup.com/products/furniture-kitchen-furniture-coordinating-sizes-for-kitchen-furniture-and-kitchen-appliances",
+        "https://standards.iteh.ai/catalog/standards/cen/d99708f8-5c9c-40b2-8145-57990648bb9d/en-1116-2018"
+      ]
+    }
+  },
+  "sources": [
+    "https://blum.com/us/en/products/hingesystems/clip-top-blumotion/assembly",
+    "https://ea.blum.com/en/number-of-hinges/",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-16.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-17.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-170.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-18.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-19.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-20.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T10-22.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-15A.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-20.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-24B.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-56.pdf",
+    "https://fliphtml5.com/kgcuq/mrbv/MatrixBox_Slim",
+    "https://godrejenterprises.com/p/furniture-furnishing-fittings/Slim-Ergo-96/Slim-Ergo-with-rail",
+    "https://hafeleindia.com/en/info/about-haefele/brand-products/moovit/395",
+    "https://hettich.com/fileadmin/Media_Center/Catalogue/Actro5D_Argfolder_update2023_EN.pdf",
+    "https://home-run.co/products/ebco-pro-motion-tandem-box-s3-series-full-set",
+    "https://ihnlver43yzmlyywutd270y.blob.core.windows.net/medias/addon/montage/MTA_921842002_IA_gesamt.pdf",
+    "https://ihnlver43yzmlyywutd270y.blob.core.windows.net/medias/addon/montage/MTA_930835901_IT_IA_Quadro_GN_Verpackung.pdf",
+    "https://issuu.com/hettich_australia/docs/sensys_and_intermat_hinge_systems",
+    "https://publications.blum.com/2022/catalogue/en/148/",
+    "https://publications.blum.com/2022/catalogue/en/238/",
+    "https://publications.blum.com/2022/catalogue/en/261/",
+    "https://publications.blum.com/2022/catalogue/en/264/",
+    "https://publications.blum.com/2022/catalogue/en/295/",
+    "https://publications.blum.com/2022/catalogue/en/309/",
+    "https://publications.blum.com/2022/catalogue/en/335/",
+    "https://publications.blum.com/2022/catalogue/en/346/",
+    "https://publications.blum.com/2022/catalogue/ko/207/",
+    "https://publications.blum.com/2024/catalogue/en/291/",
+    "https://publications.blum.com/2024/catalogue/en/313/",
+    "https://shop.hettich.com/hk_EN/Drawer-systems/InnoTech-Atira-drawer-system/InnoTech-Atira-rear-panel-options/Aluminium-rear-panel-InnoTech-Atira,-L-2000-mm-70-mm,-silver/p/77913",
+    "https://shop.hettich.com/pl_EN/Hinges/Concealed-hinges/Intermat-fast-assembly-concealed-hinges/Mounting-plates/Mounting-plates-for-Sensys-and-Intermat/Cross-mounting-plate-with-Direct-height-adjustment%2C-nickel-plated%2C-Hole-line-37-x-32-mm%2C-with-euro-screws-%28for-drilling-%C3%B85-x-8-mm%29%2C-distance-5-0-mm/p/9075063",
+    "https://shop.hettich.com/tj_EN/Hinges/Concealed-hinges/Sensys-fast-assembly-concealed-hinges/Hinges/Sensys-110%C2%B0-hinge-with-integrated-silent-system-%28Sensys-8645i%29%2C-nickel-plated%2C-inset%2C-Opening-angle-110%C2%B0%2C-TB-drilling-pattern-45-x-9-5-mm%2C-for-screwing-on-%28-%29/p/9071225",
+    "https://shop.hettich.com/tm_EN/Drawer-systems/InnoTech-Atira-drawer-system/Quadro-drawer-runners-for-InnoTech-Atira/Quadro-V6/Drawer-runner-Quadro-V6-for-Push-to-open-Silent%2C-NL-470-mm%2C-EB-12-5-%28cabinet-body-side-thickness-16-mm%29%2C-left-and-right/p/9243730",
+    "https://trademarking.in/details/Tyrox-4615849.html",
+    "https://woodweb.com/knowledge_base_images/ms/Process32_041204.pdf",
+    "https://www.asianpaints.com/content/dam/sleek-final/catalogues4/Kitchen%20Master%20Catalog.pdf",
+    "https://www.blum.com/au/en/products/boxsystems/tandembox/programme/",
+    "https://www.blum.com/in/en/products/boxsystems/legrabox/programme/",
+    "https://www.blum.com/in/en/products/boxsystems/tandembox/assembly/",
+    "https://www.blum.com/sg/en/products/runnersystems/movento/programme/",
+    "https://www.godrejenterprises.com/furniture/fittings/kitchen-fittings/drawer-system/p/super-slim-ergo-drawer-system-8-anthracite",
+    "https://www.hafele.com.au/en/info/about-haefele/haefele-s-own-ranges/haefele-matrix/94470/",
+    "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_10.pdf",
+    "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_22.pdf",
+    "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_47.pdf",
+    "https://www.hettich.com/fileadmin/Media_Center/Planning/InnoTech_Atira_20190123_tr_6.pdf",
+    "https://www.tyrox.in/",
+    "https://www.tyrox.in/products/drawers/",
+    "https://www.tyrox.in/products/hinge/",
+    "https://www.tyrox.in/products/telescopic/",
+    "https://www.wurthmachinery.com/skin/common_files/files/specs/Hettich_AvanTech_YOU_2020_Catalog.pdf"
+  ]
+}

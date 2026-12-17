@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster · Product spec</title>
+<meta name="description" content="Roster: an AI-first order management prototype that keeps HomeLane's OrderWise core, adds an append-only ledger beside it and builds the order desk console, InsitePro, the customer app and a demo sandbox on it, for PD.">
+<meta name="spec-project" content="OMS Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-11-10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Roster</h1>
+  <p class="lede">Today a HomeLane home lives in about twelve places, so the customer and the team both chase dates, and nobody sees what each home costs. Roster keeps the OrderWise core, puts one append-only ledger beside it that every app writes to, and builds the console, InsitePro, the customer app and a demo sandbox on that one record.</p>
+  <div class="chips">
+    <span class="chip state-active"><b>Active</b></span>
+    <span class="chip">Updated <b>14 Oct 2026</b></span>
+    <span class="chip">Run <code>npm run up</code></span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5280</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">13</div><div class="l">Console views, from Overview to Intelligence</div></div>
+    <div class="card"><div class="n">204</div><div class="l">Model assertions in the model check</div></div>
+    <div class="card"><div class="n">28</div><div class="l">Ledger service tests, in 6 files</div></div>
+    <div class="card"><div class="n">37</div><div class="l">Ledger routes: 32 API, 5 pages</div></div>
+    <div class="card"><div class="n">9</div><div class="l">Test homes in the sandbox on 14 Oct</div></div>
+    <div class="card"><div class="n">13</div><div class="l">Sandbox save points</div></div>
+  </div>
+  <ul>
+    <li><b>One record per home.</b> The website, SpaceCraft, Timeline, Roster, InsitePro and the customer app all write events to one ledger, and every open screen sees each event within a second.</li>
+    <li><b>Each role works where it should.</b> The order desk, Control Tower, HDS, designers and leadership use the Roster console; field roles use InsitePro on a phone; the customer uses the customer app.</li>
+    <li><b>The system proposes, a person decides.</b> Rules propose the factory, the slot and the vendor; Learning proposes lessons. A person confirms or changes each, with a reason.</li>
+    <li><b>Every designed home is costed unit by unit.</b> Its cut plan uses 8x6 sheets, and each unit's margin is held against the margin band (policy not in this copy).</li>
+    <li><b>The flow makes its own paperwork:</b> receipts, the works contract, the BOM and cut list, the packing list, the QC report and the handover certificate.</li>
+    <li><b>A sandbox on :5280 plays the test journeys for an audience.</b> It has one clock, save points and a launcher, and <code>npm run journey</code> puts one home back without touching the rest.</li>
+  </ul>
+  <p class="small">Counts read from the code and the running sandbox on 14 Oct 2026: 41 edit actions, 97 event types, 43 tasks, 13 personas, 13 apps in the registry. The sandbox holds Ben-T-3020000001 to 004 plus five website test leads (005 to 009).</p>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>A customer's home passes through the website, calls, a studio, SpaceCraft, the catalogue, quotes, a plan, a factory, vendors, a site team and the customer. Each keeps its own copy of the truth, and people carry it between them.</p>
+  <ul>
+    <li><b>The customer chases.</b> Dates and dues are told on a call, not shown.</li>
+    <li><b>The team chases.</b> Where a home stands lives in calls, sheets and chat groups, so every hand-off is a meeting.</li>
+    <li><b>Margin leaks quietly.</b> Every home is cut, priced and discounted the same way, and nobody sees the cost per home.</li>
+    <li><b>OrderWise records the order, not the why.</b> It doesn't hold why a date moved, what the customer was told, or what was heard in a meeting.</li>
+  </ul>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>Order desk</td><td>Works the homes list and My work. Sends payment links, records payments, assigns the team, replies to the customer from the Communication tab.</td></tr>
+      <tr><td>Control Tower</td><td>Confirms or changes the factory and production slot the rules propose, in Planning.</td></tr>
+      <tr><td>HDS (site services)</td><td>Confirms or changes the vendor for each site service, in Planning's Vendors tab.</td></tr>
+      <tr><td>Designer, community manager, planner</td><td>Work their asks in My work. The community manager answers what the customer's assistant passes on.</td></tr>
+      <tr><td>Project manager and field roles</td><td>Use InsitePro on a phone: the day's jobs, site visits with photos and location, items raised, vendor checks, handover with the customer's OTP.</td></tr>
+      <tr><td>Partner firm (vendor)</td><td>Uses HomeLane Partner on a phone: accepts a work order, names the crew, confirms the start, proves each day at the site with photos, says the work is done, fixes snags and fits replacement parts, sees what it is paid.</td></tr>
+      <tr><td>Leadership and city heads</td><td>Read Overview, Analysis, Prediction, Flow and Intelligence. Leadership adopts each context version in Learning.</td></tr>
+      <tr><td>Customer</td><td>Follows their home in the customer app: dates, design, payments, files, and a chat with the assistant and the team.</td></tr>
+      <tr><td>PD, as presenter</td><td>Runs the sandbox launcher: moves the clock, opens each role's screen, saves and restores, resets journeys.</td></tr></tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li><b>Strangler fig over OrderWise.</b> The core stays master of what it holds and isn't rebuilt. The ledger sits beside it and the features are built on the ledger (PD, 9 Oct 2026; <code>Semantic-Model-v1.md</code> §34).</li>
+    <li><b>Rows are never overwritten.</b> A correction is a new row that names the row it corrects, in the ledger and in the core stub. Save points are the only rewind, and only in the sandbox.</li>
+    <li><b>AI proposes, a person decides.</b> Code computes money, dates, sheets and margins; the model only writes words and cites the events it used. Both the proposal and the decision go on the ledger.</li>
+    <li><b>The model never sees PII.</b> It works on redacted state and IDs; names come back on screen by ID (decision D6, 12 Sep 2026).</li>
+    <li><b>Margin held to a band, unit by unit and on the woodwork</b> (PD, 13 Oct 2026). Roster shows each unit's margin and the headroom to the floor.</li>
+    <li><b>One owner per fact.</b> Every event carries the app that wrote it; people write through the edit layer, checked by role, field group and phase.</li>
+    <li><b>Test data is nameless.</b> Test homes are Ben-T-30200000NN, known by customer ID only; the seed customers are fictional.</li>
+    <li><b>Customer pages stay clean.</b> No red anywhere, only the customer's own files, never transcripts, BOMs or cut lists. Customers never pick materials by name.</li>
+    <li><b>Never present an assumed number as fact.</b> Every rate is tagged assumed until finance sets it.</li>
+    <li><b>Private and local.</b> PD-only, synthetic data, every server on localhost.</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul>
+      <li>The ledger service, the OrderWise core stub and the rules engine</li>
+      <li>The Roster console: 13 views and the home profile</li>
+      <li>InsitePro for the project manager and field roles</li>
+      <li>HomeLane Partner, the vendor app, for the partner firms' work orders</li>
+      <li>The customer app, with payments in test mode</li>
+      <li>The sandbox, its launcher and the four test journeys</li>
+      <li>Cut list, cost and margin per home</li>
+      <li>The leadership decks</li>
+    </ul></div>
+    <div class="box"><h3>Out, for now</h3><ul>
+      <li>Connecting the real OrderWise, SAP or Salesforce</li>
+      <li>Real payments or a payment provider</li>
+      <li>Speech-to-text; recordings are written transcripts</li>
+      <li>DesignCafe homes (parked at the brand gate since 14 Sep 2026)</li>
+      <li>HomeOS and its AI</li>
+      <li>Vendor invoices, retention and real payouts (a firm is paid in full on the PM's check, at assumed rates)</li>
+      <li>Any deployment beyond this Mac</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="dropped" data-since="2026-08-30"><td>Semantic model</td><td>Schema v1: the first data model draft</td><td><span class="status">Dropped</span></td><td class="when">30 Aug</td><td><code>OMS-Schema-v1.md</code></td><td>Superseded by the semantic model on 12 Sep 2026.</td></tr>
+      <tr data-status="built" data-since="2026-09-12"><td>Semantic model</td><td>One vocabulary for every screen and answer: 43 tasks, 97 event types, roles, statuses, gates</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/model/vocab.js</code></td><td>Mirrored in <code>Semantic-Model-v1.md</code>; where they disagree, the doc is the ask.</td></tr>
+      <tr data-status="built" data-since="2026-09-12"><td>Semantic model</td><td>A home's state derived from its events, never stored: status, gates, money, plan, attention</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/model/derive.js</code></td><td>Rolling schedule with roots added 14 Sep.</td></tr>
+      <tr data-status="built" data-since="2026-09-12"><td>Semantic model</td><td>Edit layer: every action a person can take, checked by role, field group and phase</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/model/edits.js</code>, <code>permissions.js</code></td><td>24 actions on 12 Sep; 41 now.</td></tr>
+      <tr data-status="built" data-since="2026-09-12"><td>Semantic model</td><td>PII kept from the model: redacted state, names restored by ID on screen</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/model/redact.js</code></td><td>The ledger's order route is redacted unless asked for in full.</td></tr>
+      <tr data-status="built" data-since="2026-09-13"><td>Semantic model</td><td>Delay reasons with who absorbs the days (34 reasons in six families), site sequencing rules, and who caused it and who paid</td><td><span class="status">Built</span></td><td class="when">13 Sep</td><td><code>oms-console/src/model/vocab.js</code>, <code>policy.js</code>, <code>derive.js</code></td><td>Parties, loss kinds and delivery quality added 14 Sep. The site rules are still marked proposed.</td></tr>
+      <tr data-status="planned" data-since="2026-09-12"><td>Semantic model</td><td>Ratification by the definitions group</td><td><span class="status">Planned</span></td><td class="when">12 Sep</td><td><code>Semantic-Model-v1.md</code> §13</td><td>A team step, parked. Twelve items open.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Ledger service</td><td>Append-only ledger on PGlite: one write for a person's action, a system's event or a core row; one read API for every app (orders by persona and brand, events, quotes for Timeline, Flow)</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/app.js</code>, <code>db.js</code>, <code>book.js</code></td><td>Same routes on 5180 and 5280. Tests cover the wrong role refused, vocabulary only for systems, replay after a restart.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Ledger service</td><td>Rules engine on the server: R2P proposes the factory, a factory decision proposes the slot, a service ordered proposes the vendor</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/rules.js</code></td><td>The engine never decides; a person does.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Ledger service</td><td>Booking rule: a used quote on an unbooked home sets the split schedule and sends the booking link; the booking payment books the order and names the design team</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>oms-console/server/src/rules.js</code>, <code>src/model/rules.js</code></td><td>A rules test covers it. The live sandbox needs a restart to load rule changes.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>OrderWise core stub</td><td>Core rows shaped from the OrderWise field inventory; a correction is a new row; push on each row and a reconcile poll</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/core.js</code></td><td>A stub, not the real OrderWise. Field capture from 9 screens on 5 Sep.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>OrderWise core stub</td><td>Read endpoints on the real OrderWise core, and SAP</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>Semantic-Model-v1.md</code> §34</td><td>The next strangler-fig step; out of scope for the prototype.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Sandbox</td><td>Sandbox mode on :5280: its own store, no seed book, test homes only</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/sandbox.js</code></td><td>Every Protos app uses it by default since 10 Oct 2026.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Sandbox</td><td>One clock for every app that only moves forward, and live push of every event to every open screen with a "Just happened" strip</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/sandbox.js</code>, <code>src/components/JustHappened.jsx</code></td><td>The clock stands on 12 Sep 2026, the model's day. Push is server-sent events. Tested.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Sandbox</td><td>Front door: a website lead becomes the next free test home, with its brief</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/sandbox.js</code></td><td>No sandbox guard: it also creates homes on 5180.</td></tr>
+      <tr data-status="built" data-since="2026-10-21"><td>Sandbox</td><td>The sandbox pages from another build: make-sandbox.sh builds into PREVIEW_DIR and the sandbox serves ROSTER_PAGES_DIR, so Protos' release gate tests the customer app from a fresh build, on a throwaway sandbox, end to end from SpaceCraft's Send (Homebook's derivation, the customer app's view, its screens)</td><td><span class="status">Built</span></td><td class="when">21 Oct</td><td><code>scripts/make-sandbox.sh</code>, <code>server/src/sandbox.js</code>, Protos <code>npm run release</code></td><td>The defaults are unchanged: preview/</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Sandbox</td><td>Journey 02's brief is a rich one (PD, 17 Oct 2026): a luxurious home, its budget, grade and finish, how the family decides, the product photos they said yes to, appliances, wardrobe internals and every room's finishing with curtain colours; SpaceCraft designs from it</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>server/scripts/showcase.js</code> (BRIEFS.mehta), <code>tools/journeys/02.mjs</code></td><td>The recorded transcripts still tell the first, budget-conscious visit.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Sandbox</td><td>Save points: save the whole sandbox under a name and restore it on every screen at once</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/sandbox.js</code></td><td>13 save points on 14 Oct, including baseline and empty.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Sandbox</td><td>One-home restore: put one test home back to a save point, leaving the clock, the context and every other home alone</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>oms-console/server/src/sandbox.js</code></td><td>The save point list says it supports this; <code>npm run journey</code> relies on it.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Sandbox</td><td>Launcher: the clock, save points, six screens with "Open as", the journeys with their next step and owner, a live feed; sandbox builds of Roster, InsitePro and the customer app served beside it</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/sandbox/launcher.html</code>, <code>scripts/make-sandbox.sh</code></td><td>Served at 5280 <code>/</code>, not 5281 as the plan says. Pages 404 until <code>npm run bundles</code>.</td></tr>
+      <tr data-status="partial" data-since="2026-10-09"><td>Sandbox</td><td>Story panel for journey 1: each step ticks when its event lands</td><td><span class="status">Partial</span></td><td class="when">9 Oct</td><td><code>oms-console/server/sandbox/launcher.html</code></td><td>10 steps; only the first 3 tick today. Still says a 5% booking and "Customer page".</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Sandbox</td><td>AI gateway: the key on the server, every call logged with its cost, recorded answers and name scrubbing</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 0 item, not in the code.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Roster console</td><td>Conversations tab on a home: every conversation in the order it happened. Recorded calls and visits open their whole transcript; app and WhatsApp threads show the customer, the HomeLane assistant (and who it passed a question to) and the team; plus what the team told the customer at a milestone, payments, damaged or missing items, snags and the handover</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>src/views/Conversations.jsx</code>, <code>src/model/conversations.js</code></td><td>PD, 16 Oct 2026. Filters: recorded, chats, told, on the record</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Roster console</td><td>Memory tab: the customer's episodic memory. One episode per conversation (what they said, wanted and feared, what was decided, each promise and whether it was kept, their mood, what lasts), and what to know before the next conversation</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>src/model/memory.js</code>, <code>memory.episode</code> events</td><td>Episodes are written with the conversations for now; a model writes them from transcripts once a working Claude key is in place</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Roster console</td><td>Team page (#/team): performance cards for the ISA, sales champ, designer, design manager and project manager. Shows conversations and minutes, median reply time to the customer, promises kept, the stage times each owns (lead to visit, booking to final design, R2P payment, check-in cadence, damaged items fixed, snags closed, handover against the promise, NPS), the customer's mood in their conversations and what customers said</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>src/views/Team.jsx</code>, <code>src/model/people.js</code></td><td>Leadership and Order Desk see it</td></tr>
+
+      <tr data-status="built" data-since="2026-09-12"><td>Roster console</td><td>Homes, Attention and My work, each ask with the one action that answers it; "View as" any of 13 personas and either brand, also from a link</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/views/Homes.jsx</code>, <code>Attention.jsx</code>, <code>Queue.jsx</code>, <code>src/lib/scope.js</code></td><td>"View as" stands in for login. Lists page at 25 for scale.</td></tr>
+      <tr data-status="built" data-since="2026-09-12"><td>Roster console</td><td>A home's profile in 13 tabs: Issues, three stage tabs, Timeline, Payments, Bill and cost, Cut list and margin, Communication, Files, Trail, Photos, Customer profile</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/views/Profile.jsx</code>, <code>PlanGraph.jsx</code></td><td>Stage tabs 14 Sep; Files 11 Oct; money tabs for money roles only.</td></tr>
+      <tr data-status="built" data-since="2026-09-14"><td>Roster console</td><td>Overview, Analysis and Prediction for leadership, built to read the same at 3,000 or more homes</td><td><span class="status">Built</span></td><td class="when">14 Sep</td><td><code>oms-console/src/views/Overview.jsx</code>, <code>Analysis.jsx</code>, <code>Prediction.jsx</code></td><td>Prediction runs on hand-set weights.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Roster console</td><td>Flow: every app's events on every home; the Trail tab names the app that wrote each event</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/src/views/Flow.jsx</code>, <code>src/lib/apps.js</code>, <code>src/lib/trail.js</code></td><td>13 apps in the registry.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Roster console</td><td>Works without a ledger: the test set as bundled, and says so</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/src/data/testset-snapshot.js</code>, <code>src/lib/api.js</code></td><td>Snapshot is generated; refresh with <code>snapshot.js</code>, then bundles.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-23"><td>Planning and factory</td><td>Planning desk: Verify (confirm or change each proposal, with a reason), Factories and Vendors (load against capacity, 14 days ahead)</td><td><span class="status">Built</span></td><td class="when">23 Sep</td><td><code>oms-console/src/model/planning.js</code>, <code>src/views/Planning.jsx</code></td><td>Factories, vendors and capacities are synthetic.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Planning and factory</td><td>The factory's own actions: files in, stages, QC, packing, dispatch; capacity by day</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Sandbox phase 3. Today <code>showcase.js</code> writes these events.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Planning and factory</td><td>Design QC approves or rejects drawings, with a reason</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Sandbox phase 3.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-14"><td>Cut list and margin</td><td>Bill and cost: a home's lines costed on the rate card, and the rupee cost of what went wrong, by cause and party</td><td><span class="status">Built</span></td><td class="when">14 Sep</td><td><code>oms-console/src/data/bill.js</code>, <code>rates.js</code></td><td>Every rate assumed.</td></tr>
+      <tr data-status="dropped" data-since="2026-10-09"><td>Cut list and margin</td><td>Box-model cut list nested on 8x4 sheets</td><td><span class="status">Dropped</span></td><td class="when">9 Oct</td><td><code>oms-console/src/data/bom.js</code></td><td>Replaced on 12 Oct by the per-home cut on 8x6 sheets.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Cut list and margin</td><td>Cut optimised per home on 8x6 sheets only: a sheet per board and shade, grain kept, long pieces joined; SpaceCraft's own cut plan filed as sent</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>oms-console/src/data/optimise.js</code>, <code>server/src/filemaker.js</code></td><td>Sheet prices assumed.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Cut list and margin</td><td>Unit-by-unit cost and margin against the margin band, headroom to the floor, the deepest discount that holds it</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>oms-console/src/data/bom.js</code>, <code>src/views/CutList.jsx</code></td><td>Unit costs from SKU Creator's generated <code>src/data/hl-catalogue.js</code> (release 19 on 14 Oct).</td></tr>
+      <tr data-status="built" data-since="2026-10-17"><td>Cut list and margin</td><td>One catalogue: every design module read against SKU Creator's catalogue (its SKU, the finish the designer put on it, what it is built with); the placeholder catalogue gone, older designs read as the SKUs they stood for</td><td><span class="status">Built</span></td><td class="when">17 Oct</td><td><code>src/data/catalogue.js</code>, <code>src/data/hl-catalogue.js</code>, <code>src/model/derive.js</code></td><td>A design sent before 17 Oct shows the catalogue's default finish, marked so; the customer's app shows only a design's own finish.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Cut list and margin</td><td>A home's cut list from SKU Creator, module by module</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 3. Until then the loft's price-review lesson overstates the loss.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-11"><td>Files and paperwork</td><td>File store by SHA-256 with a file event on the home; Files tab with Open, Save and play</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>oms-console/server/src/files.js</code>, <code>src/components/HomeFiles.jsx</code></td><td>A role that may not see money sees a quotation listed, not opened.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Files and paperwork</td><td>The flow makes its paperwork as events land: receipts, contract, drawings, BOM and cut list, packing list, items sheet, photos, QC report, certificate</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>oms-console/server/src/filemaker.js</code></td><td>HTML pages, not PDFs; drawings and site photos are placeholders or marked stand-ins.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Files and paperwork</td><td>Full transcripts for every conversation on homes 02, 03 and 04</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>oms-console/server/scripts/fixtures/files/</code>, <code>attach-files.js</code></td><td>35 conversations, about 144,000 words, synthetic.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Files and paperwork</td><td>Website estimate and SKU Creator sheets as files; real recordings stored by the Recorder and InsitePro</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 2.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Learning</td><td>Learning: the system writes a context version from every home; a person adopts it and picks the rule changes; lessons land on a home's trail when it books, and a wrong entry is corrected by a new row</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/src/model/learn.js</code>, <code>server/src/context.js</code>, <code>src/views/Learning.jsx</code>, <code>server/scripts/new-home.js</code></td><td>Context v1 adopted in the baseline. Six context tests.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Learning</td><td>AI scorecard, and lessons written in plain words by the model</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 4.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-12"><td>Intelligence</td><td>Intelligence: questions answered from the query registry, every claim citing its events; Claude in front through a local proxy, the planner when it's off</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/intel/</code>, <code>src/views/Ask.jsx</code>, <code>proxy/ask_proxy.py</code></td><td>25 question shapes; a screen and an answer can't disagree. Claude needs a key on this Mac, or <code>OMS_PROXY_MOCK=1</code>.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Intelligence</td><td>Tells the story of the last ten minutes of a demo across every screen</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 5.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-14"><td>InsitePro</td><td>InsitePro: the phone tool for the project manager, installation manager, site inspector and measurement executive, on the same ledger and edit layer</td><td><span class="status">Built</span></td><td class="when">14 Sep</td><td><code>oms-console/src/insitepro/</code></td><td>Rebuilt for ease on 17 Sep.</td></tr>
+      <tr data-status="built" data-since="2026-09-19"><td>InsitePro</td><td>Today, Sites and Me; a bottom sheet per job; the PM's duties in order; a 300 m location check; site photos from the camera</td><td><span class="status">Built</span></td><td class="when">19 Sep</td><td><code>oms-console/src/insitepro/InsiteApp.jsx</code>, <code>IpSheet.jsx</code>, <code>src/model/duties.js</code>, <code>src/lib/photos.js</code></td><td>Location is simulated by default. Photos since 20 Sep: kept in the browser (IndexedDB), only their IDs on the ledger.</td></tr>
+      <tr data-status="planned" data-since="2026-10-12"><td>InsitePro</td><td>Measurement sheet and masking on the panel-level plan, with photos</td><td><span class="status">Planned</span></td><td class="when">12 Oct</td><td><code>sandbox-plan/Booking-to-Production.md</code></td><td>Steps 4 and 5 of the booking loop; next phase.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>InsitePro</td><td>The PM's whole job on a home: the introduction call after R2P, a check-in call every second week to handover, every part raised from site followed until fitted, and signing off the installation crew (which pays them)</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/src/model/duties.js</code></td><td>Calls count from the PM's recorded calls (<code>customer.contacted</code>).</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>InsitePro</td><td>Vendors on this home: every firm's work order with its stage, crew, days logged, photos and whose step is next; the PM checks or signs off from there</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/src/insitepro/InsiteApp.jsx</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>InsitePro</td><td>Before you talk to them: the lasting facts, what is still owed and what worries the customer, from the customer's memory</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/src/model/memory.js</code> (<code>beforeYouTalk</code>)</td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Vendor app</td><td>HomeLane Partner, from the deck's mock: Today (what the firm must do now), Jobs (every work order by stage), a job page (the purchase order, the site, the job's steps with crew and each day's photos, the crew's loose ends, the scope and units) and Money (paid, due on sign-off, rating, done by the last day). English and Hindi</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/src/vendor/</code>, <code>scripts/make-vendor.sh</code>, sandbox <code>/vendor</code></td><td>No login: the prototype strip picks the firm. No customer phone, money or conversations; the firm calls the PM. Location simulated by default.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Vendor app</td><td>Work orders: a site service HDS gave a vendor, or the installation the rules raise when production starts; accepted, crew, date, a day at a time with photos and location, done, the PM's check, paid. A step out of order is refused; a redo goes back to the firm</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/src/model/workorders.js</code>, <code>edits.js</code> (<code>wo_*</code>, <code>item_status</code>), <code>derive.js</code>, <code>server/test/workorders.test.js</code></td><td>Amounts from the rate card, assumed. The installation firm is picked by the rules (least loaded in the city), not by HDS yet.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Ledger service</td><td>Rules: production starts, the installation crew's work order follows; the PM's check passes, the firm is paid what its work order says, once</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/server/src/rules.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Sandbox</td><td>Looking back: InsitePro and the vendor app show the book at a past moment, read only (<code>?at=</code>); the site flow page plays a home's site work step by step with both phones side by side</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>oms-console/src/lib/replay.js</code>, <code>server/sandbox/siteflow.html</code></td><td>Built on journey 10: <code>/siteflow?home=Ben-T-3020000010</code>, 128 steps from the PM's first day to the handover.</td></tr>
+
+      <tr data-status="dropped" data-since="2026-09-12"><td>Customer app</td><td>The customer page: one sentence, one date, one ask, four folds</td><td><span class="status">Dropped</span></td><td class="when">12 Sep</td><td><code>oms-console/src/customer/</code></td><td>Replaced by the customer app at the same link on 12 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Customer app</td><td>Customer app: Home, Journey, Chat, Design, Payments and Files, in a phone frame on a laptop</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>oms-console/src/customer/CustomerApp.jsx</code>, <code>src/model/customer.js</code></td><td>First built 12 Oct, rebuilt 13 Oct. No red anywhere. Its own spec, with the flow and the plan: <a href="customer-app/SPEC.html">customer-app/SPEC.html</a>.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Customer app</td><td>The assistant answers from the customer's own record and passes anything else to a named person</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>oms-console/src/model/assistant.js</code></td><td>Rules only, no model call. A question passed on stays unanswered in Roster until a person replies.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Customer app</td><td>Journey dates before a plan of record, from Timeline's planner bundled in, with the move-in date the customer sets; the quote room by room with SpaceCraft's 3D views</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>oms-console/src/model/outlook.js</code>, <code>quoteview.js</code>, <code>scripts/timeline-planner.mjs</code></td><td>Uses the render files SpaceCraft sends with each version.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Customer app</td><td>Pay a milestone in test mode</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>oms-console/src/model/edits.js</code> (<code>customer_pay</code>)</td><td>No provider and no card number asked.</td></tr>
+      <tr data-status="planned" data-since="2026-10-12"><td>Customer app</td><td>The assistant on Claude, with the record as a fallback, saying where each answer comes from</td><td><span class="status">Planned</span></td><td class="when">12 Oct</td><td><code>sandbox-plan/Booking-to-Production.md</code></td><td>PD asked for "live with a fallback"; the code is rules only.</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Customer app</td><td>Accept a quote, approve the design, sign the works contract with an OTP, hear their recordings</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phases 1 and 2.</td></tr>
+      <tr data-status="built" data-since="2026-10-16"><td>Test set and journeys</td><td>Journey 10 (Ben-T-3020000010): one finished home on real dates, lead Wed 24 Jun to handover Sat 10 Oct, with every conversation: the bot, ISA and sales champ calls, studio walkthrough, three design sessions (one online), WhatsApp ideas, payments 10% / 20% / 60% / balance, measurement, masking, R2P, the PM from intro to fortnightly check-ins, damaged panels replaced, the customer at site, inspection, snags, handover ceremony</td><td><span class="status">Built</span></td><td class="when">16 Oct</td><td><code>server/scripts/journey-10.js</code>, <code>server/scripts/fixtures/files/ben-t-3020000010/</code></td><td>24 transcripts; SpaceCraft's design engine priced v1 to v4; the vocabulary gained a design manager role, new meeting kinds and WhatsApp as a channel</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Test set and journeys</td><td>Four nameless journeys, Ben-T-3020000001 to 004, chosen to differ in size, tier and cost; their designs and quotes are SpaceCraft's own</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/src/data/testset.js</code>, <code>server/scripts/showcase.js</code></td><td>Journey 2 became SpaceCraft's open-kitchen 3 BHK on 11 Oct; booked at quote v7 in the live sandbox. The semantic model and the <code>showcase.js</code> header still say six.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Test set and journeys</td><td><code>npm run journey</code>: save every journey, reset one, several or all, undo the last reset</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>../tools/journey.mjs</code></td><td>Lives in Protos; resets Roster events, SpaceCraft homes and Timeline plans together.</td></tr>
+      <tr data-status="partial" data-since="2026-10-12"><td>Test set and journeys</td><td><code>npm run play</code>: plays journey 02 one step at a time across the apps</td><td><span class="status">Partial</span></td><td class="when">12 Oct</td><td><code>../tools/play.mjs</code></td><td>Not ready to test on 13 Oct; waits on SpaceCraft's options.</td></tr>
+      <tr data-status="built" data-since="2026-09-14"><td>Test set and journeys</td><td>Seed book of about 1,300 synthetic homes for the dev ledger and leadership views</td><td><span class="status">Built</span></td><td class="when">14 Sep</td><td><code>oms-console/src/data/book.js</code>, <code>stories.js</code>, <code>complete.js</code></td><td>Rebuilt at every start. On the dev ledger since 9 Oct.</td></tr>
+      <tr data-status="dropped" data-since="2026-09-14"><td>Test set and journeys</td><td>Twenty hand-shaped reference homes as the whole book</td><td><span class="status">Dropped</span></td><td class="when">14 Sep</td><td><code>Roster-Dataset-Proposal.md</code></td><td>Built, then scaled to about 1,300 the same day.</td></tr>
+
+      <tr data-status="built" data-since="2026-10-09"><td>Integrations</td><td>Website writes the lead, the brief, the estimate and the visit; the floor plan follows as a file</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>../AEO Web Alterego/web/src/server/roster.ts</code></td><td>Floor plan since 12 Oct. Covered by the story test.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Integrations</td><td>SpaceCraft: Send to Roster writes design, quote, quote used, BOM with cut plan, and files</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>../SpaceCraft Alterego/prototype-3/js/roster_link.js</code></td><td>Unlocked options go as versions since 13 Oct; 3D renders filed since 13 Oct.</td></tr>
+      <tr data-status="built" data-since="2026-10-19"><td>Margin</td><td>Each unit at its own discount: a design SpaceCraft sends carries each unit's discount from its quote (held at the margin floor unit by unit), and the BOM's unit margins use it; an older design keeps the home's modular discount</td><td><span class="status">Built</span></td><td class="when">19 Oct</td><td><code>oms-console/src/data/bom.js</code></td><td>The catalogue and unit costs answer a SKU's old codes after one code per family (hl-catalogue.js ALIASES).</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Integrations</td><td>Timeline reads quotes and homes, plans on the sandbox day, publishes the plan of record at booking</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>../Timeline Alterego/server/src/sources/roster.js</code>, <code>roster/map.js</code></td><td>Publishing is refused before booking.</td></tr>
+      <tr data-status="partial" data-since="2026-10-09"><td>Integrations</td><td>Conversation Recorder on the sandbox</td><td><span class="status">Partial</span></td><td class="when">9 Oct</td><td><code>oms-console/server/src/sandbox.js</code></td><td>The sandbox serves its page at <code>/recorder</code>; it stores nothing and writes no events yet.</td></tr>
+
+      <tr data-status="dropped" data-since="2026-10-12"><td>Deck</td><td>Leadership deck v1: one record for every home, five decisions to pilot</td><td><span class="status">Dropped</span></td><td class="when">12 Oct</td><td><code>sandbox-plan/Roster-Leadership-Deck-v1.html</code></td><td>Superseded by v2 after PD's feedback; file kept.</td></tr>
+      <tr data-status="built" data-since="2026-10-12"><td>Deck</td><td>Leadership deck v2: one home through every app, AI-first, ten slides</td><td><span class="status">Built</span></td><td class="when">12 Oct</td><td><code>sandbox-plan/Roster-Leadership-Deck.html</code>, <code>deck/deck.src.html</code></td><td>Built by <code>deck/build.py</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-13"><td>Deck</td><td>AI-first deck: customer backward, six levers, the scorecard, eleven slides with a PDF</td><td><span class="status">Built</span></td><td class="when">13 Oct</td><td><code>sandbox-plan/Homevista-AI-First-Deck.html</code>, <code>deck/ai-first.src.html</code></td><td>Built by <code>deck/build.py</code>.</td></tr>
+      <tr data-status="built" data-since="2026-10-18"><td>Deck</td><td>Customer-backward deck for leaders (PD): the simpler vision in twelve slides, the lens (think like an AI lab starting an integrated interiors company), the demo in 3 parts (Homebook, the catalogue creator, SpaceCraft Pro), SpaceCraft for anybody (v4, v5) and 3 more opportunities, and the 2 pieces that make it happen (the vision and the way to it; room next to BAU, Pareto on its biggest disruptions), with a PDF</td><td><span class="status">Built</span></td><td class="when">18 Oct</td><td><code>sandbox-plan/Homevista-Customer-Backward.html</code>, <code>deck/customer-backward.src.html</code></td><td>The newest deck. Fresh screens of journey 02 and the catalogue, captured read-only; no builder drawings.</td></tr>
+
+      <tr data-status="built" data-since="2026-09-12"><td>Checks</td><td>Model check: every assertion over the seed book and the test set, run headless; bundle check and server-render check of the views</td><td><span class="status">Built</span></td><td class="when">12 Sep</td><td><code>oms-console/src/model/selfcheck.js</code>, <code>scripts/test.mjs</code>, <code>check-bundle.mjs</code>, <code>render-check.jsx</code></td><td>204 assertions; completeness invariants since 14 Sep; bundle and render checks since 23 Sep. The render check leans on esbuild, which isn't declared.</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Checks</td><td>Ledger service tests: ledger, rules, context, sandbox, files, file maker</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>oms-console/server/test/</code></td><td>28 tests on throwaway stores.</td></tr>
+      <tr data-status="built" data-since="2026-10-11"><td>Checks</td><td>Story test across apps on throwaway copies, and the doctor's Roster checks</td><td><span class="status">Built</span></td><td class="when">11 Oct</td><td><code>../tools/test-story.mjs</code>, <code>../tools/doctor.mjs</code></td><td>16 steps, including one-journey reset and undo.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+
+  <h3>1. A website lead becomes a test home</h3>
+  <p>Starts when a customer on the website confirms a phone number. In the sandbox this is PD playing the customer, with a test number only.</p>
+  <div class="flow">
+    <div class="node"><small>Customer</small>Asks and picks looks</div><span class="arrow">→</span>
+    <div class="node"><small>Website</small>Confirms a test number</div><span class="arrow">→</span>
+    <div class="node"><small>Sandbox ledger</small>Next free Ben-T ID</div><span class="arrow">→</span>
+    <div class="node"><small>Roster</small>Home appears live</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Plan shared, visit booked</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Customer</td><td>Website (:5201)</td><td>Asks the assistant what a home costs and says yes or no to looks.</td><td>Nothing on the ledger yet</td></tr>
+      <tr><td>2</td><td>Customer</td><td>Website</td><td>Confirms a test number with the demo code. The website asks the sandbox for a home.</td><td><code>order.created</code> under the next free test ID, then <code>customer.persona_updated</code> with the brief</td></tr>
+      <tr><td>3</td><td>Customer</td><td>Website</td><td>Sees the estimate for the tier that fits.</td><td><code>lead.estimate</code></td></tr>
+      <tr><td>4</td><td>Customer</td><td>Website</td><td>Shares a floor plan; it opens in 3D.</td><td><code>file.stored</code>, kind floor plan</td></tr>
+      <tr><td>5</td><td>Customer</td><td>Website</td><td>Books a studio visit.</td><td><code>appointment.booked</code></td></tr>
+      <tr><td>6</td><td>Order desk</td><td>Roster, Homes</td><td>The new home appears within a second, in the "Just happened" strip and on its trail.</td><td>Nothing new; read from the live stream</td></tr>
+      <tr><td>7</td><td>Presenter</td><td>Launcher</td><td>Story steps 1 to 3 tick themselves.</td><td>Nothing</td></tr>
+      <tr><td>8</td><td>Inside sales</td><td>Recorder <span class="status planned">Planned</span></td><td>Finds the lead and records the first call.</td><td><code>meeting.transcribed</code>, once the Recorder writes to the ledger</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. Design, quote and BOM from SpaceCraft</h3>
+  <p>Starts when a designer opens a Roster home in SpaceCraft by its customer ID. Played today on Ben-T-3020000002.</p>
+  <div class="flow">
+    <div class="node"><small>Designer</small>Opens the home by ID</div><span class="arrow">→</span>
+    <div class="node"><small>SpaceCraft</small>Design and options</div><span class="arrow">→</span>
+    <div class="node"><small>Designer</small>Locks a quote</div><span class="arrow">→</span>
+    <div class="node"><small>SpaceCraft</small>Send to Roster</div><span class="arrow">→</span>
+    <div class="node"><small>Ledger</small>Files, cut plan, margin</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Quotes against move-in</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Designer</td><td>SpaceCraft (:5199), Start box</td><td>Opens the home by its customer ID. The floor plan the customer shared traces itself on screen.</td><td>SpaceCraft's own home store</td></tr>
+      <tr><td>2</td><td>Designer</td><td>SpaceCraft</td><td>The reveal paints the home in the looks the brief names. Unlocked options go to Roster with their 2D plan.</td><td><code>design.version</code>, <code>quote.version</code>, <code>drawing.version</code></td></tr>
+      <tr><td>3</td><td>Designer</td><td>SpaceCraft</td><td>Locks the chosen quote and presses Send to Roster.</td><td><code>design.version</code>, <code>quote.version</code>, <code>quote.used</code>, <code>bom.version</code> with the cut plan; <code>file.stored</code> for the quotation, presentation, plan and 3D views</td></tr>
+      <tr><td>4</td><td>Ledger</td><td>File maker</td><td>Files the BOM and cut list from the chosen design, keeping SpaceCraft's cut plan as sent.</td><td><code>file.stored</code>, made by the flow</td></tr>
+      <tr><td>5</td><td>Order desk or leadership</td><td>Roster, Cut list and margin</td><td>Sheets by board and shade, each unit's margin against the margin band, headroom to the floor.</td><td>Nothing; derived on screen</td></tr>
+      <tr><td>6</td><td>Customer with the designer</td><td>Timeline (:5191)</td><td>Compares the quotes against the move-in date.</td><td>Nothing on Roster; publishing is refused until booking</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Booking and Timeline's plan of record</h3>
+  <p>Starts on its own when a used quote lands on a home that isn't booked yet. Built and checked on 12 Oct 2026.</p>
+  <div class="flow">
+    <div class="node"><small>Rules</small>Schedule and booking link</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Pays 10% in test mode</div><span class="arrow">→</span>
+    <div class="node"><small>Rules</small>Books, names the team</div><span class="arrow">→</span>
+    <div class="node"><small>Timeline</small>Publishes the plan</div><span class="arrow">→</span>
+    <div class="node"><small>Roster</small>Lessons on the trail</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Rules</td><td>Ledger</td><td>Sets the payment schedule split by modular and services, and sends the booking link.</td><td><code>milestones.set</code>, <code>payment.link_sent</code></td></tr>
+      <tr><td>2</td><td>Customer</td><td>Customer app, Home</td><td>"Pay the booking amount": 10% of the quote, in test mode.</td><td><code>payment.received</code></td></tr>
+      <tr><td>3</td><td>Rules</td><td>Ledger</td><td>Books the order at the quote in use and names the design team. The file maker makes the receipt.</td><td><code>order.booked</code>, <code>stakeholder.assigned</code>, <code>file.stored</code> (receipt)</td></tr>
+      <tr><td>4</td><td>Rules</td><td>Ledger</td><td>Puts the adopted context's lessons that apply on the home's trail.</td><td><code>context.applied</code></td></tr>
+      <tr><td>5</td><td>Timeline</td><td>Timeline, Publish to Roster</td><td>Publishes the plan of record, with the float the context asks for.</td><td><code>plan.set</code></td></tr>
+      <tr><td>6</td><td>Order desk</td><td>Roster</td><td>Sees the home booked, its receipt in Files and its team.</td><td>Nothing new</td></tr>
+      <tr><td>7</td><td>Customer</td><td>Customer app, Payments</td><td>Sees what's next: 20% at design final, production start (50% of modular, all of services), the balance before dispatch.</td><td>Nothing new</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4. Production and site work</h3>
+  <p>Starts when the design is ready to produce. Rules propose; Control Tower and HDS decide in Roster; the project manager works the site in InsitePro.</p>
+  <div class="flow">
+    <div class="node"><small>Rules</small>Propose factory</div><span class="arrow">→</span>
+    <div class="node"><small>Control Tower</small>Factory and slot</div><span class="arrow">→</span>
+    <div class="node"><small>HDS</small>Vendors for services</div><span class="arrow">→</span>
+    <div class="node"><small>Factory</small>Make and dispatch</div><span class="arrow">→</span>
+    <div class="node"><small>Project manager</small>Site, items, QC</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Handover with OTP</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Rules</td><td>Ledger</td><td>At ready to produce, proposes the factory with its reasons.</td><td><code>proposal.raised</code></td></tr>
+      <tr><td>2</td><td>Control Tower</td><td>Roster, Planning, Verify</td><td>Confirms or changes the factory, with a reason. The core records the assignment and the rules propose the slot, sized from the cut list.</td><td><code>proposal.confirmed</code> or <code>proposal.changed</code>; core rows; <code>proposal.raised</code></td></tr>
+      <tr><td>3</td><td>Control Tower</td><td>Roster, Planning</td><td>Decides the slot. It becomes the expected production start.</td><td><code>proposal.confirmed</code> or <code>proposal.changed</code>; a core plan row</td></tr>
+      <tr><td>4</td><td>HDS</td><td>Roster, Planning, Vendors</td><td>A service ordered gets a vendor proposal; HDS decides.</td><td><code>service.ordered</code>, <code>proposal.raised</code>, then <code>service.assigned</code></td></tr>
+      <tr><td>5</td><td>Factory</td><td>Roster, Planning <span class="status planned">Planned</span></td><td>Files in, stages, QC, dispatch. Today <code>showcase.js</code> writes these.</td><td><code>task.done</code>; the packing list is made at dispatch</td></tr>
+      <tr><td>6</td><td>Vendor</td><td>HomeLane Partner (the vendor app)</td><td>Accepts the work order, names the crew, confirms the start, logs each day at the site with photos, says the work is done; fixes snags and fits replacement parts; is paid on the PM's check.</td><td><code>work_order.accepted</code>, <code>work_order.crew_assigned</code>, <code>work_order.scheduled</code>, <code>work_order.day_logged</code>, <code>work_order.completed</code>, then <code>work_order.checked</code> or a <code>site.visit</code>, and <code>work_order.paid</code></td></tr>
+      <tr><td>7</td><td>Project manager</td><td>InsitePro, Today</td><td>Checks the vendor's work, receives the material, raises items short or damaged at panel level, with photos and location.</td><td><code>site.visit</code>, <code>photos.uploaded</code>, <code>items.requested</code>; files: items sheet, photos</td></tr>
+      <tr><td>8</td><td>Project manager and customer</td><td>InsitePro</td><td>Installation QC, then handover with the customer's OTP.</td><td><code>task.done</code>, <code>handover.completed</code>; files: QC report, handover certificate</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5. The customer follows their home</h3>
+  <p>Any time after the lead, the customer opens <code>/customer#/Ben-T-30200000NN</code> on a phone. Everything comes from the same record through the customer's view of it.</p>
+  <div class="flow">
+    <div class="node"><small>Customer</small>Home and Journey</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Asks in Chat</div><span class="arrow">→</span>
+    <div class="node"><small>Assistant</small>Answers or hands on</div><span class="arrow">→</span>
+    <div class="node"><small>Community manager</small>Replies in Roster</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Design, pay, files</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Customer</td><td>Customer app, Home</td><td>Sees the handover date and whether it holds, the step it's on, what's needed from them, the next three steps.</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Customer</td><td>Journey</td><td>Sees every step with a date, against the plan of record or, before it, Timeline's planner. Sets or changes the move-in date.</td><td><code>order.date_driver_set</code></td></tr>
+      <tr><td>3</td><td>Customer and assistant</td><td>Chat</td><td>Asks a question; the assistant answers at once from the record: dates, payments, design, files, team.</td><td><code>message</code> from the customer and from <code>assistant</code>, with cards</td></tr>
+      <tr><td>4</td><td>Assistant</td><td>Chat</td><td>For a change, a problem, a call or anything off the record, it hands on to the community manager by name.</td><td><code>message</code> with a hand-off; it stays unanswered in Roster</td></tr>
+      <tr><td>5</td><td>Community manager</td><td>Roster, Communication tab</td><td>Replies in the same thread.</td><td><code>message</code> (post_message)</td></tr>
+      <tr><td>6</td><td>Customer</td><td>Design</td><td>Swipes SpaceCraft's 3D views, the presentation, and the quote room by room.</td><td>Nothing</td></tr>
+      <tr><td>7</td><td>Customer</td><td>Payments, Files</td><td>Pays the next milestone in test mode; opens the contract and receipts.</td><td><code>payment.received</code>; receipt <code>file.stored</code></td></tr>
+      <tr><td>8</td><td>Customer</td><td>Design <span class="status planned">Planned</span></td><td>Accepts a quote, approves the design, signs the contract with an OTP.</td><td>New customer actions, not built</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6. A leadership demo in the sandbox</h3>
+  <p>PD runs it from the launcher, on six windows of this Mac, then puts everything back.</p>
+  <div class="flow">
+    <div class="node"><small>PD</small>npm run up</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Save a journey point</div><span class="arrow">→</span>
+    <div class="node"><small>Presenter</small>Screens and clock</div><span class="arrow">→</span>
+    <div class="node"><small>Roles</small>Play the story</div><span class="arrow">→</span>
+    <div class="node"><small>Leadership</small>Flow and Learning</div><span class="arrow">→</span>
+    <div class="node"><small>PD</small>Reset or undo</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>PD</td><td>Terminal, in Protos</td><td><code>npm run up</code> starts what isn't running; <code>npm run status</code> shows each app and its ledger.</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>PD</td><td>Terminal</td><td><code>npm run journey -- save &lt;name&gt;</code> before playing.</td><td>A save point in <code>oms-console/server/data/sandbox/savepoints/</code>, plus copies of the apps' files</td></tr>
+      <tr><td>3</td><td>Presenter</td><td>Launcher, 127.0.0.1:5280</td><td>Opens each role's window with "Open as"; moves the clock Next day or Next week between scenes.</td><td>The day in the sandbox store; every screen re-derives</td></tr>
+      <tr><td>4</td><td>Each role</td><td>Website, SpaceCraft, Roster, InsitePro, customer app</td><td>Plays workflows 1 to 5; every screen sees each action within a second.</td><td>The events above</td></tr>
+      <tr><td>5</td><td>Leadership</td><td>Roster, Flow and Learning</td><td>Counts per app per home; learns the next context version and adopts it.</td><td>A context version, adopted by a person</td></tr>
+      <tr><td>6</td><td>PD</td><td>Terminal</td><td><code>npm run journey -- reset NN --to &lt;name&gt;</code> puts one home back; <code>npm run journey -- undo</code> reverses the last reset.</td><td>That home's events and core rows back to the save point; its SpaceCraft homes and Timeline plans too</td></tr>
+      <tr><td>7</td><td>PD</td><td>Launcher</td><td>Restores <code>baseline</code> after the run, once nobody else has work in the sandbox.</td><td>Whole store swapped; every open page reloads</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Platform model</td><td>Vocabulary, rules, derivation, metrics, permissions, redaction, edit layer, planning, prediction, learning; no React</td><td><code>oms-console/src/model/</code></td></tr>
+      <tr><td>Roster console</td><td>13 views and the home profile; persona and brand selection; hash routes</td><td><code>oms-console/src/App.jsx</code>, <code>src/views/</code>, <code>src/components/</code></td></tr>
+      <tr><td>Ledger client</td><td>Reads and writes the ledger, follows the live stream and the clock, falls back to the snapshot</td><td><code>oms-console/src/lib/api.js</code></td></tr>
+      <tr><td>Intelligence</td><td>Query registry, deterministic planner, Claude tool loop through a local proxy on :8770</td><td><code>oms-console/src/intel/</code>, <code>proxy/ask_proxy.py</code></td></tr>
+      <tr><td>Ledger service</td><td>Fastify and PGlite; every route; the rules engine reacts after each write</td><td><code>oms-console/server/src/app.js</code>, <code>rules.js</code></td></tr>
+      <tr><td>OrderWise core stub</td><td>Core rows, corrections as new rows, push and reconcile into the ledger</td><td><code>oms-console/server/src/core.js</code></td></tr>
+      <tr><td>Files</td><td>Store by SHA-256; the file maker makes paperwork as events land</td><td><code>oms-console/server/src/files.js</code>, <code>filemaker.js</code></td></tr>
+      <tr><td>Context</td><td>Learns, stores and adopts context versions; applies lessons at booking</td><td><code>oms-console/server/src/context.js</code>, <code>src/model/learn.js</code></td></tr>
+      <tr><td>Sandbox and launcher</td><td>Clock, live push, front door, save points, served pages</td><td><code>oms-console/server/src/sandbox.js</code>, <code>server/sandbox/launcher.html</code></td></tr>
+      <tr><td>InsitePro</td><td>The field tool on the same model and edit layer</td><td><code>oms-console/src/insitepro/</code></td></tr>
+      <tr><td>Customer app</td><td>The customer's view of the record, the assistant, the outlook and the quote view</td><td><code>oms-console/src/customer/CustomerApp.jsx</code>, <code>src/model/customer.js</code>, <code>assistant.js</code></td></tr>
+      <tr><td>Bundles</td><td>Single-file builds of every surface, in a fixed module order</td><td><code>oms-console/scripts/lib.sh</code>, <code>make-*.sh</code></td></tr>
+      <tr><td>Seed and journey scripts</td><td>Showcase, sandbox baseline, a new home, files, snapshot</td><td><code>oms-console/server/scripts/</code></td></tr>
+      <tr><td>Decks</td><td>Deck sources with images inlined into one HTML file</td><td><code>sandbox-plan/deck/</code>, <code>build.py</code>; moved to <code>~/Downloads/Protos-archive/OMS Alterego/sandbox-plan/</code> on 15 Nov 2026</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Vocabulary, rules, edit actions</td><td><code>oms-console/src/model/</code></td><td>source</td></tr>
+      <tr><td>Seed book: four fictional seed customers, story specs, about 1,300 homes</td><td><code>oms-console/src/data/customers/</code>, <code>stories.js</code>, <code>complete.js</code>, <code>book.js</code></td><td>source, rebuilt at every start</td></tr>
+      <tr><td>Test set</td><td><code>oms-console/src/data/testset.js</code></td><td>source</td></tr>
+      <tr><td>Rate card, with the margin band and 8x6 stock</td><td><code>oms-console/src/data/rates.js</code></td><td>source, every rate assumed</td></tr>
+      <tr><td>Fixtures: SpaceCraft's send for 02, files, transcripts, stand-in photos</td><td><code>oms-console/server/scripts/fixtures/</code></td><td>source, synthetic</td></tr>
+      <tr><td>Test-set snapshot</td><td><code>oms-console/src/data/testset-snapshot.js</code></td><td>generated by <code>server/scripts/snapshot.js</code></td></tr>
+      <tr><td>The catalogue (every live SKU, its parts and finishes, each unit's cost)</td><td><code>oms-console/src/data/hl-catalogue.js</code>, read through <code>src/data/catalogue.js</code></td><td>generated by SKU Creator's export</td></tr>
+      <tr><td>Single-file bundles</td><td><code>oms-console/preview/</code></td><td>generated by <code>npm run bundles</code></td></tr>
+      <tr><td>Decks</td><td><code>sandbox-plan/*.html</code></td><td>generated by <code>deck/build.py</code>; archived with it on 15 Nov 2026</td></tr>
+      <tr><td>Context files</td><td><code>oms-console/server/context/</code>, <code>server/data/sandbox/context/</code></td><td>generated on adopt</td></tr>
+      <tr><td>Sandbox store</td><td><code>oms-console/server/data/sandbox/pg</code></td><td>runtime</td></tr>
+      <tr><td>Dev ledger store</td><td><code>oms-console/server/data/pg</code></td><td>runtime</td></tr>
+      <tr><td>Save points</td><td><code>oms-console/server/data/sandbox/savepoints/</code></td><td>runtime, tracked in git</td></tr>
+      <tr><td>File stores</td><td><code>oms-console/server/data/sandbox/files</code></td><td>runtime, ignored, rebuilt from fixtures</td></tr>
+      <tr><td>Browser data: local events, policy, photos</td><td>localStorage and IndexedDB</td><td>runtime, per browser</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>AEO website (:5201)</td><td>IN</td><td>A new test home, the brief, the estimate, the visit, the floor plan; reads the sandbox day</td><td><code>../AEO Web Alterego/web/src/server/roster.ts</code>: <code>POST /api/homes</code>, <code>POST /api/events</code>, <code>POST /api/files</code>, <code>GET /api/clock</code></td></tr>
+      <tr><td>SpaceCraft (:5199)</td><td>IN and OUT</td><td>Reads the homes; writes design, quote, quote used, BOM with cut plan, quotations, plans and 3D views</td><td><code>prototype-3/js/homes.js</code> reads <code>/api/orders</code>; <code>js/roster_link.js</code> posts events and files</td></tr>
+      <tr><td>Timeline (:5191)</td><td>IN and OUT</td><td>Reads quotes, a home, the context and the day; writes the plan of record at booking</td><td><code>server/src/sources/roster.js</code>; Publish to Roster posts <code>plan.set</code></td></tr>
+      <tr><td>SKU Creator (:5195)</td><td>IN, by file</td><td>The one catalogue, per release: every live SKU with its room, group, state, finishes, parts, and each unit's cost to make, deliver and fit</td><td>Its export writes <code>oms-console/src/data/hl-catalogue.js</code>; no live link yet</td></tr>
+      <tr><td>Conversation Recorder</td><td>OUT, served</td><td>The Recorder page only; it writes nothing yet</td><td><code>GET /recorder</code> on 5280</td></tr>
+      <tr><td>Protos tools</td><td>IN and OUT</td><td>Start and status, journey save and reset, the journey player, doctor and the story test</td><td><code>../tools/lib.mjs</code>, <code>journey.mjs</code>, <code>play.mjs</code>, <code>doctor.mjs</code>, <code>test-story.mjs</code></td></tr>
+      <tr><td>SpaceCraft and Timeline code</td><td>IN, imported</td><td>SpaceCraft's Roster mapping and catalogue; Timeline's planner, mapping, rulebook and assumptions</td><td><code>server/scripts/showcase.js</code>, <code>scripts/test.mjs</code>, <code>scripts/timeline-planner.mjs</code>. Don't move the sibling folders.</td></tr>
+      <tr><td>HomeOS</td><td>None</td><td>Nothing; moved to 5185 on 10 Oct 2026 to clear 5180</td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+<pre><code># once: install
+cd "OMS Alterego/oms-console" &amp;&amp; npm install &amp;&amp; npm --prefix server install
+
+# every day, from Protos: start the shared apps (the sandbox ledger among them) and see what's up
+npm run up
+npm run status
+
+# first time only: seed journeys 2 to 4, adopt context v1, save "baseline"
+cd "OMS Alterego/oms-console/server" &amp;&amp; npm run sandbox:baseline
+
+# build the pages the sandbox serves (they 404 until you do)
+cd "OMS Alterego/oms-console" &amp;&amp; npm run bundles
+
+# console work with hot reload, on the dev ledger
+cd "OMS Alterego/oms-console" &amp;&amp; npm run ledger    # :5180
+cd "OMS Alterego/oms-console" &amp;&amp; npm run dev       # :5173
+
+# checks
+cd "OMS Alterego/oms-console" &amp;&amp; npm test &amp;&amp; npm run ledger:test
+npm run doctor &amp;&amp; npm run test:story              # from Protos, after any cross-app change</code></pre>
+  <ul>
+    <li><b>Ports:</b> sandbox ledger and launcher 5280; dev ledger 5180; console dev server 5173; single-file previews 8767; Ask proxy 8770.</li>
+    <li><b>Run one sandbox only.</b> A second copy damages the PGlite store. <code>npm run up</code> leaves a running one alone.</li>
+    <li><b>The clock only moves forward.</b> To go back, restore a save point; every open page reloads.</li>
+    <li><b>Restart the sandbox after rule changes</b> on the server, or it keeps the old rules.</li>
+    <li><b>Ask through Claude</b> with <code>bash scripts/demo.sh</code>. It needs a key on this Mac (see <code>README.md</code>), or <code>OMS_PROXY_MOCK=1</code>.</li>
+    <li><b>After a test,</b> reset the journeys you touched with <code>npm run journey</code>, and say what you removed.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">13 Oct</td><td>Gross margin held to a band, unit by unit and on the woodwork (values not in this public copy). SKU Creator's rate card holds the policy; Roster shows each unit's margin.</td><td>PD</td></tr>
+      <tr><td class="when">12 Oct</td><td>Payments, cumulative, split by modular and services: 10% to book, 20% at design final, 50% of modular and all of services at production start, the balance before dispatch.</td><td>PD</td></tr>
+      <tr><td class="when">12 Oct</td><td>Sheets are 8x6 only, cut end to end, planned in SpaceCraft at the source; Roster files SpaceCraft's plan.</td><td>PD</td></tr>
+      <tr><td class="when">12 Oct</td><td>The customer's assistant runs live on Claude with a fallback from the record.</td><td>PD</td></tr>
+      <tr><td class="when">12 Oct</td><td>Journey 02 is rebuilt as the demo journey, played from the website.</td><td>PD</td></tr>
+      <tr><td class="when">12 Oct</td><td>The customer app replaces the customer page at the same link.</td><td>Build session, for PD</td></tr>
+      <tr><td class="when">11 Oct</td><td>Journey 2 becomes SpaceCraft's open-kitchen home; its quotes are SpaceCraft's own.</td><td>Build session, for PD</td></tr>
+      <tr><td class="when">10 Oct</td><td>Every Protos app uses the sandbox ledger on 5280 by default; the dev ledger stays for Roster's own console work.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Roster is one product: the OrderWise core, a ledger beside it, and the features built on the ledger. The core isn't rebuilt.</td><td>PD</td></tr>
+      <tr><td class="when">9 Oct</td><td>Sandbox choices: existing apps carry every role; the story starts on the website; recordings are written transcripts, no speech-to-text; our own test-mode payments; the clock starts on 12 Sep 2026; localhost only.</td><td>Sandbox plan, for PD; not changed since</td></tr>
+      <tr><td class="when">9 Oct</td><td>Test homes are known by customer ID only, in the Ben-T-30200000NN series.</td><td>PD</td></tr>
+      <tr><td class="when">14 Sep</td><td>The false ceiling comes before installation; the countertop and painting after.</td><td>PD</td></tr>
+      <tr><td class="when">14 Sep</td><td>The book scales to about 1,300 homes so the leadership views are tested at volume, setting aside D10's 3 to 4 customers.</td><td>Not recorded</td></tr>
+      <tr><td class="when">12 Sep</td><td>Extend our own tool (D2); Intelligence is a button that answers and points back, and actions happen in the OMS (D3).</td><td>PD</td></tr>
+      <tr><td class="when">12 Sep</td><td>Data is created in the app; the customer arrives from Salesforce (D4). The model never sees PII (D6).</td><td>PD</td></tr>
+      <tr><td class="when">12 Sep</td><td>No Google Chat or WhatsApp delivery for now, but conversations are stored and queried (D9). The final payment comes after production, before dispatch (D1).</td><td>PD</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li><b>Ratify the semantic model</b> with the definitions group: twelve items in §13. A team step, parked.</li>
+    <li><b>Set the rates</b> for sheets, hardware, labour, logistics and vendors. Finance's call, parked; all are assumed today.</li>
+    <li><b>Four or six test homes?</b> The code and the guides say four; <code>Semantic-Model-v1.md</code> §35 and §36 and the <code>showcase.js</code> header say six. PD's call which to fix.</li>
+    <li><b>The five website test leads</b> (Ben-T-3020000005 to 009) in the live sandbox: keep them or reset them. PD's call.</li>
+    <li><b>When to put Claude behind the customer's assistant,</b> and the AI gateway it should go through. PD's call on order.</li>
+    <li><b>When to look at the real OrderWise and SAP</b> for read endpoints. A team step, parked.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-11-10"><span class="d">10 Nov 2026</span><span>Discount system, step 5, the server half: Homebook's ledger service has routes under /api/discount (server/src/discount.js) that ask SKU Creator V2, which holds every rule: what a champ may give on a quote, an ask for more, a request's status, the grants a quote carries, and using a grant once. The calls go under V2's own token, read from V2's token file at each call, never copied or sent to a page; no cost reaches a page; with V2 off it says so. No screen shows it yet and nothing is written to the ledger.</span></li>
+    <li data-date="2026-10-26"><span class="d">26 Oct 2026</span><span>Homebook's catalogue (src/data/hl-catalogue.js) regenerated on SKU Creator's releases 53 and 54: FC-PFC, the peripheral false ceiling for a bedroom, added; the two peripheral false ceilings priced with their cove face. Nothing in Homebook's own code changed.</span></li>
+    <li data-date="2026-10-25"><span class="d">25 Oct 2026</span><span>Homebook's catalogue (src/data/hl-catalogue.js) regenerated on SKU Creator's release 52: the HomeLane Store's bulk import taken back, 1,224 store SKUs gone, 65 kept and redrawn to their photos. Nothing in the sandbox used the ones taken back.</span></li>
+    <li data-date="2026-10-21"><span class="d">21 Oct 2026</span><span>One price version (PD, 21 Oct 2026): the rate card's woodwork discount band and margin are read from SKU Creator's price policy in Homebook's catalogue (same numbers today), and a design the showcase script sends without SpaceCraft's totals is priced by SpaceCraft's own quote maths on that policy (js/roster_link.js), not a copy. Homebook's own bills charge the same design fee, and a bill, authored or generated, is scaled to its order value by repeating until it lands. A quote's woodwork payable is now the woodwork at its own discount, not the whole quote's blended one.</span></li>
+    <li data-date="2026-10-21"><span class="d">21 Oct 2026</span><span>Protos' release gate tests Homebook and the customer app end to end: the sandbox pages build into another folder (PREVIEW_DIR) and a sandbox serves them from there (ROSTER_PAGES_DIR).</span></li>
+    <li data-date="2026-10-20"><span class="d">20 Oct 2026</span><span>The catalogue from releases 46 and 47 answers old codes (ALIASES), and the legacy hinged wardrobe is the SKU that carries HW-2S now (HW-2S-1000-2), as HW-2S-1000 is closed to new designs. 221 checks and 34 server tests pass on it.</span></li>
+    <li data-date="2026-10-19"><span class="d">19 Oct 2026</span><span>Unit margins at each unit's own discount, as SpaceCraft now holds the floor unit by unit; the catalogue answers SKUs' old codes (one code per family in SKU Creator), so designs saved under B2S-800 still find B2S.</span></li>
+    <li data-date="2026-10-19"><span class="d">19 Oct 2026</span><span>The file maker's default stock is 8 x 4 ft (2440 x 1220 mm), the world's standard panel size, as SpaceCraft's cut plan now nests (PD, 19 Oct 2026). Catalogue release 45 brings corrected unit costs.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>Journey 02's brief and transcripts follow its design as it stands (PD): the seed (showcase.js) and the play script (02.mjs) carry the aligned brief (the black and lime kitchen as locked, no island, the storage partition, Nile blue sheers, ₹…), and the three fixture transcripts (first call, design session, alignment) tell the same story, with v1 and v2 kept as the woodwork-only first drafts.</span></li>
+    <li data-date="2026-10-18"><span class="d">18 Oct 2026</span><span>A simpler deck for leaders (PD): becoming truly customer-backward; the opportunity is to build around the robust systems we already have, each on its own data, and connect them, hence we build around our legacy software to evolve very quickly (PD's lens on slide 2); one connected structure, everything into a home through SpaceCraft, then the demo in 3 parts and what it opens up. Twelve slides, with the 2 pieces that make it happen before the close (PD: the vision and the way to it; no dropping BAU, but fix its biggest disruptions first to free team time), and the lens slide PD asked for (how Anthropic or OpenAI would push an integrated interiors company), and a PDF (<code>Homevista-Customer-Backward</code>), built by <code>deck/build.py</code> from <code>deck/customer-backward.src.html</code>. Its new screens (journey 02 in Homebook and SpaceCraft, SKU Creator, v5) were captured in headless Chrome with every write refused.</span></li>
+    <li data-date="2026-10-17"><span class="d">17 Oct 2026</span><span>Journey 02's brief made rich (PD): the seed (showcase.js) and the play script (02.mjs) carry budget, grade, finish, how they decide, products, appliances, internals and room finishing; the live sandbox has it as a new brief update; the play script's options no longer use white looks.</span></li>
+    <li data-date="2026-10-17"><span class="d">17 Oct 2026</span><span>One catalogue, asked for by PD: Homebook reads only SKU Creator's catalogue (<code>src/data/hl-catalogue.js</code>, 351 SKUs at release 30, generated with every release in place of <code>sku-costs.js</code>, the same unit costs). Designs show each module's real SKU, finish and boards and hardware; SpaceCraft now sends the finish on each module; the placeholder catalogue is gone and older designs are read as the SKUs they stood for. 214 self-checks.</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>The PM and the vendors as one flow (PD: "build the project manager and vendor apps into a more robust flow based on the entire journey", on journey 10). HomeLane Partner, the vendor app, built from the deck's mock on work orders that every firm moves step by step and the PM checks; the rules raise the installation crew's work order and pay a firm on the pass. InsitePro gained the PM's calls, parts until fitted, the crew's sign-off, the vendors on the home and a before-you-talk card. Both apps look back at a past moment, and <code>/siteflow</code> plays journey 10's site work with both phones side by side. Journey 10's site work written by <code>journey-10-site.js</code> (59 writes: the countertop as a fourth service, the crew's eleven days, the parts, the snags fixed, the payments; save point <code>today-16-oct-site-flow</code>, <code>before-site-flow-10</code> without it). 34 server tests.</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>Journey 10 is on the live sandbox (save point today-16-oct-j10; before-journey-10 holds the day without it): 24 transcripts, 179 chat messages and 46 episodes, every promise settled from the record except the 10-year warranty. The Team page reads days against a plan as early, on the day or late. A restored save point's day now survives a ledger restart (the sandbox fell back to 12 Sep when restarted).</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>Every conversation of a home, the customer's episodic memory and the team's performance cards: a Conversations tab and a Memory tab on the home, a Team page, and journey 10 (Ben-T-3020000010), one finished home written as conversations from the bot's first message to the handover ceremony. The sandbox now runs on the real day (16 Oct 2026).</span></li>
+    <li data-date="2026-10-16"><span class="d">16 Oct 2026</span><span>No white in the test journeys (PD's rule, 15 Oct 2026): journeys 2 and 3 now choose the same looks as SpaceCraft's sample briefs for those customers (Mehta: Meadow Green and Blonde Wood, Weathered Ash, Blonde Wood TV wall; Option B Warm Teak and Matte Black with Natural Oak and Wenge. Kapoor: Jet Black and Wine Red, Smoked Bronze Glass in Black Frames). Their transcripts were rewritten to match, and journey 4's paint suggestion is now a light warm beige (a white the customer said no to still reads as a no). The save point baseline was updated in place (briefs, Kapoor's fronts, one excerpt, 15 transcript files); the old one is kept as baseline-before-no-white-16-oct. The live sandbox keeps its played history until reset. The cabinet carcass stays Frosty White: it is the catalogue's inside board, not a look.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>The plan of record carries the replacement parts' date (<code>replacementDue</code>), and the customer view shows them as a step. showcase.js settles each journey's booking so its next step is never already past (Timeline's one-week installation leaves no day to spare). The sandbox moved to 15 Oct: every date in the journeys shifted 33 days (save point <code>today-15-oct</code>). 210 model checks.</span></li>
+    <li data-date="2026-10-15"><span class="d">15 Oct 2026</span><span>The move-in date of record holds: <code>set_date_driver</code> refuses a date earlier than the handover plus Timeline's 3 days, or today; the customer may set it only until booking, then asks the team. Derived state carries <code>moveIn</code> (agreed, committed, earliest) and the plan of record's move-in date. Events on the sandbox's fixed day sort after the home's last event. 209 model checks.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>Customer app: its own spec (the flow from first question to life after the keys, and the plan in three phases); real site photos on journey 04 from InsitePro and a vendor, under the step they belong to; stand-ins kept from the customer.</span></li>
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>SKU Creator's release 19 (217 SKUs) regenerated the unit costs in <code>src/data/sku-costs.js</code>. This spec written and checked against the code and the running sandbox.</span></li>
+    <li data-date="2026-10-13"><span class="d">13 Oct 2026</span><span>Margin held unit by unit to the band from SKU Creator's unit costs. Customer app rebuilt: five tabs and Files, the assistant with hand-off, journey dates from Timeline's planner, the quote room by room, SpaceCraft's 3D views. AI-first deck (11 slides, PDF, vendor app mock). Journey 02 dry run with options sent to Roster. Testing guide and README rewritten.</span></li>
+    <li data-date="2026-10-12"><span class="d">12 Oct 2026</span><span>The flow makes its own paperwork. Cut optimised per home, then 8x6 sheets only with SpaceCraft's cut plan filed as sent. Full transcripts for homes 02 to 04. Customer app replaces the customer page. Booking loop: split schedule, booking link, 10% in test mode, booked with the design team. Leadership decks v1 and v2. Booking-to-Production plan; <code>npm run play</code>.</span></li>
+    <li data-date="2026-10-11"><span class="d">11 Oct 2026</span><span>Journey 2 became SpaceCraft's open-kitchen home. File store and Files tab, with 15 files on 02. One-home restore for <code>npm run journey</code>; the story test covers resets.</span></li>
+    <li data-date="2026-10-10"><span class="d">10 Oct 2026</span><span>Protos git baseline. SpaceCraft and Timeline use the sandbox ledger by default; Timeline plans on the sandbox clock. HomeOS moved to 5185. Journey template drafted for PD to correct.</span></li>
+    <li data-date="2026-10-09"><span class="d">9 Oct 2026</span><span>Ledger service beside the OrderWise core stub: PGlite, one API, sync adapter, server rules. Connected showcase written by each app's own code. Four nameless test journeys. Box-model cut list. Context file, Learning and Flow. Sandbox phase 0: clock, live push, save points, front door, launcher, sandbox builds. Sandbox plan written.</span></li>
+    <li data-date="2026-09-23"><span class="d">23 Sep 2026</span><span>Every change goes through the edit layer. The system proposes factory, slot and vendor and a person confirms; the Planning desk. Bundle and render checks.</span></li>
+    <li data-date="2026-09-20"><span class="d">20 Sep 2026</span><span>Photos kept on the device with their IDs on the ledger; the gallery.</span></li>
+    <li data-date="2026-09-19"><span class="d">19 Sep 2026</span><span>InsitePro: the day, the bottom sheet, the person. The project manager's duties on a home, with a 300 m location check.</span></li>
+    <li data-date="2026-09-17"><span class="d">17 Sep 2026</span><span>Field roles moved to InsitePro, rebuilt for ease on the model of a partner app.</span></li>
+    <li data-date="2026-09-16"><span class="d">16 Sep 2026</span><span>Overview and the console styles rewritten (about: from file dates only).</span></li>
+    <li data-date="2026-09-14"><span class="d">14 Sep 2026</span><span>Reference book of 20 homes, then about 1,300; SOP trail and completeness invariants; rolling schedule and roots; stage tabs; Roster and InsitePro as two tools on one ledger; Analysis; the cost layer; Prediction; parties and loss kinds.</span></li>
+    <li data-date="2026-09-13"><span class="d">13 Sep 2026</span><span>Delay reasons with attribution and the root cause view; site sequencing rules; gate policy; the 20-home dataset proposal.</span></li>
+    <li data-date="2026-09-12"><span class="d">12 Sep 2026</span><span>Semantic model v1 written and coded; decisions D1 to D12. Edit layer, Intelligence with the query registry and Claude through a local proxy, the customer page. Stage behaviour, industry reference and AI-first scope docs; journey architecture mock.</span></li>
+    <li data-date="2026-09-11"><span class="d">11 Sep 2026</span><span>Customer profile structured by journey chapters, with a mock.</span></li>
+    <li data-date="2026-09-05"><span class="d">5 Sep 2026</span><span>OrderWise field inventory from 9 screens; information architecture v2; router, scope, command palette, demo strip.</span></li>
+    <li data-date="2026-09-02"><span class="d">2 Sep 2026</span><span>First console build: the React shell, tokens, dates and formats, the first single-file preview (about: from file dates).</span></li>
+    <li data-date="2026-08-30"><span class="d">30 Aug 2026</span><span>Schema v1 and the UX science brief; the Vite project created.</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li><b>Next, booking to production (Booking-to-Production.md):</b> measurement sheet and masking in InsitePro, SpaceCraft following the site changes, the production-start payment and the factory files.</li>
+    <li><b>Next, sandbox:</b> the Recorder on the ledger (story step 4), the AI gateway, the factory and design QC in Roster, per-module cut lists from SKU Creator.</li>
+    <li><b>Next, vendors:</b> HDS deciding the installation firm as it does the site-service vendors; work orders on HDS's vendor load; invoices and retention; the vendor's photos on the ledger's file store (they stay on the phone today).</li>
+    <li><b>Journey 10's electrical rating says Volt Works</b> (from the story compiler) though HDS gave the work to Sparkline Electricals; the vendor app matches ratings by the service, so Sparkline sees it. Reloading journey 10 does not fix it yet.</li>
+    <li><b>Next, customer app:</b> accept a quote, approve the design, sign with an OTP; the assistant on Claude.</li>
+    <li><b>The launcher's story is stale:</b> it says a 5% booking (now 10%) and "Customer page"; only steps 1 to 3 tick.</li>
+    <li><b><code>oms-console/SHOWCASE.md</code> is partly stale:</b> 189 assertions and 15 tests (now 204 and 28), an older margin hold, 2440 x 1220 sheets and 8x4 stock (now 8x6 only).</li>
+    <li><b><code>oms-console/README.md</code> is partly stale:</b> "no backend", a missing <code>domain.js</code>, port 8765, Node 18.</li>
+    <li><b>Test-set size</b> disagrees between the code (four) and the semantic model and <code>showcase.js</code> header (six); <code>sandbox-plan/samples/</code> uses 005.</li>
+    <li><b>The front door has no sandbox guard:</b> calling it on 5180 creates test homes in the dev ledger.</li>
+    <li><b>The site-service fix from phase 0</b> isn't confirmed: start and finish still open only in production in <code>edits.js</code>.</li>
+    <li><b>Names:</b> <code>package.json</code> and <code>index.html</code> still say "Homevista OMS", not Roster.</li>
+    <li><b>The render check needs esbuild,</b> which comes with Vite but isn't declared.</li>
+    <li><b>Paperwork is HTML,</b> with placeholder drawings and stand-in site photos.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 14 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

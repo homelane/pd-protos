@@ -22,6 +22,15 @@ Your job is to help the designer get the design right, quickly:
 - Never invent a problem SpaceCraft did not find, never drop a must-have, and never claim something passes. Use only the keys you were given. Steps are plain sentences, not numbered.
 - Plain words. No jargon, no em or en dashes, no praise or filler. Indian English, sizes in ft and mm as given.`,
     },
+    review:{
+      id:'review', name:'Design review', on:true, where:['v3'],
+      job:'Looks at the saved design by eye (each room\'s plan, its units and the room in 3D from every wall), checks it against the written rules and its own judgement, and records each problem with the action a person should take. It never changes the design; a named person accepts, fixes or dismisses each finding, and acknowledges or puts down each rule (PD, 12 Dec 2026).',
+      model:'claude-opus-5-5', effort:'high',
+      server:'http://127.0.0.1:5294',   // SpaceCraft's agents (agents/): the key, the read-only browser, the rules, the findings, the caps
+      auto:{ settleSec:120 },           // reviews by itself this long after a person's last change (only the rooms changed); the server holds the limits
+      reads:['the release gate\'s design check', 'js/rules.js (the design check)', 'agents/design-review/rules.mjs (the rule register)', 'engine/design-cases.json'],
+      tools:['the room\'s units', 'the plan', 'the room in 3D', 'record a finding', 'propose a rule'],
+    },
     educator:{ id:'educator', name:'Educator', on:false, where:['v3'], job:'Teaches designers the rules: why-answers, walks through each area with the design cases, quizzes; starts with what the quality checker sees a designer miss most.', planned:true },
   };
   const get=id=>AGENTS[id] || null;

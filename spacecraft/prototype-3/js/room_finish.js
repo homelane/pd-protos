@@ -119,7 +119,14 @@
       const o=Object.assign({}, p.getAttr('optServices')||{}); if(opt) o.painting=true; else delete o.painting; p.setAttr('optServices', Object.keys(o).length ? o : null);
       if((on || opt) && code){ p.setAttr('paint', hex); p.setAttr('hlPaint', code); } });
     if(typeof updateSummary==='function') updateSummary(); if(typeof refresh3DIfActive==='function') refresh3DIfActive(); }
-  const spread=(key, r)=>{ if(key==='falseCeiling') fcSpread(r); else if(key==='painting') paintSpread(r); };
+  // the joinery under it again, in every part: a false ceiling goes in before the joinery, so lofts, their panels and top
+  // fillers stop at its underside, and go back up to the slab when it is taken off (PD, 14 Dec 2026; HL_JOINERY_CEIL)
+  function underCeiling(r){ if(!r || !r.getAttr) return; fcParts(r).forEach(p=>{
+      try{ if(window.HL_LOFT_ALIGN) HL_LOFT_ALIGN(p); }catch(e){ console.warn('[ceiling] wardrobe lofts', e); }
+      try{ if(window.HL_KITCHEN_LOFTS && /kitchen/i.test((p.getAttr('rtype')||'')+' '+(p.getAttr('roomLabel')||''))) HL_KITCHEN_LOFTS(p); }catch(e){ console.warn('[ceiling] kitchen lofts', e); } });
+    if(typeof updateSummary==='function') updateSummary(); if(typeof layer!=='undefined') layer.batchDraw(); }
+  window.HL_UNDER_CEILING = underCeiling;
+  const spread=(key, r)=>{ if(key==='falseCeiling'){ fcSpread(r); underCeiling(r); } else if(key==='painting') paintSpread(r); };
   if(typeof window.toggleRoomService==='function'){ const _t=window.toggleRoomService;
     window.toggleRoomService=function(key){ const r=typeof selected!=='undefined' ? selected : null, out=_t.apply(this, arguments); spread(key, r); return out; }; }
   if(typeof window.setRoomService==='function'){ const _s=window.setRoomService;
@@ -127,7 +134,7 @@
   const LAYOUT_N={ peripheral:'Peripheral cove', island:'Island raft', stepped:'Two steps', round:'Round cove' };
   window.HL_SET_CEILING=function(id){
     const r=typeof selected!=='undefined' ? selected : null; if(!r || !r.hasName || !r.hasName('room') || (window.SCLock && SCLock.locked())) return;
-    r.setAttr('ceilingSku', id || null); const sv=Object.assign({}, r.getAttr('services')||{}); sv.falseCeiling=true; r.setAttr('services', sv); fcSpread(r);
+    r.setAttr('ceilingSku', id || null); const sv=Object.assign({}, r.getAttr('services')||{}); sv.falseCeiling=true; r.setAttr('services', sv); fcSpread(r); underCeiling(r);
     if(typeof updateSummary==='function') updateSummary(); if(typeof renderProps==='function') renderProps(); if(typeof refresh3DIfActive==='function') refresh3DIfActive();
     if(window.SCUnitTools && SCUnitTools.check) try{ SCUnitTools.check(); }catch(e){}
   };

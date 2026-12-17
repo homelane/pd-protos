@@ -47,7 +47,7 @@ function _rvCardFill(c,p){ const el=document.getElementById('rvCard'); if(!el) r
       <div><div style="font:800 13.5px Lato;color:#1b1d22;line-height:1.15">${dz}</div><div style="font-size:10.5px;color:#8a8f96">Your design expert · HomeLane</div></div>
     </div>
     <div style="height:1px;background:#eef0f2;margin:11px 0"></div>
-    <div style="font:900 14.5px Lato;color:#284180">${c.name}</div>
+    <div style="font:900 14.5px Lato;color:#284180">${c.name||'This home'}</div>
     <div style="font-size:10.5px;color:#8a8f96;margin-bottom:8px">${c.salesforce.config} · ${fname}</div>
     ${chips ? `<div style="font-size:10px;color:#a0a4aa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">What you told me</div>
     <div>${chips}</div>` : ''}`;   // nothing told yet (no brief): no empty heading
@@ -114,8 +114,8 @@ async function designReveal(id){
   const c=currentCustomer, p=currentParams, nar=c.narrate||{};
   _rvOverlay(); _rvCardFill(c,p);
   _rvSay(window.HL_ON_BASELINE && HL_ON_BASELINE(c)
-    ? `A first design for <b>${String(c.name).replace(/[&<>]/g, ch=>({ '&':'&amp;', '<':'&lt;', '>':'&gt;' })[ch])}</b>'s home: the essentials for a ${(window.HL_BEDROOMS && HL_BEDROOMS()) || 3} BHK. Tell us how you live, and we'll make it yours.`   // the card is the customer's: the baseline's notes stay in the brief
-    : `${c.designer||'Your designer'} has designed <b>${c.name.split(' ')[0].replace('&','and')}</b>'s home around everything you talked through. Let me show you.`);
+    ? `A first design for <b>${String(c.name||'this customer').replace(/[&<>]/g, ch=>({ '&':'&amp;', '<':'&lt;', '>':'&gt;' })[ch])}</b>'s home: the essentials for a ${(window.HL_BEDROOMS && HL_BEDROOMS()) || 3} BHK. Tell us how you live, and we'll make it yours.`   // the card is the customer's: the baseline's notes stay in the brief
+    : `${c.designer||'Your designer'} has designed <b>${String(c.name||'this customer').split(' ')[0].replace('&','and')}</b>'s home around everything you talked through. Let me show you.`);
   try{ if(window.SKUS_READY) await SKUS_READY; }catch(e){}   // catalogue ready for the loose props
   if(my!==_rvRun) return;
   buildDesign();                            // place the whole design at the persona's grade/finish

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bed levels</title>
+<style>
+  :root { --bg: #f4f1ec; --panel: #fffdf9; --fg: #26221e; --muted: #7a7068; --line: #e2d9cd; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+  header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 16px; margin: 0; }
+  header .note { color: var(--muted); font-size: 12px; }
+  .views { display: flex; gap: 6px; margin-left: auto; }
+  .views button { height: 32px; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 0 12px; font: inherit; cursor: pointer; }
+  .stage { position: relative; min-height: 0; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .labels { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; pointer-events: none; }
+  .labels div { border: 1px solid rgba(255,255,255,.6); padding: 8px 10px; }
+  .labels b { display: block; font-size: 14px; }
+  .labels span { font-size: 12px; color: #4a433d; background: rgba(255,253,249,.8); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header><h1>Bed levels</h1><span class="note" id="what">The same bed at each level of the rulebook, one camera: drag to turn, scroll to zoom.</span>
+  <div class="views"><button data-v="whole">Whole bed</button><button data-v="pillows">Pillows</button><button data-v="foot">Comforter and throw</button><button data-v="room">Across a room</button></div></header>
+<div class="stage"><canvas id="c"></canvas><div class="labels" id="labels"></div></div>
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js", "three/addons/": "/vendor/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+
+const code = new URLSearchParams(location.search).get('code') || 'HLS-FUR-0102-000156-039';
+const LEVELS = ['full', 'room', 'light', 'tiny'];
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.toneMapping = THREE.AgXToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setScissorTest(true);
+const pmrem = new THREE.PMREMGenerator(renderer);
+let env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(35, 1, 0.02, 80);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+const scenes = LEVELS.map(() => {
+  const s = new THREE.Scene(); s.background = new THREE.Color('#ddd5ca'); s.environment = env; s.environmentIntensity = 0.85;
+  const key = new THREE.DirectionalLight('#fff1df', 1.1); key.position.set(-2.4, 3.6, 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); key.shadow.radius = 6; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#cbbfae', roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+  s.add(key, new THREE.HemisphereLight('#fffaf2', '#a89a8b', 0.3), floor); return s;
+});
+new RGBELoader().load('/room.hdr', (hdr) => { hdr.mapping = THREE.EquirectangularReflectionMapping; env = pmrem.fromEquirectangular(hdr).texture; for (const s of scenes) { s.environment = env; s.environmentRotation = new THREE.Euler(0, 2.2, 0); } });
+const loader = new GLTFLoader();
+const info = await fetch(`/api/levels/${encodeURIComponent(code)}`).then((r) => r.json());
+document.getElementById('labels').innerHTML = LEVELS.map((l) => { const x = info.levels[l]; return `<div><b>${x.label}</b><span>${(x.bytes / 1e6).toFixed(1)} MB · ${Math.round(x.triangles / 1000)}k triangles · textures ${x.texPx} px</span></div>`; }).join('');
+document.getElementById('what').textContent = `${info.name}: the same bed at each level of the rulebook, one camera. Drag to turn, scroll to zoom.`;
+let centre = new THREE.Vector3(), size = new THREE.Vector3();
+await Promise.all(LEVELS.map(async (l, i) => {
+  const g = await loader.loadAsync(`/api/levels/${encodeURIComponent(code)}/${l}.glb`);
+  g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const b = new THREE.Box3().setFromObject(g.scene); g.scene.position.y -= b.min.y; scenes[i].add(g.scene);
+  if (i === 0) { const b2 = new THREE.Box3().setFromObject(g.scene); b2.getCenter(centre); b2.getSize(size); }
+}));
+const VIEWS = {
+  whole: () => [[centre.x + size.x * 1.25, size.y * 1.35, centre.z + size.z * 1.05], [centre.x, size.y * 0.42, centre.z]],
+  pillows: () => [[centre.x + 0.75, 1.25, centre.z + size.z * 0.12], [centre.x + 0.05, 0.66, centre.z - size.z * 0.36]],
+  foot: () => [[centre.x + 0.75, 0.85, centre.z + size.z * 0.75], [centre.x + 0.1, 0.45, centre.z + size.z * 0.3]],
+  room: () => [[centre.x + 4.2, 2.6, centre.z + 4.6], [centre.x, 0.45, centre.z]],
+};
+const view = (k) => { const [p, t] = VIEWS[k](); camera.position.set(...p); controls.target.set(...t); controls.update(); };
+document.querySelector('.views').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) view(b.dataset.v); });
+view(location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'whole');
+window.VIEW = view;
+function frame() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.floor(w * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+  camera.aspect = (w / 2) / (h / 2); camera.updateProjectionMatrix(); controls.update();
+  LEVELS.forEach((_, i) => { const x = (i % 2) * w / 2, y = (i < 2 ? h / 2 : 0); renderer.setViewport(x, y, w / 2, h / 2); renderer.setScissor(x, y, w / 2, h / 2); renderer.render(scenes[i], camera); });
+}
+renderer.setAnimationLoop(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+ "name": "Kitchen styles from PD's kitchen boards (the five 3D looks)",
+ "source": "SpaceCraft Alterego/prototype-3/docs/28_reference_study.md",
+ "read": "2026-12-11",
+ "basis": "The five kitchen looks SpaceCraft drew in 3D (js/style3d.js KIT, 10-11 Dec 2026), made real kitchen styles (js/kitchen_build.js). Fronts are finish library shades SKU Creator already sells; the five counter stones are colours read off the reference pins, code pending until the Category team names the catalogue stone. Backsplash texts are the ones SpaceCraft draws (kitchen_styles.js SPLASH_LOOK). A proposal for the Category team: import arrives proposed, never approved.",
+ "shades": [
+  {
+   "code": "stone-warm-beige-quartz",
+   "finish_code": "stone",
+   "name": "Warm Beige Quartz",
+   "preview_hex": "#e2d9c8",
+   "source": "Pinterest reference study (code pending)",
+   "source_url": "https://www.pinterest.com/pin/705094885455614418/"
+  },
+  {
+   "code": "stone-beige-granite",
+   "finish_code": "stone",
+   "name": "Beige Granite",
+   "preview_hex": "#b9a88e",
+   "source": "Pinterest reference study (code pending)",
+   "source_url": "https://www.pinterest.com/pin/1142506999243272174/"
+  },
+  {
+   "code": "stone-calacatta-quartz",
+   "finish_code": "stone",
+   "name": "Calacatta Quartz",
+   "preview_hex": "#e6dfd2",
+   "source": "Pinterest reference study (code pending)",
+   "source_url": "https://www.pinterest.com/pin/1124070388294436202/"
+  },
+  {
+   "code": "stone-greige-quartz",
+   "finish_code": "stone",
+   "name": "Greige Quartz",
+   "preview_hex": "#d8d2c6",
+   "source": "Pinterest reference study (code pending)",
+   "source_url": "https://www.pinterest.com/pin/879890845972090866/"
+  },
+  {
+   "code": "stone-grey-granite",
+   "finish_code": "stone",
+   "name": "Grey Granite",
+   "preview_hex": "#a39d94",
+   "source": "Pinterest reference study (code pending)",
+   "source_url": "https://www.pinterest.com/pin/1129207306681572083/"
+  }
+ ],
+ "styles": [
+  {
+   "code": "japandi-indian",
+   "name": "Japandi Indian",
+   "description": "Artisan Oak membrane base and tall units under Light Ivory PU wall units, a warm beige quartz counter, greige finger tiles up to the wall units, fluted glass at the run ends in champagne frames.",
+   "room": "kitchen",
+   "base_shade": "cfs-mpw-mt-i-d15",
+   "wall_shade": "cfs-pu-18-matt-t-1015",
+   "loft_shade": null,
+   "tall_shade": "cfs-mpw-mt-i-d15",
+   "accent_shade": null,
+   "counter_shade": "stone-warm-beige-quartz",
+   "handles": "handles",
+   "backsplash": "Greige finger tiles",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "wood",
+    "warm",
+    "minimal"
+   ],
+   "source_title": "PD's kitchen boards: Japandi Indian (reference K07)",
+   "source_url": "https://www.pinterest.com/pin/705094885455614418/",
+   "source_ref": "K07"
+  },
+  {
+   "code": "indian-classic",
+   "name": "Indian Classic",
+   "description": "Urban Walnut membrane base units under Light Ivory PU wall units, a beige granite counter, blue and cream encaustic tiles, clear glass beside the hood in champagne frames, brass pulls.",
+   "room": "kitchen",
+   "base_shade": "cfs-mpq-mt-i-lfg",
+   "wall_shade": "cfs-pu-18-matt-t-1015",
+   "loft_shade": null,
+   "tall_shade": "cfs-mpq-mt-i-lfg",
+   "accent_shade": null,
+   "counter_shade": "stone-beige-granite",
+   "handles": "handles",
+   "backsplash": "Blue and cream encaustic tile",
+   "open_shelves": true,
+   "glass_shelves": true,
+   "moods": [
+    "classic",
+    "warm",
+    "wood"
+   ],
+   "source_title": "PD's kitchen boards: Indian Classic (reference K09)",
+   "source_url": "https://www.pinterest.com/pin/1142506999243272174/",
+   "source_ref": "K09"
+  },
+  {
+   "code": "modern-indian",
+   "name": "Modern Indian",
+   "description": "Stockade Green PU base units, Sand wall units, Urban Walnut talls, a Calacatta quartz counter carried up the wall as a slab, tinted glass beside the hood in bronze frames.",
+   "room": "kitchen",
+   "base_shade": "cfs-pu-18-matt-t-190-30-20",
+   "wall_shade": "laminate-sand",
+   "loft_shade": null,
+   "tall_shade": "cfs-mpq-mt-i-lfg",
+   "accent_shade": null,
+   "counter_shade": "stone-calacatta-quartz",
+   "handles": "handles",
+   "backsplash": "Veined quartz slab up the wall",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "bold",
+    "modern"
+   ],
+   "source_title": "PD's kitchen boards: Modern Indian (reference K23)",
+   "source_url": "https://www.pinterest.com/pin/1124070388294436202/",
+   "source_ref": "K23"
+  },
+  {
+   "code": "minimal-indian",
+   "name": "Minimal Indian",
+   "description": "Pastel Mint Green PU base units, Weathered Ash wall and tall units, wall units only, a greige quartz counter carried up the wall, no glass, handleless.",
+   "room": "kitchen",
+   "base_shade": "cfs-pu-18-matt-t-150-80-20",
+   "wall_shade": "laminate-weathered-ash",
+   "loft_shade": null,
+   "tall_shade": "laminate-weathered-ash",
+   "accent_shade": null,
+   "counter_shade": "stone-greige-quartz",
+   "handles": "handleless",
+   "backsplash": "Greige quartz slab up the wall",
+   "open_shelves": false,
+   "glass_shelves": false,
+   "moods": [
+    "minimal",
+    "soft"
+   ],
+   "source_title": "PD's kitchen boards: Minimal Indian (reference K30)",
+   "source_url": "https://www.pinterest.com/pin/879890845972090866/",
+   "source_ref": "K30"
+  },
+  {
+   "code": "simple-indian",
+   "name": "Simple Indian",
+   "description": "Sand base units under Natural Teak wall and tall units, a grey granite counter, ivory square tiles with a printed band, frosted glass along the row in silver frames, steel pulls.",
+   "room": "kitchen",
+   "base_shade": "laminate-sand",
+   "wall_shade": "cfs-mpq-mt-i-q48",
+   "loft_shade": null,
+   "tall_shade": "cfs-mpq-mt-i-q48",
+   "accent_shade": null,
+   "counter_shade": "stone-grey-granite",
+   "handles": "handles",
+   "backsplash": "Ivory square tiles with a printed band",
+   "open_shelves": false,
+   "glass_shelves": true,
+   "moods": [
+    "warm",
+    "compact"
+   ],
+   "source_title": "PD's kitchen boards: Simple Indian (reference K18)",
+   "source_url": "https://www.pinterest.com/pin/1129207306681572083/",
+   "source_ref": "K18"
+  }
+ ]
+}

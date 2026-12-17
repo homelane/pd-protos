@@ -122,6 +122,7 @@
     Object.values(named).filter(cs=>cs.length>1 && !/^leftover/i.test(lab(cs[0][0]))).forEach(cs=>out.push({ lvl:'warn', rooms:cs.flat(),
       text:`${cs.length} rooms are named ${esc(lab(cs[0][0]))} and they don't touch. Parts of one room must touch (then they are read as one); else rename one.` }));
     // 2. against the sizes the plan prints; a room in parts is read as one: its parts together, and the space they span
+    const sheet=[], aligned=[], at=out.length;
     CL.forEach(parts=>{
       const r=parts.slice().sort((a,b)=>area(b)-area(a))[0], p=parts.map(x=>x.getAttr('printed')).find(Boolean); if(!p || !(p.w>0) || !(p.d>0)) return;
       if(parts.length>1){
@@ -146,27 +147,61 @@
         out.push({ lvl:'warn', rooms:[r], split,                                         // a difference from the drawing, not a fault: the designer may mean it
           text:`${lab(r)} is about ${Math.round(w*d)} sq ft; the plan prints ${esc(p.text||ftIn(pw)+' x '+ftIn(pd))} (${Math.round(pw*pd)} sq ft). It may have taken in ${m&&String(m.name||'').trim()?'the '+esc(m.name):'another space'}${split?`: split ${ftIn(split.extra)} off if so`:''}. If you drew it this way on purpose, finalize as it is.` });
       } else if(ratio<0.75) out.push({ lvl:'warn', rooms:[r], text:`${lab(r)} is smaller than the plan prints (${esc(p.text)}). Check its walls against the plan.` });
+      // to the inch (PD, 13 Dec 2026: "read the sizes and just make sure that the exact sizes are aligned ... in case it is not
+      // aligning, flag it to see what the error is"): a room within a quarter either way, more than 1 inch off the sheet's size
+      else { const dw=Math.round((w-pw)*12), dd=Math.round((d-pd)*12); sheet.push({ r, w, d, pw, pd });
+        if(Math.abs(dw)>1 || Math.abs(dd)>1){ const off=(n, way)=>n===0 ? '' : `${Math.abs(n)}" ${n<0?'short':'over'} ${way}`;
+          out.push({ lvl:'warn', rooms:[r], use:true, text:`${esc(lab(r))} is ${ftIn(w)} x ${ftIn(d)} inside; the sheet prints ${ftIn(pw)} x ${ftIn(pd)}: ${[off(dw,'across'), off(dd,'deep')].filter(Boolean).join(', ')}.` }); }
+        else aligned.push(r); }
     });
-    // 3. printed on the plan but not traced: a note, not a blocker (the plan as drawn is what the design follows; a
+    // the rooms together: off the same way in most of them is the scale the plan was read at, not each room's walls
+    if(sheet.length>=4){ const q=sheet.flatMap(x=>[x.w/x.pw, x.d/x.pd]).sort((a,b)=>a-b), m=q[Math.floor(q.length/2)];
+      if(Math.abs(m-1)>=0.012) out.splice(at, 0, { lvl:'warn', text:`Most rooms come out about ${Math.round(Math.abs(m-1)*1000)/10}% ${m<1?'smaller':'larger'} than the sheet prints, the same way across the plan: the scale the plan was read at is likely off, more than each room's walls. What is left after that is a wall of its own.` }); }
+    if(aligned.length) out.splice(at, 0, { lvl:'ok', rooms:aligned, text:`${aligned.length} room${aligned.length>1?'s':''} within 1" of the size the sheet prints: ${aligned.map(x=>esc(lab(x))).join(', ')}.` });
+    // 2b. walls that should be one wall (PD, 13 Dec 2026: "make sure that the walls are fully overlapped"; a wall lapped short
+    //     draws thicker than it is): two rooms' edges less than 3 in apart, facing each other across a wall or running on
+    //     from each other along one, are one wall drawn twice. Line them up moves the shorter edge onto the longer one
+    { const EPS=FT/96, NEAR=FT/4, ed=[];
+      R.forEach(r=>{ const x0=r.x(), y0=r.y(), x1=x0+r.width(), y1=y0+r.height();
+        ed.push({ r, s:'T', v:y0, a:x0, b:x1, h:1 }, { r, s:'B', v:y1, a:x0, b:x1, h:1 }, { r, s:'L', v:x0, a:y0, b:y1, h:0 }, { r, s:'R', v:x1, a:y0, b:y1, h:0 }); });
+      const inch=n=>{ const q=Math.round(n/FT*48)/4; return (q<0.25 ? 'under 1/4' : String(q).replace(/\.25$/,' 1/4').replace(/\.5$/,' 1/2').replace(/\.75$/,' 3/4').replace(/^0 /,''))+'"'; };
+      for(let i=0;i<ed.length;i++) for(let j=i+1;j<ed.length;j++){ const e=ed[i], f=ed[j];
+        if(e.h!==f.h || e.r===f.r) continue; const d=Math.abs(e.v-f.v), ov=Math.min(e.b,f.b)-Math.max(e.a,f.a);
+        if(!(d>EPS && d<NEAR)) continue; const facing=ov>0.3*FT, along=!facing && ov>-FT/8; if(!facing && !along) continue;
+        // which edge moves: never one that takes its room further from the size the sheet prints; then the one fewer other
+        // walls share the line of (the odd one out); then the shorter
+        const cost=(m, t)=>{ const pr=m.r.getAttr('printed'); let c=0;
+          if(pr && pr.w>0 && window.PlanEdit && PlanEdit.insideFt){ const [iw, ih]=PlanEdit.insideFt(m.r), grow=(m.s==='R'||m.s==='B') ? t.v-m.v : m.v-t.v;
+            const cur=m.h ? ih : iw, want=m.h ? pr.d : pr.w; if(Math.abs(cur+grow/FT-want) > Math.abs(cur-want)+1/96) c+=1000; }
+          c+=10*ed.filter(g=>g!==m && g.h===m.h && Math.abs(g.v-m.v)<=EPS).length; return c+(m.b-m.a)/FT/100; };
+        const [mv, to]=cost(e, f)<=cost(f, e) ? [e, f] : [f, e];
+        const real=cost(mv, to)>=1000;                                                    // either way a room leaves the sheet's size: likely a real step
+        if(real && !facing){ out.push({ lvl:'ok', rooms:[e.r, f.r], text:`The wall steps ${inch(d)} where ${esc(lab(e.r))} meets ${esc(lab(f.r))}. Both rooms are at the sheet's size, so the step is likely real; left as it is.` }); continue; }
+        out.push({ lvl:'warn', rooms:[e.r, f.r], align:real ? null : { room:mv.r, side:mv.s, v:to.v },
+          text: lab(e.r)===lab(f.r) ? `The two parts of ${esc(lab(e.r))} overlap by ${inch(d)}, so the line between them shows as a thick wall. They should meet on one line.`
+               : facing ? `The wall between ${esc(lab(e.r))} and ${esc(lab(f.r))} is drawn twice, ${inch(d)} apart, so it shows thicker than it is. They should share one wall.`
+                       : `The wall steps ${inch(d)} where ${esc(lab(e.r))} meets ${esc(lab(f.r))}. If it is one straight wall on the sheet, line them up.` }); } }
+        // 3. printed on the plan but not traced: a note, not a blocker (the plan as drawn is what the design follows; a
     //    designer may merge or drop a printed space on purpose). Unnamed labels the trace read are left out of the list.
     const missing=[...new Set(PLAN.missed.filter(m=>!resolved(m)).map(m=>String(m.name||'').trim()).filter(Boolean))];
     if(missing.length) out.push({ lvl:'warn', text:`Printed on the plan but not drawn: ${missing.map(esc).join(', ')}. If one is inside a bigger room, split it off (room panel) and name it, or draw it with Room; if you left it out on purpose, finalize as it is.` });
     // 4. a main door, and a way into every room
+    // a door, or an opening with no door, on an outside wall is a way in (PD, 12 Dec 2026); an open edge between rooms is not
     const entry=new Set(), link=new Map(R.map(r=>[r,new Set()]));
     R.forEach(r=>(r.openings||[]).forEach(o=>{ if(o.getAttr('openType')!=='door') return; const b=across(r,o);
-      if(!b){ if(!isOpen(o) && !o.getAttr('slide')) entry.add(r); return; } link.get(r).add(b); if(link.get(b)) link.get(b).add(r); }));
+      if(!b){ if((!isOpen(o) || o.getAttr('passage')) && !o.getAttr('slide')) entry.add(r); return; } link.get(r).add(b); if(link.get(b)) link.get(b).add(r); }));
     CL.forEach(c=>c.forEach(a=>c.forEach(b=>{ if(a!==b) link.get(a).add(b); })));   // the parts of one room are one room
     // a floor above the ground floor is come into by its stairs, not a main door: the rooms its stair opening is in (js/floors.js)
     const up=!!(window.SCFloors && SCFloors.level()>0);
     if(up){ entry.clear(); layer.find('.stairvoid').forEach(v=>{ const b=v.getClientRect({ relativeTo:layer });
       R.forEach(r=>{ if(Math.min(r.x()+r.width(), b.x+b.width)-Math.max(r.x(), b.x)>4 && Math.min(r.y()+r.height(), b.y+b.height)-Math.max(r.y(), b.y)>4) entry.add(r); }); }); }
     if(!entry.size) out.push({ lvl:'err', text:up ? 'No stairs up to this floor: place a staircase on the floor below (Add, Props, Staircase) under this floor\'s stair hall, or draw a room over its opening.'
-      : 'No main door: add a door on an outside wall of the foyer or living (Door), or Add doors and windows.' });
+      : 'No way in: add a door or an opening on an outside wall of the foyer or living (Door), or Add doors and windows.' });
     else {
       const seen=new Set(entry), q=[...entry]; while(q.length){ const r=q.pop(); link.get(r).forEach(n=>{ if(!seen.has(n)){ seen.add(n); q.push(n); } }); }
       const shut=R.filter(r=>!seen.has(r));
       out.push(shut.length ? { lvl:'err', rooms:shut, text:`No way into ${list(shut)} from ${up?'the stairs':'the main door'}: add a door (Door), or Add doors and windows.` }
-                           : { lvl:'ok', text:up ? 'Stairs up to this floor, and a way into every room.' : 'A main door, and a way into every room.' });
+                           : { lvl:'ok', text:up ? 'Stairs up to this floor, and a way into every room.' : 'A way in from outside, and a way into every room.' });
     }
     // 5. windows: bedrooms, living and kitchen with an outside wall
     const lit=r=>{ const g=r.getAttr('group'), grp=g?R.filter(x=>x.getAttr('group')===g):clusterOf(r);
@@ -320,9 +355,25 @@
   function finalize(){
     const errs=checks().filter(c=>c.lvl==='err'); if(errs.length){ render(); return; }
     cancelSplit(); setStatus('final');
-    showHint(window.SC_PLANEDIT ? 'Plan final: saved as its next version.' : 'Plan final. Its first design follows; Design reveal plays it for the customer.', 3500);   // a test plan's plan on its own designs nothing (js/plan_edit.js)
+    showHint(window.SC_PLANEDIT ? 'Plan final: saved as its next version.' : 'Plan final and locked. Design this home (bottom of the screen) when you are ready.', 3500);   // a test plan's plan on its own designs nothing (js/plan_edit.js)
     document.dispatchEvent(new CustomEvent('sc:plan-final'));                        // the first design follows (js/ahead.js)
   }
+  // one button for a novice (PD, 13 Dec 2026: "a button which says the plan is final ... the same button clickable if I want to go
+  // back and edit"): what must be fixed is shown first; what could be better is fixed on one press or left; else final at once
+  let ask=0;
+  function fixable(){ return checks().filter(c=>c.align || c.use); }
+  function fixAll(){ let n=0;
+    for(let i=0;i<16;i++){ const x=fixable()[0]; if(!x) break;
+      if(x.align){ if(window.PlanEdit && PlanEdit.setEdge) PlanEdit.setEdge(x.align.room, x.align.side, x.align.v); }
+      else { selectNode(x.rooms[0]); if(window.PlanEdit && PlanEdit.usePrinted) PlanEdit.usePrinted(); }
+      n++; }
+    selectNode(null); updateSummary(); layer.batchDraw(); return n; }
+  function finalizeFlow(){
+    if(PLAN.status==='final'){ editPlan(); return; }
+    cancelSplit(); const cs=checks(), errs=cs.filter(c=>c.lvl==='err').length, fx=cs.filter(c=>c.align || c.use).length;
+    if(errs){ ask=0; open(`${errs} thing${errs>1?'s':''} to fix before the plan can be final, marked ! below.`); return; }
+    if(fx){ ask=fx; open(); return; }
+    ask=0; finalize(); close(); }
   function editPlan(){
     const hasDesign=layer.find('.modular').length || layer.find('.sku').length;
     if(hasDesign && !confirm('Edit the plan? The design on it is cleared; run the design again once the plan is final.')) return;
@@ -353,7 +404,11 @@
   #psPanel .ps-btns .go:disabled{ background:#c5cbd8; border-color:#c5cbd8; cursor:default; }
   #psPanel .ps-btns .red{ background:#E71C24; border-color:#E71C24; color:#fff; padding:9px 14px; font-size:12.5px; }
   .ed-top .tag.ps-tag{ cursor:pointer; border:none; font:700 11px var(--font); }
-  .ed-top .tag.ps-tag.draft{ background:#fdf0e6; color:#b5551b; } .ed-top .tag.ps-tag.final{ background:#EAF4FB; color:#284180; }
+  .ed-top .tag.ps-tag{ font-size:12.5px; padding:7px 14px; border-radius:9px; white-space:nowrap; flex:none; } .ed-top .ps-chk{ white-space:nowrap; flex:none; } .ed-top .tag.ps-tag .pl-v{ display:inline !important; margin-left:6px; font-size:10px !important; }
+  .ed-top .tag.ps-tag.draft{ background:#E71C24; color:#fff; box-shadow:0 2px 8px rgba(231,28,36,.25); } .ed-top .tag.ps-tag.draft:hover{ background:#c9151c; }
+  .ed-top .tag.ps-tag.final{ background:#EAF4FB; color:#284180; } .ed-top .tag.ps-tag.final u{ margin-left:6px; text-decoration:underline; font-weight:800; }
+  .ed-top .ps-chk{ border:1px solid #d8e6f5; background:#fff; color:#284180; font:700 11.5px var(--font); border-radius:9px; padding:6px 10px; cursor:pointer; margin-left:-6px; }
+  #psPanel .ps-ask{ background:#EAF4FB; border-radius:10px; padding:10px 11px; margin-bottom:10px; font-size:12px; line-height:1.45; color:#284180; } #psPanel .ps-ask .ps-btns{ margin-top:8px; flex-wrap:wrap; }
   #rvOverlay .rv-x{ pointer-events:auto; border:none; background:rgba(27,29,34,.82); color:#fff; border-radius:100px; padding:7px 13px; font:700 12px Lato,Arial; cursor:pointer; }
   #rvCard .rv-cx{ position:absolute; top:8px; right:8px; pointer-events:auto; border:none; background:#f0f2f5; color:#4a4f59; width:22px; height:22px; border-radius:7px; cursor:pointer; font-size:13px; line-height:1; }`;
   let panel=null, message='';
@@ -371,10 +426,12 @@
     if(PLAN.status!=='final') joinParts();                                            // the parts of each room joined (a plan from before this)
     const final=PLAN.status==='final', cs=final ? [] : checks(), errs=cs.filter(c=>c.lvl==='err').length;
     const c=(typeof currentCustomer!=='undefined'&&currentCustomer)||null, ready=!!(c&&c.signals&&c.persona);
-    const who=ready ? (c.name.split(' &')[0].split(' ')[0]+(c.name.includes('&')?' & family':'')) : '';
+    const nm=String((c&&c.name)||''), who=ready && nm ? (nm.split(' &')[0].split(' ')[0]+(nm.includes('&')?' & family':'')) : ready ? 'this home' : '';   // a home with no customer name (a test home) opened the check blank
     panel.classList.toggle('final', final);
     let h=`<div class="ps-h"><b>Floor plan</b><span class="ps-st ${final?'final':'draft'}">${final?'Final':'Draft'}</span><button class="ps-x" data-a="close" title="Close (Esc)">&times;</button></div><div class="ps-b">`;
     if(message) h+=`<div class="ps-msg">${esc(message)}</div>`;
+    if(ask && !final) h+=`<div class="ps-ask"><b>Nearly there.</b> ${ask} small thing${ask>1?'s':''} could be better: walls a little out of line, or a room off the size the sheet prints (listed below).
+      <div class="ps-btns"><button class="go" data-a="fixfin">Fix ${ask>1?'them':'it'} and finalize</button><button data-a="finanyway">Finalize as it is</button><button data-a="look">Let me look</button></div></div>`;
     if(final){
       const nr=new Set(rooms().map(lab)).size, nd=layer.find('.opening').filter(o=>o.getAttr('openType')==='door'&&!isOpen(o)).length, nw=layer.find('.opening').filter(o=>o.getAttr('openType')==='window').length;
       const np=passages();
@@ -390,6 +447,8 @@
       cs.forEach((x,i)=>{ const icon=x.lvl==='ok'?'&#10003;':x.lvl==='err'?'!':'i';
         const acts=[]; if(x.rooms && x.rooms.length) acts.push(`<button data-a="show" data-i="${i}">Show</button>`);
         if(x.split) acts.push(`<button data-a="split" data-i="${i}">Split ${ftIn(x.split.extra)} off</button>`);
+        if(x.use) acts.push(`<button data-a="use" data-i="${i}">Use the sheet's size</button>`);
+        if(x.align) acts.push(`<button data-a="align" data-i="${i}">Line them up</button>`);
         if(/door|window/i.test(x.text) && x.lvl!=='ok') acts.push(`<button data-a="openings">Add doors and windows</button>`);
         h+=`<div class="ps-c"><span class="ps-i ${x.lvl}">${icon}</span><div>${x.text}${acts.length?`<div class="ps-a">${acts.join('')}</div>`:''}</div></div>`; });
       h+=`<div class="ps-btns"><button class="go" data-a="final" ${errs?'disabled':''} title="${errs?'Fix the items marked ! first':''}">Finalize plan</button><button data-a="openings">${layer.find('.opening').some(o=>!isOpen(o))?'Redo doors and windows':'Add doors and windows'}</button></div>
@@ -401,17 +460,27 @@
     if(a==='close') close();
     else if(a==='usematch'){ if(window.PlanLib && PlanLib.useMatch) PlanLib.useMatch(); }
     else if(a==='nomatch'){ if(window.PlanLib && PlanLib.dropMatch) PlanLib.dropMatch(); render(); }
-    else if(a==='final') finalize();
+    else if(a==='final') finalizeFlow();
+    else if(a==='fixfin'){ ask=0; const n=fixAll(); if(checks().some(c=>c.lvl==='err')){ render(); return; } finalize(); close(); if(n) setTimeout(()=>showHint(`${n} fix${n>1?'es':''} made, then the plan finalized. Undo (Ctrl+Z) takes them back.`, 4000), 3600); }
+    else if(a==='finanyway'){ ask=0; finalize(); close(); }
+    else if(a==='look'){ ask=0; render(); }
     else if(a==='edit') editPlan();
     else if(a==='openings') addOpenings();
     else if(a==='show' && x && x.rooms){ selectNode(x.rooms[0]); }
     else if(a==='split' && x && x.split) suggestedSplit(x);
+    else if(a==='align' && x && x.align){ if(window.PlanEdit && PlanEdit.setEdge) PlanEdit.setEdge(x.align.room, x.align.side, x.align.v); updateSummary(); layer.batchDraw(); render(); }
+    else if(a==='use' && x && x.rooms){ selectNode(x.rooms[0]); if(window.PlanEdit && PlanEdit.usePrinted) PlanEdit.usePrinted(); render(); }
     else if(a==='design'){ close(); const key=Object.keys(CUSTOMERS).find(k=>CUSTOMERS[k]===currentCustomer); designReveal(key); } }
 
   // the status in the top bar (the old "Draft floor" tag)
   function paintTag(){ const t=document.querySelector('.ed-top .tag'); if(!t) return;
     t.classList.add('ps-tag'); t.classList.toggle('draft', PLAN.status!=='final'); t.classList.toggle('final', PLAN.status==='final');
-    t.innerHTML = PLAN.status==='final' ? 'Final plan &#10003;' : 'Draft plan'; t.title='The floor plan: check it and finalize it'; t.onclick=()=>panel ? close() : open(); }
+    t.innerHTML = PLAN.status==='final' ? 'Plan final &#10003; <u>Edit plan</u>' : 'Finalize plan';
+    t.title = PLAN.status==='final' ? 'The plan is locked. Click to change it again.' : 'Check the plan and make it final: its first design follows';
+    t.onclick=finalizeFlow;
+    t.style.display='';
+    if(!t.nextElementSibling || !t.nextElementSibling.classList.contains('ps-chk')){ const c=document.createElement('button'); c.className='ps-chk'; c.textContent='Plan check'; c.title='What the plan check finds, room by room'; c.onclick=()=>panel ? close() : open(); t.after(c); }
+    t.nextElementSibling.style.display = PLAN.status==='final' ? 'none' : ''; }
 
   /* ---------------- the room panel: name, type, split while the plan is a draft ---------------- */
   const _rp=window.roomProps;
@@ -474,7 +543,7 @@
   const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
   paintTag(); lock(true);                                                                 // the sample plan opens final
 
-  window.PlanStage={ open, close, render, checks, finalize, edit:editPlan, addOpenings, splitRoom, joinParts, clusters,
+  window.PlanStage={ open, close, render, checks, finalize, edit:editPlan, fixable, fixAll, finalizeFlow, addOpenings, splitRoom, joinParts, clusters,
     setFinal:src=>{ PLAN.missed=[]; PLAN.notes=''; setStatus('final', src); },   // (a template or the sample: nothing left over from a trace)
     setDraft:src=>setStatus('draft', src), status:()=>PLAN.status,
     rename:v=>{ if(!selected||!selected.hasName('room')||!String(v).trim()) return; const name=String(v).trim();

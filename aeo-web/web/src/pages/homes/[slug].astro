@@ -1,0 +1,133 @@
+---
+import { BRAND } from '../../brand';
+// One family's home, start to finish: what they asked for, how it went (with real
+// dates and the payments at each step), what changed in 3D, what went wrong, and why
+// they are happy. A made-up family (placeholder) is shown the same way, but the page
+// is not indexed and carries no structured data beyond the page and its breadcrumb.
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Rich from '../../components/Rich.astro';
+import { fact, plain } from '../../lib/facts';
+import { storyImage, TIER_NAME } from '../../lib/stories';
+import * as ld from '../../lib/schema';
+
+export async function getStaticPaths() {
+  return (await getCollection('stories')).map((s) => ({ params: { slug: s.id }, props: { story: s } }));
+}
+
+const { story } = Astro.props;
+const d = story.data;
+const path = `/homes/${story.id}`;
+const studio = (await getEntry('studios', d.studio))!.data;
+const range = d.home.bhk <= 3 ? await fact(`price_home_${d.home.bhk}bhk_blr`) : null;
+const plan = d.home.plan;
+const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+const title = `${await plain(d.title)} | ${BRAND.name}`;
+const description = await plain(d.lede);
+const jsonld = ld.graph([
+  ld.webPage({ path, title, description, reviewedOn: d.steps[d.steps.length - 1].date }),
+  ld.breadcrumb([{ label: 'Home', href: '/' }, { label: "Homes we've done", href: path }, { label: d.names, href: path }]),
+]);
+const [hero] = d.photos;
+---
+<Layout title={title} description={description} path={path} indexable={!d.placeholder} jsonld={jsonld} page={{ path, kind: 'story', widgets: [], flow: null }}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Homes we've done</span> / <span aria-current="page">{d.names}</span></nav>
+      <p class="eyebrow">Homes we've done · {d.home.area}, {d.home.city}</p>
+      <h1><Rich text={d.title} /></h1>
+      <p class="lede measure"><Rich text={d.lede} /></p>
+    </div>
+  </section>
+
+  <section class="story-top">
+    <div class="wrap">
+      <figure class="story-figure">
+        <Picture src={storyImage(story.id, hero.file)} alt={hero.alt} widths={[640, 1024, 1536]} sizes="(min-width: 1180px) 1100px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
+        <figcaption>{hero.caption}</figcaption>
+      </figure>
+      <ul class="story-facts story-facts-wide">
+        <li><b>{d.home.bhk}BHK</b><span>{d.home.area}, {d.home.city}</span></li>
+        <li><b>{TIER_NAME[d.tier]}</b><span>tier</span></li>
+        <li><b>{d.weeks} weeks</b><span>booking to moving in</span></li>
+        <li><b>{studio.area}</b><span>studio, designer {d.designer}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2" style="gap:32px;align-items:start">
+      <div>
+        <h2>Who they are, and what they asked for</h2>
+        <p>{d.people}.</p>
+        <ul>{d.asked.map((a) => <li><Rich text={a} /></li>)}</ul>
+        <h3>What we did</h3>
+        <ul>{d.rooms.map((r) => <li>{r}</li>)}</ul>
+      </div>
+      <blockquote class="story-quote story-quote-big">
+        <p>“{d.quote.text}”</p>
+        <footer>{d.quote.by}</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section subtle">
+    <div class="wrap">
+      <h2>How it went, week by week</h2>
+      <ol class="story-steps">
+        {d.steps.map((s) => (
+          <li>
+            <span class="when">{day(s.date)}</span>
+            <div>
+              <b>{s.title}.</b> <Rich text={s.text} />
+              {s.photo !== undefined && d.photos[s.photo] && (
+                <figure class="story-figure story-figure-step">
+                  <Picture src={storyImage(story.id, d.photos[s.photo].file)} alt={d.photos[s.photo].alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 640px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" />
+                  <figcaption>{d.photos[s.photo].caption}</figcaption>
+                </figure>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2" style="gap:32px;align-items:start">
+      <div>
+        <h2>What changed in 3D</h2>
+        <ul>{d.changed.map((c) => <li><Rich text={c} /></li>)}</ul>
+        {plan && <a class="btn btn-secondary" href="/see-your-home-in-3d" data-assistant="home3d" data-slot="plan" data-answer={plan} data-label="See their home in 3D">See their home in 3D</a>}
+      </div>
+      <div>
+        <h2>What went wrong, and how it was fixed</h2>
+        <p><b><Rich text={d.snag.problem} /></b> <Rich text={d.snag.fix} /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section subtle">
+    <div class="wrap">
+      <h2>Why they're happy</h2>
+      <div class="grid-3" style="margin-top:16px">
+        {d.quotes.map((q) => (
+          <blockquote class="story-quote card"><p>“{q.text}”</p><footer>{q.by}</footer></blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>A home like theirs</h2>
+          <p style="margin:0">{range ? <Fragment>{BRAND.name}'s published range for a whole {d.home.bhk}BHK in {d.home.city} is {range.display}. </Fragment> : null}Tell us about yours and we'll plan it the same way, back from the day you want to move in.</p>
+        </div>
+        <a class="btn btn-light" href="/plan-your-move-in" data-assistant="plan">Plan my home</a>
+      </div>
+    </div>
+  </section>
+</Layout>

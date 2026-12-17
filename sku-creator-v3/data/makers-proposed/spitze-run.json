@@ -1,0 +1,779 @@
+{
+ "id": "20261211025524-sheets-spitze",
+ "agent": "sheets-spitze",
+ "started": "2026-12-11T02:55:24.001Z",
+ "state": "done",
+ "steps": [
+  {
+   "at": "2026-12-11T02:55:26.698Z",
+   "kind": "model",
+   "said": "I'll start with V3's profile shape and what's already known, then search for Spitze.",
+   "tools": [
+    "read_file",
+    "list_files",
+    "read_file",
+    "search"
+   ],
+   "cost": 0.042169
+  },
+  {
+   "at": "2026-12-11T02:55:26.699Z",
+   "kind": "tool",
+   "name": "read_file",
+   "input": "{\"path\":\"src/makers.mjs\"}",
+   "output": "1\t// SKU Creator V3: the hardware makers, as profiles. One maker across a kitchen (PD, 8 Dec 2026), so a kitchen's order\n2\t// names its maker and every drawer and hinge in it is worked out from that maker's numbers: the runner's screw holes on\n3\t// the side panel, the runner length for the box's depth, the drawer box's size. A module never stores holes.\n4\t// Numbers are the makers' own published figures, from SKU Creator V2's docs/construction-research/kitchen-hardware.json\n5\t// (each with its URL there); what a maker does not publish is marked assumed and named in `unknown`.\n6\texport const MA... (9678 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:26.699Z",
+   "kind": "tool",
+   "name": "list_files",
+   "input": "{\"dir\":\"src/rules\"}",
+   "output": "drawer-fitout.mjs\nfinishes.mjs\nglass-shades.mjs\ninternals.mjs\nkitchen-base.mjs\nkitchen-gola.mjs\nkitchen-lcorner.mjs\nkitchen-nobottom.mjs\nkitchen-run.mjs\nkitchen-sink.mjs\nkitchen-tall.mjs\nkitchen-wall.mjs\nloft.mjs\nsliding.mjs\nwardrobe.mjs",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:26.699Z",
+   "kind": "tool",
+   "name": "read_file",
+   "input": "{\"path\":\"docs/hardware.md\"}",
+   "output": "1\t# Hardware in V3: how the makers' own references go into our designs\n2\t\n3\tV3 draws and checks every hinge and drawer system from the maker's own material: the catalogue gives the numbers, the maker's videos give the shape and the movement, and HomeLane's Nucleus says which ones we actually sell. This page records, for each piece of hardware, what we took from where, what went into the rulebook and the 3D, and what is still drawn by eye.\n4\t\n5\t## The method, for any new piece of hardware\n6\t\n7\t1. **Numbers from the catalogue.** Hole positions, lengths, depths, side heights, loads. These are the... (8903 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:26.720Z",
+   "kind": "tool",
+   "name": "search",
+   "input": "{\"pattern\":\"(?i)spitze\"}",
+   "output": "no match",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:29.466Z",
+   "kind": "model",
+   "said": "",
+   "tools": [
+    "search",
+    "search",
+    "list_files"
+   ],
+   "cost": 0.0429322
+  },
+  {
+   "at": "2026-12-11T02:55:29.493Z",
+   "kind": "tool",
+   "name": "search",
+   "input": "{\"pattern\":\"(?i)handle|gola|nucleus\",\"dir\":\"src\"}",
+   "output": "src/checks.mjs:41:  { id: 'K2.corner', severity: 'must', rule: \"A blind corner's door is Nucleus's (W - D - 92, at least 298 mm) or a set width with a blind corner panel over the rest; a corner fitting takes its own door width, from its least carcass, on its holes on the door's side.\" },\nsrc/finish.mjs:4:// the handle it can take, and whether its cup is drilled. A front type a unit can't take is refused, with why.\nsrc/finish.mjs:5:import { finishOf, frontKg, hingesForKg, trackFor, handleFor, HINGE, FILLER_FOR_FRAME, DRAWERS_FOR_FRAME } from './rules/finishes.mjs';\nsrc/finish.mjs:23:/** why a u... (18626 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:29.506Z",
+   "kind": "tool",
+   "name": "search",
+   "input": "{\"pattern\":\"(?i)spitze|handle\",\"dir\":\"data\"}",
+   "output": "data/loft-layouts.json:19:     \"Handle\": {\ndata/loft-layouts.json:76:     \"Handle\": {\ndata/loft-layouts.json:160:     \"Handle\": {\ndata/loft-layouts.json:190:     \"Handle\": {\ndata/k5-layouts.json:29:     \"Handle\": {\ndata/k5-layouts.json:86:     \"Handle\": {\ndata/k5-layouts.json:170:     \"Handle\": {\ndata/k5-layouts.json:254:     \"Handle\": {\ndata/k5-layouts.json:366:     \"Handle\": {\ndata/k5-layouts.json:423:     \"Handle\": {\ndata/k5-layouts.json:577:     \"Handle\": {\ndata/k5-layouts.json:635:     \"Handle\": {\ndata/k5-layouts.json:720:     \"Handle\": {\ndata/k5-layouts.json:943:     \"Handle\": {\ndata/k5-... (5793 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:29.506Z",
+   "kind": "tool",
+   "name": "list_files",
+   "input": "{\"dir\":\"../SKU Creator V2/docs\"}",
+   "output": "Error: not readable",
+   "error": true
+  },
+  {
+   "at": "2026-12-11T02:55:32.256Z",
+   "kind": "model",
+   "said": "",
+   "tools": [
+    "search",
+    "list_files"
+   ],
+   "cost": 0.0909762
+  },
+  {
+   "at": "2026-12-11T02:55:32.296Z",
+   "kind": "tool",
+   "name": "search",
+   "input": "{\"pattern\":\"(?i)(pitch|handleFromBottom|purpose: 'handle'|centre.to.centre|c/c)\",\"dir\":\"src\"}",
+   "output": "src/checks.mjs:51:  const t = u.t, P = R.system32.pitch;\nsrc/checks.mjs:183:  const t = u.t, P = R.system32.pitch, onLine = (v) => Math.abs((((v - t / 2) % P) + P) % P) < 0.05 || Math.abs((((v - t / 2) % P) + P) % P - P) < 0.05;\nsrc/internals.mjs:237:  const drawerLines = (z, y0, y1) => { const front = z.deep ? INT.drawer.deep.front : INT.drawer.front, pitch = z.deep ? INT.drawer.deep.pitch : INT.drawer.pitch, out = []; let v = lines.find((x) => x - INT.drawer.runnerUp >= y0 + 2); for (let k = 0; k < z.n; k++) { if (v == nu\nsrc/internals.mjs:403:        const len = runnerFor(u), dz = [], front... (7827 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:32.297Z",
+   "kind": "tool",
+   "name": "list_files",
+   "input": "{\"dir\":\"../SKU Creator V2/docs/construction-research\"}",
+   "output": "README.md\nconstruction-agents-sources.json\nconstruction-agents.md\nkitchen-hardware.json\nkitchen-hardware.md\nwardrobe-fittings.json\nwardrobe-hardware.json\nwardrobe-hardware.md",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:35.655Z",
+   "kind": "model",
+   "said": "",
+   "tools": [
+    "search",
+    "search"
+   ],
+   "cost": 0.1092842
+  },
+  {
+   "at": "2026-12-11T02:55:35.660Z",
+   "kind": "tool",
+   "name": "search",
+   "input": "{\"pattern\":\"handle: \\\\{|handle:\\\\s*\\\\{\",\"dir\":\"src/rules\"}",
+   "output": "src/rules/kitchen-base.mjs:67:  handle: { centres: 160, fromTop: 40, fromEdge: 40, dia: 5, src: 'assumed' },\n",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:35.671Z",
+   "kind": "tool",
+   "name": "search",
+   "input": "{\"pattern\":\"(?i)spitze|handle\",\"dir\":\"docs\"}",
+   "output": "docs/units.md:17:| K1 (**live 10 Dec**) | Base unit, standard | Flat top rails, back, on legs (Atom C1) | 22.8% | One or two shutters, drawers (2 or 3), a pull-out; handle, G-profile or Gola. Proved in the Base Unit Lab |\ndocs/units.md:20:| K4 (**built 10 Dec, not live**) | Base unit, upright rails | Upright top rails on legs: no back (sink units) or a back (hob units) | 4.7% + 1.8% Gola | Sink unit, 1 or 2 shutters or a blind corner, no shelves, a rear rail on the bottom in place of the back; hob unit, 3 drawers und\ndocs/units.md:21:| K5 (**built 10 Dec, not live**) | Base unit, no bottom | N... (14907 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T02:55:40.583Z",
+   "kind": "model",
+   "said": "V3's handle is currently `{ centres: 160, fromTop: 40, fromEdge: 40, dia: 5, src: 'assumed' }`, and there's no Spitze mention anywhere in V3. Let me glance at the Gola rule, then search the web.",
+   "tools": [
+    "read_file"
+   ],
+   "cost": 0.1725092
+  },
+  {
+   "at": "2026-12-11T02:55:40.584Z",
+   "kind": "tool",
+   "name": "read_file",
+   "input": "{\"path\":\"src/rules/kitchen-gola.mjs\"}",
+   "output": "1\t// SKU Creator V3, loop K3: the rulebook for the Gola channel on the kitchen base box (K1's box and K2's box with the\n2\t// channel; Atom: \"..., Gola channel\"). Its own file, so K1's and K2's rules and versions stay as they went live; the rest\n3\t// (boards, joints, grid, hinges, drawer systems, fronts' reveal) is the base box's own (src/rules/kitchen-base.mjs).\n4\t//\n5\t// What it is: a handleless front. An aluminium L profile runs along the top of the box and a C profile in each gap between\n6\t// fronts stacked one over another; the hand goes into the channel and pulls the front by its top edge... (2625 characters)",
+   "error": false
+  },
+  {
+   "at": "2026-12-11T03:01:56.683Z",
+   "kind": "model",
+   "said": "The maker is **Spitze by Everyday** (spitzebyeveryday.com, Maruti Interior Products, Rajkot). Now I'll read its download page, product archive and the handle PDF.\nThe download page lists master catalogues. I'll read the handle catalogues first.\nThe PDFs come back base64-encoded, so I'll decode them and pull out the text.\nThe technical drawing is a raster image, so the \"A\" label is inside the picture. I'll check whether OCR is available.\nOCR finds no text in the drawing; it's a small 239×251 image. I'll print it as ASCII to see what the A dimension spans.\nThat crop came out blank, so the drawing may be vector after all (the page has 56 lines and 96 curves). I'll look at where they sit.\nThe label between the leg centres reads \"A\", so **A is the centre-to-centre hole pitch**. The drawing also has a few small numbers. I'll read them carefully.\nThe section figures in the drawings OCR unreliably (\"12.00\" or \"17.00\"), so I won't use them as numbers. Next, the profile handle brochure.\nThe profile brochure gives lengths and six finishes but not hole positions as text. I'll OCR each page's drawing to look for pitches or screw notes beyond the text layer.\nNo dimension drawings in the profile brochure, only photos. Next I'll read the product web pages (which have \"Technical Specifications\") and retry the 2026 master catalogue.\nThe technical spec on the product page is an image (D-14-scaled.jpg). I'll fetch it for OCR, plus retry the 2026 master catalogues and get the 2025 hardware brochure.\nFour of those URLs aren't reachable through the fetcher; the 2022 handle PDF came through. I'll retry the others once and extract the 2022 one.\nHomeLane's own blog names Spitze's drawer as \"Slimbox\". I'll fetch the Gola, tandem drawer, hinge and telescopic slide pages together, plus that blog.\nBoth Gola pages show their size only as an image. I'll list the image file names there (they sometimes carry the section) and read the drawer and hinge pages.\nThe hinge pages give real tables (overlay by plate D and boring distance K). Now the full Slim Tandem Drawer tables.\nThe drawer tables are clean. Remaining: the Gola tech drawings, the cabinet handle web pages (for fixing), any CAD, HomeLane's blog line, and the 19 mm hinge.\nAn important line appears: the profile handles are \"exclusively for EXPORT only\". I'll read those pages, the 19 mm hinge page and the HomeLane blog, and try the Gola drawing images.\nThe Gola drawing images can't be fetched. Next, the HomeLane blog's Spitze line, and a check whether Spitze sells any cabinet handles (\"ZD\") on the web at all.\nA public HomeLane quote names \"Spitze-Slimbox-171\". I'll read that page for Spitze item names only, not prices.\nThe product list also has an **Upper Cabinet Profile** (likely the wall-unit handleless pull), a **Concealed Slide** (undermount runner) and **Vertical Gola** Full/Half. I'll read those four.",
+   "tools": [
+    "finish"
+   ],
+   "cost": 1.6274822000000002
+  },
+  {
+   "at": "2026-12-11T03:01:56.683Z",
+   "kind": "tool",
+   "name": "finish",
+   "input": "{\"summary\":\"The maker is Spitze by Everyday (spitzebyeveryday.com), a brand of Maruti Interior Products in Rajkot. V3 doesn't mention Spitze anywhere yet. Everything below comes from its download page (https://spitzebyeveryday.com/download/), two 2025 handle brochures (PDF) and its product pages.\\n\\n**Handles: Spitze gives hole spacings for only one range.**\\n- **Cabinet handles ZD1–ZD28** (Zamak). Each has a table headed \\\"A | Packing Quantity\\\". I checked the drawing in the PDF: \\\"A\\\" runs between the centres of the handle's two legs, so A is the centre-to-centre hole spacing. Most come in 9... (14882 characters)",
+   "output": "finished",
+   "error": false
+  }
+ ],
+ "cost": 2.0853530000000005,
+ "result": {
+  "summary": "The maker is Spitze by Everyday (spitzebyeveryday.com), a brand of Maruti Interior Products in Rajkot. V3 doesn't mention Spitze anywhere yet. Everything below comes from its download page (https://spitzebyeveryday.com/download/), two 2025 handle brochures (PDF) and its product pages.\n\n**Handles: Spitze gives hole spacings for only one range.**\n- **Cabinet handles ZD1–ZD28** (Zamak). Each has a table headed \"A | Packing Quantity\". I checked the drawing in the PDF: \"A\" runs between the centres of the handle's two legs, so A is the centre-to-centre hole spacing. Most come in 96, 160, 224 and 288 mm. Some also come in 352 and/or 460 mm, and ZD20 and ZD21 add 128 mm. Only ZD12 is on a 32 mm step: 128, 192, 256, 320. The 160 mm V3 assumes now (`kitchen-base.mjs`) is offered on every ZD except ZD12. Finishes are only \"Different types of finishes available\", with none named.\n- **Knobs ZKD1–ZKD6** (Zamak). The tables give A = 18, 15/30, 22/40/60, 22, \"Single Hole\" and 18. The drawings may show what A means for knobs; I only checked a ZD drawing, so this is not confirmed.\n- **Wardrobe long handles D1–D17** (aluminium): sizes 150 to 1200 mm (D7 from 500; D12 only 200, 300, 500, 600, 1000, 1200). There is no hole spacing and no drawing.\n- **Profile handles D1–D16** (aluminium): sizes 148 to 1198 mm. The website says \"This product is exclusively for EXPORT only\". There is no section drawing and no fixing.\n- **Wooden handles D1–D6** (aluminium and Burma teak, Satin Black).\n- **Gola**: L and C profiles with closed and open end caps and internal and external connectors, plus Vertical Gola Full and Half. Their section is only an image on the site, and I couldn't fetch it.\n- **Finishes** for the long and profile handles: Satin Silver, Satin Black, Satin Bottle Green, SS Brushed, Satin Gold, Satin Rose Gold.\n- **Not found:** no G-profile and no edge pull in the range. No screw size or through-the-front fixing is given for any handle.\n- **No CAD.** The download page has PDF brochures only; the ZD drawings inside the cabinet handle PDF are the only drawings.\n\n**Drawer system: Slim Tandem Drawer (\"Slimbox\"), 88, 120 and 171 mm sides.** Each size has a published table:\n- Lengths 300 to 550 mm, each needing an inside depth of length + 10.\n- Base panel = inside cabinet width − 75; back panel = inside width − 87, 68, 100 or 151 mm high.\n- Load 45 kg, soft close, grey or white.\n\nThe site gives no runner screw holes on the side panel. Two inconsistencies on the site: the 171 table asks for 192 mm inside height at 300 and 350 but 142 from 400 up, and the buy links include a 600 mm size the tables don't.\n\n**Hinges** (3D clip-on, normal, 165°, blind corner, 19 mm profile): cup height 11.5 mm, doors 16–22 mm, cranks 0, 8 and 16 mm. Each has a \"DHK\" overlay table; I read it as mounting plate distance by cup boring distance. Loads are 5 kg (7.5 kg for the 165°). The cup's diameter and screw pattern aren't given.\n\n**Telescopic slide**: 10 to 28 inch, 45 kg, 1.0 × 1.0 × 1.2 mm steel.\n\n**What HomeLane already uses:** the brief gives only the Nucleus panel names \"Spitze Innotech Bottom/Back\". These match the Slimbox's base and back panels — that's my inference, not something I read in Nucleus. HomeLane's blog names \"Spitze (Slimbox)\", and a public HomeLane quote lists \"Spitze-Slimbox-171 Soft close\" (from a search result only; the page wouldn't load). None of this names a Spitze handle.\n\n**Not read:** I hit the tool limit before reading four product pages (Upper Cabinet Profile, Concealed Slide, Vertical Gola Full and Half). The 2026 master catalogues and the 2025 hardware brochures wouldn't download through the fetcher. Those are where hole and fixing data would most likely be; asking Spitze (enquiry@mipl-india.com) for them is the next step. This is a proposal only — you decide what goes into V3.",
+  "proposal": {
+   "maker": "Spitze by Everyday (Maruti Interior Products Ltd, Rajkot): spitzebyeveryday.com",
+   "products": [
+    {
+     "name": "Cabinet handles ZD1–ZD28 (bar/D pulls, Zamak)",
+     "code": "spitze-zd",
+     "numbers": {
+      "holeCentres_mm": {
+       "ZD1": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD2": [
+        96,
+        160,
+        224,
+        288,
+        460
+       ],
+       "ZD3": [
+        96,
+        160,
+        224,
+        288,
+        460
+       ],
+       "ZD4": [
+        96,
+        160,
+        224,
+        288,
+        460
+       ],
+       "ZD5": [
+        96,
+        160,
+        224,
+        288,
+        460
+       ],
+       "ZD6": [
+        96,
+        160,
+        224,
+        288,
+        352,
+        460
+       ],
+       "ZD7": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD8": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD9": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD10": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD11": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD12": [
+        128,
+        192,
+        256,
+        320
+       ],
+       "ZD13": [
+        96,
+        160,
+        224,
+        288,
+        352,
+        460
+       ],
+       "ZD14": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD15": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD16": [
+        96,
+        160,
+        224,
+        288,
+        352,
+        460
+       ],
+       "ZD17": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD18": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD19": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD20": [
+        96,
+        128,
+        160,
+        224,
+        288
+       ],
+       "ZD21": [
+        96,
+        128,
+        160,
+        224,
+        288
+       ],
+       "ZD22": [
+        96,
+        160,
+        224,
+        288,
+        460
+       ],
+       "ZD23": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD24": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD25": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD26": [
+        96,
+        160,
+        224
+       ],
+       "ZD27": [
+        96,
+        160,
+        224,
+        288
+       ],
+       "ZD28": [
+        96,
+        160,
+        224,
+        288
+       ]
+      },
+      "material": "Zamak",
+      "finishes": "not named (\"Different types of finishes available.\")",
+      "wording": "each page: 'Technical Dimensions / A Packing Quantity / 96mm 24 pcs / 160mm 16 pcs ...' and 'All Dimension are in MM | Material: Zamak | Ordering as per MOQ'",
+      "whatAIs": "read from the PDF's vector drawing (page of ZD1): the dimension line labelled 'A' runs between the centres of the handle's two legs (extension lines at the legs' centres), so A = hole centre-to-centre; confirmed on ZD1's drawing only, assumed the same layout on ZD2–ZD28",
+      "note": "most sizes are not on the 32 mm grid (96/160/224/288 are on 32-mm multiples of 32 from 96: 96=3x32, 160=5x32, 224=7x32, 288=9x32, 352=11x32; 460 is not a multiple of 32); ZD12 is 4,6,8,10 x 32"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/wp-content/uploads/2025/06/SpitzeCabinetHandleBrochure.pdf",
+      "https://spitzebyeveryday.com/download/"
+     ]
+    },
+    {
+     "name": "Cabinet knobs ZKD1–ZKD6 (Zamak)",
+     "code": "spitze-zkd",
+     "numbers": {
+      "A_mm": {
+       "ZKD1": [
+        18
+       ],
+       "ZKD2": [
+        15,
+        30
+       ],
+       "ZKD3": [
+        22,
+        40,
+        60
+       ],
+       "ZKD4": [
+        22
+       ],
+       "ZKD5": "Single Hole",
+       "ZKD6": [
+        18
+       ]
+      },
+      "wording": "'Technical Dimensions / A Packing Quantity / 22mm 40 pcs / 40mm 30 pcs / 60mm 25 pcs' (ZKD3); ZKD5: 'Single Hole 50 pcs'",
+      "whatAIs": "not confirmed for knobs (ZKD5's 'Single Hole' suggests A is a hole spacing for the others; drawings not read)"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/wp-content/uploads/2025/06/SpitzeCabinetHandleBrochure.pdf"
+     ]
+    },
+    {
+     "name": "Wardrobe long handles D1–D17 (aluminium, anodised)",
+     "code": "spitze-wlh",
+     "numbers": {
+      "sizes_mm": [
+       150,
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       900,
+       1000,
+       1100,
+       1200
+      ],
+      "exceptions": {
+       "D7": [
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200
+       ],
+       "D12": [
+        200,
+        300,
+        500,
+        600,
+        1000,
+        1200
+       ]
+      },
+      "finishes": [
+       "Satin Silver",
+       "Satin Black",
+       "Satin Bottle Green",
+       "SS Brushed",
+       "Satin Gold",
+       "Satin Rose Gold"
+      ],
+      "wording": "'Sizes available 150 | 200 | 300 | ... | 1200 / Material: Aluminium / Ordering as per MOQ. / All product dimensions are in mm.'; web: 'Surface Finish: Anodising', 'Chrome Finish also available'",
+      "holeCentres": "not published",
+      "note": "2022 edition started at 100 mm in place of 150; website lists D1–D16, 2025 brochure D1–D17"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/wp-content/uploads/2025/06/SpitzeProfileHandleBrochure.pdf",
+      "https://spitzebyeveryday.com/product/wardrobe-long-handles-d14/",
+      "https://spitzebyeveryday.com/product/wardrobe-long-handles-d1/",
+      "https://spitzebyeveryday.com/wp-content/uploads/2022/01/Spitze-Profile-Handle-051.pdf"
+     ]
+    },
+    {
+     "name": "Cabinet profile handles D1–D16 (aluminium)",
+     "code": "spitze-profile",
+     "numbers": {
+      "sizes_mm": [
+       148,
+       198,
+       248,
+       298,
+       348,
+       398,
+       448,
+       498,
+       548,
+       598,
+       648,
+       698,
+       798,
+       898,
+       998,
+       1098,
+       1198
+      ],
+      "finishes": [
+       "Satin Silver",
+       "Satin Black",
+       "Satin Bottle Green",
+       "SS Brushed",
+       "Satin Gold",
+       "Satin Rose Gold"
+      ],
+      "wording": "brochure: 'Sizes available 148 | 198 | ... | 1198 / Material: Aluminium'; web (D1): 'This product is exclusively for EXPORT only.'",
+      "note": "website's D1 size list stops at 998MM; brochure goes to 1198. No section, no fixing, no drawing."
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/wp-content/uploads/2025/06/SpitzeProfileHandleBrochure.pdf",
+      "https://spitzebyeveryday.com/product/profile-handle-d1/"
+     ]
+    },
+    {
+     "name": "Wooden handles D1–D6 (aluminium + Burma teak)",
+     "code": "spitze-wooden",
+     "numbers": {
+      "D1_sizes": [
+       "Knob",
+       "160mm",
+       "280mm (brochure) / 288MM (website)",
+       "600mm",
+       "900mm",
+       "1200mm"
+      ],
+      "D3_D4_sizes_mm": [
+       100,
+       150
+      ],
+      "finish": "Satin Black",
+      "wording": "'Wooden Handle D1 160mm / Finish : Satin Black / Material : Aluminium & Burma Teak Wood / Quantity : 6 pcs = 1 set'",
+      "whetherSizeIsCentres": "not published"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/wp-content/uploads/2025/06/SpitzeProfileHandleBrochure.pdf",
+      "https://spitzebyeveryday.com/product/wooden-handles-d1-160mm/"
+     ]
+    },
+    {
+     "name": "Gola profiles: L (top), C (between fronts), Vertical Gola Full/Half",
+     "code": "spitze-gola",
+     "numbers": {
+      "L_finishes": [
+       "Graphite",
+       "Satin Black",
+       "Satin Gold",
+       "Satin Rose Gold",
+       "Satin Silver"
+      ],
+      "C_finishes": [
+       "Satin Black",
+       "Satin Gold",
+       "Satin Graphite",
+       "Satin Rose Gold",
+       "Satin Silver"
+      ],
+      "parts": [
+       "End Cap Connector Closed",
+       "End Cap Connector Open",
+       "External Connector",
+       "Internal Connector"
+      ],
+      "material": "Aluminium, Anodising",
+      "section": "only as an image (uploads/2022/08/c_gola_profile_tech_drawing-151x300.png, l_gola_tech_drawing-239x300.png): could not be fetched, not read",
+      "length": "not published in text"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/product/c-gola-profile/",
+      "https://spitzebyeveryday.com/product/l-gola-profile/"
+     ]
+    },
+    {
+     "name": "Slim Tandem Drawer (Slimbox) 88 / 120 / 171 mm",
+     "code": "spitze-slimbox",
+     "numbers": {
+      "lengths": [
+       300,
+       350,
+       400,
+       450,
+       500,
+       550
+      ],
+      "lengthsAlsoOnBuyLinks": [
+       600
+      ],
+      "usableDepth": {
+       "300": 274,
+       "350": 324,
+       "400": 374,
+       "450": 424,
+       "500": 474,
+       "550": 524
+      },
+      "minDepth": {
+       "300": 310,
+       "350": 360,
+       "400": 410,
+       "450": 460,
+       "500": 510,
+       "550": 560
+      },
+      "minInsideHeight": {
+       "88": 110,
+       "120": 142,
+       "171": "192 for 300/350, 142 for 400–550 (as printed; likely an error)"
+      },
+      "basePanelWidth": "inside cabinet width - 75",
+      "basePanelDepth": "basic depth - 10",
+      "backPanelWidth": "inside cabinet width - 87",
+      "backPanelHeight": {
+       "88": 68,
+       "120": 100,
+       "171": 151
+      },
+      "shutterHeight": {
+       "88": 108,
+       "120": 140,
+       "171": 190
+      },
+      "sides": [
+       88,
+       120,
+       171
+      ],
+      "loads": [
+       45
+      ],
+      "colours": [
+       "Charcoal Grey",
+       "Matte White"
+      ],
+      "softClose": "Soft closing (maker)",
+      "wording": "'| 20 inch | 500 mm | 474 mm | 510 mm | 110 mm | 5 sets |'; '1. Base Panel | Inner Cabinet Width -(minus) 75 mm | Basic Depth -(minus) 10 mm'; '2. Back Panel | Inner Cabinet Width -(minus) 87 mm | - | 68 mm'; '45kgs load capacity'; 'Slimmest in it’s class - i.e. Height ratio=22mm'",
+      "runnerHoles": "not published"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/product/slim-tandem-drawer-88mm/",
+      "https://spitzebyeveryday.com/product/slim-tandem-drawer-120mm/",
+      "https://spitzebyeveryday.com/product/slim-tandem-drawer-171mm/",
+      "https://www.homelane.com/blog/modular-kitchen-accessories-softclose-drawer-system/"
+     ]
+    },
+    {
+     "name": "Hinges: Soft Closing 3D clip-on (SS, MS, black nickel), Normal, 165°, Blind Corner, 19mm profile hinge",
+     "code": "spitze-hinge",
+     "numbers": {
+      "cupHeight": 11.5,
+      "doorThickness": [
+       16,
+       22
+      ],
+      "cranks": [
+       0,
+       8,
+       16
+      ],
+      "load_kg": {
+       "165": 7.5,
+       "3D": 5,
+       "normal": 5,
+       "blindCorner": 5,
+       "19mm": 5
+      },
+      "opening": {
+       "165": 165,
+       "blindCorner": 90
+      },
+      "cycles": 50000,
+      "overlayTable_3D_and_normal": {
+       "crank0": {
+        "D0": {
+         "K3": 17,
+         "K4": 18,
+         "K5": 19,
+         "K6": 20,
+         "K7": 21
+        },
+        "D2": {
+         "K3": 15,
+         "K4": 16,
+         "K5": 17,
+         "K6": 18,
+         "K7": 19
+        }
+       },
+       "crank8": {
+        "D0": {
+         "K3": 8,
+         "K4": 9,
+         "K5": 10,
+         "K6": 11,
+         "K7": 12
+        },
+        "D2": {
+         "K3": 6,
+         "K4": 7,
+         "K5": 8,
+         "K6": 9,
+         "K7": 10
+        }
+       },
+       "crank16": {
+        "D0": {
+         "K3": 3,
+         "K4": 2,
+         "K5": 1,
+         "K6": 0,
+         "K7": -1
+        },
+        "D2": {
+         "K3": 5,
+         "K4": 4,
+         "K5": 3,
+         "K6": 2,
+         "K7": 1
+        }
+       }
+      },
+      "overlayTable_165": {
+       "crank0": {
+        "D0": {
+         "K3": 16,
+         "K4": 17,
+         "K5": 18,
+         "K6": 19,
+         "K7": 20
+        }
+       }
+      },
+      "blindCorner": "16 crank: K4 '20/4.8', '20/2.8'; K5 '19/4.8', '19/2.8' (as printed)",
+      "wording": "'Height of Hinge Cup: 11.5mm', 'Recommended Door Thickness: 16mm - 22mm', 'Available Crank Sizes: 0, 8, 16', table header 'DHK | 3 | 4 | 5 | 6 | 7'",
+      "tableReading": "rows read as mounting plate distance D (0, 2), columns as cup boring distance K (3–7), cells as overlay: my reading of the 'DHK' header, not stated"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/product/soft-closing-3d-hinges/",
+      "https://spitzebyeveryday.com/product/normal-hinges/",
+      "https://spitzebyeveryday.com/product/soft-closing-165-degree-hinges/",
+      "https://spitzebyeveryday.com/product/soft-closing-blind-corner-hinges/",
+      "https://spitzebyeveryday.com/product/19mm-soft-closing-hinge-black-nickel/"
+     ]
+    },
+    {
+     "name": "Telescopic slide (ball-bearing channel), soft close and standard",
+     "code": "spitze-tele",
+     "numbers": {
+      "lengths_in": [
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       28
+      ],
+      "load_kg": 45,
+      "cycles": 50000,
+      "thickness_mm": "1.0x1.0x1.2",
+      "finish": "Zinc matte plated",
+      "material": "Cold rolled steel",
+      "wording": "'Available sizes: 10” | 12” | ... | 28”', 'Load carrying capacity: 45kgs', 'Thickness: 1.0x1.0x1.2mm'",
+      "holes": "not published"
+     },
+     "sources": [
+      "https://spitzebyeveryday.com/product/telescopic-slide/"
+     ]
+    }
+   ],
+   "notPublished": [
+    "any handle's fixing: screw size, thread, length, through-front or not (none in either handle brochure or on the product pages)",
+    "hole centres for the wardrobe long handles, profile handles and wooden handles (only overall 'Sizes available')",
+    "whether wardrobe/wooden handle 'sizes' are overall length or centres",
+    "named finishes for the ZD cabinet handles and ZKD knobs",
+    "what dimension 'A' is for the ZKD knobs (only checked on a ZD drawing)",
+    "the profile handles' section and how they fix to the front",
+    "the Gola L and C sections and lengths (only in images that could not be fetched)",
+    "any G-profile or edge pull: none found in Spitze's range",
+    "CAD (DWG/DXF/STEP/3D) for any product: the download page offers PDF brochures only",
+    "the Slimbox runner's screw holes on the side panel and its height",
+    "hinge cup diameter and cup/plate screw pattern",
+    "telescopic slide screw holes"
+   ],
+   "notes": "Nucleus: the brief gives only the panel names 'Spitze Innotech Bottom/Back'. I read them as the Slimbox's base and back panels, which Spitze calls 'Base Panel' and 'Back Panel' (my inference, not read in Nucleus). Publicly, HomeLane's blog lists 'Spitze (Slimbox)' among its drawer brands, and a search snippet of a HomeLane quote reads 'Spitze-Slimbox-171 Soft close' (the page itself didn't load; no price recorded). Nothing in the brief or V3 shows a Spitze handle. Not read: I hit the tool limit before reading four product pages (Upper Cabinet Profile, Concealed Slide, Vertical Gola Full and Half). The 2026 master catalogues (Spitze_Hardware_And_Accessory_Brochure.pdf, Spitze_Profile_And_Cabinet_Handle_Brochure.pdf, Spitze_Anthracite_Series_Catalog.pdf) and the 2025 SpitzeKitchenWardrobeHardwareBrochure.pdf and SpitzeAccessoryBrochure.pdf returned 'url_not_accessible' through the fetcher. A person should download those first: hole, fixing and Gola-section data is most likely there. In the drawings I read, a few section figures (11.80, 12.00/17.00) came out of OCR unreliably and are left out. For V3: the ZD range offers 160 mm, which matches V3's assumed handle.centres 160. ZD12 (128/192/256/320) is the only range on a 32 mm step. A Slimbox drawer profile could take minDepth = length + 10 and bottomFromInside = 75 from Spitze's table; its runner holes would stay assumed."
+  }
+ },
+ "ended": "2026-12-11T03:01:56.683Z"
+}

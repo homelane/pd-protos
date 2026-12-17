@@ -1,0 +1,90 @@
+{
+  "stages": {
+    "measure": {
+      "label": "Before we measure",
+      "when": "measure"
+    },
+    "delivery": {
+      "label": "Before material arrives",
+      "when": "siteReady"
+    }
+  },
+  "items": [
+    {
+      "id": "keys",
+      "stage": "measure",
+      "q": "Do you have the keys, or a date for them?",
+      "why": "Measuring, masking and the final drawings happen at the home.",
+      "todo": "Plan the design around your keys date: layouts and 3D can start before it.",
+      "short": "the keys"
+    },
+    {
+      "id": "walls",
+      "stage": "measure",
+      "q": "Have you decided on any walls or plumbing points you want moved?",
+      "why": "Walls and water points shape every cabinet; plaster has to be finished before painting.",
+      "todo": "List the changes before your measurement visit so the designer plans around them.",
+      "short": "wall and plumbing changes"
+    },
+    {
+      "id": "points",
+      "stage": "measure",
+      "q": "Are switches and light points where you want them?",
+      "why": "Wiring goes in before a false ceiling and before units are fitted; moving it later means cutting finished work.",
+      "todo": "Walk the home with your electrician, or ask your designer to mark points on the plan.",
+      "short": "switch and light points"
+    },
+    {
+      "id": "society",
+      "stage": "delivery",
+      "q": "Has your society agreed to interior work, and told you the working hours?",
+      "why": "Work days, hours and passes for workers decide when we can deliver and install.",
+      "todo": "Ask the society office for permission, working hours and passes for workers.",
+      "short": "society permission and hours"
+    },
+    {
+      "id": "lift",
+      "stage": "delivery",
+      "q": "Can large boxes reach your floor, by lift or a wide enough staircase?",
+      "why": "Tall units and countertops come in large boxes.",
+      "todo": "Note the lift's inside size and whether it can be booked for deliveries.",
+      "short": "a way up for large boxes"
+    },
+    {
+      "id": "truck",
+      "stage": "delivery",
+      "q": "Can a delivery truck reach your building and unload near the lift?",
+      "why": "Access roads, vehicle limits and the walk to the lift decide how delivery is planned.",
+      "todo": "Check the gate rules for trucks and where they can stop.",
+      "short": "truck access"
+    },
+    {
+      "id": "utilities",
+      "stage": "delivery",
+      "q": "Is there water and power at the home?",
+      "why": "Installation needs power for tools and water for cleaning.",
+      "todo": "Ask the builder or society when water and power will be connected.",
+      "short": "water and power"
+    },
+    {
+      "id": "ceiling",
+      "stage": "delivery",
+      "q": "If you are having a false ceiling, will it be done before delivery?",
+      "why": "Boxes on site during ceiling work get damaged and dusty, so delivery waits for the ceiling.",
+      "todo": "Tell your designer, so the ceiling is scheduled before delivery.",
+      "short": "the false ceiling before delivery"
+    },
+    {
+      "id": "storage",
+      "stage": "delivery",
+      "q": "Is there a room where material can be kept safely for a few days?",
+      "why": "Units arrive in boxes and are unpacked room by room.",
+      "todo": "Keep one room clear for boxes during installation.",
+      "short": "a room for boxes"
+    }
+  ],
+  "after": [
+    "Painting is done after installation, so walls are finished around your units.",
+    "Lights and fans go up after painting."
+  ]
+}

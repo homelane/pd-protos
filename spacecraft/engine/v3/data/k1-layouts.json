@@ -1,0 +1,529 @@
+{
+ "made": "2026-12-10",
+ "box": "Base box: flat top rails, back, on legs",
+ "source": "Nucleus's front formulas, from the Base Unit Lab's catalogue (read with SKU Creator V2's reader from the Nucleus dump of 6 Nov 2026)",
+ "layouts": [
+  {
+   "key": "S",
+   "label": "1 shutter",
+   "openings": {
+    "Handle": {
+     "code": "B1S",
+     "w": [
+      300,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Plain Shutter",
+       "type": "PS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "H-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B1S",
+     "w": [
+      300,
+      600
+     ],
+     "fronts": [
+      {
+       "name": "G Profile Plain Shutter",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "H-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/D]e",
+   "label": "2 drawers, equal",
+   "openings": {
+    "Handle": {
+     "code": "B2DR",
+     "w": [
+      400,
+      1200
+     ],
+     "fronts": [
+      {
+       "name": "1st Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      },
+      {
+       "name": "2nd Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B2DR",
+     "w": [
+      400,
+      1200
+     ],
+     "fronts": [
+      {
+       "name": "1st G Profile Drawer Fascia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2-36)-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      },
+      {
+       "name": "2nd G Profile Drawer Fascia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2-36)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "(S|S)",
+   "label": "2 shutters",
+   "openings": {
+    "Handle": {
+     "code": "B2S",
+     "w": [
+      600,
+      1200
+     ],
+     "fronts": [
+      {
+       "name": "Plain Shutter Left",
+       "type": "PS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-2",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "Plain Shutter Right",
+       "type": "PS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-2",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B2S",
+     "w": [
+      600,
+      1200
+     ],
+     "fronts": [
+      {
+       "name": "G Profile Plain Shutter Left",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-36-2",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "G Profile Plain Shutter Right",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "H-36-2",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/D/D]g",
+   "label": "3 drawers, graduated",
+   "openings": {
+    "Handle": {
+     "code": "B3DR",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "1st Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "((3*H)/4)+1"
+      },
+      {
+       "name": "2nd Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      },
+      {
+       "name": "3rd Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B3DR",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "1st G Profile Drawer Fascia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-36-2",
+       "x": "1",
+       "z": "(0.75*H)+1"
+      },
+      {
+       "name": "2nd G Profile Drawer Fascia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-36-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      },
+      {
+       "name": "3rd G Profile Drawer Fascia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/D]g",
+   "label": "2 drawers, graduated",
+   "openings": {
+    "Handle": {
+     "code": "B1DR1GT-Regular",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Drawer Facia 1",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "((H*3)/4)+1"
+      },
+      {
+       "name": "Drawer Facia 2",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "((H*3)/4)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B1DR1GT-Regular",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "G Profile Semi Modular Drawer Facia 1",
+       "type": "GPRSMDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4-36)-2",
+       "x": "1",
+       "z": "(H*3/4)+1"
+      },
+      {
+       "name": "G Profile Semi Modular Drawer Facia 2",
+       "type": "GPRSMDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H*3/4-36)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/O]",
+   "label": "1 drawer over open",
+   "openings": {
+    "Handle": {
+     "code": "OB-WB-1TD",
+     "w": [
+      400,
+      600
+     ],
+     "fronts": [
+      {
+       "name": "Drawer Facia Top",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-OB-WB-1TD",
+     "w": [
+      400,
+      600
+     ],
+     "fronts": [
+      {
+       "name": "GProfile Drawer Facia Top",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/2)-36-2",
+       "x": "1",
+       "z": "(H/2)+1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/S]",
+   "label": "1 drawer over 1 shutter",
+   "openings": {
+    "Handle": {
+     "code": "B1S1DR",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "H-(H/4)+1"
+      },
+      {
+       "name": "Plain Shutter",
+       "type": "PS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "((H/4)*3)-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B1S1DR",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "G Profile Drawer Facia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4-36)-2",
+       "x": "1",
+       "z": "H-(H/4)+1"
+      },
+      {
+       "name": "G Profile Plain Shutter",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "W-2",
+       "h": "((H/4)*3)-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "[D/(S|S)]",
+   "label": "1 drawer over 2 shutters",
+   "openings": {
+    "Handle": {
+     "code": "B2S1DR",
+     "w": [
+      600,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4)-2",
+       "x": "1",
+       "z": "H-(H/4)+1"
+      },
+      {
+       "name": "Plain Shutter Left",
+       "type": "PS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "((H/4)*3)-2",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "Plain Shutter Right",
+       "type": "PS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "((H/4)*3)-2",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B2S1DR",
+     "w": [
+      600,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "G Profile Drawer Facia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "(H/4-36)-2",
+       "x": "1",
+       "z": "H-(H/4)+1"
+      },
+      {
+       "name": "G Profile Plain Shutter Left",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "((H/4)*3)-36-2",
+       "x": "1",
+       "z": "1"
+      },
+      {
+       "name": "G Profile Plain Shutter Right",
+       "type": "GPRPS",
+       "kind": "door",
+       "w": "(W/2)-2",
+       "h": "((H/4)*3)-36-2",
+       "x": "(W/2)+1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "D",
+   "label": "1 drawer",
+   "openings": {
+    "Handle": {
+     "code": "B1DR1IT",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "Drawer Facia",
+       "type": "DF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "H-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    },
+    "G-profile": {
+     "code": "GP-B1DR1IT",
+     "w": [
+      400,
+      900
+     ],
+     "fronts": [
+      {
+       "name": "GProfile Drawer Facia",
+       "type": "GPRDF",
+       "kind": "drawer",
+       "w": "W-2",
+       "h": "H-36-2",
+       "x": "1",
+       "z": "1"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

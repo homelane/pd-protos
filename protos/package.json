@@ -1,0 +1,33 @@
+{
+  "name": "protos",
+  "private": true,
+  "description": "PD's prototypes. Commands that work across every project in this folder; see README.md.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "publish:public": "node tools/publish/publish.mjs",
+    "publish:public:dry": "node tools/publish/publish.mjs --dry",
+    "up": "node tools/up.mjs",
+    "status": "node tools/status.mjs",
+    "doctor": "node tools/doctor.mjs",
+    "test:all": "node tools/test-all.mjs",
+    "test:story": "node tools/test-story.mjs",
+    "journey": "node tools/journey.mjs",
+    "design-sync": "node tools/design-sync.mjs",
+    "room-budgets": "node \"SpaceCraft Alterego/engine/room-budgets.mjs\"",
+    "kitchen-kit": "node \"SpaceCraft Alterego/engine/kitchen-kit.mjs\"",
+    "shade-colours": "node \"SpaceCraft Alterego/engine/shade-colours.mjs\"",
+    "v3-kitchen": "node --no-warnings \"SpaceCraft Alterego/engine/v3-kitchen.mjs\"",
+    "v3-catalogue": "node --no-warnings \"SpaceCraft Alterego/engine/v3-catalogue.mjs\"",
+    "specs": "node tools/specs.mjs",
+    "er": "node tools/er.mjs",
+    "docs": "node tools/docs.mjs",
+    "coverage": "node tools/catalogue-coverage.mjs",
+    "play": "node tools/play.mjs",
+    "trace-bench": "node \"SpaceCraft Alterego/prototype-5/bench/trace-bench.mjs\"",
+    "release": "node tools/release.mjs",
+    "fixloop": "node tools/fixloop.mjs",
+    "containers": "node tools/containers.mjs",
+    "test:dev": "node tools/adlc/run.mjs",
+    "test": "node tools/test-all.mjs && node tools/test-story.mjs"
+  }
+}

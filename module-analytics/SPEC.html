@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module Analytics Alterego · Product spec</title>
+<meta name="description" content="Every HomeLane and DesignCafe module in the Nucleus dump, split and compared in text and numbers.">
+<meta name="spec-project" content="Module Analytics Alterego">
+<meta name="spec-state" content="active">
+<meta name="spec-updated" content="2026-12-16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Module Analytics Alterego: HomeLane and DesignCafe modules, in numbers</h1>
+  <p class="lede">The Nucleus dump holds thousands of modules across HomeLane and DesignCafe, with no simple way to see how they split or what each one is. This page shows the distribution and every module's details, as text.</p>
+  <div class="chips"><span class="chip state-active"><b>Active</b></span><span class="chip">Updated <b>25 Nov 2026</b></span><span class="chip">Run <code>npm run snapshot</code>, <code>npm start</code></span><span class="chip">Opens at <b>http://127.0.0.1:5286</b></span></div>
+</header>
+<section id="glance">
+  <h2>At a glance</h2>
+  <p class="small">Figures are left out of this public copy.</p>
+</section>
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Principles</h3>
+  <ul>
+    <li>Text and numbers only (PD, 25 Nov 2026: "just the textual details, not the visual").</li>
+    <li>Stands apart: reads the dump as V2 staged it, read-only, and writes only its own snapshot.</li>
+    <li>No prices: which products price a module, never what they charge. Never the dump's login tables.</li>
+  </ul>
+</section>
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-11-25"><td>Data</td><td>Snapshot of every module in the Nucleus config dump, read from V2's staged copy, read-only: brand, status, type, line, shutters, construction, sizes, features, uses, cities priced, dates, V2's ingest decision, twins</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>src/snapshot.mjs</code></td><td>never login tables or markup values</td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Overview</td><td>Totals by brand and status, priced, twins, taken into V2, and four splits</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Compare</td><td>Seventeen splits, HomeLane against DesignCafe, counts and shares; any status; a row opens its modules</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>src/analytics.mjs</code></td><td>types compared with the DC mark off</td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Modules</td><td>Every module, searched and filtered; its full record in text</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>web/app.js</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Twins</td><td>DesignCafe's live modules with and without a HomeLane module of the same name</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>src/analytics.mjs</code></td><td>a first cut by name</td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Construction</td><td>Every module built from Nucleus's own panel and front formulas (V2's evaluator) at a typical size, drawn front, side and top</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>src/construct.mjs, web/draw.js</code></td><td>every module built</td></tr>
+      <tr data-status="partial" data-since="2026-11-25"><td>Construction</td><td>Claude reads each distinct construction on V2's key: carcass, fronts, principles, issues; own spend ledger and cap</td><td><span class="status">Partial</span></td><td class="when">2026-11-25</td><td class="where"><code>src/read.mjs</code></td><td>trial of 50 modules run; the full run waits on PD's cap</td></tr>
+      <tr data-status="partial" data-since="2026-11-25"><td>Like for like</td><td>Modules built alike beyond the name: same carcass and fronts as read, overlapping sizes</td><td><span class="status">Partial</span></td><td class="when">2026-11-25</td><td class="where"><code>src/reading.mjs</code></td><td>on the modules read so far</td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Families</td><td>One carcass per family, its front sets as front modules. Since 26 Nov on the Modules tab for every module: the same kind, carcass panels in Nucleus's formulas and plinth; the Families tab is gone</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>src/reading.mjs</code></td><td>a proposal; nothing changes in Nucleus or V2</td></tr>
+      <tr data-status="built" data-since="2026-11-26"><td>Docs</td><td>Construction principles across HomeLane and DesignCafe, measured on every live box module and weighted by homes quoted</td><td><span class="status">Built</span></td><td class="when">2026-11-26</td><td class="where"><code>docs/construction-principles.html</code></td><td>no Claude; one typical size per kind</td></tr>
+      <tr data-status="partial" data-since="2026-11-26"><td>Deploy</td><td>On Vercel behind a work email on the access list plus a shared password; analytics only, never the dump</td><td><span class="status">Partial</span></td><td class="when">2026-11-26</td><td class="where"><code>scripts/vercel-build.mjs</code>, <code>src/gate.mjs</code></td><td>built and tested; first deploy and the password are PD's</td></tr>
+      <tr data-status="dropped" data-since="2026-11-26"><td>Principles</td><td>Each construction topic counted by kind and brand, conflicts marked; free principles and issues merged by Claude</td><td><span class="status">Dropped</span></td><td class="when">2026-11-25</td><td class="where"><code>src/reading.mjs, src/merge.mjs</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Deconstruction</td><td>Every module built, drilled and checked by V2's generator, drilling and model rules, with a QC gate every 200 modules; parts, drilled panels and findings kept per module</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>src/deconstruct.mjs</code></td><td>pass, warnings and errors recorded per module</td></tr>
+      <tr data-status="built" data-since="2026-11-25"><td>Deconstruction</td><td>Each module opened in 3D with a fly-by from the front round to the side, coming apart and back; every drilled hole on its panel; click a part for its size, edging and holes; its drilled panels, cut list and QC findings beside it; a Taken apart tab with the QC record</td><td><span class="status">Built</span></td><td class="when">2026-11-25</td><td class="where"><code>web/fly.js</code></td><td>three.js from V2's packages, local</td></tr>
+      <tr data-status="built" data-since="2026-11-26"><td>Compare</td><td>Extended like for like: each module split into structure (box) and facade (fronts); structures compared across the brands, facades listed with brands, modules and sizes</td><td><span class="status">Built</span></td><td class="when">2026-11-26</td><td class="where"><code>src/structures.mjs</code></td><td>no Claude</td></tr>
+      <tr data-status="built" data-since="2026-11-26"><td>Utilisation</td><td>Homes per module at each quote stage in the last year from Snowflake, levels, sizes quoted, by structure and facade</td><td><span class="status">Built</span></td><td class="when">2026-11-26</td><td class="where"><code>src/utilisation.mjs</code></td><td>counts only; HomeLane 6 stages, DesignCafe 3</td></tr>
+      <tr data-status="built" data-since="2026-12-16"><td>Find a module</td><td>Every module in words, written by code from its own data (Nucleus row, construction, last year's quotes, build check), and a Find a module tab: ask in plain words, get the modules that fit, each with its description, drawing and panel</td><td><span class="status">Built</span></td><td class="when">2026-12-16</td><td class="where"><code>src/describe.mjs</code>, <code>src/search.mjs</code>, <code>npm run describe</code></td><td>local search, no Claude; reads brand, status, sizes and counts; the trade's words (handleless, tandem, pantry)</td></tr>
+      <tr data-status="built" data-since="2026-12-16"><td>Find a module</td><td>Chat with Claude Haiku: a question and the conversation so far, answered in a few lines with the modules that fit, looked up through this app's own search and descriptions</td><td><span class="status">Built</span></td><td class="when">2026-12-16</td><td class="where"><code>src/chat.mjs</code>, <code>POST /api/chat</code></td><td>this Mac only (off with the sign-in on, left out of the Vercel build); Haiku only; V2's key; $50 cap in all (PD); no price seen</td></tr>
+      <tr data-status="built" data-since="2026-12-16"><td>Accessories and fittings</td><td>Every accessory in the dump with its kind, make, sizes and linked modules; the fittings each module needs worked out by rule (hinges by shutter height, a pair of channels a drawer, push to open, lift-ups, sliding tracks, Gola or G-profile, handles, legs, wall hangers) and checked against Nucleus's kit and accessories; what links to nothing; an Accessories tab and a Nucleus data tab (every table, rows, money columns named only, what the app reads)</td><td><span class="status">Built</span></td><td class="when">2026-12-16</td><td class="where"><code>src/accessories.mjs</code>, <code>src/fittings.mjs</code>, <code>npm run accessories</code></td><td>names and makes only, never a price; rule counts marked typical</td></tr>
+      <tr data-status="dropped" data-since="2026-11-25"><td>Data</td><td>Prices: what a module costs or sells for</td><td><span class="status">Dropped</span></td><td class="when">2026-11-25</td><td class="where"><code></code></td><td>text details only; which products price it, not what they charge</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-12-16"><span class="d">16 Dec 2026</span><span>Accessories, fittings and the whole dump (PD: add accessories, the kind each module needs, list them all, find what maps to nothing, and show what else the dump holds). npm run accessories reads the staged dump into .data/accessories.json: 1,740 accessories by kind (from the hardware each is built from, then its name), 2,792 modules with accessories linked, 79 accessories linked to nothing, 3,530 hardware items with each construction's kit opened one level, wardrobe internal sets, and every one of the 156 tables. Each module's panel and description now say the fittings it needs by rule and whether Nucleus lists each, and the accessories it can take. Names and makes only: price, cost, margin and tax columns are never selected.</span></li>
+    <li data-date="2026-12-16"><span class="d">16 Dec 2026</span><span>Descriptions rewritten around what a person needs (PD: the space, the carcass, the front, the size range and the step between sizes): each now says Space (the room and where in it, from the Nucleus type, the rooms it is priced for or its name), Carcass (the kind of box, top, bottom and back, legs or skirting, Nucleus's construction and what is inside), Front (how many, what they are made of, how they open), and Sizes per width, height and depth (the range, the standard widths and the gap between them, and whether it is made to measure and in what steps, or fixed). The rest (brands, twin, last year's homes, build check) follows.</span></li>
+    <li data-date="2026-12-16"><span class="d">16 Dec 2026</span><span>Find a module gets a chat on Claude (PD: "build it on this Mac, $50 cap"; "It should use only Haiku"): Claude Haiku reads the question with the conversation so far, looks modules up with two tools over the search and the descriptions, and answers in a few lines with the modules as cards; follow-ups such as "the gola one" work. Each call goes in .data/claude-spend.jsonl marked chat, and the chat stops at $50 in all. This Mac only: the server offers it only with the sign-in off, and the Vercel build refuses src/chat.mjs. Quick search (free) stays beside it.</span></li>
+    <li data-date="2026-12-16"><span class="d">16 Dec 2026</span><span>Every module in words and a Find a module tab (PD: "write a text description for every module ... add a chat for searchability, so if I search for it, it should throw a module as a result"). Each of the 5,078 descriptions is written by code from the module's own data only, never guessed and with no price; the module's panel opens with it, and npm run describe writes them all to .data/descriptions.csv. The tab is a conversation answered with modules: a question is read for brand, status (live unless old is asked), sizes the module must be made at, counts of drawers and doors, and the trade's words for the same thing, then ranked by match and last year's homes. Local, no Claude, so it runs on the deployed build too.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Named Homevista Module Analytics, with "Copyright (c) Homevista Decor and Furnishings Private Limited" in the footer of every page: the app, the principles page and the sign-in page (PD).</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Tabs simplified (PD: "remove the like-for-like function tab and rename HomeLane versus DesignCafe as like-for-like", Extended like for like kept): the Claude-read Like for like tab is out ; DesignCafe against HomeLane is now Like for like; #likes opens it.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Ready for Vercel (PD: "move the module analytics tool to deployment via Vercel", with the insights agent's email list and shared password): npm run vercel:build makes a 60 MB build of the analytics only (never the Nucleus dump, V2, keys or .env, checked file by file), one function behind the sign-in (src/gate.mjs); APP_PASSWORD and ACCESS_EMAILS are set on the Vercel project by PD.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Construction principles as one HTML page covering every module (PD: "make the principles document an HTML page ... really comprehensive and covers all the modules"): every module accounted for by class, principles per kind with variants, pieces that are not boxes, sizes, differences, review list, every Nucleus type, and a searchable index with each box checked against the core principles. Served at /principles; the markdown version is replaced.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Construction principles document (PD: "a single final documentation that is a combined set of construction principles followed by HomeLane and DesignCafe models altogether"): docs/construction-principles.md, measured by code on the live box modules (src/principles.mjs), each principle with its share of modules and of homes quoted, where the brands differ, and the variants to review.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Taken apart moved off the main bar (PD): a small "Build checks (taken apart)" link at the top opens it; its address (#qc) still works.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Easier to read (PD: fixed-width tables on the overview, every column in view, "definitions ... with info icons", sources "in a smaller font but clearly mention which tables", 2D and 3D on Extended like for like, "take out the principles"): the overview's tables two to a row with every column in view; an info icon with its definition on the cards; a small Source line naming the Nucleus or Snowflake tables on each page; each structure drawn in 2D or 3D (its box from V2's parts, fronts and insides off); the Principles tab taken out.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>DesignCafe quotes added to Utilisation (PD: "Do you not have the data for DC or DesignCafe quotes? You should have."): SC_PRO_CATEGORY_DATA_DC in Snowflake, the same module ids, 3 stages (order booking, design finalised, production); each module's level among live DesignCafe modules (figures left out of this public copy). Each brand keeps its own stages; both together compare on quoted, design finalised and production.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Utilisation tab (PD: "which of these modules have been used and at what levels in the last 1 year", from the quote data in Snowflake): homes per module at each of the 6 stages, 26 Nov 2025 to 26 Nov 2026, joined on Nucleus's module id. Each module's level among live HomeLane modules (figures left out of this public copy). Rolled up by structure and facade. DesignCafe quotes are not in the warehouse by module (src/utilisation.mjs, scripts/utilisation.sql, tested).</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Extended like for like (PD: "split out the shutter or the front to basically the other five sides", structures compared, facades listed with HL, DC and the dimensions possible): every live module split into its structure and its facade. Structures in both brands or one only; facades by Nucleus front type, each with its widths and heights. Front roles corrected on the way: FL is a filler, not a flap; lift-ups and flap-downs are their own (src/structures.mjs, tested).</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>DesignCafe against HomeLane remade unit by unit (PD: "the units you've called the same ... a flyby, which opens the units side by side ... your rationale", "partially similar", "completely standalone"): on construction, not names. Live units split into the same, partly similar, standalone and nothing to build. Each pair flies side by side with its reasons (src/sameness.mjs, tested). A brand filter (HomeLane only, DesignCafe only) on the standalone and partly similar lists.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Near-identical carcasses merged into one family (PD: "merge the near-identical carcasses into one family"): the same kind and plinth, overlapping sizes, and a box matching panel for panel within 20 mm at the kind's typical size; what is inside the box goes with the fronts. Live modules' families reduced, several merged from more than one carcass (src/families.mjs, tested).</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>Modules tab made visual (PD: "easy to see the unit in either 2D or 3D form in the card itself", "filtering them by families", "default all selected", "do the family-based grouping in the modules tab itself"): a card per module with its front drawn in 2D or V2's parts in 3D, grouped under families of live modules (one carcass from Nucleus's formulas and plinth), a family list on the left with every family ticked. The separate Families tab is folded in.</span></li>
+    <li data-date="2026-11-26"><span class="d">26 Nov 2026</span><span>A module opens in a panel that slides in from the side over the list (PD: "show that as a flyby from the side so I don't have to scroll"), with the 3D fly-by first, then the Nucleus facts, the drawing and Claude's reading. Close, the shaded page or Esc shuts it.</span></li>
+    <li data-date="2026-11-25"><span class="d">25 Nov 2026</span><span>V2's two faults fixed in V2 (PD: "fix both in V2, then go to step 2") and every module taken apart again on the fixed code; no drawers drawn twice, no bolt on a dowel. Step 2: each module in 3D with a fly-by and its holes, panels and cut list; the Taken apart tab.</span></li>
+    <li data-date="2026-11-25"><span class="d">25 Nov 2026</span><span>Deconstruction (PD: "extend every unit like that", QC "every 200 units"): every module built and drilled by V2's generator in QC batches. The gate stopped 4 times: a fault in the rebuild check (fixed), V2 drawing drawers twice where Nucleus rows have their own (corrected here, fix proposed for V2), and narrow panels where V2's drilling puts a bolt on a dowel (kept as errors).</span></li>
+    <li data-date="2026-11-25"><span class="d">25 Nov 2026</span><span>Construction platform (PD: "visually construct all these modules ... using the Claude key", like for like beyond the name, construction principles, and families of one carcass with separate fronts): every module built from Nucleus's own formulas and drawn; Claude (V2's key, PD's pick) reads each distinct construction; trial of 50 modules found like-for-like groups beyond the name and one base carcass carrying 6 front sets across both brands.</span></li>
+    <li data-date="2026-11-25"><span class="d">25 Nov 2026</span><span>Built (PD: "a separate platform where I can see the distribution and the details ... of all the HomeLane modules and the DesignCafe modules, just the textual details"): snapshot from V2's staged dump, overview, seventeen splits, every module's record, DesignCafe against HomeLane by name. Found on the way: no DesignCafe module has a markup in this dump, and DesignCafe's modules sit under their own copies of each type, so types are compared with the DC mark off.</span></li>
+  </ul>
+</section>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

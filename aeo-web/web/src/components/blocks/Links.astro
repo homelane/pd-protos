@@ -1,0 +1,17 @@
+---
+import Rich from '../Rich.astro';
+const { b } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <h2><Rich text={b.heading} /></h2>
+    <div class="grid-3" style="margin-top:16px">
+      {b.items.map((l: any) => (
+        <a class="card" href={l.href} style="text-decoration:none;color:inherit">
+          <h3>{l.label}</h3>
+          {l.note && <p class="meta" style="margin:0">{l.note}</p>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

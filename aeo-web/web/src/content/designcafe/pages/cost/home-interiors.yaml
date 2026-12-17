@@ -1,0 +1,52 @@
+path: /cost/home-interiors
+title: What a DesignCafe home costs | DesignCafe
+description: "Interiors with DesignCafe start from {fact:price_start}. A 2BHK typically costs {fact:price_home_2bhk_ind} and a 3BHK or larger home {fact:price_home_3bhk_ind}, depending on the brief and the finishes."
+kind: cost
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: What it costs, href: /cost/home-interiors }
+reviewedBy: principal-architect
+reviewedOn: "2026-10-15"
+blocks:
+  - type: pageHead
+    eyebrow: What it costs
+    heading: What a DesignCafe home costs
+    lede: "Interiors start from {fact:price_start}. A 2BHK typically costs {fact:price_home_2bhk_ind}, and a 3BHK or larger home {fact:price_home_3bhk_ind}. Where you land depends on the size of the home, the scope of work, the materials and finishes, and how personalised the design is."
+  - type: answer
+    question: How much do home interiors cost with DesignCafe?
+    answer: "A 1BHK typically costs {fact:price_home_1bhk_ind}, a 2BHK {fact:price_home_2bhk_ind}, and a 3BHK or larger home {fact:price_home_3bhk_ind}. A modular kitchen on its own costs {fact:price_kitchen}."
+    table:
+      caption: DesignCafe's published ranges
+      head: [Home, Published range]
+      rows:
+        - ["1BHK, basic", "{fact:price_home_1bhk_ind}"]
+        - [2BHK, "{fact:price_home_2bhk_ind}"]
+        - [3BHK or larger, "{fact:price_home_3bhk_ind}"]
+        - [A modular kitchen, "{fact:price_kitchen}"]
+    points:
+      - "In Bengaluru a 2BHK typically costs {fact:price_home_2bhk_blr}; in Mumbai, {fact:price_home_2bhk_mum} for a basic design."
+      - "Your designer's proposal is {fact:itemised_quote}."
+  - type: answer
+    question: What moves the number?
+    answer: The size and layout of your home, the scope of work, the materials, finishes and hardware, your storage needs and how personalised the design is. There is no standard rate per square foot; each unit is priced on its size, design, finish, hardware and storage.
+    points:
+      - The cost can rise if you change the scope, upgrade materials or hardware, or need civil or electrical work.
+      - Civil work, electrical work and false ceilings can be added at DesignCafe's standard fixed rates, with the final cost set after site visits and measurements.
+  - type: notIncluded
+    heading: What is not included
+  - type: tiers
+    heading: Three lifestyle options
+    intro: DesignCafe's estimator shows a home in three options, Essential, Premium and DC Signature.
+  - type: estimator
+    heading: See what a home like yours costs
+    sub: Tell us its size and how you will use it. You see DesignCafe's published range at once, and your designer turns the brief into an itemised proposal.
+    scope: home
+  - type: faq
+    heading: More cost questions
+    items:
+      - q: When are the payments due?
+        a: "In four parts: {fact:pay_book} when you book, {fact:pay_design} during design, {fact:pay_factory} when you sign off the 3D design, and {fact:pay_dispatch} before your interiors are shipped. Your agreement sets the exact schedule."
+      - q: Can I spread the payments?
+        a: "Yes. DesignCafe offers {fact:emi}."
+      - q: What does the warranty cover?
+        a: "Eligible modular products carry a {fact:warranty_years} warranty, on the terms in your agreement. It covers the modular units, shutter finishes against peeling or delamination, and hardware such as hinges, channels and soft-close fittings in normal use. Anything covered that develops a defect is repaired or replaced at no cost to you."

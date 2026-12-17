@@ -1,0 +1,997 @@
+{
+ "made": "2026-12-10",
+ "source": "Nucleus's front formulas (the Nucleus dump of 6 Nov 2026, SKU Creator V2's reader); widths as sold (Atom)",
+ "loops": {
+  "W2": [
+   {
+    "key": "S",
+    "label": "1 shutter",
+    "widths": {
+     "min": 300,
+     "max": 600,
+     "d": [
+      330,
+      560
+     ],
+     "usual": []
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW-1S-S",
+      "fronts": [
+       {
+        "name": "Hinged Wardrobe Plain Shutter",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "(S|S)",
+    "label": "2 shutters",
+    "widths": {
+     "min": 700,
+     "max": 1200,
+     "d": [
+      330,
+      560
+     ],
+     "usual": [
+      900,
+      1000,
+      1200
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW-2S-S",
+      "fronts": [
+       {
+        "name": "Hinged Wardrobe Plain Shutter Left",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Right",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "SS",
+    "label": "Side shutter (shallow, screwed to the wardrobe beside it)",
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "d": [
+      150,
+      300
+     ],
+     "usual": [
+      500,
+      510
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HWSS-1S-S",
+      "fronts": [
+       {
+        "name": "Hinged Wardrobe Plain Shutter",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-(0+2)",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D]S",
+    "label": "1 external drawer, 1 shutter",
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW1ED-1S-S",
+      "fronts": [
+       {
+        "name": "Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-200-(0+2)",
+        "x": "1",
+        "z": "0+0+200+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D](S|S)",
+    "label": "1 external drawer, 2 shutters",
+    "widths": {
+     "min": 700,
+     "max": 900,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      750,
+      800,
+      900
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW1ED-2S-S",
+      "fronts": [
+       {
+        "name": "Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Left",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-200-(0+2)",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Right",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-200-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+200+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D]S",
+    "label": "2 external drawers, 1 shutter",
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW2ED-1S-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-400-(0+2)",
+        "x": "1",
+        "z": "0+0+400+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D](S|S)",
+    "label": "2 external drawers, 2 shutters",
+    "widths": {
+     "min": 700,
+     "max": 900,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      800,
+      850,
+      900
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW2ED-2S-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobre Plain Shutter Left",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-400-(0+2)",
+        "x": "1",
+        "z": "0+0+400+1"
+       },
+       {
+        "name": "Hinged Wardrobre Plain Shutter Right",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-400-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+400+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D]S",
+    "label": "3 external drawers, 1 shutter",
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW3ED-1S-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+400+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-600-(0+2)",
+        "x": "1",
+        "z": "0+0+600+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D](S|S)",
+    "label": "3 external drawers, 2 shutters",
+    "widths": {
+     "min": 700,
+     "max": 900,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      750,
+      850,
+      900
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW3ED-2S-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+400+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Left",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-600-(0+2)",
+        "x": "1",
+        "z": "0+0+600+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Right",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-600-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+600+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D/D]S",
+    "label": "4 external drawers, 1 shutter",
+    "widths": {
+     "min": 400,
+     "max": 600,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      400,
+      450,
+      550
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW4ED-1S-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+600+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+400+1"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "4th Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "W-2",
+        "h": "H-0-800-(0+2)",
+        "x": "1",
+        "z": "0+0+800+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "[D/D/D/D](S|S)",
+    "label": "4 external drawers, 2 shutters",
+    "widths": {
+     "min": 700,
+     "max": 900,
+     "d": [
+      400,
+      560
+     ],
+     "usual": [
+      700,
+      800,
+      900
+     ]
+    },
+    "openings": {
+     "Handle": {
+      "code": "HW4ED-2S-S",
+      "fronts": [
+       {
+        "name": "1st Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+600+1"
+       },
+       {
+        "name": "2nd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+400+1"
+       },
+       {
+        "name": "3rd Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "4th Drawer Facia",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Left",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-800-(0+2)",
+        "x": "1",
+        "z": "0+0+800+1"
+       },
+       {
+        "name": "Hinged Wardrobe Plain Shutter Right",
+        "type": "HWPS",
+        "kind": "door",
+        "w": "(W/2)-2",
+        "h": "H-0-800-(0+2)",
+        "x": "(W/2)+1",
+        "z": "0+0+800+1"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "key": "O",
+    "label": "Open, a fixed shelf and removable shelves",
+    "widths": {
+     "min": 400,
+     "max": 900,
+     "d": [
+      330,
+      560
+     ],
+     "usual": [
+      400,
+      450,
+      500
+     ]
+    },
+    "openings": {
+     "None": {
+      "code": "HW1FS4RS-NS-S",
+      "fronts": []
+     }
+    }
+   },
+   {
+    "key": "[D/D/D]O",
+    "label": "Open, 3 external drawers under",
+    "widths": {
+     "min": 450,
+     "max": 900,
+     "d": [
+      330,
+      560
+     ],
+     "usual": [
+      450,
+      500,
+      600
+     ]
+    },
+    "openings": {
+     "None": {
+      "code": "HW-OT3ED1FS3RS-S",
+      "fronts": [
+       {
+        "name": "Drawer Facia 1",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1+200+200"
+       },
+       {
+        "name": "Drawer Facia 2",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+200+1"
+       },
+       {
+        "name": "Drawer Facia 3",
+        "type": "HWDF",
+        "kind": "drawer",
+        "w": "W-2",
+        "h": "200-2",
+        "x": "1",
+        "z": "0+0+1"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "changed": [
+  {
+   "code": "HW-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "h": "H-F-(S+2)",
+   "now": "H-0-(0+2)"
+  },
+  {
+   "code": "HW-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "h": "H-F-(S+2)",
+   "now": "H-0-(0+2)"
+  },
+  {
+   "code": "HW-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "h": "H-F-(S+2)",
+   "now": "H-0-(0+2)"
+  },
+  {
+   "code": "HW-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HWSS-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "h": "H-F-(S+2)",
+   "now": "H-0-(0+2)"
+  },
+  {
+   "code": "HWSS-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW1ED-1S-S",
+   "front": "Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW1ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "h": "H-F-200-(S+2)",
+   "now": "H-0-200-(0+2)"
+  },
+  {
+   "code": "HW1ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW1ED-2S-S",
+   "front": "Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW1ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "h": "H-F-200-(S+2)",
+   "now": "H-0-200-(0+2)"
+  },
+  {
+   "code": "HW1ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW1ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "h": "H-F-200-(S+2)",
+   "now": "H-0-200-(0+2)"
+  },
+  {
+   "code": "HW1ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW2ED-1S-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW2ED-1S-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW2ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "h": "H-F-400-(S+2)",
+   "now": "H-0-400-(0+2)"
+  },
+  {
+   "code": "HW2ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW2ED-2S-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW2ED-2S-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW2ED-2S-S",
+   "front": "Hinged Wardrobre Plain Shutter Left",
+   "h": "H-F-400-(S+2)",
+   "now": "H-0-400-(0+2)"
+  },
+  {
+   "code": "HW2ED-2S-S",
+   "front": "Hinged Wardrobre Plain Shutter Left",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW2ED-2S-S",
+   "front": "Hinged Wardrobre Plain Shutter Right",
+   "h": "H-F-400-(S+2)",
+   "now": "H-0-400-(0+2)"
+  },
+  {
+   "code": "HW2ED-2S-S",
+   "front": "Hinged Wardrobre Plain Shutter Right",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW3ED-1S-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW3ED-1S-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW3ED-1S-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW3ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "h": "H-F-600-(S+2)",
+   "now": "H-0-600-(0+2)"
+  },
+  {
+   "code": "HW3ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "z": "F+S+600+1",
+   "now": "0+0+600+1"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "h": "H-F-600-(S+2)",
+   "now": "H-0-600-(0+2)"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "z": "F+S+600+1",
+   "now": "0+0+600+1"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "h": "H-F-600-(S+2)",
+   "now": "H-0-600-(0+2)"
+  },
+  {
+   "code": "HW3ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "z": "F+S+600+1",
+   "now": "0+0+600+1"
+  },
+  {
+   "code": "HW4ED-1S-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+600+1",
+   "now": "0+0+600+1"
+  },
+  {
+   "code": "HW4ED-1S-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW4ED-1S-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW4ED-1S-S",
+   "front": "4th Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW4ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "h": "H-F-800-(S+2)",
+   "now": "H-0-800-(0+2)"
+  },
+  {
+   "code": "HW4ED-1S-S",
+   "front": "Hinged Wardrobe Plain Shutter",
+   "z": "F+S+800+1",
+   "now": "0+0+800+1"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "1st Drawer Facia",
+   "z": "F+S+600+1",
+   "now": "0+0+600+1"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "2nd Drawer Facia",
+   "z": "F+S+400+1",
+   "now": "0+0+400+1"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "3rd Drawer Facia",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "4th Drawer Facia",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "h": "H-F-800-(S+2)",
+   "now": "H-0-800-(0+2)"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Left",
+   "z": "F+S+800+1",
+   "now": "0+0+800+1"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "h": "H-F-800-(S+2)",
+   "now": "H-0-800-(0+2)"
+  },
+  {
+   "code": "HW4ED-2S-S",
+   "front": "Hinged Wardrobe Plain Shutter Right",
+   "z": "F+S+800+1",
+   "now": "0+0+800+1"
+  },
+  {
+   "code": "HW-OT3ED1FS3RS-S",
+   "front": "Drawer Facia 1",
+   "z": "F+S+1+200+200",
+   "now": "0+0+1+200+200"
+  },
+  {
+   "code": "HW-OT3ED1FS3RS-S",
+   "front": "Drawer Facia 2",
+   "z": "F+S+200+1",
+   "now": "0+0+200+1"
+  },
+  {
+   "code": "HW-OT3ED1FS3RS-S",
+   "front": "Drawer Facia 3",
+   "z": "F+S+1",
+   "now": "0+0+1"
+  }
+ ]
+}

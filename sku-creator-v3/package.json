@@ -1,0 +1,17 @@
+{
+  "name": "sku-creator-v3",
+  "private": true,
+  "type": "module",
+  "description": "SKU Creator V3: the catalogue built from the ground up, one unit at a time in loops. 127.0.0.1 only.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "map": "python3 -I scripts/module-map.py",
+    "loop": "node --no-warnings src/loop.mjs",
+    "agent": "node --no-warnings scripts/agent.mjs",
+    "cad": "node scripts/cad-mesh.mjs"
+  },
+  "dependencies": {
+    "occt-import-js": "^0.0.23"
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKU Creator V3: sofa maker (L1)</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  main.maker { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: calc(100vh - 58px); }
+  .side { overflow-y: auto; padding: 12px 14px; background: var(--panel); border-right: 1px solid var(--line); }
+  .side label { display: block; margin: 8px 0 2px; font-size: 12px; color: var(--muted); }
+  .side input[type=text], .side input[type=number], .side textarea { width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+  .dims { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; } .dims input { width: 100%; }
+  .job { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 8px; margin: 4px 0; cursor: pointer; }
+  .job[aria-pressed="true"] { border-color: var(--ink); }
+  .body { overflow-y: auto; padding: 14px 18px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+  .bar button, .side button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .bar button.go, .side button.go { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bar button:disabled { opacity: .45; cursor: default; }
+  .photos { display: flex; gap: 6px; flex-wrap: wrap; } .photos img { height: 96px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  table.cfg { border-collapse: collapse; font-size: 12.5px; } table.cfg td { padding: 2px 10px 2px 0; border-bottom: 1px solid var(--soft); vertical-align: top; }
+  .pass { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 10px 12px; margin: 10px 0; }
+  .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 8px; margin-top: 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .pair img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--soft); }
+  .no { color: var(--accent); } .ok { color: var(--ok); }
+  ul.tight { margin: 4px 0; padding-left: 18px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Sofa maker</b><span>Loop L1: a sofa's photos read into the rulebook's kinds, built, drawn and compared pass by pass; a person approves the unit.</span></div>
+  <div class="small muted"><a href="/sofa.html">Sofas</a> · <a href="/">Units</a></div>
+</header>
+<main class="maker">
+  <aside class="side" aria-label="New sofa and jobs">
+    <h3>A new sofa</h3>
+    <label for="f-name">Sofa</label><input type="text" id="f-name" placeholder="e.g. a store sofa's name">
+    <label for="f-by">Your name</label><input type="text" id="f-by" autocomplete="name">
+    <label for="f-photos">Photos (one to ten: front, three quarter, side, close-ups)</label><input type="file" id="f-photos" accept="image/jpeg,image/png" multiple>
+    <label>Sizes in mm, if known (seats, W, D, H, seat height)</label>
+    <div class="dims"><input type="number" id="f-seats" min="1" max="3" placeholder="seats" aria-label="Seats"><input type="number" id="f-W" placeholder="W" aria-label="Width"><input type="number" id="f-D" placeholder="D" aria-label="Depth"><input type="number" id="f-H" placeholder="H" aria-label="Height"><input type="number" id="f-seatH" placeholder="seat" aria-label="Seat height"></div>
+    <label for="f-notes">Notes (the cover, what matters)</label><textarea id="f-notes" rows="3"></textarea>
+    <p><button class="go" id="f-go">Start</button> <span class="small" id="f-msg"></span></p>
+    <h3>Jobs</h3><div id="jobs"></div>
+    <p class="small muted" id="spend"></p>
+  </aside>
+  <section class="body" id="job" aria-live="polite"><p class="muted">Start a sofa, or pick a job.</p></section>
+</main>
+<script type="module" src="/sofa-maker.js"></script>
+</body>
+</html>

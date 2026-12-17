@@ -1,0 +1,311 @@
+# Protos in containers: one container per product, all on this Mac only. Read containers/README.md first.
+#   npm run containers -- check            what can be checked without Docker
+#   npm run containers -- build            the images, in order (base, SpaceCraft, then the rest)
+#   npm run containers -- up <profile>     e.g. core, spacecraft, catalogue, all, or one service's name
+# Every app listens on 127.0.0.1, as on the Mac. They all share the gateway's network, so they reach each other on
+# 127.0.0.1 as they do on the Mac, and the gateway passes each published port through. Ports are published on the
+# Mac's 127.0.0.1 only. Keys are mounted read-only at run time and are never in an image. Runtime data is in volumes.
+# Nothing here is pushed anywhere: never push these images to a registry.
+
+name: protos
+
+x-app: &app
+  network_mode: "service:gateway"
+  depends_on: [gateway]
+  restart: unless-stopped
+
+x-spacecraft-key: &spacecraft-key
+  type: bind
+  source: "../SpaceCraft Alterego/spacecraft-claude-key.js"
+  target: "/protos/SpaceCraft Alterego/spacecraft-claude-key.js"
+  read_only: true
+  bind: { create_host_path: false }
+
+x-claude-env: &claude-env
+  type: bind
+  source: "${HOME}/.protos/claude.env"
+  target: /home/node/.protos/claude.env
+  read_only: true
+  bind: { create_host_path: false }
+
+x-v2-env: &v2-env
+  type: bind
+  source: "${HOME}/.protos/sku-creator-v2.env"
+  target: /home/node/.protos/sku-creator-v2.env
+  read_only: true
+  bind: { create_host_path: false }
+
+x-sc-catalogue: &sc-catalogue
+  type: volume
+  source: sc-catalogue
+  target: "/protos/SpaceCraft Alterego/prototype-3/data"
+
+x-sc-homes: &sc-homes
+  type: volume
+  source: sc-homes
+  target: "/protos/SpaceCraft Alterego/spacecraft-homes"
+
+x-sc-plans: &sc-plans
+  type: volume
+  source: sc-plans
+  target: "/protos/SpaceCraft Alterego/spacecraft-plans"
+
+x-sc4-data: &sc4-data
+  type: volume
+  source: sc4-data
+  target: "/protos/SpaceCraft Alterego/prototype-4/.data"
+
+services:
+  # The front door (containers/base/gateway.mjs): Docker publishes each app's port on the Mac's 127.0.0.1 to the
+  # gateway's port + 20000, which passes it to the app's own port on loopback.
+  gateway:
+    build: { context: .., dockerfile: containers/base/Dockerfile }
+    image: localhost/protos/base
+    environment:
+      PROTOS_PORT_SHIFT: "20000"
+      PROTOS_PORTS: "5280 5199 5210 5211 5212 5220 5190 5191 4100 5195 5260 4192 5270 5285 5286 5201 5202 5240 5230 5250"
+    ports:
+      - "127.0.0.1:5280:25280"
+      - "127.0.0.1:5199:25199"
+      - "127.0.0.1:5210:25210"
+      - "127.0.0.1:5211:25211"
+      - "127.0.0.1:5212:25212"
+      - "127.0.0.1:5220:25220"
+      - "127.0.0.1:5190:25190"
+      - "127.0.0.1:5191:25191"
+      - "127.0.0.1:4100:24100"
+      - "127.0.0.1:5195:25195"
+      - "127.0.0.1:5260:25260"
+      - "127.0.0.1:4192:24192"
+      - "127.0.0.1:5270:25270"
+      - "127.0.0.1:5285:25285"
+      - "127.0.0.1:5286:25286"
+      - "127.0.0.1:5201:25201"
+      - "127.0.0.1:5202:25202"
+      - "127.0.0.1:5240:25240"
+      - "127.0.0.1:5230:25230"
+      - "127.0.0.1:5250:25250"
+    restart: unless-stopped
+
+  # Homebook's sandbox ledger, the hub (:5280)
+  homebook:
+    <<: *app
+    build: { context: .., dockerfile: containers/homebook/Dockerfile }
+    image: localhost/protos/homebook
+    profiles: [homebook, core, all]
+    volumes:
+      - { type: volume, source: homebook-sandbox, target: "/protos/OMS Alterego/oms-console/server/data/sandbox" }
+
+  # SpaceCraft v3, the designer's canvas (:5199)
+  spacecraft:
+    <<: *app
+    build: { context: .., dockerfile: containers/spacecraft/Dockerfile, target: spacecraft }
+    image: localhost/protos/spacecraft
+    profiles: [spacecraft, core, all]
+    working_dir: "/protos/SpaceCraft Alterego"
+    command: ["python3", "serve-spacecraft.py"]
+    volumes:
+      - *sc-catalogue
+      - *sc-homes
+      - *sc-plans
+      - { type: volume, source: sc-drawings, target: "/protos/SpaceCraft Alterego/spacecraft-drawings" }
+      - *spacecraft-key
+
+  # SpaceCraft v4, v3's canvas you talk to (:5210), with its own homes and plans
+  spacecraft-v4:
+    <<: *app
+    build: { context: .., dockerfile: containers/spacecraft/Dockerfile, target: spacecraft }
+    image: localhost/protos/spacecraft
+    profiles: [spacecraft-v4, spacecraft, all]
+    working_dir: "/protos/SpaceCraft Alterego/prototype-4"
+    command: ["python3", "serve.py"]
+    volumes: [*sc-catalogue, *sc4-data, *spacecraft-key]
+
+  # SpaceCraft v4's agent: chat, voice and images (:5211)
+  spacecraft-v4-agent:
+    <<: *app
+    build: { context: .., dockerfile: containers/spacecraft/Dockerfile, target: spacecraft }
+    image: localhost/protos/spacecraft
+    profiles: [spacecraft-v4-agent, spacecraft, all]
+    working_dir: "/protos/SpaceCraft Alterego/prototype-4/agent"
+    command: ["node", "server/server.mjs"]
+    volumes: [*sc-catalogue, *sc4-data, *spacecraft-key]
+
+  # SpaceCraft v4 for visitors, First Plan (:5212). The builders' sheets and photos are third-party pictures, so they
+  # are mounted from this Mac rather than built in, and its first drafts and token secret stay in ~/.protos.
+  spacecraft-visitors:
+    <<: *app
+    build: { context: .., dockerfile: containers/spacecraft/Dockerfile, target: visitors }
+    image: localhost/protos/spacecraft-visitors
+    profiles: [spacecraft-visitors, spacecraft, all]
+    volumes:
+      - *sc-catalogue
+      - { type: volume, source: sc-societies, target: "/protos/SpaceCraft Alterego/societies" }
+      - { type: bind, source: "../SpaceCraft Alterego/plan-corpus", target: "/protos/SpaceCraft Alterego/plan-corpus" }
+      - { type: bind, source: "../SpaceCraft Alterego/prototype-4/external/data/photos", target: "/protos/SpaceCraft Alterego/prototype-4/external/data/photos", read_only: true }
+      # its own token secret, first drafts and 3D scenes: a volume, never the Mac's ~/.protos/spacecraft-visitors (its secret stays there)
+      - { type: volume, source: sc-visitors-home, target: /home/node/.protos/spacecraft-visitors }
+      - *spacecraft-key
+
+  # SpaceCraft v5, the plan lab (:5220)
+  spacecraft-lab:
+    <<: *app
+    build: { context: .., dockerfile: containers/spacecraft/Dockerfile, target: spacecraft }
+    image: localhost/protos/spacecraft
+    profiles: [spacecraft-lab, spacecraft, all]
+    working_dir: "/protos/SpaceCraft Alterego/prototype-5"
+    command: ["node", "server/server.mjs"]
+    volumes:
+      - *sc-catalogue
+      - { type: volume, source: sc5-lab-plans, target: "/protos/SpaceCraft Alterego/prototype-5/bench/lab-plans" }
+      - { type: bind, source: "../SpaceCraft Alterego/plan-corpus", target: "/protos/SpaceCraft Alterego/plan-corpus", read_only: true }
+      - *spacecraft-key
+
+  # Timeline (API :5190, page :5191)
+  timeline:
+    <<: *app
+    build: { context: .., dockerfile: containers/timeline/Dockerfile }
+    image: localhost/protos/timeline
+    profiles: [timeline, core, all]
+    volumes:
+      - { type: volume, source: timeline-data, target: "/protos/Timeline Alterego/server/data" }
+
+  # SKU Creator v1, Catalog Creator (API :4100, page :5195). Its releases reach SpaceCraft through sc-catalogue.
+  sku-creator:
+    <<: *app
+    build: { context: .., dockerfile: containers/sku-creator/Dockerfile }
+    image: localhost/protos/sku-creator
+    profiles: [sku-creator, catalogue, core, all]
+    env_file: [{ path: "../SKU Creator Alterego/server/.env", required: false }]
+    volumes:
+      - *sc-catalogue
+      - *sc-homes
+      - { type: volume, source: sku-data, target: "/protos/SKU Creator Alterego/server/.data" }
+      - { type: volume, source: sku-storage, target: "/protos/SKU Creator Alterego/server/storage" }
+
+  # The catalogue storefront alone (:5260); also inside SKU Creator at /shop
+  storefront:
+    <<: *app
+    build: { context: .., dockerfile: containers/sku-creator/Dockerfile }
+    image: localhost/protos/sku-creator
+    profiles: [storefront, catalogue, all]
+    command: ["npm", "run", "storefront:serve"]
+    volumes: [*sc-catalogue]
+
+  # SKU Creator V2 (screens and API :4192; its Postgres on :4196 stays inside the shared network)
+  sku-creator-v2:
+    <<: *app
+    build: { context: .., dockerfile: containers/sku-creator-v2/Dockerfile }
+    image: localhost/protos/sku-creator-v2
+    profiles: [sku-creator-v2, catalogue, all]
+    volumes:
+      - { type: volume, source: v2-data, target: "/protos/SKU Creator V2/.data" }
+      - *v2-env
+
+  # The factory planner (:5270)
+  factory:
+    <<: *app
+    build: { context: .., dockerfile: containers/factory/Dockerfile }
+    image: localhost/protos/factory
+    profiles: [factory, all]
+    volumes:
+      - { type: volume, source: factory-data, target: "/protos/Factory Alterego/.data" }
+      - *claude-env
+
+  # The 3D Studio (:5285): V2's token and 3D spend ledger come from the shared v2-data volume
+  3d-studio:
+    <<: *app
+    build: { context: .., dockerfile: containers/3d-studio/Dockerfile }
+    image: localhost/protos/3d-studio
+    profiles: [3d-studio, catalogue, all]
+    volumes:
+      - { type: volume, source: v2-data, target: "/protos/SKU Creator V2/.data" }
+      - { type: volume, source: studio-data, target: "/protos/3D Studio Alterego/.data" }
+      - *v2-env
+
+  # Module Analytics (:5286): the Nucleus dump V2 staged, read from the shared v2-data volume, read-only
+  module-analytics:
+    <<: *app
+    build: { context: .., dockerfile: containers/module-analytics/Dockerfile }
+    image: localhost/protos/module-analytics
+    profiles: [module-analytics, catalogue, all]
+    volumes:
+      - { type: volume, source: v2-data, target: "/protos/SKU Creator V2/.data", read_only: true }
+      - { type: volume, source: module-analytics-data, target: "/protos/Module Analytics Alterego/.data" }
+
+  # The AEO website: HomeLane (:5201)
+  website:
+    <<: *app
+    build: { context: .., dockerfile: containers/website/Dockerfile }
+    image: localhost/protos/website
+    profiles: [website, core, all]
+    env_file: [{ path: "../AEO Web Alterego/web/.env", required: false }]
+    volumes:
+      - { type: volume, source: website-data, target: "/protos/AEO Web Alterego/web/.data" }
+
+  # The AEO website: DesignCafe (:5202), the same code
+  website-dc:
+    <<: *app
+    build: { context: .., dockerfile: containers/website/Dockerfile }
+    image: localhost/protos/website
+    profiles: [website-dc, website, core, all]
+    command: ["npm", "run", "dev:dc"]
+    env_file: [{ path: "../AEO Web Alterego/web/.env", required: false }]
+    volumes:
+      - { type: volume, source: website-data-dc, target: "/protos/AEO Web Alterego/web/.data-dc" }
+
+  # Customer 360 (:5230): stands alone
+  customer-360:
+    <<: *app
+    build: { context: .., dockerfile: containers/customer-360/Dockerfile }
+    image: localhost/protos/customer-360
+    profiles: [customer-360, all]
+    volumes:
+      - { type: volume, source: c360-data, target: "/protos/Customer 360 Alterego/.data" }
+      - *claude-env
+
+  # The AI showcase (:5250)
+  ai-showcase:
+    <<: *app
+    build: { context: .., dockerfile: containers/ai-showcase/Dockerfile }
+    image: localhost/protos/ai-showcase
+    profiles: [ai-showcase, all]
+    volumes: [*sc-catalogue, *claude-env, *spacecraft-key]
+
+  # AICore: a job, not a server. `npm run containers -- up aicore` rebuilds its store and stops.
+  aicore:
+    <<: *app
+    build: { context: .., dockerfile: containers/aicore/Dockerfile }
+    image: localhost/protos/aicore
+    profiles: [aicore]
+    restart: "no"
+    volumes:
+      - { type: volume, source: aicore-data, target: /protos/AICore/.data }
+      - { type: volume, source: sc-catalogue, target: "/protos/SpaceCraft Alterego/prototype-3/data", read_only: true }
+      - { type: volume, source: sc-homes, target: "/protos/SpaceCraft Alterego/spacecraft-homes", read_only: true }
+      - { type: volume, source: sc-plans, target: "/protos/SpaceCraft Alterego/spacecraft-plans", read_only: true }
+      - { type: volume, source: sc4-data, target: "/protos/SpaceCraft Alterego/prototype-4/.data", read_only: true }
+      - { type: volume, source: timeline-data, target: "/protos/Timeline Alterego/server/data", read_only: true }
+      - { type: volume, source: website-data, target: "/protos/AEO Web Alterego/web/.data", read_only: true }
+
+volumes:
+  homebook-sandbox: {}
+  sc-catalogue: {}
+  sc-homes: {}
+  sc-plans: {}
+  sc-drawings: {}
+  sc4-data: {}
+  sc-societies: {}
+  sc-visitors-home:
+  sc5-lab-plans: {}
+  timeline-data: {}
+  sku-data: {}
+  sku-storage: {}
+  v2-data: {}
+  factory-data: {}
+  studio-data: {}
+  module-analytics-data: {}
+  website-data: {}
+  website-data-dc: {}
+  c360-data: {}
+  aicore-data: {}

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory planner</title>
+<style>
+  :root { --ink: #1f2a44; --mute: #646363; --line: #e4e1da; --bg: #f7f6f3; --card: #fff; --red: #E71C24; --blue: #284180; --green: #1f7a4d; --amber: #b85c00; --grey: #8a8a8a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 18px; margin: 0; }
+  header .meta { color: var(--mute); font-size: 12px; }
+  nav { display: flex; gap: 4px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav button { border: 0; background: none; padding: 12px 14px; font: inherit; color: var(--mute); border-bottom: 3px solid transparent; cursor: pointer; display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+  nav button.on { color: var(--ink); border-bottom-color: var(--red); font-weight: 600; }
+  nav svg { width: 16px; height: 16px; }
+  main { padding: 20px 24px 60px; max-width: 1400px; }
+  h2 { font-size: 16px; margin: 22px 0 10px; } h2:first-child { margin-top: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .card .n { font-size: 26px; font-weight: 700; } .card .l { color: var(--mute); font-size: 12px; } .card .s { font-size: 12px; margin-top: 2px; }
+  .card.red .n { color: var(--red); } .card.green .n { color: var(--green); } .card.blue .n { color: var(--blue); } .card.amber .n { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--mute); font-weight: 600; background: #fbfaf8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .chip.chosen { background: #e3f3ea; color: var(--green); } .chip.deferred { background: #fdf0e1; color: var(--amber); }
+  .chip.hold, .chip.on-hold { background: #fde8e8; color: var(--red); } .chip.grey { background: #eee; color: var(--grey); }
+  .chip.msl { background: #e6ebf6; color: var(--blue); } .chip.jit { background: #f3e9f7; color: #7a3d99; }
+  .why { color: var(--mute); font-size: 12px; margin: 2px 0 0; padding-left: 16px; } .why li { margin: 1px 0; }
+  .bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; margin-top: 6px; } .bar i { display: block; height: 100%; background: var(--blue); }
+  form.panel, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  label { display: block; font-size: 12px; color: var(--mute); font-weight: 600; }
+  input, select { display: block; width: 100%; height: 40px; margin-top: 4px; padding: 0 10px; border: 1px solid #cfccc4; border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  button.act { height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button.act.secondary { background: #fff; color: var(--ink); }
+  button.act:disabled { opacity: .5; cursor: default; }
+  .msg { font-size: 13px; } .msg.err { color: var(--red); } .msg.ok { color: var(--green); }
+  .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+  .sticky { position: sticky; top: 12px; }
+  .small { font-size: 12px; color: var(--mute); }
+  a { color: var(--blue); }
+  .route { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 8px 0 4px; }
+  .route .stage { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 150px; flex: 1 1 150px; }
+  .route .stage.tight { border-color: var(--red); box-shadow: 0 0 0 1px var(--red) inset; }
+  .route .cap { font-weight: 700; margin-top: 4px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; } .keys .key { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; font-size: 12px; background: #fff; }
+  .keys .key i { width: 12px; height: 12px; border: 2px solid; border-radius: 3px; } .keys .key small { color: var(--mute); } .keys.picking .key:not(.on) { opacity: .45; } .keys .key.on { border-color: var(--ink); font-weight: 600; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 14px; } .sheet-grid figure { margin: 0; } .sheet-grid figcaption { font-size: 12px; margin-bottom: 4px; } .sheet-grid figcaption code { color: var(--mute); font-size: 11px; }
+  .sheet-grid .dot { display: inline-block; width: 10px; height: 10px; border: 2px solid; border-radius: 3px; margin-right: 3px; vertical-align: -2px; } .sheet-grid svg { width: 100%; height: auto; display: block; } .part.faded { opacity: .15; } .part:hover rect { stroke-width: 10; }
+  .route .arrow { align-self: center; color: var(--mute); }
+  .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; color: var(--ink); font: inherit; font-weight: 600; padding: 0 16px; height: 40px; cursor: pointer; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .steps { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .step { display: flex; gap: 8px; align-items: center; padding: 6px 12px 6px 6px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--mute); font-size: 13px; }
+  .step span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #eee; font-weight: 700; font-size: 12px; }
+  .step.on { color: var(--ink); border-color: var(--ink); font-weight: 600; } .step.on span { background: var(--red); color: #fff; } .step.done span { background: var(--green); color: #fff; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .choice { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: var(--ink); cursor: pointer; }
+  .choice:hover:not([disabled]) { border-color: var(--ink); } .choice[disabled] { opacity: .5; cursor: default; } .choice b { font-size: 15px; } .choice span { color: var(--mute); font-size: 13px; }
+  .start { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .note-sample { background: #fdf0e1; color: var(--amber); padding: 8px 12px; border-radius: 8px; font-size: 13px; margin: 0 0 12px; }
+  .bar-go { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; align-items: flex-start; }
+  a.act.dl { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; text-decoration: none; border-radius: 8px; font-weight: 600; border: 1px solid var(--ink); background: var(--ink); color: #fff; } a.act.secondary.dl { background: #fff; color: var(--ink); }
+  details.panel > summary { cursor: pointer; list-style: revert; } details.panel[open] > summary { margin-bottom: 10px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } main, header, nav { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Factory planner</h1>
+  <span class="meta" id="meta">loading</span>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<script>
+const I = {
+  optimise: '<path d="M4 20h16M6 16l4-6 4 3 5-8"/><circle cx="19" cy="5" r="1.5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+};
+const TABS = [['optimise', 'Optimise'], ['settings', 'Settings']];
+let tab = (location.hash || '#optimise').slice(1), S = null, P = null, C = null;
+if (!TABS.some(([k]) => k === tab)) tab = 'optimise';
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${I[k]}</svg>`;
+const board = (b) => esc(String(b).replace(/\|/g, ', ').replace(/, (\d+), /, ', $1 mm, '));
+const api = async (p, b) => { const r = await fetch(p, b === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; };
+const card = (n, l, s = '', tone = '') => `<div class="card ${tone}"><div class="n">${n}</div><div class="l">${l}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+const chip = (st) => `<span class="chip ${st === 'chosen' ? 'chosen' : st === 'deferred' ? 'deferred' : st === 'on hold' ? 'hold' : 'grey'}">${esc(st)}</span>`;
+const formData = (f) => Object.fromEntries(new FormData(f).entries());
+const STATE_TONE = { late: 'hold', 'start now': 'deferred', 'at risk': 'jit', 'on track': 'chosen' };
+const dueChip = (u) => u ? `<span class="chip ${STATE_TONE[u.state]}">${esc(u.state)}</span>` : '<span class="chip grey">not started</span>';
+const factoryName = (id) => esc(S.factories.find((f) => f.id === id)?.name ?? id ?? '');
+const routeStrip = (stages, opts = {}) => `<div class="route">${stages.map((x, i) => `${i ? '<span class="arrow">→</span>' : ''}<div class="stage ${opts.tight === x.stage ? 'tight' : ''}"><b>${esc(x.stage)}</b><div class="small">${x.machines.length ? x.machines.map(esc).join(', ') : '<span style="color:var(--red)">no machine</span>'}</div><div class="cap">${x.per_day ?? x.usable} ${x.unit} a day</div>${x.used != null ? `<div class="bar"><i style="width:${Math.min(100, x.usable ? (100 * x.used) / x.usable : 100)}%"></i></div><div class="small">${x.used} of ${x.usable} today</div>` : ''}<div class="small">+${x.lead_days} day${x.lead_days === 1 ? '' : 's'}</div></div>`).join('')}</div>`;
+
+function nav() {
+  $('#tabs').innerHTML = TABS.map(([k, l]) => `<button class="${k === tab ? 'on' : ''}" data-k="${k}">${icon(k)}${l}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => { tab = b.dataset.k; location.hash = tab; nav(); render(); });
+}
+async function loadState() {
+  S = await api('/api/state');
+  $('#meta').textContent = `Homebook ${S.ledger} · day ${S.today ?? 'not answering'} · ${S.catalogue.modules} V2 modules${S.catalogue.id === 'fixture' ? " (V2's offline fixture: run npm run catalogue)" : ''} · nests by ${S.rules.nest_by === 'agent' ? 'the platform, improved by the optimisation agent' : 'the platform'}`;
+}
+const sel = (name, opts, v) => `<select name="${name}">${opts.map(([k, l]) => `<option value="${esc(k)}" ${String(v) === String(k) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+async function loadPlan(date) { P = await api('/api/plan', { date: date || undefined }); return P; }
+
+async function render() {
+  const m = $('#main');
+  try {
+    if (tab === 'settings') return renderSettings(m);
+    return renderOptimise(m);
+  } catch (e) { m.innerHTML = `<p class="msg err">${esc(e.message)}</p>`; }
+}
+
+// ---- Optimise: start a run; pick where the projects come from (Homebook, or a cut list uploaded from the Homag or
+// Biesse project planner, or the sample); pick the projects; get the files. The sample walks the same steps.
+let W = { step: 0 };
+const STEPS = ['Where the projects come from', 'Pick the projects', 'The files'];
+function stepper() {
+  return `<div class="steps">${STEPS.map((t, i) => `<div class="step ${W.step === i + 1 ? 'on' : W.step > i + 1 ? 'done' : ''}"><span>${i + 1}</span>${t}</div>`).join('')}<button class="act secondary" id="again" style="height:32px;margin-left:auto">Start again</button></div>
+  ${W.source === 'sample' ? '<p class="note-sample">Sample projects: ten synthetic test homes (Ben-T series), for showing how a run works. Their files are real outputs of the platform, not for a saw.</p>' : ''}`;
+}
+function wireStepper(m) { const b = $('#again'); if (b) b.onclick = () => { W = { step: 0 }; renderOptimise(m); }; }
+const saws = () => S.factories.filter((f) => f.active).flatMap((f) => f.machines.filter((x) => x.active && x.type === 'beam-saw').map((x) => [x.id, `${f.name}, ${x.name}`]));
+
+async function renderOptimise(m) {
+  if (W.step === 1) return stepSource(m);
+  if (W.step === 2) return W.source === 'homebook' ? stepHomebook(m) : stepFile(m);
+  if (W.step === 3) return stepFiles(m);
+  // the start: one button for a run, one for the sample, then the runs so far
+  const runs = await api('/api/runs');
+  const past = [...runs.map((r) => ({ id: r.id, at: r.made, what: `${r.source === 'sample' ? 'Sample' : esc(r.name)} · ${r.projects.length} projects · ${r.sheets} sheets`, file: true })),
+    ...S.batches.map((b) => ({ id: b.id, at: b.made, what: `Homebook · ${b.projects.length} projects · ${b.sheets} sheets${b.pushed ? ' · sent' : ''}`, file: false }))].sort((a, b) => b.at.localeCompare(a.at));
+  m.innerHTML = `<div class="start">
+    <div><h2 style="margin-top:0">Optimise a day's cutting</h2><p class="small" style="max-width:640px">Pick the projects, from Homebook or from a cut list the Homag or Biesse project planner exports, and get the final files: the saw's patterns (PTX), the cutting list, labels and every sheet drawn. Every nest is checked by the cut rules and the saw file replayed cut by cut before it is written.</p>
+    <div class="row"><button class="act" id="startRun" style="height:48px;padding:0 24px;font-size:15px">Start a run</button><button class="act secondary" id="sampleRun" style="height:48px;padding:0 20px">Try with sample projects</button></div></div></div>
+  ${past.length ? `<h2>Runs so far</h2><table><tr><th>Run</th><th>What</th><th>When</th></tr>${past.slice(0, 15).map((x) => `<tr><td><a href="#" class="past" data-id="${x.id}" data-file="${x.file}">${x.id}</a></td><td>${x.what}</td><td class="small">${esc(new Date(x.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }))}</td></tr>`).join('')}</table>` : ''}`;
+  $('#startRun').onclick = () => { W = { step: 1 }; renderOptimise(m); };
+  $('#sampleRun').onclick = async () => { W = { step: 2, source: 'sample', file: await api('/api/sample', {}) }; W.picked = new Set(W.file.projects.map((x) => x.id)); renderOptimise(m); };
+  m.querySelectorAll('.past').forEach((a) => a.onclick = (e) => { e.preventDefault(); W = { step: 3, source: a.dataset.file === 'true' ? 'file' : 'homebook', show: a.dataset.id }; renderOptimise(m); });
+}
+
+function stepSource(m) {
+  const up = S.today != null;
+  m.innerHTML = `${stepper()}
+  <div class="choices">
+    <button class="choice" id="fromHB" ${up ? '' : 'disabled'}><b>From Homebook</b><span>${up ? `Connected (${esc(S.ledger)}): the projects ready to produce. The system picks the day's, or you do.` : 'Homebook is not answering: start it, or upload a cut list.'}</span></button>
+    <label class="choice" for="fileIn"><b>Upload a cut list</b><span>The CSV the Homag (Cut Rite) or Biesse (OptiPlanning) project planner exports, with Nucleus's columns: customerId, component, cutLength, cutWidth, finishedMatlName... Its BOM can be added next; out come the sheets of each board and the BOM and cut list written back with them.</span><input type="file" id="fileIn" accept=".csv,text/csv" hidden></label>
+    <button class="choice" id="fromSample"><b>Sample projects</b><span>Ten synthetic test homes, for showing the flow.</span></button>
+  </div><p class="msg" id="srcMsg"></p>`;
+  wireStepper(m);
+  $('#fromHB').onclick = () => { W = { step: 2, source: 'homebook' }; renderOptimise(m); };
+  $('#fromSample').onclick = async () => { W = { step: 2, source: 'sample', file: await api('/api/sample', {}) }; W.picked = new Set(W.file.projects.map((x) => x.id)); renderOptimise(m); };
+  $('#fileIn').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    $('#srcMsg').className = 'msg'; $('#srcMsg').textContent = `Reading ${f.name}...`;
+    try { const file = await api('/api/upload', { name: f.name, text: await f.text() }); W = { step: 2, source: 'upload', file, bom: null, picked: new Set(file.projects.map((x) => x.id)) }; renderOptimise(m); }
+    catch (err) { $('#srcMsg').className = 'msg err'; $('#srcMsg').textContent = err.message; }
+  };
+}
+
+// projects from a cut list (an upload or the sample): tick them, pick the saw, optimise
+function stepFile(m) {
+  const F = W.file, sw = saws();
+  W.machine ??= sw[0]?.[0];
+  m.innerHTML = `${stepper()}
+  <p class="small">${esc(F.name)}: ${F.projects.length} projects, ${F.parts} parts to cut${F.not_cut ? ` (${F.not_cut} glass or mirror pieces left to their own line)` : ''}.</p>
+  ${F.upload === 'sample' ? '' : `<div class="panel" style="margin:0 0 12px"><b>BOM</b> <span class="small">optional: the BOM for these projects, written back with the sheets counted from the nest</span>
+    <div class="row" style="margin-top:8px;align-items:center">${W.bom ? `<span>${esc(W.bom.name)}: ${W.bom.lines} lines, ${W.bom.board_lines} board line${W.bom.board_lines === 1 ? '' : 's'} found among the cut list's boards${W.bom.by_project ? ', by project' : ', for the whole run (no project column)'}</span><button class="act secondary" id="bomClear">Remove</button>`
+      : `<label class="act secondary" for="bomIn" style="cursor:pointer">Add its BOM (CSV)</label><input type="file" id="bomIn" accept=".csv,text/csv" hidden><span class="small">Without one, the BOM is made from the cut list.</span>`}<span class="msg" id="bomMsg"></span></div></div>`}
+  <table><tr><th style="width:36px"><input type="checkbox" id="all" ${W.picked.size === F.projects.length ? 'checked' : ''} style="width:18px;height:18px;margin:0"></th><th>Project</th><th class="num">Parts</th><th class="num">Boards</th><th class="num">Area m²</th><th>Rooms</th></tr>
+  ${F.projects.map((x) => `<tr><td><input type="checkbox" class="pick" data-id="${esc(x.id)}" ${W.picked.has(x.id) ? 'checked' : ''} style="width:18px;height:18px;margin:0"></td><td><b>${esc(x.id)}</b></td><td class="num">${x.parts}</td><td class="num">${x.boards}</td><td class="num">${x.area_m2}</td><td class="small">${esc(x.rooms.join(', '))}</td></tr>`).join('')}</table>
+  <div class="row bar-go">
+    <label style="min-width:280px">Cut at${sel('machine', sw, W.machine)}</label>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:18px"><input type="checkbox" id="agent" ${W.agent ?? S.rules.nest_by === 'agent' ? 'checked' : ''} style="width:18px;height:18px;margin:0"> Let the optimisation agent improve it (Claude; a few cents a board)</label>
+    <button class="act" id="go" style="margin-top:18px">Optimise ${W.picked.size} project${W.picked.size === 1 ? '' : 's'}</button><span class="msg" id="goMsg" style="margin-top:18px"></span></div>`;
+  wireStepper(m);
+  const count = () => { $('#go').textContent = `Optimise ${W.picked.size} project${W.picked.size === 1 ? '' : 's'}`; };
+  m.querySelectorAll('.pick').forEach((c) => c.onchange = () => { c.checked ? W.picked.add(c.dataset.id) : W.picked.delete(c.dataset.id); count(); });
+  $('#all').onchange = (e) => { W.picked = new Set(e.target.checked ? F.projects.map((x) => x.id) : []); renderOptimise(m); };
+  m.querySelector('select[name=machine]').onchange = (e) => { W.machine = e.target.value; };
+  $('#agent').onchange = (e) => { W.agent = e.target.checked; };
+  const bi = $('#bomIn'), bc = $('#bomClear');
+  if (bi) bi.onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    $('#bomMsg').className = 'msg'; $('#bomMsg').textContent = `Reading ${f.name}...`;
+    try { W.bom = (await api('/api/upload/bom', { upload: F.upload, name: f.name, text: await f.text() })).bom; renderOptimise(m); }
+    catch (err) { $('#bomMsg').className = 'msg err'; $('#bomMsg').textContent = err.message; }
+  };
+  if (bc) bc.onclick = async () => { await api('/api/upload/bom', { upload: F.upload, clear: true }); W.bom = null; renderOptimise(m); };
+  $('#go').onclick = async () => {
+    if (!W.picked.size) { $('#goMsg').className = 'msg err'; $('#goMsg').textContent = 'Tick at least one project.'; return; }
+    $('#go').disabled = true; $('#goMsg').className = 'msg'; $('#goMsg').textContent = $('#agent').checked ? 'Optimising; the agent takes a minute or two...' : 'Optimising...';
+    try { const run = await api('/api/runs', { upload: F.upload, projects: [...W.picked], machine: W.machine, agent: $('#agent').checked }); W = { ...W, step: 3, show: run.id }; renderOptimise(m); }
+    catch (err) { $('#go').disabled = false; $('#goMsg').className = 'msg err'; $('#goMsg').textContent = err.message; }
+  };
+}
+
+// projects from Homebook: the system picks, or a person does
+async function stepHomebook(m, date) {
+  m.innerHTML = `${stepper()}<p class="small">Reading Homebook...</p>`; wireStepper(m);
+  const p = await loadPlan(date || W.date || S.today);
+  W.date = p.date; W.mode ??= 'system';
+  const slot = new Map((p.forecast?.slots ?? []).map((x) => [x.project, x]));
+  const order = ['chosen', 'deferred', 'on hold', 'already planned', 'in production', 'not ready'];
+  const rows = p.decisions.filter((d) => d.status !== 'no modular work').sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || b.score - a.score);
+  const pickable = (d) => ['chosen', 'deferred'].includes(d.status);
+  const chosen = rows.filter((d) => d.status === 'chosen').map((d) => d.project);
+  W.picked ??= new Set(chosen);
+  const n = W.mode === 'system' ? chosen.length : W.picked.size;
+  const why = (d) => esc((d.why.find((w) => /^(No room|Waits|Held|Not ready|Short|In batch|Production has started)/.test(w)) ?? d.why[d.why.length - 1] ?? '').slice(0, 160));
+  m.innerHTML = `${stepper()}
+  <div class="row" style="margin-top:0;justify-content:space-between">
+    <div class="seg"><button data-mode="system" class="${W.mode === 'system' ? 'on' : ''}">Let the system pick</button><button data-mode="me" class="${W.mode === 'me' ? 'on' : ''}">I'll pick</button></div>
+    <label>Day<input type="date" id="day" value="${p.date}"></label></div>
+  <p class="small">${rows.filter(pickable).length} ready to produce · ${chosen.length} the system would take · ${rows.filter((d) => d.due?.state === 'late').length} late · ${rows.filter((d) => d.status === 'not ready').length} not ready yet</p>
+  <table><tr><th style="width:36px"></th><th>Project</th><th>Status</th><th>Handover due</th><th>Cut on</th><th>Priority</th><th>Why</th></tr>
+  ${rows.map((d) => { const x = slot.get(d.project), o = S.overrides[d.project]?.priority ?? 'normal', on = W.mode === 'system' ? d.status === 'chosen' : W.picked.has(d.project); return `<tr>
+    <td><input type="checkbox" class="pick" data-id="${esc(d.project)}" ${on ? 'checked' : ''} ${W.mode === 'me' && pickable(d) ? '' : 'disabled'} style="width:18px;height:18px;margin:0"></td>
+    <td><b>${esc(d.project)}</b>${d.escalations?.length ? ` <span class="chip hold">${d.escalations.length} escalation${d.escalations.length > 1 ? 's' : ''}</span>` : ''}</td><td>${chip(d.status)}</td>
+    <td>${d.due ? `${d.due.handover} ${dueChip(d.due)}` : '<span class="small">not started</span>'}</td>
+    <td>${x?.date ? `${x.date} <span class="small">${factoryName(x.factory)}${x.slip ? `, <b style="color:var(--red)">${x.slip} days late</b>` : ''}</span>` : `<span class="small">${esc(x?.status ?? '')}</span>`}</td>
+    <td><select class="prio" data-id="${esc(d.project)}" style="height:32px;width:auto">${['normal', 'escalated', 'hold'].map((v) => `<option ${o === v ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+    <td class="small">${d.status === 'chosen' ? '' : why(d)}</td></tr>`; }).join('')}</table>
+  <div class="row bar-go"><button class="act" id="go">Optimise ${n} project${n === 1 ? '' : 's'}</button>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="push" style="width:18px;height:18px;margin:0"> and send the new BOMs to Homebook</label><span class="msg" id="goMsg"></span></div>`;
+  wireStepper(m);
+  m.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { W.mode = b.dataset.mode; if (W.mode === 'me' && !W.picked.size) W.picked = new Set(chosen); stepHomebook(m); });
+  $('#day').onchange = (e) => { W.picked = null; stepHomebook(m, e.target.value); };
+  m.querySelectorAll('.pick').forEach((c) => c.onchange = () => { c.checked ? W.picked.add(c.dataset.id) : W.picked.delete(c.dataset.id); $('#go').textContent = `Optimise ${W.picked.size} project${W.picked.size === 1 ? '' : 's'}`; });
+  m.querySelectorAll('.prio').forEach((s) => s.onchange = async () => {
+    const by = s.value === 'normal' ? '' : prompt(`Who is setting ${s.dataset.id} to ${s.value}?`);
+    if (s.value !== 'normal' && !by) return stepHomebook(m);
+    try { await api(`/api/projects/${encodeURIComponent(s.dataset.id)}/priority`, { priority: s.value, by, note: '' }); await loadState(); W.picked = null; stepHomebook(m); } catch (e) { alert(e.message); }
+  });
+  $('#go').onclick = async () => {
+    const ids = W.mode === 'system' ? undefined : [...W.picked];
+    if (ids && !ids.length) { $('#goMsg').className = 'msg err'; $('#goMsg').textContent = 'Tick at least one project.'; return; }
+    $('#go').disabled = true; $('#goMsg').className = 'msg'; $('#goMsg').textContent = S.rules.nest_by === 'agent' ? 'Optimising; the agent takes a minute or two...' : 'Optimising...';
+    const r = await fetch('/api/optimise', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ date: p.date, projects: ids, push: $('#push').checked }) }).then((x) => x.json().then((j) => ({ ok: x.ok, j })));
+    const left = (r.j.left ?? []).map((x) => `<li><b>${esc(x.project)}</b>: ${esc(x.why)}</li>`).join('');
+    if (!r.ok) { $('#go').disabled = false; $('#goMsg').className = 'msg err'; $('#goMsg').innerHTML = `${esc(r.j.error)}${left ? `<ul class="why">${left}</ul>` : ''}`; return; }
+    await loadState(); W = { step: 3, source: 'homebook', show: r.j.batch.id, left }; renderOptimise(m);
+  };
+}
+
+async function stepFiles(m) {
+  m.innerHTML = `${stepper()}<div id="run"><p class="small">Reading the run...</p></div>`; wireStepper(m);
+  if (W.left) $('#run').insertAdjacentHTML('beforebegin', `<div class="panel"><b>Not in this run</b><ul class="why">${W.left}</ul></div>`);
+  if (W.source === 'homebook') return renderRun($('#run'), W.show);
+  const r = await api(`/api/runs/${W.show}`), f = (n) => `/api/runs/${r.id}/files/${encodeURIComponent(n)}`;
+  $('#run').innerHTML = `<div class="row" style="margin-top:0"><h2 style="margin:0">Run ${esc(r.id)} <span class="small">${r.source === 'sample' ? 'sample projects' : esc(r.name)} · ${esc(r.factory)}, ${esc(r.machine)}</span></h2></div>
+  <div class="cards" style="margin-top:14px">${card(r.projects.length, 'projects')}${card(r.sheets, 'sheets', `${r.sheets_alone} if each project were cut on its own`, 'green')}${card(r.sheets_alone - r.sheets, 'sheets saved by sharing', '', 'blue')}${card(r.cycles, 'cutting cycles', `${r.patterns} patterns, books to the saw's height`)}${card(`${r.yield_pct}%`, 'yield')}${card(r.parts, 'parts')}</div>
+  <p class="msg ok">Checked: ${esc(r.rules)}.</p>
+  ${r.agent ? `<p class="small">Optimisation agent: ${r.agent.improved} of ${r.agent.tried} boards improved, ${r.agent.saved_sheets} sheet${r.agent.saved_sheets === 1 ? '' : 's'} and ${r.agent.saved_cycles} cycle${r.agent.saved_cycles === 1 ? '' : 's'} saved ($${r.agent.usd}).</p>` : ''}
+  <div class="row"><a class="act dl" href="/api/runs/${r.id}.zip">Download all files (zip)</a>${r.files.filter((n) => n !== 'run.json').map((n) => `<a class="act secondary dl" href="${f(n)}" ${/\.(pdf|html|txt)$/.test(n) ? 'target="_blank"' : ''}>${esc(n)}</a>`).join('')}</div>
+  <h2>Boards</h2><table><tr><th>Board</th><th>Sheet</th><th class="num">Parts</th><th class="num">Sheets</th></tr>${r.boards.map((b) => `<tr><td>${esc(b.board)}</td><td>${esc(b.size)}</td><td class="num">${b.parts}</td><td class="num">${b.sheets}${b.turned ? ` <span class="small">(${b.turned} turned)</span>` : ''}</td></tr>`).join('')}</table>
+  ${r.by_project ? `<h2>BOM <span class="small">${r.bom ? `${esc(r.bom.name)} written back: ${r.bom.boards_counted} board line${r.bom.boards_counted === 1 ? '' : 's'} given the counted sheets${r.bom.boards_added ? `, ${r.bom.boards_added} added` : ''}` : 'made from the cut list'}; each project's boards by board in <a href="${f('bom.csv')}">bom.csv</a>, each piece's sheet in <a href="${f('cutlist-placed.csv')}">cutlist-placed.csv</a></span></h2>
+  <table><tr><th>Project</th><th class="num">Parts</th><th class="num">Sheets, shared</th><th class="num">Sheets, on its own</th></tr>${r.by_project.map((x) => `<tr><td><b>${esc(x.project)}</b></td><td class="num">${x.parts}</td><td class="num">${x.sheets_share}</td><td class="num">${x.sheets_alone}</td></tr>`).join('')}</table>
+  <p class="small">Shared: the project's part of each sheet it shares with the run's other projects, by area. The run's whole sheets of each board are in the table above and at the end of bom.csv.</p>` : ''}
+  <details class="panel" open><summary><b>Sheet drawings</b> <span class="small">each sheet to scale, parts coloured by project, the saw cuts dashed; pick a project to see only its sheets</span></summary>
+  <div class="sheets-of" data-src="${f('sheets.html')}"><div class="keys"></div><div class="sheet-grid"><p class="small">Drawing the sheets…</p></div></div></details>
+  <p class="small">A cut list carries no holes, so a run from one writes no drilling programs (a Homebook run does). Patterns are checked cut by cut but not yet run on a machine: dry-run one on scrap first.</p>`;
+  document.querySelectorAll('.sheets-of').forEach(drawSheets);
+}
+
+// ---- Settings: stock and sheet sizes, factories and machines, the planning rules, each folded
+async function renderSettings(m) {
+  m.innerHTML = `
+  <details class="panel" open><summary><b>Board stock and sheet sizes</b> <span class="small">what is on hand, arriving, held to a minimum or bought for projects; boards stocked at another size</span></summary><div id="setStock"></div></details>
+  <details class="panel"><summary><b>Factories and machines</b> <span class="small">routes, machines and their rates, each saw's blade, trims, strips and cut depth; machines down</span></summary><div id="setFactories"></div></details>
+  <details class="panel"><summary><b>Planning rules</b> <span class="small">programmes, dates, buffer rules, points; who nests the sheets</span></summary><div id="setRules"></div></details>`;
+  renderStock($('#setStock')); renderSetup($('#setFactories')); renderRules($('#setRules'));
+}
+
+async function renderStock(m) {
+  const p = P ?? await loadPlan(S.today);
+  const needed = [...new Set(p.decisions.flatMap((d) => Object.keys(d.alone)))].sort();
+  const known = new Set(S.stock.map((s) => s.board));
+  m.innerHTML = `<div class="two"><div>
+    <h2>Board stock</h2><p class="small">MSL boards are held in stock to a minimum level and topped up; just-in-time boards are bought for the projects that need them. A board is named as V2's cut list names it: material, thickness and finish.</p>
+    <table><tr><th>Board</th><th>Kind</th><th class="num">On hand</th><th class="num">Minimum</th><th class="num">Top up to</th><th class="num">Lead days</th><th>Arriving</th><th>SAP</th></tr>
+    ${S.stock.map((s) => `<tr><td>${board(s.board)}</td><td><span class="chip ${s.kind}">${s.kind.toUpperCase()}</span></td><td class="num">${s.on_hand}${s.kind === 'msl' && s.on_hand < s.msl ? ' <span class="chip hold">low</span>' : ''}</td><td class="num">${s.kind === 'msl' ? s.msl : ''}</td><td class="num">${s.kind === 'msl' ? s.max : ''}</td><td class="num">${s.lead_days}</td><td>${s.arrivals.map((a) => `${a.sheets} on ${a.on}${a.ref ? ` (${esc(a.ref)})` : ''}`).join('<br>')}</td><td>${esc(s.sap ?? '')}</td></tr>`).join('') || '<tr><td colspan="8" class="small">No boards yet: add them on the right.</td></tr>'}
+    </table>
+    ${needed.filter((b) => !known.has(b)).length ? `<p class="small">Needed by projects in Homebook but not in stock: ${needed.filter((b) => !known.has(b)).map(board).join('; ')}</p>` : ''}
+    <h2>Sheet sizes</h2><p class="small">Boards stocked at a size other than 2440 x 1220, as the factory's board list has them. A board takes the first row whose material is in its name and whose thickness is its own (blank: any thickness). The nest, the saw file and the sheet drawings follow it.</p>
+    <form id="sizeF"><table><tr><th>Material (part of the board's name)</th><th class="num">Thickness</th><th class="num">Length</th><th class="num">Width</th><th>Where from</th></tr>
+    ${[...(S.sheetSizes ?? []), { material: '', thickness: '', length: 2440, width: 1830, note: '' }].map((x, i) => `<tr><td><input name="material_${i}" value="${esc(x.material)}" placeholder="add a board"></td><td><input name="thickness_${i}" type="number" step="0.1" value="${x.thickness ?? ''}" style="width:80px"></td><td><input name="length_${i}" type="number" value="${x.length}" style="width:90px"></td><td><input name="width_${i}" type="number" value="${x.width}" style="width:90px"></td><td><input name="note_${i}" value="${esc(x.note ?? '')}"></td></tr>`).join('')}
+    </table><div class="row"><button class="act">Save sheet sizes</button><span class="msg" id="sizeMsg"></span></div></form>
+    ${S.purchases.length ? `<h2>Raised by earlier batches</h2><table><tr><th>Board</th><th class="num">Sheets</th><th>Raised</th><th>Here by</th><th>For</th></tr>${S.purchases.map((x) => `<tr><td>${board(x.board)}</td><td class="num">${x.sheets}</td><td>${x.raised}</td><td>${x.arrives}</td><td>${x.for.join(', ') || x.kind}</td></tr>`).join('')}</table>` : ''}
+  </div><div class="sticky">
+    <form class="panel" id="stockF"><b>Add or change a board</b>
+      <div class="grid" style="margin-top:10px"><label style="grid-column:1/-1">Board<input name="board" list="boards" placeholder="BWR Plywood|18|Straight Pine (Laminate)" required></label>
+      <datalist id="boards">${[...new Set([...needed, ...known])].map((b) => `<option value="${esc(b)}">`).join('')}</datalist>
+      <label>Kind<select name="kind"><option value="msl">MSL: held in stock</option><option value="jit">Just in time</option></select></label>
+      <label>On hand, sheets<input name="on_hand" type="number" min="0" value="0"></label>
+      <label>Minimum stock level<input name="msl" type="number" min="0" value="0"></label>
+      <label>Top up to<input name="max" type="number" min="0" value="0"></label>
+      <label>Lead time, days<input name="lead_days" type="number" min="0" value="${S.rules.default_lead_days}"></label>
+      <label>SAP material code<input name="sap"></label></div>
+      <div class="row"><button class="act">Save board</button><span class="msg" id="stockMsg"></span></div></form>
+    <form class="panel" id="arrF"><b>Boards arriving</b>
+      <div class="grid" style="margin-top:10px"><label style="grid-column:1/-1">Board<select name="board">${S.stock.map((s) => `<option value="${esc(s.board)}">${board(s.board)}</option>`).join('')}</select></label>
+      <label>Sheets<input name="sheets" type="number" min="1" required></label><label>Arrives on<input name="on" type="date" required value="${S.today ?? ''}"></label><label>PO reference<input name="ref"></label></div>
+      <div class="row"><button class="act">Add arrival</button><span class="msg" id="arrMsg"></span></div></form>
+  </div></div>`;
+  const pick = (b) => { const s = S.stock.find((x) => x.board === b); if (!s) return; const f = $('#stockF'); for (const k of ['kind', 'on_hand', 'msl', 'max', 'lead_days']) f[k].value = s[k]; f.sap.value = s.sap ?? ''; };
+  $('#stockF').board.oninput = (e) => pick(e.target.value);
+  $('#sizeF').onsubmit = async (e) => { e.preventDefault(); const b = formData(e.target), n = (S.sheetSizes ?? []).length + 1;
+    const sizes = Array.from({ length: n }, (_, i) => ({ material: b[`material_${i}`], thickness: b[`thickness_${i}`], length: b[`length_${i}`], width: b[`width_${i}`], note: b[`note_${i}`] })).filter((x) => String(x.material ?? '').trim());
+    try { await api('/api/sheet-sizes', { sizes }); await loadState(); P = null; renderStock(m); } catch (err) { $('#sizeMsg').className = 'msg err'; $('#sizeMsg').textContent = err.message; } };
+  const submit = (id, path, msgId) => $(id).onsubmit = async (e) => { e.preventDefault(); try { await api(path, formData(e.target)); await loadState(); P = null; renderStock(m); } catch (err) { $(msgId).className = 'msg err'; $(msgId).textContent = err.message; } };
+  submit('#stockF', '/api/stock', '#stockMsg'); submit('#arrF', '/api/stock/arrival', '#arrMsg');
+}
+
+async function renderSetup(m, open) {
+  C = await api('/api/config');
+  const fid = open ?? C.factories[0]?.id, f = C.factories.find((x) => x.id === fid);
+  const types = C.machineTypes;
+  m.innerHTML = `<div class="two"><div>
+    <div class="row" style="margin-top:0"><label style="min-width:260px">Factory${sel('pick', C.factories.map((x) => [x.id, `${x.name}${x.active ? '' : ' (off)'}`]), fid)}</label></div>
+    ${f ? `<h2>${esc(f.name)}'s route <span class="small">${f.make_days} days from cutting to dispatch · ${f.working.shifts} shift${f.working.shifts > 1 ? 's' : ''} of ${f.working.hours_per_shift} h, ${f.working.days_per_week} days a week · ${esc(f.region ?? '')} · home to ${esc(f.serves.join(', '))}${f.reach?.length ? ` · reaches ${esc(f.reach.map((r) => `${r.city} +${r.extra_days}`).join(', '))}` : ''}</span></h2>
+    ${routeStrip(f.stages)}
+    <p class="small">${esc(f.note)} A stage's day is each machine's rate an hour x hours a shift x its shifts x its efficiency, added up. ${f.stages.some((x) => !x.machines.length) ? '<b style="color:var(--red)">A stage with no machine stops the route.</b>' : ''}</p>
+    <h2>Machines</h2>
+    <table><tr><th>Machine</th><th>Type</th><th>Make</th><th>Reads</th><th class="num">Rate an hour</th><th class="num">Efficiency</th><th class="num">Shifts</th><th class="num">A day</th><th>On</th><th></th></tr>
+    ${f.machines.map((x) => `<tr><td>${esc(x.name)}<div class="small">${esc(x.id)}</div>${x.saw ? `<div class="small">${x.saw.kerf_mm} mm blade, ${x.saw.trim_mm} mm trims, strips from ${x.saw.min_strip_mm} mm, books to ${x.saw.book_mm} mm high, ${x.saw.phases ?? 4} phases</div>` : ''}</td><td>${esc(types.find((t) => t.id === x.type)?.name ?? x.type)}<div class="small">${esc(x.stage ?? '')}</div></td><td>${esc(x.make)}</td><td>${x.format ? x.format.toUpperCase() : 'barcode'}</td><td class="num">${x.per_hour}</td><td class="num">${x.efficiency_pct}%</td><td class="num">${x.shifts ?? f.working.shifts}</td><td class="num"><b>${x.per_day}</b> ${C.units[x.stage] ?? ''}</td><td>${x.active ? 'yes' : 'no'}${x.down?.length ? `<div class="small" style="color:var(--red)">down ${x.down.map((d) => `${d.from} to ${d.to}${d.note ? ` (${esc(d.note)})` : ''}`).join('; ')}</div>` : ''}</td><td><button class="act secondary edit" data-id="${esc(x.id)}" style="height:30px;padding:0 10px">Edit</button></td></tr>`).join('')}
+    </table>` : ''}
+    <h2>Machine types</h2><p class="small">The kinds of machine a route is built from. A new machine takes its type's rate until it is set.</p>
+    <table><tr><th>Type</th><th>Stage</th><th>What it does</th><th>Programs</th><th class="num">Typical rate an hour</th></tr>
+    ${types.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="small">${esc(t.id)}</div></td><td>${esc(t.stage)}${t.cut ? `<div class="small">${t.cut === 'nest' ? 'nests whole sheets' : 'saw'}</div>` : ''}</td><td class="small">${esc(t.does)}</td><td>${t.programs ? (t.cut === 'saw' ? 'PTX' : 'MPR or CIX') : 'no'}</td><td class="num">${t.per_hour} ${C.units[t.stage]}</td></tr>`).join('')}
+    </table>
+  </div><div class="sticky">
+    ${f ? `<form class="panel" id="routeF"><b>${esc(f.name)}'s route</b><p class="small">The stages its panels go through and the days each adds. Cutting comes first.</p>
+      ${C.stages.map((stg) => { const r = f.route.find((x) => x.stage === stg); return `<div class="row" style="margin-top:8px;align-items:end"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);flex:1 1 140px;height:40px"><input type="checkbox" name="on_${stg}" ${r ? 'checked' : ''} ${stg === 'cutting' ? 'disabled checked' : ''} style="width:18px;height:18px;margin:0"> ${esc(stg)}</label><label style="flex:0 1 110px">Days<input type="number" min="0" max="10" name="lead_${stg}" value="${r?.lead_days ?? 1}"></label></div>`; }).join('')}
+      <div class="row"><button class="act">Save route</button><span class="msg" id="routeMsg"></span></div></form>
+    <form class="panel" id="machF"><b>Add or change a machine at ${esc(f.name)}</b>
+      <div class="grid" style="margin-top:10px"><input type="hidden" name="id">
+      <label style="grid-column:1/-1">Name<input name="name" required></label>
+      <label>Type${sel('type', types.map((t) => [t.id, t.name]), types[0]?.id)}</label>
+      <label>Make${sel('make', [['homag', 'Homag'], ['biesse', 'Biesse'], ['kdt', 'KDT'], ['other', 'Other']], 'kdt')}</label>
+      <label>Reads${sel('format', [['', 'by its make'], ['mpr', 'MPR'], ['cix', 'CIX']], '')}</label>
+      <label>Rate an hour<input name="per_hour" type="number" step="0.1" min="0.1" required></label>
+      <label>Efficiency %<input name="efficiency_pct" type="number" min="1" max="100" value="85"></label>
+      <label>Shifts (blank: the factory's)<input name="shifts" type="number" min="1" max="3"></label>
+      <label>On${sel('active', [['true', 'yes'], ['false', 'no']], 'true')}</label></div>
+      <div class="grid" id="sawSet" style="margin-top:10px"><div class="small" style="grid-column:1/-1">A beam saw: as its optimiser (Cut Rite, OptiPlanning) is set. The nest and the saw file follow these.</div>
+      <label>Blade (kerf), mm<input name="kerf_mm" type="number" step="0.1" min="0.1" max="10" value="4.4"></label>
+      <label>Trim off each edge, mm<input name="trim_mm" type="number" step="0.1" min="0" max="50" value="10"></label>
+      <label>Narrowest strip, mm<input name="min_strip_mm" type="number" step="1" min="0" max="300" value="55"></label>
+      <label>Cutting height (book), mm<input name="book_mm" type="number" step="1" min="1" max="200" value="45"></label>
+      <label>Cut depth${sel('phases', [['4', '4 phases: rows cut into parts'], ['3', '3 phases: rip, crosscut, recut']], '4')}</label>
+      <label style="grid-column:1/-1">Where these come from<input name="saw_note" placeholder="Cut Rite at the factory, its settings"></label></div>
+      <div class="row"><button class="act">Save machine</button><button class="act secondary" type="button" id="rmM" style="display:none">Remove</button><span class="msg" id="machMsg"></span></div></form>
+    <form class="panel" id="downF"><b>A machine down</b><p class="small">A breakdown or maintenance: no capacity from one day to the other. The forecast moves projects by the buffer rules.</p>
+      <div class="grid" style="margin-top:10px"><label style="grid-column:1/-1">Machine${sel('mid', f.machines.map((x) => [x.id, x.name]), f.machines[0]?.id)}</label>
+      <label>From<input name="from" type="date" required></label><label>To<input name="to" type="date" required></label><label style="grid-column:1/-1">Why<input name="note" placeholder="spindle repair"></label></div>
+      <div class="row"><button class="act">Mark down</button><button class="act secondary" type="button" id="upM">Back up (clear)</button><span class="msg" id="downMsg"></span></div></form>
+    <form class="panel" id="facF"><b>Factory: working pattern</b>
+      <div class="grid" style="margin-top:10px"><input type="hidden" name="id" value="${esc(f.id)}">
+      <label style="grid-column:1/-1">Name<input name="name" value="${esc(f.name)}" required></label><label>City<input name="city" value="${esc(f.city)}"></label><label>Region<input name="region" value="${esc(f.region ?? '')}"></label><label>Cities it is home to<input name="serves" value="${esc(f.serves.join(', '))}"></label>
+      <label style="grid-column:1/-1">Cities it can reach as a backup, with extra days on the road<input name="reach" placeholder="Chennai: 1, Hyderabad: 2" value="${esc((f.reach ?? []).map((r) => `${r.city}: ${r.extra_days}`).join(', '))}"></label>
+      <label>Shifts a day<input name="shifts" type="number" min="1" max="3" value="${f.working.shifts}"></label><label>Hours a shift<input name="hours_per_shift" type="number" min="1" max="12" value="${f.working.hours_per_shift}"></label><label>Days a week<input name="days_per_week" type="number" min="1" max="7" value="${f.working.days_per_week}"></label><label>On${sel('active', [['true', 'yes'], ['false', 'no']], String(f.active))}</label></div>
+      <div class="row"><button class="act">Save factory</button><button class="act secondary" type="button" id="newF">New factory</button><span class="msg" id="facMsg"></span></div></form>` : ''}
+    <form class="panel" id="typeF"><b>Add or change a machine type</b>
+      <div class="grid" style="margin-top:10px"><label style="grid-column:1/-1">Name<input name="name" required></label>
+      <label>Stage${sel('stage', C.stages.map((x) => [x, x]), 'cutting')}</label><label>Cutting by${sel('cut', [['nest', 'nesting whole sheets'], ['saw', 'a saw']], 'nest')}</label>
+      <label>Reads programs${sel('programs', [['true', 'yes: MPR or CIX, a saw PTX'], ['false', 'no, barcode or by hand']], 'true')}</label><label>Typical rate an hour<input name="per_hour" type="number" step="0.1" min="0.1" required></label>
+      <label style="grid-column:1/-1">What it does<input name="does"></label></div>
+      <div class="row"><button class="act">Save type</button><span class="msg" id="typeMsg"></span></div></form>
+  </div></div>`;
+  const fail = (id) => (err) => { $(id).className = 'msg err'; $(id).textContent = err.message; };
+  const again = async () => { await loadState(); P = null; renderSetup(m, fid); };
+  m.querySelector('select[name=pick]').onchange = (e) => renderSetup(m, e.target.value);
+  if (!f) return;
+  $('#routeF').onsubmit = async (e) => { e.preventDefault(); const b = formData(e.target); const route = C.stages.map((stg) => ({ stage: stg, on: stg === 'cutting' || b[`on_${stg}`] === 'on', lead_days: b[`lead_${stg}`] }));
+    try { await api(`/api/factories/${f.id}/route`, { route }); await again(); } catch (err) { fail('#routeMsg')(err); } };
+  const mf = $('#machF');
+  const sawSet = $('#sawSet'), isSaw = () => types.find((x) => x.id === mf.type.value)?.cut === 'saw';
+  mf.type.onchange = () => { const t = types.find((x) => x.id === mf.type.value); if (t && !mf.id.value) mf.per_hour.value = t.per_hour; sawSet.style.display = isSaw() ? '' : 'none'; };
+  mf.type.onchange();
+  document.querySelectorAll('button.edit').forEach((b) => b.onclick = () => { const x = f.machines.find((y) => y.id === b.dataset.id); for (const k of ['id', 'name', 'type', 'make', 'per_hour', 'efficiency_pct']) mf[k].value = x[k]; mf.format.value = x.format ?? ''; mf.shifts.value = x.shifts ?? ''; mf.active.value = String(x.active); if (x.saw) { for (const k of ['kerf_mm', 'trim_mm', 'min_strip_mm', 'book_mm']) mf[k].value = x.saw[k]; mf.phases.value = String(x.saw.phases ?? 4); } mf.saw_note.value = x.saw?.note ?? ''; sawSet.style.display = isSaw() ? '' : 'none'; $('#rmM').style.display = ''; mf.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  $('#rmM').onclick = async () => { try { await api(`/api/factories/${f.id}/machines/${mf.id.value}/remove`, {}); await again(); } catch (err) { fail('#machMsg')(err); } };
+  mf.onsubmit = async (e) => { e.preventDefault(); const b = formData(e.target); try { await api(`/api/factories/${f.id}/machines`, { ...b, id: b.id || undefined, format: b.format || undefined, shifts: b.shifts || undefined }); await again(); } catch (err) { fail('#machMsg')(err); } };
+  const dfm = $('#downF');
+  if (dfm) {
+    dfm.onsubmit = async (e) => { e.preventDefault(); const b = formData(e.target); try { await api(`/api/factories/${f.id}/machines/${b.mid}/down`, b); await again(); } catch (err) { fail('#downMsg')(err); } };
+    $('#upM').onclick = async () => { try { await api(`/api/factories/${f.id}/machines/${dfm.mid.value}/down`, { clear: true }); await again(); } catch (err) { fail('#downMsg')(err); } };
+  }
+  $('#facF').onsubmit = async (e) => { e.preventDefault(); try { const r = await api('/api/factories', formData(e.target)); await loadState(); P = null; renderSetup(m, r.id); } catch (err) { fail('#facMsg')(err); } };
+  $('#newF').onclick = () => { const ff = $('#facF'); ff.id.value = ''; ff.name.value = ''; ff.name.focus(); };
+  $('#typeF').onsubmit = async (e) => { e.preventDefault(); try { await api('/api/machine-types', formData(e.target)); await again(); } catch (err) { fail('#typeMsg')(err); } };
+}
+
+function renderRules(m) {
+  const r = S.rules, f = (k, l, v) => `<label>${l}<input name="${k}" type="number" min="0" value="${v}"></label>`;
+  m.innerHTML = `<form class="panel" id="rulesF" style="max-width:900px"><b>How the day is planned</b>
+    <p class="small">A project's handover is due at the earliest of its programme's end, the date the customer was told, and move-in less the buffer. It dispatches the days at site before that and starts its factory's route before that. Points: per day late, per day inside the urgent window, per day waiting since R2P, per open escalation level in Homebook (L1 1, L2 2, L3 3), and for a project escalated here. The highest goes first, while its factory has room at every stage and its boards are here.</p>
+    <h2 style="font-size:14px">Programme, All-Set-Go to handover</h2>
+    <div class="grid">${f('p_short', 'All modular, days', r.programme.short)}${f('p_standard', 'With other trades, days', r.programme.standard)}${f('p_long', 'Long, days', r.programme.long)}${f('p_long_from_other_lines', 'Long from this many other lines', r.programme.long_from_other_lines)}</div>
+    <h2 style="font-size:14px">Dates</h2>
+    <div class="grid">${f('site_days', 'Dispatch to handover, days', r.site_days)}${f('move_in_buffer_days', 'Handover before move-in, days', r.move_in_buffer_days)}${f('make_days', 'Cutting to dispatch with no route, days', r.make_days)}${f('start_now_days', '"Start now" within, days', r.start_now_days)}${f('at_risk_days', '"At risk" within, days', r.at_risk_days)}${f('window_days', 'Urgent within, days', r.window_days)}</div>
+    <h2 style="font-size:14px">Cost and capacity</h2>
+    <div class="grid">${f('late_cost_per_day', 'A late day costs, ₹', r.late_cost_per_day)}${f('reserve_pct', 'Each stage\'s day kept for remakes, %', r.reserve_pct)}${f('default_lead_days', 'Board lead time with no stock row, days', r.default_lead_days)}</div>
+    <h2 style="font-size:14px">Buffer rules: waiting for its own factory, or another</h2>
+    <p class="small">A project's own factory is the one Homebook gave it, else every factory home to its city. It waits for a slot there up to the days below; past that, or when waiting makes it late, another factory may take it if it hands over sooner by enough, within the extra days on the road, and in another region only as allowed. A project is never split across factories.</p>
+    <div class="grid">${f('b_horizon_days', 'Plan ahead, days', r.buffer.horizon_days)}${f('b_wait_days', 'Wait for its own factory up to, days', r.buffer.wait_days)}${f('b_min_gain_days', 'Move only if it hands over sooner by, days', r.buffer.min_gain_days)}${f('b_max_extra_days', 'At most this many extra days on the road', r.buffer.max_extra_days)}
+      <label>Another region${sel('b_cross_region', [['late only', 'only if late at its own'], ['never', 'never'], ['always', 'always']], r.buffer.cross_region)}</label>
+      <label>The reserve opens to late or escalated projects${sel('b_reserve_for_urgent', [['true', 'yes'], ['false', 'no']], String(r.buffer.reserve_for_urgent))}</label>
+      <label>Sheets nested by${sel('nest_by', [['rules', 'the platform\'s nester'], ['agent', 'the platform, then the optimisation agent (Claude) improves it, same rules']], r.nest_by ?? 'rules')}</label></div>
+    <h2 style="font-size:14px">Points</h2><div class="grid">${Object.entries(r.weights).map(([k, v]) => `<label>${({ late: 'Per day late', urgency: 'Per day of urgency', waiting: 'Per day waiting', escalation: 'Per escalation level open', escalated: 'Escalated here' })[k]}<input name="w_${k}" type="number" min="0" value="${v}"></label>`).join('')}</div>
+    <div class="row"><button class="act">Save rules</button><span class="msg" id="rulesMsg"></span></div></form>`;
+  $('#rulesF').onsubmit = async (e) => { e.preventDefault(); const b = formData(e.target), weights = {}, programme = {}, buffer = {};
+    for (const k of Object.keys(b)) { if (k.startsWith('b_')) { buffer[k.slice(2)] = b[k]; delete b[k]; } else if (k.startsWith('w_')) { weights[k.slice(2)] = b[k]; delete b[k]; } else if (k.startsWith('p_')) { programme[k.slice(2)] = b[k]; delete b[k]; } }
+    try { await api('/api/rules', { ...b, weights, programme, buffer }); await loadState(); P = null; $('#rulesMsg').className = 'msg ok'; $('#rulesMsg').textContent = 'Saved.'; } catch (err) { $('#rulesMsg').className = 'msg err'; $('#rulesMsg').textContent = err.message; } };
+}
+
+async function renderRun(m, id) {
+  const b = await api(`/api/batches/${id}`);
+  const f = (rel) => `/api/batches/${b.id}/files/${rel.split('/').map(encodeURIComponent).join('/')}`;
+  m.innerHTML = `<div class="row" style="margin-top:0"><h2 style="margin:0">Run ${esc(b.id)} <span class="small">${esc(b.date)} · ${b.projects.length} projects</span></h2>
+    <a class="act secondary" style="margin-top:18px;display:inline-flex;align-items:center;text-decoration:none;height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:600" href="/api/batches/${b.id}.zip">Download all files (zip)</a>
+    ${b.pushed && !b.pushed.errors?.length ? `<span class="chip chosen" style="margin-top:18px">Sent to Homebook ${esc(new Date(b.pushed.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }))}</span>` : `<button class="act" id="pushB" style="margin-top:18px">Send to Homebook</button>`}<span class="msg" id="pushMsg"></span></div>
+  <div class="cards" style="margin-top:14px">${card(b.projects.length, 'projects')}${card(b.sheets, 'sheets cut together', `${b.sheets_alone} cut project by project`, 'green')}${card(b.sheets_alone - b.sheets, 'sheets saved by sharing', '', 'blue')}${card(b.machines.reduce((a, x) => a + x.parts, 0), 'parts')}${card(b.files.length, 'files')}</div>
+  <table><tr><th>Factory and machine</th><th>Program</th><th class="num">Sheets</th><th class="num">Yield</th><th class="num">Parts</th><th class="num">Holes on the nest</th><th class="num">Drilling programs</th><th>Files</th></tr>
+  ${b.machines.map((x) => `<tr><td><b>${esc(x.factory_name)}</b>, ${esc(x.name)}<div class="small">${x.projects.join(', ')}</div></td><td>${x.format.toUpperCase()}, drilling ${x.drilling_format.toUpperCase()}</td><td class="num">${x.sheets} of ${x.capacity}</td><td class="num">${x.yield_pct}%</td><td class="num">${x.parts}</td><td class="num">${x.holes_on_nest}</td><td class="num">${x.drill_programs}</td><td><a href="${f(`${x.factory}/${x.machine}/sheets.csv`)}">sheets</a> · <a href="${f(`${x.factory}/${x.machine}/labels.csv`)}">labels</a></td></tr>`).join('')}</table>
+  <details class="panel"><summary><b>Sheet drawings</b> <span class="small">each sheet to scale, parts coloured by project; pick a project to see only its sheets</span></summary>
+  ${b.machines.map((x) => `<div class="panel sheets-of" data-src="${f(`${x.factory}/${x.machine}/sheets.html`)}"><div class="row" style="margin:0;justify-content:space-between"><b>${esc(x.factory_name)}, ${esc(x.name)} <span class="small">${x.sheets} sheets</span></b><a class="small" target="_blank" href="${f(`${x.factory}/${x.machine}/sheets.html`)}">Open to print</a></div><div class="keys"></div><div class="sheet-grid"><p class="small">Drawing the sheets…</p></div></div>`).join('')}</details>
+  <h2>Projects: their new BOM and cut list</h2><table><tr><th>Project</th><th>Factory</th><th class="num">Parts</th><th class="num">Sheets alone</th><th class="num">Share of shared sheets</th><th>BOM</th><th>Files</th></tr>
+  ${b.projects.map((x) => `<tr><td><b>${esc(x.id)}</b></td><td>${esc(S.factories.find((y) => y.id === x.factory)?.name ?? x.factory)}</td><td class="num">${x.parts}</td><td class="num">${x.sheets_alone}</td><td class="num">${x.sheets_share}</td><td>version ${x.bom_version}</td><td><a href="${f(`boms/${x.id}-bom-v${x.bom_version}.json`)}">BOM</a> · <a href="${f(`boms/${x.id}-cutlist-v${x.bom_version}.csv`)}">cut list</a></td></tr>`).join('')}</table>
+  ${b.files.some((x) => x.endsWith('.ptx')) ? `<h2>Saw files</h2><table><tr><th>Saw</th><th>Pattern file</th><th>Checked</th><th>Cutting list</th></tr>${b.machines.filter((x) => x.format === 'ptx').map((x) => { const pf = b.files.find((y) => y.startsWith(`${x.factory}/${x.machine}/saw/`) && y.endsWith('.ptx')); return `<tr><td><b>${esc(x.factory_name)}</b>, ${esc(x.name)}<div class="small">${x.sheets} sheets, drilling ${x.drilling_format.toUpperCase()}</div></td><td>${pf ? `<a href="${f(pf)}">${esc(pf.split('/').pop())}</a>` : ''}</td><td><a href="${f(`${x.factory}/${x.machine}/saw/check.txt`)}">replayed cut by cut</a></td><td><a href="${f(`${x.factory}/${x.machine}/saw/cutting-list.csv`)}">CSV</a></td></tr>`; }).join('')}</table>` : ''}
+  <details class="panel"><summary>${b.files.filter((x) => /\.(mpr|cix)$/.test(x)).length} machine programs</summary><div class="small" style="columns:3 220px;margin-top:8px">${b.files.filter((x) => /\.(mpr|cix)$/.test(x)).map((x) => `<div><a href="${f(x)}">${esc(x)}</a></div>`).join('')}</div></details>
+  <p class="small"><a href="${f('README.txt')}">README</a>: what each folder holds and what to check before cutting. Programs follow open-source writers, not a published spec: simulate and dry-run on the machine first.</p>`;
+  document.querySelectorAll('.sheets-of').forEach(drawSheets);
+  const pb = $('#pushB'); if (pb) pb.onclick = async () => { pb.disabled = true; try { const r = await api(`/api/batches/${b.id}/push`, {}); $('#pushMsg').className = r.errors.length ? 'msg err' : 'msg ok'; $('#pushMsg').textContent = r.errors.length ? r.errors.join('; ') : `Sent: ${r.ok} events.`; await loadState(); } catch (err) { $('#pushMsg').className = 'msg err'; $('#pushMsg').textContent = err.message; pb.disabled = false; } };
+}
+
+// A machine's sheets, from the printable page kept with the batch (one drawing for both). Pick a project in the key to
+// show only the sheets it is on, its parts in colour and the others faded.
+async function drawSheets(box) {
+  const grid = box.querySelector('.sheet-grid'), keys = box.querySelector('.keys');
+  const r = await fetch(box.dataset.src);
+  if (!r.ok) { grid.innerHTML = '<p class="small">No drawing kept for this batch: batches made before 12 Nov have none. Make the batch again to draw it.</p>'; return; }
+  const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+  keys.replaceChildren(...doc.querySelectorAll('.legend .key'));
+  grid.replaceChildren(...doc.querySelectorAll('figure.sheet'));
+  let on = null;
+  keys.querySelectorAll('.key').forEach((k) => k.onclick = () => {
+    on = on === k.dataset.project ? null : k.dataset.project;
+    keys.querySelectorAll('.key').forEach((x) => x.classList.toggle('on', x.dataset.project === on));
+    keys.classList.toggle('picking', !!on);
+    grid.querySelectorAll('figure.sheet').forEach((fg) => { fg.hidden = !!on && !fg.dataset.projects.split(' ').includes(on); });
+    grid.querySelectorAll('.part').forEach((g) => g.classList.toggle('faded', !!on && g.dataset.project !== on));
+  });
+}
+
+window.onhashchange = () => { const k = location.hash.slice(1); if (k && k !== tab && TABS.some(([t]) => t === k)) { tab = k; nav(); render(); } };
+loadState().then(() => { nav(); render(); }).catch((e) => { $('#main').innerHTML = `<p class="msg err">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

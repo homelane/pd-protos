@@ -1,0 +1,366 @@
+{
+  "compiled": "2026-12-08",
+  "method": "Public maker pages and catalogue PDFs, text extracted locally. Numbers only where a maker source states them. 'inference' fields are marked as such and are not facts.",
+  "makers": [
+    {
+      "maker": "Hettich",
+      "system": "Sensys concealed hinges (8645i 110°, 8631i, thick/thin door variants) with mounting plate system 8099",
+      "kind": "hinge",
+      "data": {
+        "cup_diameter_mm": 35,
+        "cup_depth_mm": 12.8,
+        "door_thickness_mm_8645i": "15-22",
+        "opening_angles_deg_published": [95, 110],
+        "cup_screw_patterns_mm": {"TH": "52 x 5.5", "TB": "45 x 9.5", "TS": "48 x 6"},
+        "cup_distance_C_mm_range_in_tables": "3-6",
+        "overlay_types": {"full_overlay_basis_B_mm": 12.5, "half_overlay_basis_B_mm": 3, "inset_basis_B_mm": -4},
+        "full_overlay_max_mm": 19,
+        "mounting_plate_distance_formula": {"overlay": "D = C + 12.5 - A", "half_overlay": "D = C + 3.0 - A", "inset": "D = C - 4.0 + F"},
+        "mounting_plate_distances_D_mm": [0, 1.5, 3, 5],
+        "mounting_plate_hole_line_mm": [37, 28],
+        "mounting_plate_hole_spacing_mm": 32,
+        "mounting_plate_height_adjustment_mm": "±2 (dowel/press-in) or ±3 (screw)",
+        "overlay_adjustment_mm": "±2",
+        "depth_adjustment_mm": "+3 / -2",
+        "hinge_count_rule": {
+          "published_basis": "Door width up to 600 mm; guide values for 19 mm chipboard, density 750 kg/m3",
+          "height_bands_mm": [900, 1600, 2000, 2400],
+          "hinges_per_band": null,
+          "hinges_per_band_inference": "2 / 3 / 4 / 5 (the diagram is an image; counts not extractable as text; inference, verify)",
+          "weight_limits_per_band_kg": null,
+          "note": "Hettich: diagram is a guide only; trial mounting if in doubt; hinge spacing as large as possible"
+        },
+        "max_door_weight_kg": null,
+        "max_door_width_mm_for_rule": 600
+      },
+      "system32": true,
+      "notes": "Mounting plates sit on the 37 mm hole line with 32 mm hole spacing, i.e. directly on a System 32 front line. Hinge-count weights per band not readable from the PDF (image). A secondary source (slideshare copy) quotes 7 hinges for 2800 mm and 22 kg max; not used as fact.",
+      "sources": [
+        "https://web.hettich.com/fileadmin/media/Sensys_Catalogue_11309_en.pdf",
+        "https://shop.hettich.com/ca_EN/Hinges/Concealed-hinges/Sensys-fast-assembly-concealed-hinges/Hinges/Sensys-thin-door-hinge%2C-door-thickness-from-10-mm%2C-with-integrated-silent-system-%28Sensys-8646i%29%2C-nickel-plated%2C-overlay%2C-Opening-angle-110%C2%B0%2C-TB-drilling-pattern-45-x-9-5-mm%2C-for-pressing-in-%288-%C3%B8-x-8%29/p/9094301"
+      ]
+    },
+    {
+      "maker": "Hettich",
+      "system": "TopLine XL K2 (top running, overlay)",
+      "kind": "sliding door",
+      "data": {
+        "tracks": 2, "door_position": "overlay", "doors": [2, 3, 4],
+        "door_weight_classes_kg": [60, 80, 100],
+        "door_thickness_mm_by_class": {"60": "18-30", "80": "22-30", "100": "32-40"},
+        "door_height_max_mm": 3000, "door_width_mm": "600-2000",
+        "height_adjustment_mm": "±3", "overlay_adjustment_mm": "±10",
+        "test_standard": "EN 15706 level 3",
+        "door_width_formula": null, "overlap_mm": null, "top_clearance_mm": null, "bottom_clearance_mm": null,
+        "min_carcass_depth_mm": null, "profile_sizes_mm": null
+      },
+      "system32": null,
+      "notes": "India master catalogue (June 2022) gives ranges only; planning dimensions (width formula, clearances, carcass depth) not in the fetched sources. Header page says panel thickness 18-50 mm; detail page says 18-30/22-30/32-40.",
+      "sources": ["https://web.hettich.com/fileadmin/Company_website/HIN/Media/HIN_Sliding_Fittings.pdf"]
+    },
+    {
+      "maker": "Hettich",
+      "system": "TopLine L (top running, overlay)",
+      "kind": "sliding door",
+      "data": {
+        "tracks": 2, "door_position": "overlay", "doors": [2, 3],
+        "door_weight_max_kg": 50,
+        "door_thickness_mm": "18-50 (sets for 18-30 and 35-50)",
+        "door_height_max_mm": 2600,
+        "door_width_mm": {"2_door": "550-1500", "3_door": "550-1350"},
+        "height_adjustment_mm": "±3",
+        "bottom_guide_options": ["STB 11 regular", "STB 11 screw-on", "STB 12 screw-front"],
+        "door_types": ["wooden", "aluminium framed"],
+        "test_standard": "EN 15706 level 3",
+        "door_width_formula": null, "overlap_mm": null, "top_clearance_mm": null, "bottom_clearance_mm": null,
+        "min_carcass_depth_mm": null
+      },
+      "system32": null,
+      "notes": "Other Hettich regions list door width 700-1500 mm. Width formula and clearances are in Hettich's technical catalogue / Technical Assistant, which could not be fetched (file over size limit or offline).",
+      "sources": ["https://web.hettich.com/fileadmin/Company_website/HIN/Media/HIN_Sliding_Fittings.pdf"]
+    },
+    {
+      "maker": "Hettich",
+      "system": "TopLine 1 (top running, inset)",
+      "kind": "sliding door",
+      "data": {"tracks": 2, "door_position": "inset", "doors": [2, 3], "door_weight_classes_kg": [50, 75], "door_thickness_mm": "16-19", "door_height_max_mm": 2500, "door_width_mm": "500-3000", "height_adjustment_mm": "±2 (optional)", "bottom_guides": ["STB 11", "STB 12", "STB 35"]},
+      "system32": null,
+      "notes": "Planning formulas not in fetched source.",
+      "sources": ["https://web.hettich.com/fileadmin/Company_website/HIN/Media/HIN_Sliding_Fittings.pdf"]
+    },
+    {
+      "maker": "Hettich",
+      "system": "TopLine 110 / SysLine S (light top running, inset)",
+      "kind": "sliding door",
+      "data": {
+        "TopLine_110": {"tracks": 1, "door_weight_max_kg": 20, "door_height_max_mm": 2000, "door_width_mm": "500-1500", "door_thickness_mm": "16-19", "min_top_panel_thickness_mm": 19},
+        "SysLine_S": {"tracks": 2, "door_weight_max_kg": 15, "door_height_max_mm": 1500, "door_width_mm": "400-1000", "door_thickness_mm": "16-19", "top_panel_min_mm": "over 16"}
+      },
+      "system32": null,
+      "notes": "Too short for full-height wardrobes (SysLine S 1500 mm); TopLine 110 up to 2000 mm.",
+      "sources": ["https://web.hettich.com/fileadmin/Company_website/HIN/Media/HIN_Sliding_Fittings.pdf"]
+    },
+    {
+      "maker": "Hettich",
+      "system": "SlideLine 16 (bottom running)",
+      "kind": "sliding door",
+      "data": {"door_width_mm": "750-1500", "door_height_max_mm": 2400, "door_thickness_mm": "18-24", "door_weight_classes_kg": [60, 80], "track_lengths_mm": [2000, 3000], "profile_dim_mm_shown": 40},
+      "system32": null,
+      "notes": "Catalogue text says max 60 kg in one place and 80 kg in set names; treat as 60 kg until confirmed. SlideLine M / 55 / 56 pages exist in the same catalogue but were not fully extracted.",
+      "sources": ["https://web.hettich.com/fileadmin/Company_website/HIN/Media/HIN_Sliding_Fittings.pdf"]
+    },
+    {
+      "maker": "Hettich",
+      "system": "Cargo wardrobe accessories (India) and telescopic trouser holder",
+      "kind": "pull-out",
+      "data": {
+        "cargo_trouser_pull_out_WxDxH_mm": "836 x 500 x 120", "cargo_trouser_capacity": "10 trousers",
+        "cargo_tie_belt_pull_out_WxDxH_mm": "125 x 500 x 100",
+        "cargo_laundry_WxDxH_mm": "220 x 500 x 580",
+        "telescopic_trouser_holder_9279066": {"min_inside_cabinet_width_mm": 362, "min_inside_cabinet_depth_mm": 510, "product_depth_mm": 458, "width_mm": 338, "height_mm": 44, "load_kg": 10, "mounting": "cabinet side, left or right"}
+      },
+      "system32": null,
+      "notes": "Inference: 836 mm trouser pull-out fits a 900 mm carcass with 18 mm sides less clearance; not stated by Hettich.",
+      "sources": ["https://www.hettich.com/en-in/cargo-wire-products/cargo-wardrobe-accessories", "https://shop.hettich.com/lv_EN/p/9279066"]
+    },
+    {
+      "maker": "Hettich",
+      "system": "System 32 hole lines (drilling jigs)",
+      "kind": "shelf",
+      "data": {"front_hole_line_setback_mm": 37, "secondary_line_mm": "13 from front (Systema Top 2000 only)", "hole_diameter_mm": 5, "hole_pitch_mm": 32, "rear_hole_line": "stop provided to locate rear line; 37 mm from rear edge per Hettich guide (search snippet only)", "first_hole_rule": "first and last holes equidistant from top and bottom edge (Hettich guide, search snippet only)"},
+      "system32": true,
+      "notes": "37 mm front line confirmed on Hettich page. 5 mm, 32 mm pitch, rear 37 mm and symmetric rule were seen only in a search snippet of Hettich's Ratgeber Möbeltechnik PDF, which could not be fetched (over size limit).",
+      "sources": ["https://hta.hettich.com/en-de/further-products/assembly-machinery/hole-lines", "https://diy.hettich.com/fileadmin/Media_Center/Catalogue/Ratgeber_Moebeltechnik_de_en_05-2021.pdf"]
+    },
+    {
+      "maker": "Häfele",
+      "system": "Metalla 310 / Metalla 540 110° concealed hinges",
+      "kind": "hinge",
+      "data": {
+        "cup_diameter_mm": 35, "opening_angle_deg": 110,
+        "door_thickness_mm": {"Metalla_310": "14-22", "Metalla_540": "14-25"},
+        "cup_screw_patterns_mm": ["45/9.5", "48/6"],
+        "min_cup_distance_E_mm": {"45/9.5": 12, "48/6": 12.5},
+        "distance_to_cup_E_mm_range": "3-7",
+        "mounting_plate_heights_mm": [0, 2, 3, 4, 5, 6, 7],
+        "overlay_types": ["full overlay (10-18 mm in table)", "half overlay (1-9 mm)", "inset (gap 0-8 mm)"],
+        "adjustment_mm": {"side": "±3", "height": "±2 via plate", "depth": "±2"},
+        "min_gap_F_mm_example": "Metalla 310, 19 mm door, E=5: 2.8 mm",
+        "hinge_count_rule": {"published": "chart: 2-5 hinges for door heights 500-2500 mm, door width 600 mm", "exact_breakpoints": null},
+        "max_door_weight_kg": null
+      },
+      "system32": "partly",
+      "notes": "Häfele's hinge chart is graphic; band limits not extractable. Mounting-plate hole pattern (37/32) not confirmed in the fetched pages (plates are on pages 9.13.6-22, not fetched). Metalla 510 blind-corner: 35 mm cup, 11 mm deep, 45/9.5 pattern (retailer listing, not used as fact).",
+      "sources": ["https://files.hafele.co.uk/CatalogFiles/www/23T9-16.pdf", "https://files.hafele.co.uk/CatalogFiles/www/23T9-15A.pdf", "https://files.hafele.co.uk/CatalogFiles/www/23T9-15.pdf", "https://files.hafele.co.uk/CatalogFiles/www/23T9-14.pdf"]
+    },
+    {
+      "maker": "Häfele",
+      "system": "HAWA-Combino 65 H VF OL and 80 H VF OL (overlay wardrobe doors)",
+      "kind": "sliding door",
+      "data": {
+        "doors": [2, 3], "door_position": "overlay", "rollers": 2,
+        "Combino_65": {"door_weight_max_kg": 65, "door_height_max_mm": 2600, "door_width_max_mm": 1400, "door_thickness_mm": "19-40"},
+        "Combino_80": {"door_weight_max_kg": 80, "door_height_max_mm": 2800, "door_width_max_mm": 1600, "door_thickness_mm": "19-40"},
+        "height_adjustment_mm": "+4 / -2",
+        "door_width_formula": {"2_doors": "B = (A + 16) / 2", "3_doors": "B = (A + 36) / 3", "A": "cabinet width (outside)"},
+        "overlap_mm_inference": "2 doors: 16 mm total extra over A; 3 doors: 36 mm total (inference from formula, not stated as overlap)",
+        "door_straightener_required": true
+      },
+      "system32": null,
+      "notes": "Häfele UK catalogue text says 'bottom running with 2 rollers' while the heading says top-running sliding wardrobe doors; check the drawing. Clearances and carcass depth are on the drawing (not extractable as text).",
+      "sources": ["https://files.hafele.co.uk/CatalogFiles/www/25S1-54.pdf", "https://files.hafele.co.uk/CatalogFiles/www/25S1-58.pdf"]
+    },
+    {
+      "maker": "Häfele",
+      "system": "HAWA-Combino 35 IF (inset)",
+      "kind": "sliding door",
+      "data": {"doors": [2, 3], "door_position": "inset", "door_weight_max_kg": 35, "door_height_max_mm": 2200, "door_width_max_mm": 1200, "door_thickness_mm": 19, "height_adjustment_mm": "±3", "door_width_formula": {"aluminium_panel_2_doors": "B = (IA + 26) / 2", "wood_panel_3_doors": "B = (IA + 56) / 3", "IA": "internal cabinet width"}, "track_lengths_m": [2.5, 3.5]},
+      "system32": null,
+      "notes": "Formula labels as printed in the catalogue.",
+      "sources": ["https://files.hafele.co.uk/CatalogFiles/www/25S1-50.pdf"]
+    },
+    {
+      "maker": "Häfele",
+      "system": "Häfele PS40.1 flush and PS48.1 sliding door systems",
+      "kind": "sliding door",
+      "data": {
+        "PS40_1": {"door_weight_max_kg": 60, "door_thickness_mm": "16-55", "door_width_mm": "890-1800 (600 single door)", "height_adjustment_mm": "-4/+6", "door_width_formula": "Door width = (W - X - 2Y) / 2, X min 2", "rail_length_mm": 3050},
+        "PS48_1": {"door_weight_max_kg": 80, "door_width_min_mm": 760, "door_thickness_mm": "18-28 (to 53 special)", "height_adjustment_mm": "±3", "drawing_shows_32mm_spacings": true, "straighteners_recommended": "doors over 900 wide and 2000 high"}
+      },
+      "system32": "partly",
+      "notes": "PS48.1 drawing has 32 mm spacings and 25 mm offsets; meaning of each not stated in text. W, X, Y for PS40.1 defined on drawing only.",
+      "sources": ["https://files.hafele.co.uk/CatalogFiles/www/25S1-80.pdf", "https://files.hafele.co.uk/CatalogFiles/www/25S1-62.pdf"]
+    },
+    {
+      "maker": "Häfele",
+      "system": "Slido F-Line18 50A (bottom running) and Slido Classic (room doors)",
+      "kind": "sliding door",
+      "data": {
+        "F_Line18_50A": {"door_weight_max_kg": 50, "min_door_thickness_mm": 16, "min_door_width_mm": 380, "height_adjustment_mm": "±4", "running_position": "bottom", "recess_formula": "K = 20 - X, X ≤ 20 mm"},
+        "Slido_Classic_2_doors_formula": "TB = (LM + 129) / 2 (TB door width, LM internal width) - search snippet of a Häfele US sheet, not opened"
+      },
+      "system32": null,
+      "notes": "Slido Classic is mainly a room-door range; its wardrobe use is not confirmed.",
+      "sources": ["https://files.hafele.co.uk/CatalogFiles/www/25S1-70.pdf", "https://s3.amazonaws.com/s3-absupply-net/pdf/hafele/940-43-120-pdf17-19.pdf"]
+    },
+    {
+      "maker": "Häfele",
+      "system": "Dresscode wardrobe lift; Servetto pull-down rail; pull-down rail 2004",
+      "kind": "pull-out",
+      "data": {
+        "internal_width_bands_mm": ["440-610", "600-1000", "770-1200"],
+        "dresscode_load_kg": "≥10", "dresscode_fixing": "plugs into 5 mm drill holes; rear row of series drilled holes or centre of side panel",
+        "rail_2004_installed_height_mm": 850, "rail_diameter_mm": 22, "load_kg": "1.6 min - 10 max",
+        "spacer_frame_mm": "258 x 20 x 151 (for inset doors)",
+        "drawing_dims_mm": [280, 830, 642, 622, 365]
+      },
+      "system32": "partly",
+      "notes": "Dresscode lift fits the System 32 rear hole row (5 mm holes) - stated. Width bands are internal widths, so a 600 carcass (564 internal at 18 mm sides, inference) needs the 440-610 band.",
+      "sources": ["https://files.hafele.co.uk/CatalogFiles/www/20D2-25.pdf", "https://files.hafele.co.uk/CatalogFiles/www/20D2-66.pdf"]
+    },
+    {
+      "maker": "Ebco",
+      "system": "Linear Hinge 3D, 125° overlay, thick door 15-35, 155° zero protrusion",
+      "kind": "hinge",
+      "data": {
+        "cup_diameter_mm": 35,
+        "cup_depth_mm": {"linear_3D": 11.4, "125": 13, "thick_door": 11.5, "155": 11.5},
+        "cup_edge_distance_mm_125": 4,
+        "opening_angles_deg": {"linear_3D": 105, "125": 125, "thick_door": 95, "155": 155},
+        "door_thickness_mm": {"linear_3D": "14-22", "thick_door": "15-35", "155": "16-24"},
+        "side_panel_thickness_mm": {"thick_door": "17-22", "155": "17-21"},
+        "overlay_types": {"linear_3D": ["full", "half", "inset"], "125": ["full"], "thick_door": ["overlay", "half overlay"], "155": ["overlay", "half overlay"]},
+        "hinge_count_rule": {"linear_3D": "2 hinges for 900 x 600 mm door, 6 kg", "125": "2 hinges for 850 x 550 mm door"},
+        "drawing_numbers_155_mm": {"cup_screw_pattern": "45 x 9.5", "plate_hole_line_inference": 37, "plate_hole_spacing_inference": 32},
+        "drilling_template": "HDT1, 1:1 plastic, cup 35 x 12 mm deep"
+      },
+      "system32": "partly",
+      "notes": "Ebco publishes the 2-hinge limit only; no table for 3-5 hinges on tall doors (not published). 37 and 32 appear on the 155° hinge drawing; reading them as plate line and spacing is an inference.",
+      "sources": ["https://ebco.in/download/aug-2021/speciality-hinges.pdf"]
+    },
+    {
+      "maker": "Ebco",
+      "system": "Hi-Slide wardrobe sliding systems",
+      "kind": "sliding door",
+      "data": {
+        "types": ["overlay", "inline", "inset", "walk-in"],
+        "Hi_Slide_Topper_16_46": {"door_weight_max_kg": 80, "door_thickness_mm": "16-46", "doors": "2 and 3 overlay, top running", "soft_close_open": true},
+        "Hi_Slide_Topper_18_20_20_25": {"door_weight_max_kg": 50, "door_thickness_mm": ["18-20", "20-25"]},
+        "Hi_Slide_Inline_Euro_60": {"door_weight_max_kg": 60, "door_thickness_max_mm": 45, "max_wardrobe_width_mm": 3000, "doors": 2},
+        "Hi_Slide_and_Fold_20_25": {"door_weight_kg": "20-25", "door_width_mm": "300-600", "door_thickness_min_mm": 16},
+        "Hi_Slide_Twin": {"load_kg": 120, "min_shutter_thickness": "1 inch"},
+        "walk_in": "floor to ceiling, 9 mm panels",
+        "door_width_formula": null, "overlap_mm": null, "clearances_mm": null, "min_carcass_depth_mm": null
+      },
+      "system32": null,
+      "notes": "Ebco names Hi Slide 90, 50/50 Plus, 60, 45 Regular/Dome, SD 15 without numbers in this brochure. A newer May 2021 brochure exists but is too large to fetch.",
+      "sources": ["https://ebco.in/download/jan-2020/livsmart-brochure-jan-2020.pdf"]
+    },
+    {
+      "maker": "Ebco",
+      "system": "Pro Motion drawer systems (N series, S2)",
+      "kind": "drawer runner",
+      "data": {
+        "N_series": {"heights_mm": [80, 176, 185], "lengths_mm": [400, 450, 500, 550], "load_kg": {"400-450": 30, "500-550": 65}},
+        "S2_series": {"heights_mm": [90, 120, 175], "lengths_mm": [450, 500, 550], "load_kg": 50},
+        "hole_positions_from_front_mm": null, "width_deduction_mm": null
+      },
+      "system32": null,
+      "notes": "Internal-drawer fascia kits listed; drilling not published in brochure.",
+      "sources": ["https://ebco.in/download/jan-2020/livsmart-brochure-jan-2020.pdf"]
+    },
+    {
+      "maker": "Ebco",
+      "system": "Wardrobe lifts, pull-outs, organisers, rails",
+      "kind": "pull-out",
+      "data": {
+        "wardrobe_lift_side_mount_15_cabinet_width_mm": "800-1200",
+        "wardrobe_super_lift_flexi_20_cabinet_width_mm": "800-1200",
+        "wardrobe_lift_side_mount_10_soft_cabinet_width_mm": "750-1150",
+        "pullout_hanger_trouser_saree_cabinet_width_mm": [450, 750],
+        "trouser_saree_rack_6_plus_6_cabinet_width_mm": "800-1200",
+        "soft_close_pullouts_internal_width_mm": [414, 564, 864],
+        "jewellery_organiser_cabinet_width_mm": [450, 600, 900],
+        "makeup_kit_min_drawer_depth_mm": 450,
+        "mirror_pullout_sizes_mm": [600, 900, 1200],
+        "mirror_min_rotation_width_mm": 230,
+        "wardrobe_rail_oval_lengths_m": [1, 2, 3.66],
+        "rail_codes": ["WRF-RA oval", "WRF-RR rectangular rail and bracket", "WRF-RAC connector", "TH12 tie and belt holder"]
+      },
+      "system32": null,
+      "notes": "Inference: 414/564/864 = 450/600/900 carcass minus two 18 mm sides; Ebco does not state the side thickness.",
+      "sources": ["https://ebco.in/download/jan-2020/livsmart-brochure-jan-2020.pdf"]
+    },
+    {
+      "maker": "Tyrox",
+      "system": "Cabinet hinge, drawers, telescopic channel",
+      "kind": "hinge",
+      "data": {
+        "hinge": {"opening_angle_deg": 105, "load_per_hinge_kg": 7, "material": "nickel plated steel", "cup_diameter_mm": null, "boring_distance_mm": null, "mounting_plate": null, "overlay_types": null},
+        "drawer": {"depth_mm": 500, "load_kg": 35, "cycles": 50000},
+        "telescopic": {"ball_bearing_strips": 3, "soft_close": true, "lengths_mm": null, "load_kg": null},
+        "sliding_wardrobe_system": null, "wardrobe_accessories": null
+      },
+      "system32": null,
+      "notes": "tyrox.in lists hinges, tambour units, drawers, gas springs, telescopic channels, wire baskets, bottle pull-outs, cup and saucer. No catalogue, drilling data or wardrobe sliding system published.",
+      "sources": ["https://www.tyrox.in/", "https://www.tyrox.in/products/hinge/", "https://www.tyrox.in/products/drawers/", "https://www.tyrox.in/products/telescopic/"]
+    },
+    {
+      "maker": "Blum",
+      "system": "CLIP top / CLIP top BLUMOTION hinges (reference)",
+      "kind": "hinge",
+      "data": {
+        "cup_boring_depth_mm_blumotion": 13,
+        "mounting_plates": ["37/32", "28/32", "20/32"],
+        "hinge_count_rule": {"2_hinges_kg": "4-6", "3_hinges_kg": "6-12", "basis_front_width_mm": 600, "door_up_to_650_wide": "add one hinge", "tall_narrow_doors": "may need 3 even below 6 kg"},
+        "hinge_count_by_height": null
+      },
+      "system32": true,
+      "notes": "37/32 plate = hole line 37 mm, 32 mm spacing (Blum designation). Blum's height table is an image; not extractable.",
+      "sources": ["https://ea.blum.com/en/number-of-hinges/", "https://publications.blum.com/2024/catalogue/id/123/", "https://blum.com/us/en/products/hingesystems/clip-top-blumotion/assembly"]
+    },
+    {
+      "maker": "Blum",
+      "system": "TANDEM runners (reference)",
+      "kind": "drawer runner",
+      "data": {"inside_drawer_width_mm": "opening width - 42 (quoted from Blum instructions by Popular Woodworking; not opened on blum.com)"},
+      "system32": null,
+      "notes": "Kitchen runner data applies; not repeated here.",
+      "sources": ["https://popularwoodworking.com/editors-blog/sizing-parts-for-drawers-on-blum-tandem-slides"]
+    }
+  ],
+  "standard_sizes": {
+    "carcass_widths_mm_maker_evidence": {"450_600_900": "Ebco organisers designed for 450/600/900 mm cabinets; internal 414/564/864", "750_800_1200": "Ebco lifts and racks for 750-1200 mm cabinets", "hafele_lift_internal_bands": ["440-610", "600-1000", "770-1200"]},
+    "wardrobe_heights_mm": {"2100": "not published by any maker found", "2400": "not published as a standard; Hettich SlideLine 16 max door 2400, TopLine L 2600, TopLine XL 3000", "loft": "not published"},
+    "hanging_rail_heights": "not published by Hettich, Häfele, Ebco, Tyrox or Blum in the sources found. Häfele pull-down rail installed height 850 mm (a lift, not a fixed rail).",
+    "hinge_height_bands_mm_hettich": [900, 1600, 2000, 2400]
+  },
+  "sources": [
+    "https://web.hettich.com/fileadmin/media/Sensys_Catalogue_11309_en.pdf",
+    "https://web.hettich.com/fileadmin/Company_website/HIN/Media/HIN_Sliding_Fittings.pdf",
+    "https://www.hettich.com/en-in/cargo-wire-products/cargo-wardrobe-accessories",
+    "https://shop.hettich.com/lv_EN/p/9279066",
+    "https://hta.hettich.com/en-de/further-products/assembly-machinery/hole-lines",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-14.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-15.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-15A.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/23T9-16.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/25S1-50.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/25S1-54.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/25S1-58.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/25S1-62.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/25S1-70.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/25S1-80.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/20D2-25.pdf",
+    "https://files.hafele.co.uk/CatalogFiles/www/20D2-66.pdf",
+    "https://ebco.in/download/aug-2021/speciality-hinges.pdf",
+    "https://ebco.in/download/jan-2020/livsmart-brochure-jan-2020.pdf",
+    "https://www.tyrox.in/",
+    "https://www.tyrox.in/products/hinge/",
+    "https://www.tyrox.in/products/drawers/",
+    "https://www.tyrox.in/products/telescopic/",
+    "https://ea.blum.com/en/number-of-hinges/",
+    "https://publications.blum.com/2024/catalogue/id/123/",
+    "https://blum.com/us/en/products/hingesystems/clip-top-blumotion/assembly"
+  ]
+}

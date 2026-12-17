@@ -1,0 +1,199 @@
+[
+  {
+    "n": 2,
+    "file": "2026-06-25-first_call.txt",
+    "at": "2026-06-25T11:05:00+05:30",
+    "kind": "first_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "inside_sales"
+    ],
+    "durationMin": 10,
+    "excerpt": "So does HomeLane do kitchens for older people? Where she doesn't have to bend for anything?",
+    "themes": [
+      "household",
+      "elder-friendly kitchen",
+      "budget",
+      "move-in before Navratri",
+      "carpenter worry",
+      "studio visit"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 3,
+    "file": "2026-06-26-confirm_call.txt",
+    "at": "2026-06-26T18:10:00+05:30",
+    "kind": "confirm_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "sales_champ",
+      "customer_mother_in_law",
+      "customer_daughter"
+    ],
+    "durationMin": 6,
+    "excerpt": "She says no wheelchair, she has her stick. But she'd like a chair to sit down in between.",
+    "themes": [
+      "visit confirmed",
+      "access for his mother",
+      "floor plan",
+      "in writing"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 5,
+    "file": "2026-06-27-confirm_call.txt",
+    "at": "2026-06-27T09:20:00+05:30",
+    "kind": "confirm_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "sales_champ",
+      "customer_husband",
+      "customer_daughter"
+    ],
+    "durationMin": 3,
+    "excerpt": "Please come down to B2, not B1, B1 fills up by eleven on Saturdays. Park anywhere near the lift, and I'll be waiting at the lift for you.",
+    "themes": [
+      "visit confirmed",
+      "traffic",
+      "parking B2",
+      "floor plan read"
+    ],
+    "mood": "calm"
+  },
+  {
+    "n": 6,
+    "file": "2026-06-27-ec_visit.txt",
+    "at": "2026-06-27T11:30:00+05:30",
+    "kind": "ec_visit",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "customer_daughter",
+      "customer_mother_in_law",
+      "sales_champ",
+      "designer_1"
+    ],
+    "durationMin": 55,
+    "excerpt": "No. Sorry, no. It's like a hospital. ... No, wait, this one. This one I like.",
+    "themes": [
+      "no all-white",
+      "steel-blue kitchen",
+      "elder-friendly kitchen",
+      "matte where hands reach",
+      "mauve wardrobe",
+      "TV wall",
+      "budget range",
+      "carpenter worry",
+      "first design meeting booked"
+    ],
+    "mood": "delighted"
+  },
+  {
+    "n": 7,
+    "file": "2026-07-04-design_session.txt",
+    "at": "2026-07-04T11:00:00+05:30",
+    "kind": "design_session",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "designer_1",
+      "customer_mother_in_law",
+      "customer_daughter"
+    ],
+    "durationMin": 70,
+    "excerpt": "It's good, but where does Amma do her puja? And where do the plates go?",
+    "themes": [
+      "first design v1",
+      "kitchen walkthrough",
+      "his mother on video",
+      "puja unit missing",
+      "crockery unit missing",
+      "budget creep",
+      "photos asked for"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 10,
+    "file": "2026-07-12-design_session.txt",
+    "at": "2026-07-12T17:00:00+05:30",
+    "kind": "design_session",
+    "mode": "video",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "designer_1",
+      "customer_mother_in_law",
+      "customer_daughter"
+    ],
+    "durationMin": 45,
+    "excerpt": "I'm not worried about today's number, I'm worried about the direction. We said fifteen, not seventeen, and this is exactly how people get to seventeen.",
+    "themes": [
+      "design v2",
+      "puja unit",
+      "crockery unit",
+      "where the money goes",
+      "budget creep",
+      "study table",
+      "price on booking"
+    ],
+    "mood": "engaged"
+  },
+  {
+    "n": 11,
+    "file": "2026-07-18-alignment.txt",
+    "at": "2026-07-18T11:00:00+05:30",
+    "kind": "alignment",
+    "mode": "in_person",
+    "participants": [
+      "customer",
+      "customer_husband",
+      "customer_mother_in_law",
+      "customer_daughter",
+      "designer_1",
+      "sales_champ"
+    ],
+    "durationMin": 60,
+    "excerpt": "She says, this is not a shelf. This is a proper devara mane.",
+    "themes": [
+      "design v3 agreed",
+      "puja jaali sample",
+      "puja shelf higher",
+      "mauve approved",
+      "study table",
+      "booking explained",
+      "payment steps",
+      "move-in date"
+    ],
+    "mood": "delighted"
+  },
+  {
+    "n": 12,
+    "file": "2026-07-22-payment_call.txt",
+    "at": "2026-07-22T19:30:00+05:30",
+    "kind": "payment_call",
+    "mode": "call",
+    "participants": [
+      "customer",
+      "sales_champ"
+    ],
+    "durationMin": 9,
+    "excerpt": "Ten percent of that is [amount].",
+    "themes": [
+      "booking amount",
+      "order value before GST",
+      "price held on release 25",
+      "refund terms",
+      "payment link",
+      "pay on Sunday"
+    ],
+    "mood": "calm"
+  }
+]

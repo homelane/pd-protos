@@ -1,0 +1,228 @@
+{
+  "run": "2026-11-14T12-29-58",
+  "model": "claude-sonnet-5-5",
+  "at": "2026-11-14T12:30:56.146Z",
+  "cost": 0.1258,
+  "results": [
+    {
+      "code": "HLS-APP-0234-000001-000",
+      "sku_id": "sku-93ca9501-76eb-46b0-bd79-45d245895cfa",
+      "name": "Samsung 55 inch Crystal 4k UHD TV (UA55U8300HULXL)",
+      "photos": 6,
+      "size": {
+        "width_mm": 1230,
+        "depth_mm": 52,
+        "height_mm": 758
+      },
+      "params": {
+        "style": "flat",
+        "stated_with_stand": true,
+        "stand": "feet",
+        "stand_h_mm": 48,
+        "stand_d_mm": 237,
+        "feet_inset_pct": 17,
+        "stand_w_mm": 60,
+        "stand_colour": "#1c1c1e",
+        "bezel_mm": 7,
+        "chin_mm": 10,
+        "bezel_colour": "#141416",
+        "panel_mm": 25,
+        "housing": "lower",
+        "housing_pct": 55,
+        "back_colour": "#1a1a1c",
+        "logo": false,
+        "logo_colour": "#888888",
+        "frame_mm": 8,
+        "frame_colour": "#141416"
+      },
+      "seen": "Front photo: black thin-bezel flat panel, two small blade feet about 17% in from each end, no logo on the chin. Side photo: slim top with a stepped deeper housing over the lower half. The listing's 75.8 cm is the height with stand and 23.7 cm is the depth with stand, so the feet are set to 237 mm deep to match the overall depth. Stand height, foot width and back colour are estimated from the typical model.",
+      "done": {
+        "matches": "The render is a black flat panel with thin bezels and two small blade feet about 17% in from each end. It has no chin logo, which matches the photos. The housing steps out over the lower part of the back, as in the side photo. The overall size is 1230 x 237 x 758 mm with the stand included, which fits the listing: 75.8 cm is the height with stand and 23.7 cm is the depth with stand.",
+        "cannot_show": "The screen is always drawn dark, so the Crystal UHD picture isn't shown. The exact shape of the stepped housing, the curved taper of the top edge and the real foot shape can only be approximated. The stand height, foot width and back colour are estimated from the typical model, because the photos don't show them."
+      },
+      "rounds": [
+        {
+          "params": {
+            "style": "flat",
+            "stated_with_stand": true,
+            "stand": "feet",
+            "stand_h_mm": 48,
+            "stand_d_mm": 200,
+            "feet_inset_pct": 17,
+            "stand_w_mm": 60,
+            "stand_colour": "#1c1c1e",
+            "bezel_mm": 7,
+            "chin_mm": 10,
+            "bezel_colour": "#141416",
+            "panel_mm": 25,
+            "housing": "lower",
+            "housing_pct": 55,
+            "back_colour": "#1a1a1c",
+            "logo": false,
+            "logo_colour": "#888888",
+            "frame_mm": 8,
+            "frame_colour": "#141416"
+          },
+          "seen": "Front photo: black thin-bezel flat panel, two small blade feet near the ends (about 17% in), no visible logo on chin. Side photo: tapering slim top with a stepped deeper housing over the lower half. The listing's 75.8 cm is the height including the stand (the store's order is mislabelled) and 23.7 cm is the depth with stand; 52 mm is the body depth. Stand height, foot width and the back colour are estimated from the typical model, not shown.",
+          "cost": 0.0227
+        },
+        {
+          "params": {
+            "style": "flat",
+            "stated_with_stand": true,
+            "stand": "feet",
+            "stand_h_mm": 48,
+            "stand_d_mm": 237,
+            "feet_inset_pct": 17,
+            "stand_w_mm": 60,
+            "stand_colour": "#1c1c1e",
+            "bezel_mm": 7,
+            "chin_mm": 10,
+            "bezel_colour": "#141416",
+            "panel_mm": 25,
+            "housing": "lower",
+            "housing_pct": 55,
+            "back_colour": "#1a1a1c",
+            "logo": false,
+            "logo_colour": "#888888",
+            "frame_mm": 8,
+            "frame_colour": "#141416"
+          },
+          "seen": "Front photo: black thin-bezel flat panel, two small blade feet about 17% in from each end, no logo on the chin. Side photo: slim top with a stepped deeper housing over the lower half. The listing's 75.8 cm is the height with stand and 23.7 cm is the depth with stand, so the feet are set to 237 mm deep to match the overall depth. Stand height, foot width and back colour are estimated from the typical model.",
+          "cost": 0.023
+        }
+      ],
+      "cost": 0.0457
+    },
+    {
+      "code": "HLS-APP-0234-000005-000",
+      "sku_id": "50bb911b-8ca3-4e2f-a051-7f7d6113772b",
+      "name": "Samsung 55 inch NEO QLED 4K TV (QA55QN80HAULXL)",
+      "photos": 0,
+      "size": {
+        "width_mm": 1224,
+        "depth_mm": 52,
+        "height_mm": 708
+      },
+      "params": {
+        "style": "flat",
+        "stated_with_stand": false,
+        "stand": "feet",
+        "stand_h_mm": 58,
+        "stand_d_mm": 247,
+        "feet_inset_pct": 10,
+        "stand_w_mm": 170,
+        "stand_colour": "#2e2f31",
+        "bezel_mm": 6,
+        "chin_mm": 12,
+        "bezel_colour": "#16171a",
+        "panel_mm": 26,
+        "housing": "lower",
+        "housing_pct": 55,
+        "back_colour": "#2a2b2e",
+        "logo": true,
+        "logo_colour": "#8a8d92",
+        "frame_mm": 8,
+        "frame_colour": "#16171a"
+      },
+      "seen": "No photo available; set from what I know of the Samsung QN80-series Neo QLED 55 inch (QA55QN80HAULXL): a flat panel with very thin dark bezels, a slim upper panel with a deeper housing behind the lower part, two slim dark feet near the ends, and a small Samsung logo on the chin. The listing's 1224 x 708 x 52 mm is without stand; the store's with-stand size (765.7 mm high, 247.4 mm deep) gives a stand height of about 58 mm and foot depth of about 247 mm. Colours (dark titan/carbon) are from the series, not a photo.",
+      "done": {
+        "matches": "The overall size is 1224 x 766 mm with the stand, which matches the store's with-stand height of 765.7 mm. The panel is 708 mm high and 1224 mm wide, as listed. The stand is two low feet near the ends, about 58 mm high and 247 mm deep, as the store's with-stand figures give. Other details also fit the QN80 series: very thin dark bezels, a slim top panel, a deeper housing over the lower part (about 52 mm at its deepest), and a small logo on the chin. The colours are dark titan/carbon.",
+        "cannot_show": "I had no photo of this model. The colours, bezel and chin widths, housing depth and foot shape come from my knowledge of the QN80 series, not from this exact unit. The design type cannot draw the real feet's exact blade shape, the rear connection panel, or the exact housing outline. It also cannot draw the screen picture, because the screen is always drawn dark."
+      },
+      "rounds": [
+        {
+          "params": {
+            "style": "flat",
+            "stated_with_stand": false,
+            "stand": "feet",
+            "stand_h_mm": 58,
+            "stand_d_mm": 247,
+            "feet_inset_pct": 10,
+            "stand_w_mm": 170,
+            "stand_colour": "#2e2f31",
+            "bezel_mm": 6,
+            "chin_mm": 12,
+            "bezel_colour": "#16171a",
+            "panel_mm": 26,
+            "housing": "lower",
+            "housing_pct": 55,
+            "back_colour": "#2a2b2e",
+            "logo": true,
+            "logo_colour": "#8a8d92",
+            "frame_mm": 8,
+            "frame_colour": "#16171a"
+          },
+          "seen": "No photo available; set from what I know of the Samsung QN80-series Neo QLED 55 inch (QA55QN80HAULXL): a flat panel with very thin dark bezels, a slim upper panel with a deeper housing behind the lower part, two slim dark feet near the ends, and a small Samsung logo on the chin. The listing's 1224 x 708 x 52 mm is without stand; the store's with-stand size (765.7 mm high, 247.4 mm deep) gives a stand height of about 58 mm and foot depth of about 247 mm. Colours (dark titan/carbon) are from the series, not a photo.",
+          "cost": 0.0183
+        }
+      ],
+      "cost": 0.0183
+    },
+    {
+      "code": "HLS-APP-0234-000012-000",
+      "sku_id": "9f43ed72-d317-49d0-b82e-f5109516cc8c",
+      "name": "Samsung 75 inch Frame 4K TV (QA75LS03HEUXXL)",
+      "photos": 0,
+      "size": {
+        "width_mm": 1682,
+        "depth_mm": 30,
+        "height_mm": 960
+      },
+      "params": {
+        "style": "frame",
+        "stated_with_stand": false,
+        "stand": "none",
+        "stand_h_mm": 0,
+        "stand_d_mm": 40,
+        "feet_inset_pct": 0,
+        "stand_w_mm": 10,
+        "stand_colour": "#1a1a1a",
+        "bezel_mm": 12,
+        "chin_mm": 12,
+        "bezel_colour": "#111111",
+        "panel_mm": 30,
+        "housing": "none",
+        "housing_pct": 10,
+        "back_colour": "#1a1a1a",
+        "logo": false,
+        "logo_colour": "#cccccc",
+        "frame_mm": 25,
+        "frame_colour": "#141414"
+      },
+      "seen": "No photo was available. I set this from what I know of the Samsung The Frame 75\" (QA75LS03HEUXXL, 2024). It is a Frame TV that sits flat to the wall, with a picture-frame rail around the screen and no housing showing. The listing gives the size without the stand as 1682.3 x 960.4 x 29.5 mm, so the stated height does not include a stand. It is wall mounted, so I set no stand. The default bezel is black, and I used that for the rail and bezel colours. Samsung sells other bezel colours (white, teak, beige) as accessories, but black is the standard one. The rail width is an estimate.",
+      "done": {
+        "matches": "The render is 1682 x 30 x 960 mm, which matches the listed size without the stand (1682.3 x 960.4 x 29.5). It is a flat slab with a black picture-frame rail round the dark screen, and it has no housing, no stand and no logo. That fits a wall-mounted Frame TV, which is slim and flat to the wall. The side view shows the uniform thin depth.",
+        "cannot_show": "No photo was available, so the colour and rail width come from what I know of the model, not from the product itself. The standard black bezel is assumed. Samsung's swappable bezels (white, teak, beige) and the matte display's picture are not drawn. The design type also can't show the slim One Connect box on its separate cable, the fine detail of the rail's profile, or the optional studio stand and wall-gap mount."
+      },
+      "rounds": [
+        {
+          "params": {
+            "style": "frame",
+            "stated_with_stand": false,
+            "stand": "none",
+            "stand_h_mm": 0,
+            "stand_d_mm": 40,
+            "feet_inset_pct": 0,
+            "stand_w_mm": 10,
+            "stand_colour": "#1a1a1a",
+            "bezel_mm": 12,
+            "chin_mm": 12,
+            "bezel_colour": "#111111",
+            "panel_mm": 30,
+            "housing": "none",
+            "housing_pct": 10,
+            "back_colour": "#1a1a1a",
+            "logo": false,
+            "logo_colour": "#cccccc",
+            "frame_mm": 25,
+            "frame_colour": "#141414"
+          },
+          "seen": "No photo was available. I set this from what I know of the Samsung The Frame 75\" (QA75LS03HEUXXL, 2024). It is a Frame TV that sits flat to the wall, with a picture-frame rail around the screen and no housing showing. The listing gives the size without the stand as 1682.3 x 960.4 x 29.5 mm, so the stated height does not include a stand. It is wall mounted, so I set no stand. The default bezel is black, and I used that for the rail and bezel colours. Samsung sells other bezel colours (white, teak, beige) as accessories, but black is the standard one. The rail width is an estimate.",
+          "cost": 0.0127
+        }
+      ],
+      "cost": 0.0127
+    }
+  ]
+}

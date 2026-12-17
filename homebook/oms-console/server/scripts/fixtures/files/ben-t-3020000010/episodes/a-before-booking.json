@@ -1,0 +1,879 @@
+[
+  {
+    "n": 1,
+    "at": "2026-06-24T20:12:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Studio visit booked after the website estimate",
+    "summary": "After her website estimate (3 BHK, comfort range, ₹…), the assistant booked a studio visit for Sat 27 Jun at 11:30 at HomeLane HSR Layout. She asked whether the whole family of four, including her mother-in-law, would fit; the assistant said yes, with seating, a lift from the basement and basement parking.",
+    "customerSaid": [
+      "Thanks, will the whole family fit? We are four including my mother-in-law."
+    ],
+    "wants": [
+      "Bring the whole family, his mother included, to the studio"
+    ],
+    "worries": [
+      "Whether the studio suits her 72-year-old mother-in-law"
+    ],
+    "decided": [
+      "Studio visit on Sat 27 Jun, 11:30, HomeLane HSR Layout"
+    ],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "A designer walks them through kitchens and wardrobes at the studio",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "A. Fernandes joined R. Bhat for the kitchens on Sat 27 Jun"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "engaged",
+    "facts": [
+      "Four in the household: the customer, her husband, their daughter (7) and his mother (72)",
+      "Website estimate: 3 BHK, comfort range, ₹…"
+    ]
+  },
+  {
+    "n": 2,
+    "at": "2026-06-25T11:05:00+05:30",
+    "channel": "call",
+    "with": [
+      "T. Iyer (inside sales)"
+    ],
+    "title": "First call with inside sales",
+    "summary": "A warm qualifying call between her meetings. She described the household, his mother's arthritis and Sunday rasam, the rooms (kitchen, three wardrobes, TV wall, maybe a shoe unit), a budget of about [amount] at the most, and the move before Navratri. She told the story of the carpenter who vanished and asked for everything in writing; T. Iyer confirmed the Saturday visit, asked for the floor plan and kitchen photos, and said R. Bhat would call.",
+    "customerSaid": [
+      "So does HomeLane do kitchens for older people? Where she doesn't have to bend for anything?",
+      "About fifteen lakh. Sixteen at the most.",
+      "Last time, the carpenter vanished for three weeks.",
+      "I need things in writing.",
+      "Don't promise, just tell me what it depends on."
+    ],
+    "wants": [
+      "An elder-friendly kitchen: nothing his mother has to bend for",
+      "Kitchen, wardrobes in all three bedrooms, a TV wall, maybe a shoe unit",
+      "Warm, earthy, easy to wipe, one strong colour, not all white",
+      "Move in by mid-October, before Navratri"
+    ],
+    "worries": [
+      "A repeat of the carpenter who took an advance and vanished",
+      "Falling for something and then hearing it costs far more",
+      "His mother bending for heavy vessels"
+    ],
+    "decided": [
+      "Studio visit on Sat 27 Jun stays; bring the builder's floor plan PDF and kitchen photos"
+    ],
+    "promises": [
+      {
+        "byRole": "inside_sales",
+        "name": "T. Iyer",
+        "what": "R. Bhat calls tomorrow to confirm the visit",
+        "by": "2026-06-26",
+        "kept": true,
+        "keptNote": "R. Bhat called Fri 26 Jun at 18:10"
+      },
+      {
+        "byRole": "inside_sales",
+        "name": "T. Iyer",
+        "what": "The designer shows pull-outs and soft-close at the studio",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "his mother pulled a loaded drawer at waist height on Sat 27 Jun"
+      },
+      {
+        "byRole": "inside_sales",
+        "name": "T. Iyer",
+        "what": "Notes passed on so she does not repeat herself",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "R. Bhat and A. Fernandes knew about his mother's knees and the carpenter at the visit"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "inside_sales",
+        "name": "T. Iyer",
+        "said": "That was actually useful.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "She is a product manager, works from home three days a week, and hates surprises",
+      "Rented 2 BHK in Koramangala; a local carpenter there left wardrobes half-finished two years ago",
+      "New home: 3 BHK, Type B3, Wing 4, 1,498 sq ft, Sarjapur Road; keys at the end of May",
+      "Lease ends 31 Oct; his mother wants her first puja in the new home before Navratri",
+      "His mother (72) has arthritis in her knees and wrists, walks with a stick, cooks rasam on Sundays",
+      "Her husband is a banker and keeps the budget"
+    ]
+  },
+  {
+    "n": 3,
+    "at": "2026-06-26T18:10:00+05:30",
+    "channel": "call",
+    "with": [
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Sales champ confirms the studio visit",
+    "summary": "R. Bhat introduced himself while she cooked her daughter's dinner and confirmed Saturday 11:30 for all four. He offered the ramp entrance and a wheelchair; his mother declined the wheelchair and asked only for a chair to rest in, and he promised one with arms by the kitchens. He asked for the floor plan on WhatsApp, and she asked for the visit details in writing.",
+    "customerSaid": [
+      "can you send me, in writing, who we're meeting tomorrow and roughly how long it takes?",
+      "You'll make sure that part happens? Even if we run out of time for other things?",
+      "That's very thoughtful, thank you."
+    ],
+    "wants": [
+      "His mother tries the kitchen drawers first, whatever else is skipped",
+      "The visit plan in writing"
+    ],
+    "worries": [
+      "His mother tiring in the afternoon"
+    ],
+    "decided": [
+      "All four come on Saturday; no wheelchair, a chair with arms instead",
+      "Floor plan and kitchen photos go to R. Bhat on WhatsApp tonight"
+    ],
+    "promises": [
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "A chair with arms near the kitchens for his mother",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "chair ready at the kitchens on Sat 27 Jun"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Pass the floor plan to A. Fernandes tonight",
+        "by": "2026-06-26",
+        "kept": true,
+        "keptNote": "WhatsApp 18:31: passed to the designer"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Send who they meet and how long, in writing",
+        "by": "2026-06-26",
+        "kept": true,
+        "keptNote": "WhatsApp 18:33"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Call on Saturday morning with the parking details",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "called Sat 27 Jun at 09:20"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Kitchens first, his mother tries everything at her own pace",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "kitchens were the first stop of the visit"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "That's very thoughtful, thank you.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "His mother walks with her stick and refuses a wheelchair; she needs a chair with arms to rest and get up from",
+      "His mother speaks Kannada; R. Bhat speaks Kannada with her",
+      "Their daughter asks about purple cupboards"
+    ]
+  },
+  {
+    "n": 4,
+    "at": "2026-06-26T18:22:00+05:30",
+    "channel": "whatsapp",
+    "with": [
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Floor plan and kitchen photos sent",
+    "summary": "Right after the call she sent the builder's floor plan PDF (Type B3, Wing 4) and four photos of the empty kitchen, with a note on the high window and the pipes by the utility door. R. Bhat passed them to A. Fernandes and sent the visit plan in writing.",
+    "customerSaid": [
+      "The window is quite high, you can't see out unless you stand straight.",
+      "Thank you, this is exactly what I wanted."
+    ],
+    "wants": [
+      "The designer to see the actual flat before the visit"
+    ],
+    "worries": [],
+    "decided": [
+      "Visit plan: about an hour, R. Bhat leads, A. Fernandes joins for the kitchens"
+    ],
+    "promises": [
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "A. Fernandes looks at the plan and photos before Saturday",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "the designer had read them by Saturday morning and asked about the window sill at the visit"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "engaged",
+    "facts": [
+      "The kitchen window sill is high",
+      "Water pipes come out in the kitchen corner by the utility door"
+    ]
+  },
+  {
+    "n": 5,
+    "at": "2026-06-27T09:20:00+05:30",
+    "channel": "call",
+    "with": [
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Morning-of call before the studio visit",
+    "summary": "R. Bhat called as the family finished breakfast: the Outer Ring Road was slow near Agara, so take the inner road; park on B2, not B1; he would wait at the lift. He told her the designer had already read the floor plan and photos, and remembered her daughter's class at four.",
+    "customerSaid": [
+      "I like that people read things before meeting me.",
+      "You remembered the class. Okay, now I'm impressed."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [
+      "Leave by 10:30 by the inner road; park on B2 near the lift"
+    ],
+    "promises": [
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Wait for them at the B2 lift from 11:20",
+        "by": "2026-06-27",
+        "kept": true,
+        "keptNote": "met them at the lift on B2"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "You remembered the class. Okay, now I'm impressed.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Her husband printed the floor plan and photos in A3",
+      "Their daughter draws with crayons; paints are banned in the car"
+    ]
+  },
+  {
+    "n": 6,
+    "at": "2026-06-27T11:30:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "R. Bhat (sales champ)",
+      "A. Fernandes (designer)"
+    ],
+    "title": "Studio walkthrough with the whole family",
+    "summary": "R. Bhat led all four through the studio, and A. Fernandes joined for the kitchens. She turned down the white kitchen display as a hospital and lit up at the steel-blue one; his mother pulled a loaded drawer at waist height, felt it close softly, and found a small knob hurt her wrist while the groove was easy. Their daughter claimed the mauve wardrobe, her husband the smoky wood TV wall with a small orange strip; the budget got a range, not a number, and the first design meeting was booked for Sat 4 Jul at 11:00.",
+    "customerSaid": [
+      "It's like a hospital.",
+      "It's calm. It's a colour, but it's not shouting.",
+      "Not shiny. Not where hands go.",
+      "This is all I wanted, honestly.",
+      "I want the one where the turmeric goes away."
+    ],
+    "wants": [
+      "The blue kitchen, matte where hands reach",
+      "His mother's heavy things in drawers at waist height, nothing below the knee every day",
+      "No knobs; the groove all through the kitchen",
+      "Rounded edges and slow-closing doors",
+      "The mauve sliding wardrobe with the mirror band for their daughter",
+      "Honey wood frame with grey-beige doors for the couple",
+      "Plain wood with a mirror for his mother",
+      "A smoky wood TV wall with a small orange strip, no wires showing",
+      "Space for their daughter's art and a reading corner"
+    ],
+    "worries": [
+      "A white kitchen showing turmeric, oil and crayon",
+      "Shiny shutters showing fingerprints",
+      "What happens when something goes wrong (the carpenter)",
+      "A five-lakh-wide price range"
+    ],
+    "decided": [
+      "No all-white anywhere",
+      "First design meeting Sat 4 Jul, 11:00, at the studio; his mother joins on video for the kitchen part"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "A first design of the whole home from the floor plan",
+        "by": "2026-07-04",
+        "kept": true,
+        "keptNote": "v1 shown on Sat 4 Jul"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Design to fifteen and show the cost of anything that takes it above before they say yes",
+        "by": "2026-07-12",
+        "kept": true,
+        "keptNote": "every change came with its number first: v2 on Sun 12 Jul, v3 on Sat 18 Jul"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "If a date moves, they hear it from the team before they notice",
+        "by": null,
+        "kept": true,
+        "keptNote": "at the handover on Sat 10 Oct they said the team called before they had to"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "She says it was very nice, and you're a good boy.",
+        "tone": "praise"
+      },
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "You've written my whole wish list in one breath.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "His mother's heaviest things: the big pressure cooker, a brass rasam vessel from her mother, the rice tin",
+      "His mother keeps 17 steel dabbas in her own order",
+      "A small knob hurts his mother's wrist; a groove or a bar is fine",
+      "His mother checks her saree pleats in a mirror before puja",
+      "Their current counter has a permanent turmeric ring",
+      "Weekdays she cooks quick meals; his mother does vegetables and chutneys; her husband makes eggs on Sunday",
+      "Their daughter's art: crayons, paints, sketch pens, a big drawing pad, glitter"
+    ]
+  },
+  {
+    "n": 7,
+    "at": "2026-07-04T11:00:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "A. Fernandes (designer)"
+    ],
+    "title": "First design (v1) at the studio",
+    "summary": "A. Fernandes read the brief back and walked the couple through v1 at ₹…: the steel-blue L kitchen with drawers at waist height, the groove instead of handles and deep drawers for the dabbas, wardrobes in all three bedrooms, the TV wall, the shoe unit and vanities. His mother joined on video for ten minutes and approved the kitchen and the rasam drawer. She then asked where the puja and the plates go; the designer owned the miss, noted a puja unit with a jaali and a crockery unit, and asked for photos, while her husband said the number was fine but feared creep.",
+    "customerSaid": [
+      "It's good, but where does Amma do her puja? And where do the plates go?",
+      "A proper one with a jaali. Not a shelf.",
+      "These aren't extra. These are things we forgot. Amma's puja is not extra.",
+      "Good. One group. And in writing, please."
+    ],
+    "wants": [
+      "A puja unit with a jaali in the corner between the living and the dining",
+      "A crockery unit with glass doors in the dining for the wedding dinner set",
+      "Space for their daughter's art and a reading corner",
+      "Every suggestion in writing in one WhatsApp group"
+    ],
+    "worries": [
+      "Her husband: the total creeping up ('we said fifteen, not seventeen')",
+      "Whether mid-October is realistic before the lease ends"
+    ],
+    "decided": [
+      "v1 is the starting point",
+      "Designer sends ideas for the puja and crockery units on WhatsApp",
+      "Next meeting online, so her husband can join while travelling"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Ideas for a puja unit and a crockery unit, with what they do to the number, on WhatsApp this week",
+        "by": "2026-07-08",
+        "kept": true,
+        "keptNote": "sent in the design group on Tue 7 Jul"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "A WhatsApp group with the couple and R. Bhat",
+        "by": "2026-07-05",
+        "kept": true,
+        "keptNote": "group started Sun 5 Jul 08:50"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "v1 pictures and quote in the app this evening",
+        "by": "2026-07-04",
+        "kept": true,
+        "keptNote": "the designer's first group message says they are in the app"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Show the new number before any change is agreed",
+        "by": "2026-07-12",
+        "kept": true,
+        "keptNote": "v2 total shown in the online session before deciding"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "Thank you. This was really good.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "His mother does puja every morning around 6:30 after her bath, sitting on a low steel stool",
+      "His mother chose the corner between the living and the dining for her puja",
+      "The wedding dinner set has sat in a carton since their wedding",
+      "His mother now has 18 steel dabbas",
+      "Her husband travels (Delhi, then Pune)",
+      "The middle drawer under the hob is his mother's rasam drawer"
+    ]
+  },
+  {
+    "n": 8,
+    "at": "2026-07-05T09:10:00+05:30",
+    "channel": "whatsapp",
+    "with": [
+      "A. Fernandes (designer)",
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Photos and ideas after the first meeting",
+    "summary": "In the new design group she sent a friend's puja unit with a brass bell and jaali, his mother's puja habits, a glass-door crockery unit, a reading nook, her daughter's art boxes and her 'office' on the dining table. A. Fernandes answered each one: a Pantheon Shrine puja unit with a sun jalli whose doors fold back for the stool, a crockery tall unit in the dining, a study table in the master by the window because their daughter's room is too small, and a reading corner with no carpentry; the puja and crockery add about ₹… and the desk a little more. Her husband said let's see it before deciding.",
+    "customerSaid": [
+      "In her words: a proper one with a jaali, not a shelf.",
+      "I need a proper desk with a drawer for pens, chargers, notebooks. Somewhere I can close the door.",
+      "Her one rule: mauve, not pink 😄",
+      "She says Suryanarayana on the door 🙏"
+    ],
+    "wants": [
+      "Jaali doors that open wide so his mother sits on her stool with nothing at her knees",
+      "The bell, lamp, matchbox and camphor within reach while seated",
+      "Glass doors for the dinner set, closed below for everyday plates",
+      "A desk with a drawer for her three work-from-home days",
+      "Art supplies their daughter can reach herself; a reading corner"
+    ],
+    "worries": [
+      "Cost of the additions (her husband: let's see it before deciding)"
+    ],
+    "decided": [
+      "See the puja, crockery and desk with numbers in the next session before deciding"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Reply properly to every photo by tomorrow evening",
+        "by": "2026-07-07",
+        "kept": true,
+        "keptNote": "replied Tue 7 Jul from 18:40"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Show the puja, crockery and desk with exact numbers in the next session",
+        "by": "2026-07-12",
+        "kept": true,
+        "keptNote": "puja and crockery in v2 on Sun 12 Jul; desk shown as an option and added in v3 on Sat 18 Jul"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "His mother tries a sample of the jaali doors at the studio",
+        "by": "2026-07-18",
+        "kept": true,
+        "keptNote": "she sat on a stool and tried the sample on Sat 18 Jul"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Message tomorrow with times for the next session",
+        "by": "2026-07-09",
+        "kept": true,
+        "keptNote": "texted Thu 9 Jul 10:05"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "engaged",
+    "facts": [
+      "His mother rings a bell during puja, lights a lamp morning and evening, and keeps agarbatti, matchbox and camphor in a small steel box",
+      "She works from home three days a week, usually Mon, Wed, Fri, with morning calls to Singapore",
+      "Their daughter's art fills three shoe boxes under the dining table",
+      "Their daughter's room is too small for a desk, her wardrobe and a reading corner",
+      "Her husband is in Pune Sunday to Wednesday of the next week"
+    ]
+  },
+  {
+    "n": 9,
+    "at": "2026-07-09T10:05:00+05:30",
+    "channel": "whatsapp",
+    "with": [
+      "R. Bhat (sales champ)",
+      "HomeLane assistant"
+    ],
+    "title": "Both next sessions booked",
+    "summary": "R. Bhat offered an online session on Sun 12 Jul or an in-person one on Sat 18 Jul. She took both: online on Sunday so her husband could join from Pune, and in person on the 18th to finalise, so his mother could touch the jaali. The assistant sent both invites.",
+    "customerSaid": [
+      "Can we do both? Online on Sunday so my husband can join from Pune, and in person on the 18th to finalise. Amma wants to touch the jaali."
+    ],
+    "wants": [
+      "Her husband in the design session even while travelling",
+      "His mother at the final meeting"
+    ],
+    "worries": [],
+    "decided": [
+      "Online design session Sun 12 Jul, 17:00",
+      "Studio session Sat 18 Jul, 11:00, HSR Layout, with R. Bhat"
+    ],
+    "promises": [
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Invites for both sessions in the app and on WhatsApp",
+        "by": "2026-07-09",
+        "kept": true,
+        "keptNote": "the assistant sent both at 11:02"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Be at the studio on Sat 18 Jul",
+        "by": "2026-07-18",
+        "kept": true,
+        "keptNote": "explained the booking at the alignment meeting"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "calm",
+    "facts": []
+  },
+  {
+    "n": 10,
+    "at": "2026-07-12T17:00:00+05:30",
+    "channel": "video",
+    "with": [
+      "A. Fernandes (designer)"
+    ],
+    "title": "Online session: puja and crockery added (v2)",
+    "summary": "With her at home and her husband in a Pune hotel, A. Fernandes walked the 3D of v2 at ₹…: the Pantheon Shrine puja unit whose sun jalli doors fold right back, and the crockery tall unit; his mother watched and called it a puja room, not a shelf. Her husband did not object to the number but to its direction, from twelve point three to thirteen and a half in a week; the designer showed where the money goes and what could change without touching the must-haves. She asked for the study desk anyway, and they agreed to add it (about thirteen point seven) with his condition of nothing more after it, to be finalised in person on Sat 18 Jul.",
+    "customerSaid": [
+      "I want the desk.",
+      "I'll be in that house three days a week, every week, for years.",
+      "Nothing. I promise. This is the list.",
+      "Every week you wait, you're paying in stress, not in rupees."
+    ],
+    "wants": [
+      "The study table in her bedroom by the window",
+      "Keep the puja and crockery units",
+      "A light at the puja corner with the switch at his mother's hand",
+      "The wall under his mother's window kept free for her steel trunk"
+    ],
+    "worries": [
+      "Her husband: the total climbing a step every week ('we said fifteen, not seventeen')",
+      "Costs not on the quote: appliances, curtains, packers, two months of rent overlap",
+      "Whether the price changes if they wait"
+    ],
+    "decided": [
+      "Add the study table; keep everything else",
+      "Nothing more after the desk (her husband's condition)",
+      "Finalise in person on Sat 18 Jul with R. Bhat for the booking"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Bring the design with the desk and its exact number on Sat 18 Jul",
+        "by": "2026-07-18",
+        "kept": true,
+        "keptNote": "v3 at ₹… shown on Sat 18 Jul"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "A light at the puja corner with the switch at his mother's hand height, noted for the electrical work",
+        "by": "2026-09-07",
+        "kept": true,
+        "keptNote": "the point was moved for the puja light in early September"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Keep the wall under his mother's window free for her trunk",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "kept free in the 8 Aug design, a metre clear beside the bed"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Ask R. Bhat to join on Sat 18 Jul to explain the booking",
+        "by": "2026-07-18",
+        "kept": true,
+        "keptNote": "R. Bhat explained the booking at the alignment"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "Good session. Honestly. I came in grumpy.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "His mother fell once at night in the rented flat last year; she walks to the puja corner early, sometimes in the dark",
+      "His mother has an old steel trunk from her wedding that goes everywhere with her",
+      "She presents to senior people on calls; the pressure cooker has gone off behind her more than once",
+      "The booking holds the price of the booked design"
+    ]
+  },
+  {
+    "n": 11,
+    "at": "2026-07-18T11:00:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "A. Fernandes (designer)",
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Design agreed at the studio (v3)",
+    "summary": "All four came. v3 at ₹… added only the study table, and her husband kept his word on nothing more. His mother sat on a stool R. Bhat had sized for her, traced the sun jalli, opened the doors flat and felt them close softly, and asked for the lowest shelf about a hand higher, which the designer noted for after measurement; she also touched the blue and claimed the rasam drawer. Their daughter approved the mauve, she tried the study table, v3 was agreed as the design to book on, and R. Bhat explained the 10% booking, the payment steps and that mid-October is workable but not promised.",
+    "customerSaid": [
+      "It looks like a home. When you see it all at once. It looks like our home.",
+      "Tell us before, not after.",
+      "Ten, then twenty, then sixty, then the rest.",
+      "I'll take workable.",
+      "That matters, actually. That you remember."
+    ],
+    "wants": [
+      "The puja unit's lowest shelf reachable from his mother's stool",
+      "The payment schedule in writing",
+      "The move-in before Navratri kept in front of everyone"
+    ],
+    "worries": [
+      "The move-in date, which everyone says depends",
+      "Her husband: what happens if something goes wrong mid-way"
+    ],
+    "decided": [
+      "v3 (₹…) is the design to book on",
+      "Measurement after booking; final changes after measurement",
+      "Puja unit's lowest shelf a little higher, fixed after measurement",
+      "R. Bhat calls on Wednesday with the booking amount, link and terms"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Raise the puja unit's lowest shelf after measurement",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "raised in v4, shown on Sat 8 Aug"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Confirm the study table's drawer side when finalising",
+        "by": "2026-08-21",
+        "kept": true,
+        "keptNote": "confirmed in the sign-off call on Fri 21 Aug"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Call on Wednesday with the booking amount, the link and the terms in writing",
+        "by": "2026-07-22",
+        "kept": true,
+        "keptNote": "called Wed 22 Jul at 19:30; link sent at 19:42"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "After booking, a named team in the app and dates in writing",
+        "by": "2026-07-26",
+        "kept": true,
+        "keptNote": "team card with A. Fernandes and P. Naidu on Sun 26 Jul"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "That matters, actually. That you remember.",
+        "tone": "praise"
+      },
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "That's her whole philosophy. Call before we have to call you.",
+        "tone": "neutral"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "His mother wants the idols at her eye level when seated and the lowest puja shelf about a hand higher",
+      "His mother has done puja at a wooden shelf for fifteen years",
+      "Their daughter approved the mauve wardrobe",
+      "She works with a laptop and a second screen",
+      "His mother's rule for the team: call before we have to call you"
+    ]
+  },
+  {
+    "n": 12,
+    "at": "2026-07-22T19:30:00+05:30",
+    "channel": "call",
+    "with": [
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Booking amount explained",
+    "summary": "R. Bhat confirmed v3 at ₹… and explained the 10% booking on the order value before GST: ₹… on ₹… which she checked on the call. It holds the price on catalogue release 25 and books the designer's time and the measurement; he gave the refund terms in plain words before she asked twice. She will pay on Sunday with her husband, back from Chennai.",
+    "customerSaid": [
+      "It matches.",
+      "I needed to hear that someone tells me the exit before the entry.",
+      "Sunday morning, after Amma's puja, we'll sit together and do it.",
+      "you call when you say you'll call. That's rare."
+    ],
+    "wants": [
+      "To pay the booking together with her husband",
+      "Receipts and terms in writing"
+    ],
+    "worries": [
+      "What happens to the money if they change their minds"
+    ],
+    "decided": [
+      "Pay ₹… by UPI on Sun 26 Jul"
+    ],
+    "promises": [
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Send the payment link right after the call",
+        "by": "2026-07-22",
+        "kept": true,
+        "keptNote": "assistant sent it at 19:42"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "Check on Friday that the link opens",
+        "by": "2026-07-24",
+        "kept": true,
+        "keptNote": "messaged Fri 24 Jul at 11:15"
+      },
+      {
+        "byRole": "sales_champ",
+        "name": "R. Bhat",
+        "what": "The designer calls within a day or two of payment to fix the measurement",
+        "by": "2026-07-28",
+        "kept": true,
+        "keptNote": "A. Fernandes called Mon 27 Jul; measurement Fri 31 Jul"
+      },
+      {
+        "byRole": "customer",
+        "name": null,
+        "what": "Pay the booking on Sunday with her husband",
+        "by": "2026-07-26",
+        "kept": true,
+        "keptNote": "paid by UPI on Sun 26 Jul at 10:18"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "sales_champ",
+        "name": "R. Bhat",
+        "said": "you call when you say you'll call. That's rare.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Order value at booking (before GST): ₹…",
+      "They make big decisions and payments together",
+      "Her husband was in Chennai until Sat 25 Jul"
+    ]
+  },
+  {
+    "n": 13,
+    "at": "2026-07-22T19:42:00+05:30",
+    "channel": "whatsapp",
+    "with": [
+      "HomeLane assistant",
+      "R. Bhat (sales champ)"
+    ],
+    "title": "Booking link and a gentle check",
+    "summary": "The assistant sent the ₹… booking link with a pay card in the app and on WhatsApp, and she replied they would pay on Sunday. On Friday R. Bhat checked, with no pressure, that the link worked; it did, and she had read the terms.",
+    "customerSaid": [
+      "Received, thanks. We'll pay on Sunday when my husband is back.",
+      "Haan, it opens fine. I read the terms too."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [
+      "Pay on Sunday morning after his mother's puja"
+    ],
+    "promises": [
+      {
+        "byRole": "assistant",
+        "name": "HomeLane assistant",
+        "what": "The link stays open and the design's price holds until Sunday",
+        "by": "2026-07-26",
+        "kept": true,
+        "keptNote": "paid at the same amount on Sun 26 Jul"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "calm",
+    "facts": []
+  },
+  {
+    "n": 14,
+    "at": "2026-07-26T10:18:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant",
+      "A. Fernandes (designer)"
+    ],
+    "title": "Home booked",
+    "summary": "The ₹… booking came in by UPI and the assistant said the home was booked, with a team card for A. Fernandes and P. Naidu. She asked at once when the measurement would be; the assistant passed it to the designer, who promised a call the next day to fix it that week.",
+    "customerSaid": [
+      "Finally! When is the measurement?",
+      "She broke it in one go 😄 Tomorrow noon works. Thank you!"
+    ],
+    "wants": [
+      "The measurement as soon as possible"
+    ],
+    "worries": [],
+    "decided": [
+      "Home booked on v3; booking paid"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Call tomorrow around noon to fix the measurement this week",
+        "by": "2026-07-27",
+        "kept": true,
+        "keptNote": "called Mon 27 Jul at 12:15; measurement fixed for Fri 31 Jul"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "delighted",
+    "facts": [
+      "Booked Sun 26 Jul; booking ₹… paid by UPI",
+      "Team after booking: designer A. Fernandes, community manager P. Naidu",
+      "His mother broke a coconut for the booking"
+    ]
+  }
+]

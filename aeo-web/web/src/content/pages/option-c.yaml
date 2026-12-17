@@ -1,0 +1,24 @@
+path: /option-c
+title: Pick the homes you like, see what they take | HomeLane
+description: Say yes or no to real HomeLane kitchens and wardrobes. We match your picks to a tier and show real numbers once you share your number.
+kind: home
+option: C
+indexable: false
+canonical: /
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-09"
+blocks:
+  - type: lookPicker
+    heading: Say yes to homes you like. We will tell you what they take.
+    sub: No catalogue and no material names. Pick the kitchens and wardrobes you would want at home, and we match them to a tier. Real prices show as soon as you share your number.
+  - type: tiers
+    heading: The three tiers your picks map to
+  - type: answer
+    question: How long will my home take?
+    answer: "Design and sign-off take {fact:design_days}, then it is {fact:delivery_days} to make and install most items, then {fact:handover_days} for checks and handover."
+  - type: steps
+    heading: From design to move-in, and what you pay at each step
+  - type: cta
+    heading: Want to touch the finishes first?
+    body: Every tier is on display at our studios, side by side.
+    cta: { label: Visit a studio, href: /studios/bengaluru-hsr-layout }

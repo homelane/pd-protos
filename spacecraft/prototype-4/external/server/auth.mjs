@@ -32,6 +32,14 @@ export function sessionOf(req) {
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null
   try { const s = JSON.parse(Buffer.from(body, 'base64url').toString()); return /^\d{4}$/.test(s.p) && Date.now() - s.t < TTL && s.t <= Date.now() ? { last4: s.p } : null } catch { return null }
 }
+/** The account a signed-in visitor's credits and room views are kept against (server/renders.mjs): their sign-in, as an
+ *  opaque id (a signature of the session, never the number). No phone number is kept, so signing in again is a new account,
+ *  with its credits afresh. null when not signed in. */
+export function accountOf(req) {
+  if (!sessionOf(req)) return null
+  const raw = String(req.headers.cookie || '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))
+  return createHmac('sha256', SECRET).update(`account:${raw.slice(COOKIE.length + 1).split('.')[0]}`).digest('hex').slice(0, 24)
+}
 /** The Set-Cookie header: for this browser session only (no expiry), never readable by the page's scripts. */
 export function cookie(value, req) {
   const secure = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''
@@ -40,5 +48,5 @@ export function cookie(value, req) {
 // the visitor routes that need a signed-in visitor: a society's own page and its flats, the home designed and talked
 // with, its models, the catalogue's pieces and their photos. Looking for a society (the directory, the open ones'
 // pictures, the landing page's home turning in 3D) does not
-const GATED = [/^\/api\/societies\/[a-z0-9-]{1,48}(?:\/(?:flat|similar|ask))?$/, /^\/api\/home\/(?:design|talk|model\/)/, /^\/api\/pieces\//, /^\/api\/photo\//]
+const GATED = [/^\/api\/societies\/[a-z0-9-]{1,48}(?:\/(?:flat|similar|ask))?$/, /^\/api\/home\/(?:design|talk|model\/)/, /^\/api\/pieces\//, /^\/api\/photo\//, /^\/api\/renders(?:\/|$)/]   // (a room's photoreal view: server/renders.mjs)
 export const gated = (pathname) => GATED.some((re) => re.test(pathname))

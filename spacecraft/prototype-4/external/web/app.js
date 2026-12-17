@@ -654,6 +654,7 @@
     // a design shared as a link (or the page refreshed): its rooms' uses and layouts, its looks and its answers (the server checks each)
     if (shared) { if (shared.u && typeof shared.u === 'object') S.uses = shared.u; if (shared.l && typeof shared.l === 'object') S.layouts = shared.l; if (shared.k && typeof shared.k === 'object') S.looksState = { combo: shared.k.combo || S.looks.default, family: shared.k.family || {}, room: shared.k.room || {} }; S.answers = shared.a && typeof shared.a === 'object' ? shared.a : { level: 'complete' } }
     $('home-title').textContent = `${S.soc.name} · ${S.layout.name}`
+    S.real = null; realLoad()
     document.title = `${S.layout.name} at ${S.soc.name}, designed | HomeLane`
     subline()
     $('likebar').hidden = !like
@@ -794,6 +795,7 @@
     remember()
     if (S.focus && !roomOf(S.focus)) S.focus = null
     drawPrice(); drawRooms(); drawLooks(); drawPlanned(); drawPlan(); drawInHome(); drawTold(); drawRoomCard(); drawProgress()
+    if (S.me && S.real && S.real.at !== realQ()) realLoad()   // (the home turned round: its own views)
   }
   // the three ways to see it: the dollhouse, walking through, the plan
   const touch = matchMedia('(pointer: coarse)').matches
@@ -1090,6 +1092,57 @@
     for (const l of labels) g += `<text x="${l.x}" y="${l.y + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#1f2630" stroke="#fffaf0" stroke-width="3" paint-order="stroke">${l.n}</text>`
     svg.innerHTML = g
   }
+  // ---------------------------------------------------------------- a room made real (PD, 10 Dec 2026: 5 room views a visitor)
+  // Each room's view is made on our Mac from the design as it is now: a 360 photo of it (or a still made real by an image
+  // model), one of the visitor's room views each, looked round and walked room to room through its doors (pano.js). The
+  // queue says where theirs is and how far it has got. The server keeps them against the sign-in, for this visitor only
+  const realQ = () => `society=${encodeURIComponent(S.soc.slug)}&layout=${encodeURIComponent(S.layout.id)}${S.flip ? '&flip=1' : ''}`
+  const going = (j) => j.status === 'queued' || j.status === 'working'
+  async function realLoad() {
+    clearTimeout(S.realT); if (!S.soc || !S.layout || !S.me) return
+    const at = realQ()
+    try {
+      const r = await api(`/api/renders?${at}`, null, false); if (at !== realQ()) return
+      const was = S.real; S.real = r; r.at = at
+      for (const j of (was && was.jobs) || []) if (going(j)) { const n = r.jobs.find((x) => x.id === j.id); if (!n) toast(`${j.name || 'Your room'} is ready. Open it from its card to look round.`); else if (n.status === 'failed') toast(n.error) }
+      drawReal()
+    } catch {}
+    if (S.real && S.real.jobs.some(going)) S.realT = setTimeout(realLoad, 2500)
+  }
+  const realIds = (r) => new Set(partsOf(r).map((x) => x.id))
+  const REAL_ROOMS = ['living', 'dining', 'livingDining', 'bedroom', 'kitchen', 'study', 'dressing', 'puja', 'foyer']
+  function drawReal() {
+    const box = $('rc-real'); if (!box || !S.design) return
+    const r = S.focus && roomOf(S.focus), R = S.real; if (!r || !R) { box.innerHTML = ''; return }
+    const ids = realIds(r), views = R.views.filter((v) => ids.has(v.room)), job = R.jobs.find((j) => ids.has(j.room) && going(j)), fail = R.jobs.find((j) => ids.has(j.room) && j.status === 'failed')
+    const what = R.engine === 'ai' ? 'A photo of this room, made real from your design.' : 'A 360 photo of this room from your design. Look round it and walk on to the next room.'
+    const left = `${R.credits} of ${R.start} room view${R.start === 1 ? '' : 's'} left`
+    let body
+    if (job) {
+      const pct = Math.round((job.progress || 0) * 100)
+      body = `<p class="rc-note">${job.status === 'queued' ? `In line: ${job.place === 1 ? 'next' : `number ${job.place}`}. Yours starts as soon as the one before is done.` : `${esc(job.step || 'Making it')}… ${pct}%`}</p>
+        <div class="rc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${Math.max(3, pct)}%"></span></div><p class="rc-note">A few minutes. You can keep changing your home meanwhile.</p>`
+    } else if (views.length) {
+      body = `<button type="button" class="rc-realbtn" id="rc-look">Look round it</button><p class="rc-note">${esc(left)}. ${R.credits ? '<button type="button" class="rc-again" id="rc-again">Changed it since? Make it again</button>' : ''}</p>`
+    } else if (R.credits > 0) {
+      body = `<button type="button" class="rc-realbtn" id="rc-ask">See it real</button><p class="rc-note">Uses one room view. ${esc(left)}.</p>${fail ? `<p class="rc-note rc-warn">${esc(fail.error)}</p>` : ''}`
+    } else body = `<p class="rc-note rc-warn">You have used your ${R.start} room views. Talk to a designer to see more of your home made real.</p>`
+    box.innerHTML = `<div class="rc-realhead"><h3>See it real</h3></div><p class="rc-note">${what}</p>${body}`
+    box.querySelector('#rc-look')?.addEventListener('click', () => openReal(views[0].id))
+    box.querySelector('#rc-ask')?.addEventListener('click', () => askReal(r))
+    box.querySelector('#rc-again')?.addEventListener('click', () => askReal(r))
+  }
+  async function askReal(r) {
+    if (S.realBusy) return; S.realBusy = true
+    try { const out = await api('/api/renders', { ...req(), room: r.id, roomName: roomName(r) }); if (out.again) toast(out.job.status === 'done' ? 'This view already shows your room as it is now.' : 'This room is already on its way.') }
+    catch (e) { toast(e.message) }
+    finally { S.realBusy = false; await realLoad() }
+  }
+  async function openReal(start) {
+    try { if (!window.THREE) await script('/vendor/three.min.js'); if (!window.SC4X_PANO) await script('/pano.js') } catch { return toast('This view could not open here. Try a newer browser.') }
+    S.house?.setActive(false)
+    window.SC4X_PANO.open({ views: S.real.views, start, onClose: () => S.house?.setActive(S.view !== 'plan') })
+  }
   const sliceNow = (r) => { const rooms = partsOf(r), ids = new Set(rooms.map((x) => x.id)); return { rooms, items: S.design.items.filter((i) => ids.has(i.room) && (!(i.z > 300) || i.kind === 'tv-unit') && !/^(curtain|light|fan|ac|panel)$/.test(i.kind)) } }
   function drawRoomCard() {
     const el = $('roomcard'); if (!S.design) return
@@ -1106,6 +1159,7 @@
     el.innerHTML = `<button type="button" class="rc-back" id="rc-back">&larr; All rooms</button><div class="rc-head"><h2>${esc(roomName(r))}</h2><span class="rc-size">${esc(sizeOf(r))}</span></div>` +
       (many ? `<p class="rc-note">${o.list.length} ways to lay it. Tap one to see it in your home.</p><div class="layouts">${o.list.map((n, i) => `<button type="button" class="lay${i ? ' wait' : ''}" data-i="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 400 300" role="img" aria-label="${esc(n)}"></svg><span>${esc(n)}</span><small>${i === 0 ? 'As it is now' : 'Tap to lay it'}</small></button>`).join('')}</div>`
         : `<p class="rc-note">${o ? 'This room is laid the one way it takes.' : 'Ask for anything in this room in Ask.'}</p><div class="layouts"><button type="button" class="lay" data-i="0" aria-pressed="true"><svg viewBox="0 0 400 300" role="img" aria-label="${esc(r.name)}"></svg><span>As it is now</span></button></div>`)
+    if (REAL_ROOMS.includes(r.type)) { el.insertAdjacentHTML('beforeend', '<div class="rc-real" id="rc-real"></div>'); drawReal() }   // (a room we design: server.mjs REAL_ROOMS)
     $('rc-back').addEventListener('click', () => focus(null))
     miniPlan(el.querySelector('.lay[data-i="0"] svg'), sliceNow(r), r.name)
     // a layout still being drawn shows the room's walls and says so, never an empty card
@@ -1384,6 +1438,7 @@
   // the server refuses for want of it. The server keeps nothing but a signed cookie for this browser session
   function setMe(phone) {
     S.me = phone || null
+    if (!S.me) { S.real = null; clearTimeout(S.realT) } else if (S.soc && S.layout && !S.real) realLoad()
     $('signin').hidden = !!S.me; $('me-menu').hidden = !S.me; $('me-phone').textContent = S.me || ''
   }
   const LG = { waiting: null, phone: null, timer: null }

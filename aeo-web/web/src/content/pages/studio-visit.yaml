@@ -1,0 +1,33 @@
+path: /studio-visit
+title: What happens at a HomeLane studio visit? Book yours | HomeLane
+description: "See and touch every finish, watch a designer build your home in 3D, and leave with one quote. What to bring, and a time that works for you."
+kind: studio
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Studio visit, href: /studio-visit }
+reviewedBy: design-lead-blr
+reviewedOn: "2026-10-09"
+blocks:
+  - type: studioVisit
+    heading: What happens at a studio visit?
+    sub: See and touch every finish, meet a designer and leave with a plan. Here is what to bring, and a time that works for you.
+  - type: answer
+    question: What happens at a studio visit?
+    answer: "You see the three tiers side by side, a designer builds your home in 3D from your floor plan, and your range becomes one quote."
+    points:
+      - Open the drawers and compare finishes and fittings for each tier.
+      - Watch the price move as you change things in the 3D design.
+      - Leave with a plan for your dates and what happens next.
+  - type: answer
+    question: What should I bring to a studio visit?
+    answer: Your floor plan, or photos of each room with rough measurements, and whoever else is deciding.
+    points:
+      - A list of what you will keep in the kitchen, such as the fridge, hob, chimney and oven.
+      - Notes on any walls or plumbing you want moved.
+      - Photos of homes you like, if you have any.
+  - type: answer
+    question: Can I meet a designer online instead?
+    answer: Yes. Book a video call and share your floor plan on WhatsApp. Your designer takes you through the 3D design on screen.
+  - type: studio
+    studio: bengaluru-hsr-layout
+    heading: Find us

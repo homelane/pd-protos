@@ -1,0 +1,19 @@
+{
+  "name": "roster-ledger",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Roster's ledger service: the event ledger beside the OrderWise core, the sync adapter, and the read API every Roster capability and mini‑app uses.",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test",
+    "sandbox": "ROSTER_MODE=sandbox node src/index.js",
+    "sandbox:baseline": "node scripts/sandbox-baseline.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "@fastify/cors": "^11.0.1",
+    "fastify": "^5.12.5"
+  }
+}

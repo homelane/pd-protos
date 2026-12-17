@@ -1,0 +1,757 @@
+[
+  {
+    "n": 15,
+    "at": "2026-07-27T12:15:00+05:30",
+    "channel": "call",
+    "with": [
+      "A. Fernandes (designer)"
+    ],
+    "title": "Measurement booked",
+    "summary": "The day after booking, the designer called to fix the site measurement for Fri 31 Jul at 10:30 with S. Hegde. She asked for everything in writing and whether moving electrical points costs extra; the designer said she would see every change and its price before agreeing. She will add the team to the Wing 4 visitor list and bring his mother.",
+    "customerSaid": [
+      "Nobody has touched anything. It's exactly how the builder gave it. We didn't want anybody doing half-work before you came.",
+      "That's all I ask. Everything in writing.",
+      "The dining. Every time I stand there it feels smaller than on the plan."
+    ],
+    "wants": [
+      "Everything in writing",
+      "His mother at the measurement",
+      "See any change and its price before agreeing"
+    ],
+    "worries": [
+      "Hidden extra costs for moving electrical points",
+      "Surprises after the measurement"
+    ],
+    "decided": [
+      "Site measurement on Fri 31 Jul at 10:30 with S. Hegde",
+      "She adds A. Fernandes, S. Hegde and a helper to the Wing 4 visitor list"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Send the time and the three names on the app",
+        "by": "2026-07-27",
+        "kept": true,
+        "keptNote": "sent at 12:24 the same day"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Measure the home on Fri 31 Jul at 10:30 with S. Hegde",
+        "by": "2026-07-31",
+        "kept": true,
+        "keptNote": "measured on Fri 31 Jul from 10:30"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Show every change and its price in writing before anything is final",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "version 4 shown line by line on Sat 8 Aug"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "engaged",
+    "facts": [
+      "Her husband was in Pune that week, back Friday night",
+      "No electrician has touched the flat since the keys came in May",
+      "The Wing 4 guard needs visitor names a day ahead",
+      "Friday is one of her work-from-home days"
+    ]
+  },
+  {
+    "n": 16,
+    "at": "2026-07-31T10:30:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "A. Fernandes (designer)",
+      "S. Hegde (measurement executive)"
+    ],
+    "title": "Site measurement: the column",
+    "summary": "She and his mother walked every room with the designer and S. Hegde. They found a 230 mm column in the dining wall that the plan doesn't show, so the 900 crockery unit won't fit; she was shaken until the designer promised options at a session on Sat 8 Aug. The hob moves 200 mm from the low kitchen window, the puja shelf goes up to his mother's seated reach and the puja corner gets its own light, and his mother asked for a side table by her bed.",
+    "customerSaid": [
+      "That bump! That's what I kept seeing.",
+      "Arre. That's the one thing I was sure about. Where will the plates go?",
+      "This is why I hate surprises.",
+      "Will somebody remember this? These small things always get lost.",
+      "Haan, the groove, like at the studio. Amma liked that one."
+    ],
+    "wants": [
+      "Keep a crockery unit for the dinner set",
+      "Light for the puja corner",
+      "Lowest puja shelf higher",
+      "Side table for his mother's glasses and tablets",
+      "Rounded counter edge",
+      "No ledges that collect dust",
+      "Mid-October move, puja before Navratri"
+    ],
+    "worries": [
+      "Losing the crockery unit to the column",
+      "Small requests getting lost",
+      "The price going up",
+      "The carpenter story repeating"
+    ],
+    "decided": [
+      "Hob moves 200 mm away from the window: same units swapped, no price change",
+      "Puja unit's lowest shelf to 650 mm; unit 75 mm off the side wall so both doors open right back",
+      "Puja unit gets its own light point and switch on the electrical drawing",
+      "Side table with a drawer to be added in his mother's room",
+      "Loft on the master window side sits under the beam, closed flush",
+      "Washing machine goes on the drain side of the utility"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Send all the findings in writing on the app the next morning",
+        "by": "2026-08-01",
+        "kept": true,
+        "keptNote": "summary sent Sat 1 Aug 09:40"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Bring what fits on the column wall, and the revised design, to a video session",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "450 crockery unit shown in version 4 on Sat 8 Aug"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Show the exact new price before anything is final",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "version 4 total and both changed lines shown on Sat 8 Aug"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Send photos of two kinds of wardrobe handle before the design is final",
+        "by": "2026-08-21",
+        "kept": true,
+        "keptNote": "photos sent Fri 21 Aug 18:15"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Put the puja unit's own light and switch on the electrical drawing for the project manager",
+        "by": "2026-09-05",
+        "kept": true,
+        "keptNote": "electrician fitted it in the first week of September; D. Pillai moved the light into the false ceiling and the switch to 1,000 mm"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "engaged",
+    "facts": [
+      "Dining wall: a 230 mm column, 150 mm deep, at the corner end; 812 mm clear to the kitchen door",
+      "Kitchen window sill at 1,050 mm (the plan says 1,200); kitchen ceiling 2,880 mm",
+      "Utility floor slopes away from the drain along the outer wall (builder's issue)",
+      "Master bedroom beam over the window, bottom at 2,560 mm",
+      "His mother's reach: hand at about 760 mm standing (drawers just under the counter), 650 mm seated on her stool",
+      "His mother chose the east-facing corner between the living and the dining for her puja",
+      "His mother's wrists can't hold small knobs; she pulls with the whole hand from the top",
+      "The kitchen is handleless: a groove along the top edge; the lofts open with a push",
+      "His mother wants her bed with her head to the window",
+      "His mother sits on her own folding stool for puja and brings it to the site"
+    ]
+  },
+  {
+    "n": 17,
+    "at": "2026-08-01T21:05:00+05:30",
+    "channel": "app",
+    "with": [
+      "A. Fernandes (designer)",
+      "HomeLane assistant"
+    ],
+    "title": "Not losing it, slimming it",
+    "summary": "After the written summary of the measurement, she asked at night whether the column meant losing the crockery unit; the bot passed it to the designer, who replied within half an hour that it becomes 450 wide instead of 900. Her husband asked to see each change as its own line. The bot marked space planning done on Tue 4 Aug, and the designer sent the dining and puja drawings on Thu 6 Aug as promised.",
+    "customerSaid": [
+      "Does the column mean we lose the crockery unit? Amma asked me three times this evening where the plates will go.",
+      "Achha. Phew. Telling her now, she'll sleep better.",
+      "Could I see the drawings before Saturday? I want to show my husband properly.",
+      "Husband: Please show both as separate lines on Saturday, before and after."
+    ],
+    "wants": [
+      "Keep the crockery unit",
+      "Drawings before the session, to show her husband",
+      "Each change shown as its own line (husband)"
+    ],
+    "worries": [
+      "Losing the crockery unit"
+    ],
+    "decided": [
+      "The crockery unit becomes 450 wide instead of 900"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Show the 450 crockery unit on Saturday",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "shown in version 4 on Sat 8 Aug"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Show every change as its own line, with the total, before any decision",
+        "by": "2026-08-08",
+        "kept": true,
+        "keptNote": "both lines and the total shown on Sat 8 Aug"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Send the dining wall and puja unit drawings by Thursday evening",
+        "by": "2026-08-06",
+        "kept": true,
+        "keptNote": "sent Thu 6 Aug 19:10"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "anxious",
+    "facts": [
+      "Space planning done Tue 4 Aug",
+      "Her husband wants every change as a separate line",
+      "His mother read the puja drawing herself and approved it"
+    ]
+  },
+  {
+    "n": 18,
+    "at": "2026-08-08T16:00:00+05:30",
+    "channel": "video",
+    "with": [
+      "A. Fernandes (designer)"
+    ],
+    "title": "Version 4 after measurement",
+    "summary": "On video with her husband, his mother and their daughter dropping in, the designer walked version 4: a 450 crockery unit by the column, a side table for his mother, the puja shelf at 650 mm, the hob away from the window, the loft under the beam. The total went down to ₹… and her husband was relieved; payments were explained on the order value of ₹…. The design is to be finalised by Sat 15 Aug, with masking next, likely Wed 19 Aug.",
+    "customerSaid": [
+      "It looks less squeezed than I thought.",
+      "I'm actually happy. I was dreading this call after the column.",
+      "Including GST, under fourteen. I'm writing that down.",
+      "You've been straight from day one. That's why we booked, honestly.",
+      "Husband: This is the first time in my life a measurement made something cheaper. We said fifteen, not seventeen. We're under fourteen."
+    ],
+    "wants": [
+      "Dinner set behind glass at a reachable height",
+      "See the tangerine accent full size before deciding",
+      "Handover in time for the 31 Oct lease end and the puja before Navratri",
+      "The PDF for her husband too"
+    ],
+    "worries": [
+      "The dates: lease ends 31 Oct, puja before Navratri (husband)"
+    ],
+    "decided": [
+      "Version 4 is the design: ₹… incl GST, order value ₹…",
+      "Crockery unit 450 wide (1 glass + 1 shutter) beside the column",
+      "Side table with a drawer in his mother's room",
+      "Three things left for the last check: wardrobe handles, tangerine accent size, study table drawer side"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Send the final 3D and drawings on the app",
+        "by": "2026-08-15",
+        "kept": true,
+        "keptNote": "sent Sat 15 Aug 10:42"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Fix masking at the site with the project manager, likely Wed 19 Aug at 11:00",
+        "by": "2026-08-19",
+        "kept": true,
+        "keptNote": "masking held Wed 19 Aug at 11:00 with D. Pillai"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Call after the masking to close the three last checks",
+        "by": "2026-08-21",
+        "kept": true,
+        "keptNote": "sign-off call Fri 21 Aug 18:30"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "You've been straight from day one. That's why we booked, honestly.",
+        "tone": "praise"
+      },
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "His mother: the designer listens.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "delighted",
+    "facts": [
+      "Version 4: ₹… incl GST, a little less than version 3 (₹…)",
+      "Order value now ₹… (was ₹… at booking)",
+      "Her husband is left-handed",
+      "The TV wall is her husband's; she decides the looks",
+      "Their daughter checks that her wardrobe is mauve, not pink",
+      "The everyday plates move to the kitchen drawer under the hob"
+    ]
+  },
+  {
+    "n": 19,
+    "at": "2026-08-15T10:30:00+05:30",
+    "channel": "app",
+    "with": [
+      "HomeLane assistant",
+      "A. Fernandes (designer)"
+    ],
+    "title": "Final design on Independence Day",
+    "summary": "The bot marked the design final (version 4, ₹…) and the designer sent the final 3D of every room, the drawings and the quote, as promised, on a holiday. Masking was confirmed for Wed 19 Aug at 11:00 with D. Pillai, the project manager. She asked if his mother could bring her stool again.",
+    "customerSaid": [
+      "The kitchen in 3D!",
+      "Amma wants to know if she can bring her stool again on Wednesday."
+    ],
+    "wants": [
+      "His mother checks the puja height sitting on her stool",
+      "Her husband sees his TV wall first at masking"
+    ],
+    "worries": [],
+    "decided": [
+      "Masking on Wed 19 Aug at 11:00 with D. Pillai"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Start the masking with the TV wall, for her husband",
+        "by": "2026-08-19",
+        "kept": true,
+        "keptNote": "TV wall walked first on Wed 19 Aug"
+      }
+    ],
+    "aboutPeople": [],
+    "mood": "delighted",
+    "facts": [
+      "Design final on Sat 15 Aug: version 4",
+      "Her husband could stay only 20 minutes at the masking before a flight"
+    ]
+  },
+  {
+    "n": 20,
+    "at": "2026-08-19T11:00:00+05:30",
+    "channel": "in_person",
+    "with": [
+      "D. Pillai (project manager)",
+      "A. Fernandes (designer)"
+    ],
+    "title": "Masking at the site",
+    "summary": "She met D. Pillai for the first time; he spoke Kannada with his mother, and she told him the carpenter story and asked for everything in writing. She walked every taped unit, reached for the kitchen pull-outs, and his mother checked the puja shelf from her stool and twice asked for no wires near the lamp. The PM explained the order of the site work (false ceiling and electrical first) and confirmed her masking payment of ₹… the moment it arrived.",
+    "customerSaid": [
+      "It's like a crime scene.",
+      "So I'm going to ask you a lot of questions, and I'm going to ask for everything in writing.",
+      "On the wall it doesn't look squeezed at all.",
+      "That orange rectangle is big.",
+      "Is this on the full amount, with GST? My husband will ask.",
+      "Now it feels like we've actually started."
+    ],
+    "wants": [
+      "Everything in writing",
+      "No wires near the puja lamp (his mother)",
+      "The tangerine accent out of the daughter's reach",
+      "Dates that hold"
+    ],
+    "worries": [
+      "The carpenter story repeating",
+      "Wires near the diya (his mother, said twice)",
+      "The tangerine accent too big with a seven-year-old"
+    ],
+    "decided": [
+      "Every taped unit approved",
+      "Masking payment paid by IMPS during the visit: ₹…",
+      "No other vendor enters the flat without telling the PM"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Tell her first if anything goes wrong on site, before she sees it or asks",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "AO/MND on Thu 17 Sep came from him the same day; at handover she said he called before they had to"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "No loose wire near the puja corner; check it himself before the furniture comes",
+        "by": "2026-09-12",
+        "kept": true,
+        "keptNote": "light moved into the false ceiling, switch at 1,000 mm, wire inside the wall (7 Sep call)"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Register his team with the facility office for the Wing 4 gate",
+        "by": "2026-09-02",
+        "kept": true,
+        "keptNote": "done before the intro call on Wed 26 Aug"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Call with the site dates once the order is at the factory",
+        "by": "2026-08-26",
+        "kept": true,
+        "keptNote": "intro call Wed 26 Aug 17:30"
+      },
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Call on Friday at 6:30 with the three last checks, photos first",
+        "by": "2026-08-21",
+        "kept": true,
+        "keptNote": "photos at 18:15 and call at 18:30 on Fri 21 Aug"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "You've won her in one sentence.",
+        "tone": "praise"
+      },
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Husband: I like that answer.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "engaged",
+    "facts": [
+      "First meeting with the PM, D. Pillai, who speaks Kannada with his mother",
+      "Order value ₹…; 20% is ₹…; booking was ₹…; masking payment ₹…",
+      "Society rules: work 9 to 6 on weekdays, none on Sundays; the PM books the service lift",
+      "His mother unplugs everything before lighting her lamp; she fears wires near the diya",
+      "She pays from her salary account by IMPS"
+    ]
+  },
+  {
+    "n": 21,
+    "at": "2026-08-19T11:40:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Masking payment received",
+    "summary": "The bot confirmed the masking payment of ₹… by IMPS while she was still at the site, and marked masking done: 20% of her home paid. She called it the most useful hour so far.",
+    "customerSaid": [
+      "Got the receipt. That was the most useful hour so far."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [],
+    "promises": [],
+    "aboutPeople": [],
+    "mood": "calm",
+    "facts": [
+      "Masking done Wed 19 Aug",
+      "20% of the order value paid: ₹… in all"
+    ]
+  },
+  {
+    "n": 22,
+    "at": "2026-08-21T18:30:00+05:30",
+    "channel": "call",
+    "with": [
+      "A. Fernandes (designer)"
+    ],
+    "title": "Last check before production",
+    "summary": "With her husband on speaker, she closed the three last checks from photos: the whole-hand wardrobe handle his mother tapped, the narrower tangerine accent (her husband chose it himself), and the study table drawer on the right. The designer explained that after R2P a change costs time at the factory; both said there was nothing else.",
+    "customerSaid": [
+      "She tapped photo one and said 'idu'. This one.",
+      "Right side. I've been sitting at our dining table all week, watching my own hand.",
+      "You've never once made me chase you for anything. Not once since July.",
+      "Husband: Then the narrow one. I'm surprised to hear myself say it."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [
+      "Wardrobe handles: photo 1 (whole hand), on all three wardrobes",
+      "TV wall: the narrower tangerine accent, above hand height",
+      "Study table drawer on the right",
+      "Design goes to R2P that night"
+    ],
+    "promises": [
+      {
+        "byRole": "designer_1",
+        "name": "A. Fernandes",
+        "what": "Put the three choices in writing on the app after the call",
+        "by": "2026-08-21",
+        "kept": true,
+        "keptNote": "sent 19:02 the same evening"
+      },
+      {
+        "byRole": "design_manager",
+        "name": "S. Ghosh",
+        "what": "Call on Monday about the production payment (said by the designer)",
+        "by": "2026-08-24",
+        "kept": true,
+        "keptNote": "S. Ghosh called Mon 24 Aug 12:00"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "designer_1",
+        "name": "A. Fernandes",
+        "said": "You've never once made me chase you for anything. Not once since July.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Design sent to R2P on Fri 21 Aug",
+      "His mother chooses by tapping photos",
+      "She decides the looks; her husband gets a say on his TV wall"
+    ]
+  },
+  {
+    "n": 23,
+    "at": "2026-08-24T12:00:00+05:30",
+    "channel": "call",
+    "with": [
+      "S. Ghosh (design manager)"
+    ],
+    "title": "Production payment, moved to salary day",
+    "summary": "S. Ghosh introduced herself, confirmed the design was at R2P and explained the production payment of ₹… on the order value: 60% of ₹… less the ₹… already paid. The factory needs about 16 days, then dispatch. She asked to pay on Tuesday, her salary day, and it was agreed without fuss; she also asked plainly what happens if something goes wrong after paying 60%.",
+    "customerSaid": [
+      "I was ready for a speech about the factory slot.",
+      "That's a lot of money before we've seen a single cupboard.",
+      "I appreciate that you didn't say 'nothing will go wrong'.",
+      "It feels real now."
+    ],
+    "wants": [
+      "Pay on Tue 25 Aug, after the salary comes in",
+      "One main person for the site"
+    ],
+    "worries": [
+      "Paying 60% before seeing anything, after the carpenter took half and vanished"
+    ],
+    "decided": [
+      "Production payment of ₹… to be paid on Tue 25 Aug"
+    ],
+    "promises": [
+      {
+        "byRole": "design_manager",
+        "name": "S. Ghosh",
+        "what": "Send the payment link now; Tuesday is fine",
+        "by": "2026-08-24",
+        "kept": true,
+        "keptNote": "link sent 12:11"
+      },
+      {
+        "byRole": "design_manager",
+        "name": "S. Ghosh",
+        "what": "Introduce D. Pillai in the app once the payment is in",
+        "by": "2026-08-25",
+        "kept": true,
+        "keptNote": "introduced Tue 25 Aug 09:30"
+      },
+      {
+        "byRole": "design_manager",
+        "name": "S. Ghosh",
+        "what": "Factory about 16 days, then dispatch",
+        "by": "2026-09-15",
+        "kept": true,
+        "keptNote": "production ran Sat 29 Aug to Mon 14 Sep; dispatched Tue 15 Sep"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "design_manager",
+        "name": "S. Ghosh",
+        "said": "I appreciate that you didn't say 'nothing will go wrong'.",
+        "tone": "praise"
+      },
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "He speaks Kannada with her. She's already asked twice when 'the Kannada one' is coming back.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Her salary comes in on the 25th",
+      "60% of the order value is ₹…; paid before this call ₹…"
+    ]
+  },
+  {
+    "n": 24,
+    "at": "2026-08-25T09:05:00+05:30",
+    "channel": "bot",
+    "with": [
+      "HomeLane assistant"
+    ],
+    "title": "Your order goes to the factory",
+    "summary": "The bot confirmed the production payment of ₹… by IMPS on her salary day: 60% of her home paid, and the order goes to the factory.",
+    "customerSaid": [
+      "Done, salary day. Now it feels real."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [],
+    "promises": [],
+    "aboutPeople": [],
+    "mood": "delighted",
+    "facts": [
+      "60% of the order value paid on Tue 25 Aug: ₹… in all",
+      "Balance left: ₹…"
+    ]
+  },
+  {
+    "n": 25,
+    "at": "2026-08-25T09:30:00+05:30",
+    "channel": "app",
+    "with": [
+      "S. Ghosh (design manager)",
+      "D. Pillai (project manager)"
+    ],
+    "title": "D. Pillai takes over the site",
+    "summary": "S. Ghosh introduced D. Pillai in the app as the person who runs her site from here. He said hello, sent his regards to his mother, and set the intro call for the next day at 5:30 pm.",
+    "customerSaid": [
+      "Hello! Tomorrow 5:30 works. Amma remembers you: 'the Kannada one'."
+    ],
+    "wants": [],
+    "worries": [],
+    "decided": [
+      "Intro call Wed 26 Aug at 5:30 pm"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Call tomorrow at 5:30 pm with the site plan",
+        "by": "2026-08-26",
+        "kept": true,
+        "keptNote": "called Wed 26 Aug 17:30"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "Amma remembers you: 'the Kannada one'.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "D. Pillai is the project manager from here to the handover"
+    ]
+  },
+  {
+    "n": 26,
+    "at": "2026-08-26T17:30:00+05:30",
+    "channel": "call",
+    "with": [
+      "D. Pillai (project manager)"
+    ],
+    "title": "Intro call: the site plan",
+    "summary": "D. Pillai explained his role and the plan: false ceiling and electrical from Wed 2 Sep, the painter after, furniture made by mid-September, installation after delivery, handover planned before Navratri with the exact date once installation is on. He will call every second Monday at 6 pm from Mon 7 Sep. For his mother: no loose wires near the puja corner, and ramps at every threshold because her stick catches on the raised marble strips.",
+    "customerSaid": [
+      "I don't want to be the one chasing.",
+      "I'm holding you to the Mondays.",
+      "Her stick... it caught on the door frames twice. She nearly fell at her own room's door.",
+      "Honestly, I feel lighter than I have in a month."
+    ],
+    "wants": [
+      "A date that holds rather than several that move",
+      "Not to have to chase",
+      "Her mother-in-law safe on site with her stick"
+    ],
+    "worries": [
+      "Lease ends 31 Oct; puja before Navratri",
+      "His mother tripping on the thresholds"
+    ],
+    "decided": [
+      "Fortnightly Monday calls at 6 pm, first on Mon 7 Sep",
+      "Ramps at every threshold while the work is on"
+    ],
+    "promises": [
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Start false ceiling and electrical on Wed 2 Sep, including the puja light and switch",
+        "by": "2026-09-02",
+        "kept": true,
+        "keptNote": "site services started Wed 2 Sep; done Sat 5 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Furniture made by mid-September",
+        "by": "2026-09-15",
+        "kept": true,
+        "keptNote": "production complete Mon 14 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "A call every second Monday at 6 pm, the first on Mon 7 Sep",
+        "by": "2026-09-07",
+        "kept": true,
+        "keptNote": "calls on Mon 7 Sep, Mon 21 Sep and Mon 5 Oct"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "No loose wire near the puja corner",
+        "by": "2026-09-12",
+        "kept": true,
+        "keptNote": "wire inside the wall and ceiling; switch at 1,000 mm (7 Sep call)"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Ramps at every threshold for his mother's stick while the work is on",
+        "by": "2026-09-26",
+        "kept": true,
+        "keptNote": "a plank over every threshold when she visited on Sat 26 Sep"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Handover before Navratri, exact date once installation is under way",
+        "by": "2026-10-10",
+        "kept": true,
+        "keptNote": "handover Sat 10 Oct, date given on Fri 2 Oct"
+      },
+      {
+        "byRole": "project_manager",
+        "name": "D. Pillai",
+        "what": "Put the call in writing in the app tonight",
+        "by": "2026-08-26",
+        "kept": true,
+        "keptNote": "sent 18:05"
+      }
+    ],
+    "aboutPeople": [
+      {
+        "role": "project_manager",
+        "name": "D. Pillai",
+        "said": "His mother: this one remembers. God bless.",
+        "tone": "praise"
+      }
+    ],
+    "mood": "calm",
+    "facts": [
+      "Fortnightly check-ins on Mondays at 6 pm",
+      "His mother's stick catches on the raised marble thresholds",
+      "D. Pillai's team is registered at the Wing 4 gate",
+      "She reads back every call to confirm it"
+    ]
+  }
+]

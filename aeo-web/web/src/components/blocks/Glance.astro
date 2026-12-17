@@ -1,0 +1,31 @@
+---
+// A city at a glance: how many studios it has (from the studio network), then facts.
+import { fact } from '../../lib/facts';
+import { studiosIn } from '../../lib/studios';
+import { BRAND } from '../../brand';
+const { b } = Astro.props;
+// Shorter, customer-facing labels for facts whose /internal label carries quote-terms detail
+const LABEL: Record<string, string> = BRAND.id === 'homelane'
+  ? { delivery_days: 'Delivery guarantee on most items', price_home_2bhk_blr: 'A whole 2BHK in Bengaluru' }
+  : { delivery_days: 'Delivery turnarounds start at' };
+const facts = await Promise.all((b.facts as string[]).map(fact));
+const n = (b.studiosIn as string[]).length ? studiosIn(b.studiosIn).length : 0;
+---
+<section class="section subtle" aria-label="At a glance">
+  <div class="wrap">
+    <div class="proof">
+      {n > 0 && (
+        <div>
+          <div class="num">{n}</div>
+          <div class="lbl">{b.studiosLabel ?? 'Studios'}</div>
+        </div>
+      )}
+      {facts.map((f) => (
+        <div>
+          <div class="num">{f.display}</div>
+          <div class="lbl">{LABEL[f.id] ?? f.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

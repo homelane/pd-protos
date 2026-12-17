@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation Recorder · Product spec</title>
+<meta name="description" content="A phone prototype for sales champs and designers: verify the customer's number by OTP, find or create them in Salesforce, tag the meeting and record it on the phone or a paired NeoSapien, all simulated.">
+<meta name="spec-project" content="Conversation Recorder">
+<meta name="spec-state" content="finished">
+<meta name="spec-updated" content="2026-10-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style id="spec-css">
+/* Protos product specs: one look for every <project>/SPEC.html and SPECS.html.
+   npm run specs copies this into each spec's <style id="spec-css">, so edit it here, not in a spec. */
+:root {
+  --bg: #faf9f7; --panel: #ffffff; --ink: #1d2126; --muted: #5d6570; --line: #e5e1da; --soft: #f2efe9;
+  --accent: #d9482b; --accent-soft: #fbe9e4; --link: #1f5fbf;
+  --built: #1a7f37; --built-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fff1cf;
+  --planned: #1f5fbf; --planned-bg: #e6eeff; --dropped: #6b7280; --dropped-bg: #eceef1;
+  --font: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+    --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+    --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+    --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e3; --muted: #a0a7b0; --line: #2e3238; --soft: #23272c;
+  --accent: #f0785e; --accent-soft: #3a2420; --link: #8ab4ff;
+  --built: #6fd08c; --built-bg: #183424; --partial: #f2c45a; --partial-bg: #3a2f12;
+  --planned: #8ab4ff; --planned-bg: #1d2b45; --dropped: #a0a7b0; --dropped-bg: #2a2e33;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 44px; max-width: 1200px; margin: 0 auto; padding: 36px 24px 96px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+nav.toc .back { display: block; margin-bottom: 14px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+nav.toc li a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+nav.toc li a:hover, nav.toc li a.on { color: var(--ink); border-left-color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+header.spec .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip.state-active { border-color: var(--built); color: var(--built); }
+.chip.state-frozen, .chip.state-finished { border-color: var(--planned); color: var(--planned); }
+.chip.state-dormant { border-color: var(--dropped); color: var(--dropped); }
+section { margin-top: 52px; scroll-margin-top: 20px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+p, ul, ol { margin: 0 0 12px; } ul, ol { padding-left: 22px; } li { margin: 3px 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.card .l { font-size: 13px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h3 { margin-top: 0; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nowrap, td.when { white-space: nowrap; } td.when { color: var(--muted); font-size: 13.5px; }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.status.built, tr[data-status="built"] .status { color: var(--built); background: var(--built-bg); }
+.status.partial, tr[data-status="partial"] .status { color: var(--partial); background: var(--partial-bg); }
+.status.planned, tr[data-status="planned"] .status { color: var(--planned); background: var(--planned-bg); }
+.status.dropped, tr[data-status="dropped"] .status { color: var(--dropped); background: var(--dropped-bg); }
+tr[data-status="dropped"] td:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.tracker-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.tracker-bar button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.tracker-bar button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--soft); margin: 10px 0 6px; }
+.progress span { display: block; height: 100%; }
+.progress .p-built { background: var(--built); } .progress .p-partial { background: var(--partial); } .progress .p-planned { background: var(--planned); opacity: .55; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 12px 0 14px; }
+.flow .node { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; max-width: 220px; }
+.flow .node small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 18px; }
+.log { list-style: none; padding: 0; margin: 0; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.log li:last-child { border-bottom: 0; }
+.log .d { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.small, .muted { color: var(--muted); font-size: 14px; }
+footer.spec { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.grid-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+.project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.project h3 { margin: 0; font-size: 19px; } .project p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.project .counts { font-size: 13px; color: var(--muted); }
+.stale { color: var(--partial); font-size: 13px; font-weight: 700; }
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 72px; }
+  nav.toc { position: static; max-height: none; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px 12px; border-left: 0; }
+  nav.toc li a { padding: 2px 0; border-left: 0; margin: 0; }
+  h1 { font-size: 27px; } .lede { font-size: 16.5px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  nav.toc, .tracker-bar button { display: none; }
+  .page { display: block; max-width: none; padding: 0; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  section { break-inside: auto; } .tablewrap { border: 0; } tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents"><a class="back" href="../SPECS.html">← All Protos specs</a><ol></ol></nav>
+<main>
+
+<header class="spec">
+  <div class="kicker">Protos · Product spec</div>
+  <h1>Conversation Recorder</h1>
+  <p class="lede">Every meeting with a customer should be on record, on the right customer and lead. The Recorder makes the champ verify the customer's number first, finds or creates them in Salesforce, tags the meeting and then records it, on the phone or a paired NeoSapien.</p>
+  <div class="chips">
+    <span class="chip state-finished"><b>Finished</b></span>
+    <span class="chip">Updated <b>14 Oct 2026</b></span>
+    <span class="chip">Run <code>npm run up</code> in Protos, or open the file in Chrome</span>
+    <span class="chip">Opens at <b>http://127.0.0.1:5280/recorder</b></span>
+  </div>
+</header>
+
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="cards">
+    <div class="card"><div class="n">4</div><div class="l">Screens: Verify, Details, Record, Saved</div></div>
+    <div class="card"><div class="n">9</div><div class="l">Meeting types, including Other</div></div>
+    <div class="card"><div class="n">2</div><div class="l">Places to record: this phone or a NeoSapien</div></div>
+    <div class="card"><div class="n">1234</div><div class="l">Demo code, same as the website and sandbox</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Recordings stored: everything is simulated</div></div>
+  </div>
+  <ul>
+    <li>The champ types the customer's mobile number and enters the OTP the customer reads out.</li>
+    <li>The customer's Salesforce record comes up: Customer ID, Lead ID, lead stage and owner. A new number gets a new customer and lead.</li>
+    <li>The champ picks the meeting type and where to record. NeoSapien shows only when one is paired.</li>
+    <li>Recording shows who and what it is for, a timer and Pause. Stop and save uploads it and tags it to the lead.</li>
+    <li>The Roster sandbox serves it as the Recorder on screen 3 of the story. It doesn't read or write the ledger yet.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>Product spec</h2>
+  <h3>Problem</h3>
+  <p>Customer conversations are where the brief, the promises and the changes get made. The Roster sandbox plan (9 Oct 2026) lists "the Recorder stores nothing" as a gap and wants every conversation recorded and stored as proof, on the home it belongs to. A recording is only useful if it sits on the right customer and lead, so the Recorder starts by verifying who the customer is.</p>
+  <h3>Who uses it</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do with it</th></tr></thead>
+    <tbody>
+      <tr><td>Sales champ</td><td>Verifies the customer, tags the meeting, records it on the phone or a NeoSapien</td></tr>
+      <tr><td>Designer</td><td>Records design sessions the same way</td></tr>
+      <tr><td>Inside sales</td><td>In the sandbox story: finds the website's new lead and records the first call (planned)</td></tr>
+      <tr><td>PD</td><td>Plays it on screen 3, "Sales and design", of the sandbox story</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Principles</h3>
+  <ul>
+    <li>Verify before you record: the OTP comes first, so a recording can't land on the wrong customer.</li>
+    <li>Say what is simulated. <code>README.md</code> lists every simulated part: OTP, Salesforce, pairing, recording, upload and tagging.</li>
+    <li>One demo code across the story: 1234 on the website, the sandbox and the Recorder (10 Oct 2026). <code>npm run doctor</code> checks it.</li>
+    <li>In the real build, the phone holds no secrets: a Node.js API owns every call to the SMS gateway, Salesforce and storage (<code>README.md</code>).</li>
+    <li>Every conversation is stored as proof, with its transcript (Roster sandbox plan, 9 Oct 2026). Planned, not built.</li>
+    <li>The AI does the first pass and the person decides (Roster sandbox plan). The Recorder's AI pockets are planned.</li>
+  </ul>
+  <h3>Scope</h3>
+  <div class="cols">
+    <div class="box"><h3>In</h3><ul>
+      <li>OTP verification of the customer's number</li>
+      <li>Find or create the customer and lead (simulated Salesforce)</li>
+      <li>Meeting type, and where to record</li>
+      <li>Recording and saving (simulated)</li>
+      <li>Being served in the Roster sandbox</li>
+    </ul></div>
+    <div class="box"><h3>Out, for now</h3><ul>
+      <li>Real SMS, Salesforce, audio and storage</li>
+      <li>Transcripts and writing to the ledger</li>
+      <li>Champ sign-in: the champ is fixed in the code</li>
+      <li>A consent step on screen (consent is covered in the one-pager)</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <h2>What's built</h2>
+  <p class="small">Every feature, with its state and the day it got there. Built: in the code and working. Partial: in the code, unfinished. Planned: in a plan only. Dropped: abandoned or replaced. Where a cell names only an id or a name, it is in <code>ConversationRecorder-prototype.html</code>.</p>
+  <div class="tracker-bar"></div>
+  <div class="tablewrap"><table class="tracker">
+    <thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Since</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-status="built" data-since="2026-09-28"><td>Verify</td><td>Enter the customer's mobile: +91, spaced as typed, checked for 10 digits starting 6 to 9</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>#s-verify</code></td><td>Clear error under the field</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Verify</td><td>OTP on the same screen: four boxes, paste, auto-advance, Change number</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>#s-verify</code></td><td>Simulated: no SMS is sent</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Verify</td><td>Limits and demo help: 3 wrong tries, then Resend; Resend after 30 seconds; "Use demo code" fills the code</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>MAX_ATTEMPTS</code>, <code>#fill-demo</code></td><td></td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Salesforce</td><td>Find an existing customer by number (simulated): Customer ID, Lead ID, lead stage, owner</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>crm</code></td><td>One mock record, keyed by the README's first demo number</td></tr>
+      <tr data-status="partial" data-since="2026-09-28"><td>Salesforce</td><td>Create a customer and lead for a new number (simulated): new IDs, stage New, owner You, a name field</td><td><span class="status">Partial</span></td><td class="when">28 Sep</td><td><code>openDetails()</code></td><td>The <code>HLC-</code> Customer ID format is a placeholder. A created number is found as existing until the page reloads</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Details</td><td>Meeting type: 8 types plus Other, which asks for a description; required</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>#mtype</code></td><td>From first meeting to booking, design finalisation and follow-up</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Details</td><td>Where to record: this phone or NeoSapien; NeoSapien shows only when paired</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>#device-set</code></td><td>Simulated: pairing is tied to the demo number. In the real app it depends on the champ's phone</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Record</td><td>Recording screen: customer, meeting type and lead on top, timer, waveform, Pause and Resume, Stop and save</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>#s-record</code></td><td>Simulated: no microphone access; the waveform is animated</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>Saved</td><td>Saved screen: NeoSapien sync, upload progress, "Tagged to the lead in Salesforce", a summary, Start a new conversation</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>#s-saved</code></td><td>Simulated: nothing is uploaded or stored</td></tr>
+      <tr data-status="built" data-since="2026-09-28"><td>App</td><td>Stepper, HomeLane palette and Lato, errors read aloud, focus on each screen's title; one self-contained file</td><td><span class="status">Built</span></td><td class="when">28 Sep</td><td><code>:root</code></td><td>Lato falls back to Arial offline</td></tr>
+      <tr data-status="built" data-since="2026-10-09"><td>Sandbox</td><td>Served by the Roster sandbox at :5280/recorder; the launcher's screen 3 opens it</td><td><span class="status">Built</span></td><td class="when">9 Oct</td><td><code>../OMS Alterego/oms-console/server/src/sandbox.js</code></td><td>Launcher last changed 9 Oct 2026. Don't move or rename the HTML file</td></tr>
+      <tr data-status="built" data-since="2026-10-10"><td>Sandbox</td><td>Demo code 1234, the same as the website and the sandbox</td><td><span class="status">Built</span></td><td class="when">10 Oct</td><td><code>DEMO_OTP</code></td><td>Was 2468. <code>../tools/doctor.mjs</code> checks both match</td></tr>
+      <tr data-status="partial" data-since="2026-10-11"><td>Sandbox</td><td>The test homes' conversations on the ledger, filed as the Recorder's</td><td><span class="status">Partial</span></td><td class="when">11 Oct</td><td><code>../OMS Alterego/oms-console/server/scripts/attach-files.js</code></td><td>Written by Roster's scripts with source "recorder", not by this app. Three m4a excerpts for Ben-T-3020000002 (11 Oct); whole transcripts for 02 to 04 (12 Oct)</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Ledger</td><td>Find the website's new lead on the sandbox ledger (story step 4)</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>../OMS Alterego/sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>The plan's next piece. Today the demo numbers aren't Ben-T homes</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Ledger</td><td>Write each session to the home's trail on the ledger</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>../OMS Alterego/sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 1, "the front door and money"</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>Files</td><td>Store each recording and its transcript in the ledger's file store</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>../OMS Alterego/sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Phase 2. In the sandbox, recordings come from scripts; no speech-to-text</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>AI</td><td>Inside sales pocket: from the estimate, the looks picked and the first call's transcript, suggest the next step, a brief for the designer and a follow-up draft</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>../OMS Alterego/sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Pocket 1. Without the model: rules by tier and timeline</td></tr>
+      <tr data-status="planned" data-since="2026-10-09"><td>AI</td><td>Designer pocket: pull the brief from each stored transcript, each item tied to its line, for the designer to confirm</td><td><span class="status">Planned</span></td><td class="when">9 Oct</td><td><code>../OMS Alterego/sandbox-plan/Roster-Sandbox-Plan.md</code></td><td>Pocket 2. Today the briefs on the test homes are seeded by Roster's scripts</td></tr>
+      <tr data-status="planned" data-since="2026-09-28"><td>Real build</td><td>Real OTP, Salesforce and storage through a Node.js API that owns every call</td><td><span class="status">Planned</span></td><td class="when">28 Sep</td><td><code>README.md</code></td><td>Reasoning in the one-pager</td></tr>
+      <tr data-status="planned" data-since="2026-09-28"><td>Real build</td><td>React (Vite) installable web app on the champ's phone</td><td><span class="status">Planned</span></td><td class="when">28 Sep</td><td><code>README.md</code></td><td>HomeLane approved stack</td></tr>
+      <tr data-status="planned" data-since="2026-09-28"><td>Real build</td><td>NeoSapien pairing from the champ's own phone</td><td><span class="status">Planned</span></td><td class="when">28 Sep</td><td><code>README.md</code></td><td>Today pairing is tied to a demo number</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workflows">
+  <h2>Workflows</h2>
+
+  <h3>An existing customer, with a paired NeoSapien</h3>
+  <p>A champ meets a customer who is already in Salesforce. The champ starts it on the phone before the meeting begins.</p>
+  <div class="flow">
+    <div class="node"><small>Champ</small>Enters the number</div><span class="arrow">→</span>
+    <div class="node"><small>Customer</small>Reads out the OTP</div><span class="arrow">→</span>
+    <div class="node"><small>Recorder</small>Shows the Salesforce record</div><span class="arrow">→</span>
+    <div class="node"><small>Champ</small>Tags the meeting, picks NeoSapien</div><span class="arrow">→</span>
+    <div class="node"><small>Champ</small>Records, then Stop and save</div><span class="arrow">→</span>
+    <div class="node"><small>Recorder</small>Syncs, uploads, tags to the lead</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Champ</td><td>Verify</td><td>Enters the customer's mobile (the README's first demo number is filled in) and taps Send OTP</td><td>Nothing; no SMS is sent</td></tr>
+      <tr><td>2</td><td>Champ</td><td>Verify</td><td>Enters the code the customer reads out, or taps Use demo code (1234), then Verify and continue</td><td>Nothing</td></tr>
+      <tr><td>3</td><td>Recorder</td><td>Details</td><td>After a short loading state, shows "Existing customer", the name and city, Customer ID, Lead ID, lead stage and owner</td><td>Nothing; read from the mock <code>crm</code></td></tr>
+      <tr><td>4</td><td>Champ</td><td>Details</td><td>Picks the meeting type (Other needs a description) and Record on: NeoSapien</td><td>Nothing</td></tr>
+      <tr><td>5</td><td>Champ</td><td>Record</td><td>Records with the tag on top; can Pause and Resume; taps Stop and save</td><td>Nothing; no audio</td></tr>
+      <tr><td>6</td><td>Recorder</td><td>Saved</td><td>"Syncing from NeoSapien", upload progress, then "Tagged to the lead in Salesforce" and a summary</td><td>Nothing. <span class="status planned">Planned</span> the recording, its transcript and a session on the ledger</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>A new number: creating the customer and lead</h3>
+  <p>A champ meets someone Salesforce doesn't know yet, such as a walk-in.</p>
+  <div class="flow">
+    <div class="node"><small>Champ</small>Enters a new number</div><span class="arrow">→</span>
+    <div class="node"><small>Champ</small>Verifies the OTP</div><span class="arrow">→</span>
+    <div class="node"><small>Recorder</small>Creates customer and lead</div><span class="arrow">→</span>
+    <div class="node"><small>Champ</small>Adds the name, tags the meeting</div><span class="arrow">→</span>
+    <div class="node"><small>Champ</small>Records on the phone</div><span class="arrow">→</span>
+    <div class="node"><small>Recorder</small>Uploads, tags to the new lead</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Champ</td><td>Verify</td><td>Enters any other valid number and verifies the OTP as above</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Recorder</td><td>Details</td><td>Finds nothing, so creates a Customer ID and a Lead ID, stage New, owner You, and shows "New lead created"</td><td>Page memory only <span class="status partial">Partial</span> the Customer ID format is a placeholder</td></tr>
+      <tr><td>3</td><td>Champ</td><td>Details</td><td>Types the customer's name and picks the meeting type. No NeoSapien is paired, so there is no device choice</td><td>Page memory only</td></tr>
+      <tr><td>4</td><td>Champ</td><td>Record, Saved</td><td>Records on the phone, then Stop and save; the summary shows the new IDs</td><td>Nothing stored</td></tr>
+      <tr><td>5</td><td>Champ</td><td>Verify</td><td>The same number on a second try comes up as an existing customer, until the page reloads</td><td>Lost on reload</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Where it sits in the sandbox story</h3>
+  <p>PD plays the story across several screens. The Recorder is on screen 3, "Sales and design", next to SpaceCraft, SKU Creator and Timeline.</p>
+  <div class="flow">
+    <div class="node"><small>Customer</small>Books a visit on the website</div><span class="arrow">→</span>
+    <div class="node"><small>Sandbox ledger</small>New Ben-T home</div><span class="arrow">→</span>
+    <div class="node"><small>Inside sales</small>Finds the lead in the Recorder (planned)</div><span class="arrow">→</span>
+    <div class="node"><small>Inside sales</small>Records the first call (planned)</div><span class="arrow">→</span>
+    <div class="node"><small>Roster</small>The call on the home's trail</div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Who</th><th>Where</th><th>What happens</th><th>What's recorded</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>PD</td><td>Launcher, :5280</td><td>Opens screen 3; the Recorder loads from /recorder</td><td>Nothing</td></tr>
+      <tr><td>2</td><td>Customer</td><td>Website</td><td>Books a studio visit; the order desk sees the new home</td><td><code>appointment.booked</code> on the ledger</td></tr>
+      <tr><td>3</td><td>Inside sales</td><td>Recorder</td><td><span class="status planned">Planned</span> Finds the new lead on the ledger. Today it can't: the Recorder doesn't talk to the ledger</td><td>Nothing yet</td></tr>
+      <tr><td>4</td><td>Inside sales</td><td>Recorder</td><td><span class="status planned">Planned</span> Records the first call; the recording and its transcript are stored and the session goes on the trail. The story panel's step is marked "later"</td><td>Planned: <code>meeting.transcribed</code>, the file</td></tr>
+      <tr><td>5</td><td>Inside sales, designer</td><td>Recorder</td><td><span class="status planned">Planned</span> AI pockets 1 and 2 suggest the next step and pull out the brief for a person to confirm</td><td>Planned</td></tr>
+      <tr><td>6</td><td>Roster's scripts</td><td>Sandbox ledger</td><td><span class="status partial">Partial</span> For the test homes, the conversations are already on the ledger as the Recorder's, written by <code>showcase.js</code> and <code>attach-files.js</code></td><td><code>meeting.transcribed</code>, <code>customer.persona_updated</code>, transcripts and m4a files</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <h3>Parts</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>The prototype</td><td>The whole app: HTML, CSS and JS, with the HomeLane logo embedded</td><td><code>ConversationRecorder-prototype.html</code></td></tr>
+      <tr><td>Screens</td><td>Verify, Details, Record, Saved; <code>go()</code> shows one at a time and moves the stepper</td><td><code>#s-verify</code>, <code>#s-details</code>, <code>#s-record</code>, <code>#s-saved</code></td></tr>
+      <tr><td>Mock Salesforce</td><td>Customer and lead by 10-digit number; <code>neo: true</code> means a NeoSapien is paired</td><td><code>crm</code></td></tr>
+      <tr><td>Settings</td><td>The demo code and the number of tries</td><td><code>DEMO_OTP</code>, <code>MAX_ATTEMPTS</code></td></tr>
+      <tr><td>Brand tokens</td><td>HomeLane palette and the Lato stack</td><td><code>:root</code></td></tr>
+      <tr><td>Sandbox route</td><td>Serves the file at /recorder</td><td><code>../OMS Alterego/oms-console/server/src/sandbox.js</code> (<code>PAGES</code>)</td></tr>
+      <tr><td>Launcher</td><td>Screen 3 opens the Recorder; story step for inside sales marked "later"</td><td><code>../OMS Alterego/oms-console/server/sandbox/launcher.html</code></td></tr>
+      <tr><td>Doctor</td><td>Checks the demo code matches the website's, and that the file is where the sandbox expects it</td><td><code>../tools/doctor.mjs</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Data</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Where it lives</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Mock customer and lead for the paired demo number</td><td><code>crm</code> in <code>ConversationRecorder-prototype.html</code></td><td>source</td></tr>
+      <tr><td>Customers and leads created in a session</td><td>Page memory</td><td>runtime, lost on reload</td></tr>
+      <tr><td>Recordings</td><td>None; recording is animated</td><td>none</td></tr>
+      <tr><td>The test homes' scripted conversations, filed as the Recorder's</td><td><code>../OMS Alterego/oms-console/server/scripts/fixtures/files/</code>, then the sandbox ledger</td><td>source, then runtime</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="connections">
+  <h2>Connections</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>With</th><th>Direction</th><th>What flows</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Roster sandbox ledger</td><td>IN</td><td>This file, served as a page</td><td>GET /recorder on :5280</td></tr>
+      <tr><td>AEO website</td><td>Shared</td><td>The same demo code, 1234</td><td><code>DEMO_OTP</code> here, <code>GATE_DUMMY_CODE</code> in <code>../AEO Web Alterego/web/src/server/gate.ts</code></td></tr>
+      <tr><td>Roster sandbox ledger</td><td>OUT, planned</td><td>Sessions, recordings and transcripts</td><td>Not built</td></tr>
+      <tr><td>Salesforce, SMS gateway, storage</td><td>OUT, simulated</td><td>Lookup, create, OTP, upload</td><td>Planned through a Node.js API</td></tr>
+      <tr><td>NeoSapien</td><td>IN, simulated</td><td>The recording, synced after Stop</td><td>Not built</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run and check</h2>
+  <pre><code># On its own: no server
+open -a "Google Chrome" ConversationRecorder-prototype.html
+
+# In the sandbox story (from Protos)
+npm run up        # starts the sandbox ledger on :5280 and the other shared apps
+# then open http://127.0.0.1:5280/recorder
+
+# Check (from Protos)
+npm run doctor    # demo codes match; the file is where the sandbox expects it</code></pre>
+  <ul>
+    <li>Demo numbers are in <code>README.md</code>. The first is the existing customer with a paired NeoSapien; any other valid number creates a new customer and lead.</li>
+    <li>OTP: tap Use demo code (1234). Three wrong tries lock it until Resend.</li>
+    <li>Don't move or rename the HTML file: the sandbox serves it and the doctor checks it.</li>
+    <li>A private live copy exists as a claude.ai artifact, linked from <code>README.md</code>.</li>
+  </ul>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and open questions</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Decision</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td class="when">28 Sep</td><td>Everything is simulated: no audio, SMS, Salesforce or storage</td><td>Prototype, <code>README.md</code></td></tr>
+      <tr><td class="when">28 Sep</td><td>Real build: React (Vite) installable app plus a Node.js API that owns every outside call, per the HomeLane approved stack</td><td>Proposed in the one-pager</td></tr>
+      <tr><td class="when">9 Oct</td><td>The Recorder joins the sandbox story on screen 3; every conversation is stored as proof; sandbox recordings come from scripts, with no speech-to-text</td><td>Roster sandbox plan, for PD</td></tr>
+      <tr><td class="when">10 Oct</td><td>Demo code 1234 across the website, the sandbox and the Recorder (was 2468)</td><td>Protos index fixes, 10 Oct 2026</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Open</h3>
+  <ul>
+    <li>Which Customer ID to show: the placeholder <code>HLC-</code> format, or HomeLane's customer ID (the <code>Ben-P-</code> ID on quotes). PD's call.</li>
+    <li>How the Recorder finds a sandbox home: by the test home's number or its Ben-T ID. PD's call when story step 4 is built.</li>
+    <li>Consent wording, Salesforce rules and NeoSapien pairing for the real app: in the one-pager; parked as team steps.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>Build log</h2>
+  <ul class="log">
+    <li data-date="2026-10-14"><span class="d">14 Oct 2026</span><span>This spec written and checked against the code</span></li>
+    <li data-date="2026-10-12"><span class="d">12 Oct 2026</span><span>Whole transcripts for every conversation on test homes 02 to 04 on the sandbox ledger, filed as the Recorder's or InsitePro's by Roster's scripts</span></li>
+    <li data-date="2026-10-11"><span class="d">11 Oct 2026</span><span>Ben-T-3020000002 gets three Recorder conversations as m4a excerpts with transcripts, filed by Roster's scripts</span></li>
+    <li data-date="2026-10-10"><span class="d">10 Oct 2026</span><span>Demo code changed from 2468 to 1234, the same as the website and the sandbox; the doctor checks it. Folder in the Protos git baseline</span></li>
+    <li data-date="2026-10-09"><span class="d">9 Oct 2026</span><span>Roster sandbox plan puts the Recorder on screen 3 and plans stored recordings, ledger sessions and two AI pockets; the launcher opens it at :5280/recorder</span></li>
+    <li data-date="2026-09-28"><span class="d">28 Sep 2026</span><span>Prototype finished: four screens, mock Salesforce, simulated recording on the phone or a NeoSapien; README</span></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next and known issues</h2>
+  <ul>
+    <li>Next, per the sandbox plan: the Recorder on the sandbox ledger (story step 4). It finds the website's lead and writes the session.</li>
+    <li>Known: it can't find website leads, and its sessions don't reach Roster (Protos <code>README.md</code>, issue 2).</li>
+    <li>Known: the champ is fixed in the code; there is no sign-in.</li>
+    <li>Known: customers created in a session are kept only until the page reloads.</li>
+  </ul>
+</section>
+
+<footer class="spec">Checked against the code on 14 Oct 2026. Keep it current: when a feature changes, update its row, add a build-log line and the spec-updated date, then run <code>npm run specs</code> in Protos.</footer>
+</main>
+</div>
+<script id="spec-js">
+// Protos product specs: the contents list, the tracker's counts and filter. npm run specs copies this into each
+// spec's <script id="spec-js">, so edit it here. The page reads fine without it.
+(function () {
+  var toc = document.querySelector('nav.toc ol');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id] > h2'));
+  if (toc && !toc.children.length) {
+    sections.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.parentNode.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+  }
+  var links = toc ? toc.querySelectorAll('a') : [];
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    sections.forEach(function (h) { io.observe(h.parentNode); });
+  }
+  // the feature tracker: counts by status, a progress bar, and a filter
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.tracker tbody tr[data-status]'));
+  var bar = document.querySelector('.tracker-bar');
+  if (!rows.length || !bar) return;
+  var order = ['built', 'partial', 'planned', 'dropped'], label = { built: 'Built', partial: 'Partial', planned: 'Planned', dropped: 'Dropped' };
+  var n = {}; order.forEach(function (s) { n[s] = 0; });
+  rows.forEach(function (r) { var s = r.getAttribute('data-status'); if (s in n) n[s]++; });
+  var live = rows.length - n.dropped;
+  var prog = document.createElement('div'); prog.className = 'progress'; prog.setAttribute('aria-hidden', 'true');
+  ['built', 'partial', 'planned'].forEach(function (s) { var sp = document.createElement('span'); sp.className = 'p-' + s; sp.style.width = (live ? (100 * n[s] / live) : 0) + '%'; prog.appendChild(sp); });
+  bar.parentNode.insertBefore(prog, bar);
+  function show(which) {
+    rows.forEach(function (r) { r.style.display = which === 'all' || r.getAttribute('data-status') === which ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === which)); });
+  }
+  var all = document.createElement('button'); all.type = 'button'; all.setAttribute('data-show', 'all'); all.textContent = 'All ' + rows.length; bar.appendChild(all);
+  order.forEach(function (s) {
+    if (!n[s]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-show', s); b.textContent = label[s] + ' ' + n[s]; bar.appendChild(b);
+  });
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-show')); });
+  show('all');
+})();
+</script>
+</body>
+</html>

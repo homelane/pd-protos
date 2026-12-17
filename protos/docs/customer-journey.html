@@ -1,0 +1,233 @@
+<title>Protos Customer Journey</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a canvas in three bands. The customer on top. Four journey sections in the middle, side by side, each with
+   its tools as lane headers and its steps joined by arrows. The system (Roster database, catalogue) at the bottom. */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --fg:#16202A; --muted:#5A6573; --line:#DCE1E7; --lane:#EEF1F4;
+  --cu:#8A3FA0; --cu-bg:#F5ECF8;
+  --s1:#3446B8; --s1-bg:#EEF0FB;
+  --s2:#0B6E6B; --s2-bg:#E3F3F1;
+  --s3:#8A5410; --s3-bg:#F7EDDD;
+  --s4:#5A6573; --s4-bg:#EEF0F3;
+  --db:#1E2A36; --db-fg:#EEF2F6; --db-chip:#2C3A48; --db-muted:#AEBBC8;
+  --gap:#B42318;
+  --f-head:'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --f-body:'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151B; --surface:#161E26; --fg:#E7ECF1; --muted:#9AA6B2; --line:#2A3540; --lane:#1A232C;
+  --cu:#D9A2EA; --cu-bg:#2E1C36; --s1:#A9B5FF; --s1-bg:#1D2448; --s2:#6FD3CE; --s2-bg:#11302E;
+  --s3:#EDBE7E; --s3-bg:#34250F; --s4:#AAB4BF; --s4-bg:#202A33;
+  --db:#05080B; --db-fg:#E7ECF1; --db-chip:#1B2631; --db-muted:#8D9BA8; --gap:#FF8A7A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F151B; --surface:#161E26; --fg:#E7ECF1; --muted:#9AA6B2; --line:#2A3540; --lane:#1A232C;
+  --cu:#D9A2EA; --cu-bg:#2E1C36; --s1:#A9B5FF; --s1-bg:#1D2448; --s2:#6FD3CE; --s2-bg:#11302E;
+  --s3:#EDBE7E; --s3-bg:#34250F; --s4:#AAB4BF; --s4-bg:#202A33;
+  --db:#05080B; --db-fg:#E7ECF1; --db-chip:#1B2631; --db-muted:#8D9BA8; --gap:#FF8A7A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1880px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header .wrap{padding-block:36px 14px;display:flex;flex-direction:column;gap:10px}
+header h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08}
+.lede{font-size:16.5px;max-width:86ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:26px;height:14px;border-radius:4px;border:1.5px solid var(--fg);vertical-align:middle;margin-right:6px;background:var(--surface)}
+.legend i.d{border-style:dashed}
+
+/* The canvas */
+.canvas{overflow-x:auto;padding-bottom:28px}
+.board{min-width:1760px;display:grid;grid-template-columns:4fr 4fr 4fr 2.2fr;gap:14px}
+.band-label{grid-column:1 / -1;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:-6px}
+
+/* Customer band */
+.cust{background:var(--cu-bg);border:1.5px solid var(--cu);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.cust h3{font-size:14px;color:var(--cu)}
+.cust p{font-size:13.5px;line-height:1.4}
+.comm{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+.ct{background:var(--surface);border:1.5px solid var(--cu);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4}
+.ct b{font-family:var(--f-head);font-size:14.5px;color:var(--cu);margin-right:8px}
+.ct.d{border-style:dashed}
+
+/* Journey sections */
+.sec{position:relative;border:1.5px solid var(--c);border-radius:14px;background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px}
+.sec .hd{display:flex;flex-direction:column;gap:3px;padding:2px 4px 4px}
+.sec .hd h2{font-size:19px;color:var(--c)}
+.sec .hd p{font-size:12.5px;color:var(--muted);line-height:1.35}
+.sec .hd p b{color:var(--fg);font-weight:600}
+.lanes{position:relative;display:grid;column-gap:10px;row-gap:24px;align-items:start}
+.lane-bg{grid-row:1 / -1;background:var(--lane);border-radius:10px;align-self:stretch}
+.tool{position:relative;z-index:1;background:var(--c);color:var(--surface);border-radius:9px;padding:7px 9px;text-align:center;line-height:1.25}
+.tool b{display:block;font-family:var(--f-head);font-size:14.5px}
+.tool span{font-size:11.5px;opacity:.9}
+.tool.d{background:var(--surface);color:var(--c);border:1.5px dashed var(--c)}
+.step{position:relative;z-index:1;margin-inline:5px;background:var(--surface);border:1.5px solid var(--fg);border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.35}
+.step b{display:block;font-weight:600;font-size:13px}
+.step.d{border-style:dashed}
+.step.gate{border-color:var(--c);background:var(--c-bg)}
+.step.gate b{color:var(--c)}
+.wires{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+.wires path{fill:none;stroke:var(--fg);stroke-width:1.6}
+.wires .head{fill:var(--fg);stroke:none}
+
+/* System band */
+.sys{background:var(--db);color:var(--db-fg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sys h3{font-size:14px;color:var(--db-fg)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{background:var(--db-chip);border:1px solid var(--db-muted);border-radius:6px;padding:2px 7px;font-size:12px;color:var(--db-fg)}
+.roster{grid-column:1 / -1;background:var(--db);color:var(--db-fg);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.roster b{font-family:var(--f-head);font-size:20px}
+.roster span{font-size:13px;color:var(--db-muted)}
+.cat{grid-column:1 / -1;background:var(--surface);border:1.5px solid var(--s2);border-radius:10px;padding:8px 14px;font-size:13px}
+.cat b{font-family:var(--f-head);font-size:14.5px;color:var(--s2);margin-right:8px}
+footer .wrap{padding-block:8px 40px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+</style>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">The Protos prototypes · the journey on one canvas</p>
+    <h1>The customer journey, end to end</h1>
+    <p class="lede">The customer on top. Four sections in the middle, in the order a home moves through them: before the order is booked, booking to ready to produce, ready to produce to installation, and care. In each, the tools are the lane headers and the arrows follow what happens. The system at the bottom: the Roster database every tool reads and writes, and the catalogue.</p>
+    <div class="legend"><span><i></i>Built in the prototypes</span><span><i class="d"></i>Not built yet</span><span>First version, to try a few things on.</span></div>
+  </div>
+</header>
+
+<div class="wrap canvas">
+  <div class="board">
+
+    <p class="band-label">The customer</p>
+    <div class="cust"><h3>Before the order</h3><p>Asks, sees their own flat designed, visits the studio, says yes or no to photos, chooses an option, pays the booking</p></div>
+    <div class="cust"><h3>Booked to ready to produce</h3><p>Is measured, sees what changed with the price and the date, approves the final design, signs, pays the design milestone; sees the timeline commitment</p></div>
+    <div class="cust"><h3>Ready to produce to installed</h3><p>Pays to start production, readies the site, sees it being made, pays the balance, lets the team in; follows the timeline commitment</p></div>
+    <div class="cust"><h3>Care</h3><p>Takes the keys, gives feedback, sends a photo of a problem and gets a visit</p></div>
+    <div class="comm">
+      <div class="ct"><b>Customer app</b>journey and dates, design, payments, files, chat</div>
+      <div class="ct d"><b>WhatsApp Business group</b>our bot in the group with the family and the team</div>
+      <div class="ct d"><b>Supernova</b>call recording service and in-person recording service: every call and visit, with consent, into the home's episodic memory</div>
+    </div>
+
+    <p class="band-label" style="margin-top:10px">The journey and its tools</p>
+
+    <!-- 1. Pre-OB -->
+    <div class="sec" style="--c:var(--s1);--c-bg:var(--s1-bg)">
+      <div class="hd"><h2>1 · Before the order</h2><p>Record: <b>CRM</b>, Salesforce today · gate out: <b>order booked</b></p></div>
+      <div class="lanes" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(8,auto)" data-wires>
+        <div class="lane-bg" style="grid-column:1"></div><div class="lane-bg" style="grid-column:2"></div><div class="lane-bg" style="grid-column:3"></div><div class="lane-bg" style="grid-column:4"></div>
+        <div class="tool" style="grid-column:1;grid-row:1"><b>Website</b><span>HomeLane, DesignCafe</span></div>
+        <div class="tool" style="grid-column:2;grid-row:1"><b>First Plan</b><span>their flat, designed</span></div>
+        <div class="tool" style="grid-column:3;grid-row:1"><b>Salesforce</b><span>the CRM</span></div>
+        <div class="tool" style="grid-column:4;grid-row:1"><b>SpaceCraft Pro</b><span>the designer's tool</span></div>
+        <div class="step" data-n="1" style="grid-column:1;grid-row:2"><b>Finds us</b>asks; an estimate after a phone number</div>
+        <div class="step" data-n="2" style="grid-column:2;grid-row:3"><b>Sees their flat</b>their society and flat, designed</div>
+        <div class="step d" data-n="3" style="grid-column:3;grid-row:4"><b>Lead</b>brief, floor plan; inside sales calls</div>
+        <div class="step d" data-n="4" style="grid-column:3;grid-row:5"><b>Visit booked</b>a studio slot</div>
+        <div class="step" data-n="5" style="grid-column:4;grid-row:6"><b>First design</b>every room; options in budget</div>
+        <div class="step" data-n="6" style="grid-column:4;grid-row:7"><b>Studio visit, alignment</b>designs and quotes revised</div>
+        <div class="step gate d" data-n="7" style="grid-column:3;grid-row:8"><b>Order booked</b>quote chosen, booking paid</div>
+      </div>
+    </div>
+
+    <!-- 2. OB to R2P -->
+    <div class="sec" style="--c:var(--s2);--c-bg:var(--s2-bg)">
+      <div class="hd"><h2>2 · Booked to ready to produce</h2><p>Record: <b>Homebook</b>, the order book · gate out: <b>ready to produce</b></p></div>
+      <div class="lanes" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(9,auto)" data-wires>
+        <div class="lane-bg" style="grid-column:1"></div><div class="lane-bg" style="grid-column:2"></div><div class="lane-bg" style="grid-column:3"></div><div class="lane-bg" style="grid-column:4"></div>
+        <div class="tool" style="grid-column:1;grid-row:1"><b>Homebook</b><span>the order book</span></div>
+        <div class="tool" style="grid-column:2;grid-row:1"><b>InsitePro</b><span>the site team</span></div>
+        <div class="tool" style="grid-column:3;grid-row:1"><b>SpaceCraft Pro</b><span>the designer's tool</span></div>
+        <div class="tool" style="grid-column:4;grid-row:1"><b>TraceFlow</b><span>timeline commitment</span></div>
+        <div class="step" data-n="1" style="grid-column:1;grid-row:2"><b>Order on the book</b>payment plan, design team</div>
+        <div class="step d" data-n="2" style="grid-column:2;grid-row:3"><b>Site measurement</b>sizes and photos</div>
+        <div class="step d" data-n="3" style="grid-column:3;grid-row:4"><b>Re-fit to the measure</b>changes with price and date</div>
+        <div class="step" data-n="4" style="grid-column:4;grid-row:5"><b>Timeline commitment</b>every date from move-in</div>
+        <div class="step d" data-n="5" style="grid-column:2;grid-row:6"><b>Masking</b>layout marked on site</div>
+        <div class="step" data-n="6" style="grid-column:3;grid-row:7"><b>Final design, lock</b>drawings, BOM, cut list</div>
+        <div class="step d" data-n="7" style="grid-column:1;grid-row:8"><b>Design QC</b>drawings approved</div>
+        <div class="step gate" data-n="8" style="grid-column:1;grid-row:9"><b>Ready to produce</b>design and contract signed</div>
+      </div>
+    </div>
+
+    <!-- 3. R2P to installation -->
+    <div class="sec" style="--c:var(--s3);--c-bg:var(--s3-bg)">
+      <div class="hd"><h2>3 · Ready to produce to installed</h2><p>Record: <b>execution platform</b>; <b>SAP</b> for POs, IM, EWM · gate out: <b>installation complete</b></p></div>
+      <div class="lanes" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(8,auto)" data-wires>
+        <div class="lane-bg" style="grid-column:1"></div><div class="lane-bg" style="grid-column:2"></div><div class="lane-bg" style="grid-column:3"></div><div class="lane-bg" style="grid-column:4"></div>
+        <div class="tool" style="grid-column:1;grid-row:1"><b>TraceFlow</b><span>factory, production, dispatch</span></div>
+        <div class="tool" style="grid-column:2;grid-row:1"><b>SAP</b><span>the ERP</span></div>
+        <div class="tool" style="grid-column:3;grid-row:1"><b>InsitePro</b><span>the PM</span></div>
+        <div class="tool" style="grid-column:4;grid-row:1"><b>Vendor app</b><span>the crews</span></div>
+        <div class="step" data-n="1" style="grid-column:1;grid-row:2"><b>Factory and slot</b>the day's plan, by priority</div>
+        <div class="step d" data-n="2" style="grid-column:2;grid-row:3"><b>Sales order, POs</b>POs in SAP; stock (IM)</div>
+        <div class="step" data-n="3" style="grid-column:1;grid-row:4"><b>Produce</b>nest, machine files, make, pack; not on SAP</div>
+        <div class="step d" data-n="4" style="grid-column:2;grid-row:5"><b>Warehouse, dispatch</b>EWM; balance paid</div>
+        <div class="step" data-n="5" style="grid-column:3;grid-row:6"><b>On site</b>delivery; the PM runs it</div>
+        <div class="step" data-n="6" style="grid-column:4;grid-row:7"><b>Installation</b>work orders, daily photos</div>
+        <div class="step gate" data-n="7" style="grid-column:3;grid-row:8"><b>Installation complete</b>QC passed; crews paid</div>
+      </div>
+    </div>
+
+    <!-- 4. Care -->
+    <div class="sec" style="--c:var(--s4);--c-bg:var(--s4-bg)">
+      <div class="hd"><h2>4 · Care</h2><p>Record: <b>to define</b> · next: <b>a referral</b></p></div>
+      <div class="lanes" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto)" data-wires>
+        <div class="lane-bg" style="grid-column:1"></div><div class="lane-bg" style="grid-column:2"></div>
+        <div class="tool" style="grid-column:1;grid-row:1"><b>InsitePro</b><span>the PM</span></div>
+        <div class="tool d" style="grid-column:2;grid-row:1"><b>Care</b><span>to define</span></div>
+        <div class="step" data-n="1" style="grid-column:1;grid-row:2"><b>Handover</b>walkthrough, keys, feedback</div>
+        <div class="step d" data-n="2" style="grid-column:2;grid-row:3"><b>Home record</b>what was fitted, warranty</div>
+        <div class="step d" data-n="3" style="grid-column:2;grid-row:4"><b>Service</b>a photo becomes a visit</div>
+        <div class="step gate d" data-n="4" style="grid-column:1;grid-row:5"><b>Referral</b>the next home, back to 1</div>
+      </div>
+    </div>
+
+    <p class="band-label" style="margin-top:10px">The system</p>
+    <div class="sys"><h3>Written to the Roster database</h3><div class="chips"><span>lead</span><span>brief</span><span>floor plan</span><span>first plan</span><span>designs</span><span>quotes</span><span>booking</span></div></div>
+    <div class="sys"><h3>Written to the Roster database</h3><div class="chips"><span>order</span><span>payment plan</span><span>measurements</span><span>timeline commitment</span><span>locked design</span><span>BOM</span><span>drawings</span><span>sign-offs</span></div></div>
+    <div class="sys"><h3>Written to the Roster database</h3><div class="chips"><span>factory and slot</span><span>sales order</span><span>POs</span><span>stock</span><span>batches</span><span>machine files</span><span>dispatch</span><span>work orders</span><span>photos</span></div></div>
+    <div class="sys"><h3>Written to the Roster database</h3><div class="chips"><span>handover</span><span>feedback</span><span>service</span></div></div>
+    <div class="roster"><b>Roster database</b><span>the one database: one record per home under one customer ID, with every conversation and the home's episodic memory. Every tool above reads and writes here, never to each other.</span></div>
+    <div class="cat"><b>SKU Creator</b>the catalogue, prices and construction rules every section designs, quotes and makes from</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Names: SpaceCraft Pro is SpaceCraft v3 in the prototypes; First Plan is SpaceCraft v4 for visitors; TraceFlow is the factory planner and Timeline; Supernova is the Conversation Recorder, simulated today; Homebook and the execution platform are one app today; the Roster database is Homebook's ledger today. Salesforce and SAP are not connected in the prototypes.</p>
+    <p>Steps and gates from Homebook's model; tools from the Protos specs, 13 November 2026. The prototypes are working stand-ins, not HomeLane's production systems.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const NS = 'http://www.w3.org/2000/svg';
+  function draw(box){
+    let svg = box.querySelector(':scope > svg.wires');
+    if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wires'); box.appendChild(svg); }
+    const b = box.getBoundingClientRect();
+    svg.setAttribute('width', b.width); svg.setAttribute('height', b.height);
+    const steps = [...box.querySelectorAll('.step')].sort((x, y) => x.dataset.n - y.dataset.n);
+    let html = '';
+    for (let i = 0; i + 1 < steps.length; i++) {
+      const a = steps[i].getBoundingClientRect(), c = steps[i + 1].getBoundingClientRect();
+      const x1 = a.left + a.width / 2 - b.left, y1 = a.bottom - b.top;
+      const x2 = c.left + c.width / 2 - b.left, y2 = c.top - b.top - 7;
+      const ym = y1 + Math.max(8, (c.top - a.bottom) / 2);
+      const d = Math.abs(x1 - x2) < 2 ? `M${x1} ${y1}V${y2}` : `M${x1} ${y1}V${ym}H${x2}V${y2}`;
+      html += `<path d="${d}"/><path class="head" d="M${x2 - 5} ${y2}L${x2 + 5} ${y2}L${x2} ${y2 + 7}Z"/>`;
+    }
+    svg.innerHTML = html;
+  }
+  const boxes = [...document.querySelectorAll('[data-wires]')];
+  const all = () => boxes.forEach(draw);
+  all();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(all); boxes.forEach(b => ro.observe(b)); }
+  window.addEventListener('load', all);
+})();
+</script>

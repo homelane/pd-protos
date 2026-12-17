@@ -1,0 +1,56 @@
+---
+// The assistant speaks first: a bubble by the launcher, a few seconds after the page
+// loads, with this page's opening line and one-tap answers (lib/nudges.ts). Plain HTML
+// and a few lines of script, so the page still ships no React. A tap opens the
+// assistant with that answer given (client:assistant replays it).
+// Shown at most on three pages a visit until someone taps; never once they close the
+// assistant or dismiss it; "Shall we carry on?" when a conversation was left mid-way.
+import { nudgeFor } from '../lib/nudges';
+import { BRAND } from '../brand';
+
+interface Props { page?: { path: string; kind: string; flow?: string | null } }
+const { page } = Astro.props;
+const n = nudgeFor(page);
+---
+<aside class="a-nudge" id="a-nudge" aria-label={`${BRAND.name} assistant`} data-nosnippet data-flow={page?.flow ?? ''} hidden>
+  <button type="button" class="a-nudge-x" aria-label="Dismiss">×</button>
+  <div class="a-nudge-who">
+    <img src={BRAND.icon} alt="" width="22" height="22" />
+    <b>{BRAND.name}</b>
+  </div>
+  <p class="a-nudge-line">{n.line}</p>
+  <div class="a-nudge-chips">
+    {n.chips.map((c) => (
+      <button type="button" class="chip" data-assistant={c.flow} data-slot={c.slot} data-answer={c.answer} data-scope={c.scope} data-first={c.first} data-from="nudge">{c.label}</button>
+    ))}
+  </div>
+</aside>
+<script>
+  const el = document.getElementById('a-nudge');
+  if (el) {
+    const get = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+    const set = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch {} };
+    let saved: any = null;
+    try { saved = JSON.parse(get('hl-assistant-v1') || 'null'); } catch {}
+    const toolOpensItself = Boolean(el.dataset.flow) && innerWidth >= 1024 && !saved?.closed;
+    const seen = Number(get('hl-nudge-n') || 0);
+    const last = [...(saved?.msgs ?? [])].reverse().find((m: any) => m.from === 'bot' && m.text)?.text;
+    let show = false;
+    if (get('hl-nudge') === 'off' || saved?.closed || toolOpensItself) show = false;
+    else if (saved?.ask && last) {
+      // A conversation left mid-way: pick it up rather than start another.
+      el.querySelector('.a-nudge-line')!.textContent = `Shall we carry on? ${last}`;
+      el.querySelector('.a-nudge-chips')!.innerHTML = '<button type="button" class="chip" data-assistant-launch="">Carry on</button>';
+      show = true;
+    } else if (seen < 3 && !saved?.msgs?.length) {
+      set('hl-nudge-n', String(seen + 1));
+      show = true;
+    }
+    if (show) el.hidden = false;
+    else el.remove();
+    // × means not this visit; a tap on an answer opens the assistant (client:assistant) and
+    // the bubble's job is done (a later page can still offer to carry on).
+    el.querySelector('.a-nudge-x')?.addEventListener('click', () => { set('hl-nudge', 'off'); el.remove(); });
+    el.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-assistant],[data-assistant-launch]')) setTimeout(() => el.remove()); });
+  }
+</script>

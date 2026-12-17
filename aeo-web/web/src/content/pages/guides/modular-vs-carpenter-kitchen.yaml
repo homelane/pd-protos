@@ -1,0 +1,30 @@
+path: /guides/modular-vs-carpenter-kitchen
+title: Modular or carpenter-made kitchen? An honest comparison | HomeLane
+description: Modular kitchens win on time, finish and accountability. Carpenter-made kitchens suit odd spaces and small jobs. A side-by-side to help you choose.
+kind: guide
+breadcrumb:
+  - { label: Home, href: / }
+  - { label: Guides, href: /guides/modular-vs-carpenter-kitchen }
+  - { label: Modular or carpenter-made?, href: /guides/modular-vs-carpenter-kitchen }
+reviewedBy: kitchen-specialist
+reviewedOn: "2026-10-09"
+blocks:
+  - type: pageHead
+    eyebrow: Guide
+    heading: Modular or carpenter-made kitchen?
+    lede: Modular is the better choice when you want a fixed timeline, a consistent finish and one company to answer for it. A carpenter can make sense for an unusual space or a small, simple job.
+  - type: compare
+    heading: Side by side
+    head: [What matters, Modular, Carpenter-made]
+    rows:
+      - [Time, "Made in a factory while the site is prepared. HomeLane guarantees {fact:delivery_days} for most items", Built on site; time depends on the carpenter and the site]
+      - [Finish, Factory edges and finishes are consistent unit to unit, Depends on the carpenter's skill and tools]
+      - [Price, Quoted up front by unit, Often quoted by area and can change on site]
+      - [Changes later, Units can be removed and refitted, Built in place; harder to change]
+      - [Warranty, "{fact:warranty_years} warranty from one company", Varies; often informal]
+      - [Odd spaces, Standard unit sizes with fillers, Can be cut to any shape]
+    verdict: If the timeline and finish matter most, choose modular. If the space is very irregular and the job is small, a carpenter can be the simpler choice.
+  - type: gate
+    heading: See real numbers for a modular kitchen
+    body: Share your number to see a kitchen range for your home, next to homes like yours that we have designed.
+    scope: kitchen

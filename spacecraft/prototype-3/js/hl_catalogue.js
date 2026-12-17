@@ -142,7 +142,8 @@
   window.HL_RESOLVE = function(id){
     if(MODULES[id]) return true;
     const at=String(id).indexOf('@');
-    if(at>0){ const src=id.slice(0, at), loft=id.slice(at+1), role=((MODULES[src]||{}).hl||{}).role; return !!(role && HL_RESOLVE(loft) && HL_CLOSURE(role, loft, src)===id); }
+    if(at>0){ const src=id.slice(0, at), rest=id.slice(at+1), mc=/^(.*)~c(\d+)$/.exec(rest), loft=mc ? mc[1] : rest, role=((MODULES[src]||{}).hl||{}).role;
+      return !!(role && HL_RESOLVE(loft) && HL_CLOSURE(role, loft, src, mc ? +mc[2]/MMF : null)===id); }
     const ml=/^(.*)-m(\d+)$/.exec(id); if(ml && MODULES[ml[1]]) return lineMade(ml[1], +ml[2])===id;
     const mw=/^(.*)-wc(\d+)-d(\d+)(?:-h(\d+))?$/.exec(id); if(mw && MODULES[mw[1]]) return overWc(mw[1], +mw[2], +mw[3], mw[4] ? +mw[4] : null)===id;
     const m=/^(.*)-d(\d+)-t(\d+)(?:-h(\d+))?$/.exec(id); if(!m || !MODULES[m[1]]) return false;
@@ -193,12 +194,15 @@
   const SHUTTER_LINE = 25/MMF;
   // from: the closure a saved design names (<closure>@<loft>), made again from that unit even when it is closed now (8 Nov
   // 2026: on SKU Creator V2, which has no loft top filler yet, a saved home lost its own); else the role's first open one
-  window.HL_CLOSURE = function(role, loftId, from){
+  // ceilFt: how high joinery goes in its room (js/hl_complete.js HL_JOINERY_CEIL: under a false ceiling, its underside),
+  // in the id as ~c<mm> where it isn't the wall's height
+  window.HL_CLOSURE = function(role, loftId, from, ceilFt){
     const src=from && MODULES[from] ? from : (HL_ROLE[role]||[])[0], L=MODULES[loftId]; if(!src || !L) return null;
-    const id=`${src}@${loftId}`; if(MODULES[id]) return id;
+    const wallH=(typeof WALL_H==='number' ? WALL_H : 9), cMm=ceilFt ? Math.round(ceilFt*MMF) : null, own=cMm && Math.abs(cMm-wallH*MMF)>=3;
+    const id=`${src}@${loftId}${own ? '~c'+cMm : ''}`; if(MODULES[id]) return id;
     const S=MODULES[src], base=/^loftBase/.test(role), vertical=role==='loftBaseKV', top=role==='loftTopFiller', thick=36/MMF;
     const line=/^loftPush/.test((L.hl||{}).role||'') ? 0 : SHUTTER_LINE;
-    const ceil=(typeof WALL_H==='number' ? WALL_H : 9), frameTop=(L.mountFt||0)+L.heightFt-100/MMF;
+    const ceil=own ? cMm/MMF : wallH, frameTop=(L.mountFt||0)+L.heightFt-100/MMF;
     if(top && ceil-frameTop < 30/MMF) return null;                                     // no filler space to close
     const mount=base ? (L.mountFt||0)-thick : top ? frameTop : (L.mountFt||0);
     // a side panel, and a base's vertical, runs up to the ceiling and not past it (7 Nov 2026: made to the loft's stated
@@ -211,6 +215,14 @@
       mat: S.mat + ` · made to ${L.hl ? L.hl.code : 'the loft'} it closes (${Math.round(L.depthFt*MMF)} mm deep)` });
     return id;
   };
+  // how high a loft goes (ft): under its room's false ceiling where it can be made down to it from where it sits, else to
+  // the slab, the false ceiling then cut round it (js/hl_complete.js fcPlan; a sliding wardrobe made at 2100 or 2250 only,
+  // a kitchen's wall row at 2130, leave a loft less than its least under a 2443 mm underside)
+  window.HL_LOFT_CEIL_FOR = (room, d, mountFt) => { const H=(typeof WALL_H==='number' ? WALL_H : 9), c=window.HL_JOINERY_CEIL && room ? HL_JOINERY_CEIL(room) : H;
+    if(c>=H-1e-6) return H; const sh=((d||{}).sizes||{}).h, least=sh ? sh.min : 400; return (c-(mountFt||0))*MMF>=least-0.5 ? c : H; };
+  window.HL_LOFT_CEIL = g => { const d=MODULES[g.getAttr('modType')]||{}; return HL_LOFT_CEIL_FOR(typeof roomOf==='function' ? roomOf(g) : null, d, d.mountFt); };
+  // a closure for a loft laid in a room, made to how high the loft goes
+  window.HL_CLOSURE_AT = (role, loftG, from) => HL_CLOSURE(role, loftG.getAttr('modType'), from, HL_LOFT_CEIL(loftG));
   Object.keys(MODULES).filter(id=>{ const d=MODULES[id]; return d.toWidth && d.hl && /^loft|Loft$/.test(d.hl.role||'') && !d.closureOf; })
     .forEach(id=>['loftSideL','loftSideR','loftBaseK','loftBaseKV','loftTopFiller'].forEach(r=>HL_CLOSURE(r, id)));
 
@@ -344,8 +356,11 @@
   };
   window.HL_SNAP_W = (def, mm, how) => HL_SNAP(def, 'w', mm, how);
   // its cost at a size (mm), read off the line between the two sizes SKU Creator costed either side of it
-  const costAt = (at, mm) => { if(mm<=at[0][0]) return at[0][1]; for(let i=1;i<at.length;i++){ const [x1,y1]=at[i-1], [x2,y2]=at[i];
-    if(mm<=x2) return y1+(y2-y1)*(mm-x1)/(x2-x1); } return at[at.length-1][1]; };
+  // past the sizes it was costed at (a V3 unit made wider than the code it is priced as, PD 14 Dec 2026: 1 mm steps over V3's
+  // own range): pro rata from the nearest costed size, never flat at it; an estimate until V3 prices by material
+  const costAt = (at, mm) => { if(mm<at[0][0]) return at[0][1]*mm/at[0][0]; for(let i=1;i<at.length;i++){ const [x1,y1]=at[i-1], [x2,y2]=at[i];
+    if(mm<=x2) return y1+(y2-y1)*(mm-x1)/(x2-x1); } const [xl, yl]=at[at.length-1]; return yl*mm/xl; };
+  const pastCosted = (at, mm) => at && at.length>1 && (mm<at[0][0]-1 || mm>at[at.length-1][0]+1);
   const pct = k => `${k>=1?'+':''}${Math.round((k-1)*1000)/10}%`;
   // the shutter finish a finish key is (SKU Creator's finish codes): a style's shade says it; SpaceCraft's own are
   // laminates and acrylics
@@ -367,7 +382,7 @@
     if(s) [['w',L,'wide'],['h',H,'high'],['d',D,'deep']].forEach(([a, ft, word])=>{
       const r=s[a]; if(!r || !ft) return; const mm=Math.round(ft*304.8); if(Math.abs(mm-r.built)<=1) return;
       const at=s[a==='w' ? 'at' : 'at_'+a], ok=at && at.length>1, x=ok ? costAt(at, mm)/costAt(at, r.built) : mm/r.built; k*=x;
-      lines.push(`${mm} ${word} (catalogue ${r.built}): ${pct(x)} ${ok ? 'by its cut-list cost (SKU Creator, market rates)' : 'pro rata, no cut list to cost it'}`); });
+      lines.push(`${mm} ${word} (catalogue ${r.built}): ${pct(x)} ${ok ? (pastCosted(at, mm) ? `past the sizes it was costed at (${at[0][0]} to ${at[at.length-1][0]}): pro rata from the nearest, an estimate` : 'by its cut-list cost (SKU Creator, market rates)') : 'pro rata, no cut list to cost it'}`); });
     const fam=HL_FAMILY(fk), F=def.hl && def.hl.finishes; let unoffered=null;
     if(fam && F && F.cost && fam!==F.base){
       if(F.cost[fam] && F.cost[F.base]){ const x=F.cost[fam]/F.cost[F.base]; k*=x; lines.push(`${FAM_NAME[fam]||fam} shutters (its price is in ${FAM_NAME[F.base]||F.base}): ${pct(x)} by its cost`); }
@@ -798,6 +813,14 @@
     // along every such run (PD, 11 Nov 2026: "There also seems to be a gap in the loft above")
     else if(def.toWidth && L && def.sizes && def.sizes.shape && def.sizes.shape.x) reshape(obj, def, { x:mm(L), y:def.sizes.shape.y ? mm(H) : null });
     else if(def.d2==='hlfill' || (def.toWidth && L)) obj.scale.x *= L/def.wFt;   // a filler stretched to its gap; a loft to its unit
+    // a model far shallower than the unit is sold (SKU Creator V2's wardrobe loft LF-S-2S is drawn 143 mm deep, sold 603
+    // mm; over the kitchen's tall units it sat 460 mm back from their faces: PD, 11 Dec 2026, "The loft over the tall unit
+    // is also off"): its box made to the depth, back from its front 60 mm, which stay as drawn (the shutters, their handles)
+    if(D && !(def.sizes && def.sizes.shape && def.sizes.shape.z)){ obj.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(obj), dep=bb.max.z-bb.min.z;
+      if(isFinite(dep) && dep>0 && dep<D*0.6){ const inv=new THREE.Matrix4().copy(obj.matrixWorld).invert(), keep=0.06, zf0=new THREE.Vector3(0, 0, bb.max.z).applyMatrix4(inv).z, zb0=new THREE.Vector3(0, 0, bb.min.z).applyMatrix4(inv).z, zf=zf0-keep, k=(D/3.28084-keep)/((zf0-zb0)-keep);
+        if(k>1) obj.traverse(o=>{ if(!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; const M=new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), Mi=new THREE.Matrix4().copy(M).invert(), g=o.geometry.clone(), P=g.attributes.position, v=new THREE.Vector3();
+          for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P, i).applyMatrix4(M); if(v.z<zf) v.z=zf-(zf-v.z)*k; v.applyMatrix4(Mi); P.setXYZ(i, v.x, v.y, v.z); }
+          P.needsUpdate=true; g.computeBoundingBox(); g.computeBoundingSphere(); o.geometry=g; }); } }
     // a loft's frame and shutters stop the Loft CID's 100 mm under the top it is made to, where its top filler starts
     // (js/hl_catalogue.js HL_CLOSURE); SKU Creator V2's loft models are a box the whole stated height, so a kitchen's
     // push-to-open lofts ran 100 mm into their top filler (PD, 6 Dec 2026; the gate's 3D joinery check, design case 18)
@@ -1000,19 +1023,28 @@
     const m=new THREE.MeshStandardMaterial({ color:L.col, transparent:true, opacity:L.op, roughness:L.rough, metalness:0.1, depthWrite:false, name:'glass|'+code });
     if(L.fluted){ const t=flutedTex().clone(); t.needsUpdate=true; t.repeat.set(3, 1); m.map=t; }
     m.envMapIntensity=1; return (_glassMat[code]=m); }
+  // a kitchen style's glass unit (js/kitchen_build.js, 11 Dec 2026) carries its frame's metal (attr frame: champagne, bronze,
+  // silver, gold, black; PD, 11 Dec 2026: no black unless picked) and its glass is drawn by the glass library (js/glass3d.js),
+  // real glass that tints, blurs or breaks into ribs what is behind it; a unit with no frame named keeps the black frame
+  const _frameMat={};
+  const frameMatOf=k=>window.SCGlass3D && SCGlass3D.metal ? SCGlass3D.metal(k) : (_frameMat[k] || (_frameMat[k]=new THREE.MeshStandardMaterial({ color:({ champagne:0xc6ae86, bronze:0x6c4d37, silver:0xc4c8cb, gold:0xd1a85c })[k] || 0x17181a, metalness:0.85, roughness:0.3, name:'#metal|'+k+' anodised|1|' })));
+  function libGlass(code, o){ if(!window.SCGlass3D || !SCGlass3D.fromFinish || !SCGlass3D.material) return null; const g=SCGlass3D.fromFinish(code); if(!g) return null;
+    const b=new THREE.Box3().setFromObject(o), sz=b.getSize(new THREE.Vector3()), w=Math.max(sz.x, sz.z);
+    try{ return SCGlass3D.material(g.kind, g.shade, { far:true, w, lit:true }); }catch(e){ return null; } }
   function glassLook(obj, def, rec){
     const node=rec && rec.node, code=(node && node.getAttr && node.getAttr('glass')) || null, alu=/AGS/.test(def.hl.code||'') || /alumin/i.test(def.hl.name||def.n||'');
-    const gm=code ? glassMatOf(code) : null;
+    const frame=(node && node.getAttr && node.getAttr('frame')) || null, fm=frame ? frameMatOf(frame) : _blackAlu;
+    const gm0=code ? glassMatOf(code) : null;
     obj.traverse(o=>{ if(!o.isMesh || !o.material) return; const m=o.material;
-      if(m.transparent || /glass/i.test(m.name||'')){ if(gm){
+      if(m.transparent || /glass/i.test(m.name||'')){ const gm=(frame && code && libGlass(code, o)) || gm0; if(gm){
           // a pane drawn with no texture coordinates (SKU Creator's models) takes flat ones across its face, else a fluted
           // texture draws nothing and the pane is not there
-          if(gm.map && o.geometry && !o.geometry.attributes.uv && o.geometry.attributes.position){ const g=o.geometry=o.geometry.clone(), P=g.attributes.position; g.computeBoundingBox();
+          if((gm.map || gm.normalMap) && o.geometry && !o.geometry.attributes.uv && o.geometry.attributes.position){ const g=o.geometry=o.geometry.clone(), P=g.attributes.position; g.computeBoundingBox();
             const b=g.boundingBox, sz=b.getSize(new THREE.Vector3()), ax=['x','y','z'].sort((p,q)=>sz[q]-sz[p]), u=ax.includes('x') && sz.x>=sz.z*0.5 ? 'x' : 'z', v='y', uv=new Float32Array(P.count*2);
             for(let i=0;i<P.count;i++){ uv[2*i]=(P['get'+u.toUpperCase()](i)-b.min[u])/(sz[u]||1); uv[2*i+1]=(P.getY(i)-b.min.y)/(sz.y||1); }
             g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
           o.material=gm; o.castShadow=false; } return; }
-      if(alu && m.metalness>0.5) o.material=_blackAlu; });
+      if(alu && m.metalness>0.5) o.material=fm; });
   }
 
   // a kitchen base filler stands on the plinth, as the units beside it do: their models carry an aluminium skirting 100 mm

@@ -1,0 +1,482 @@
+[
+ {
+  "title": "Polyboard: Manufacturing methods",
+  "url": "https://wooddesigner.org/help-centre/polyboard-manufacturing-methods/",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Methods group sub-methods; Fitting links reference a fitting and a positioning rule; swap construction by replacing the fitting-links sub-method",
+  "usable_for_us": "Model for separating box, fitting and placement; maker swap as one replaced layer"
+ },
+ {
+  "title": "Polyboard: Cabinet fittings library",
+  "url": "https://wooddesigner.org/help-centre/polyboard-cabinet-fittings/",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Fittings carry machining; rules place them and add/remove them on resize",
+  "usable_for_us": "Fitting = drilling pattern, rule = placement; same split for our rulebook"
+ },
+ {
+  "title": "imos iX CAD",
+  "url": "https://www.imos3d.com/en/products/design-order/ix-cad-1/",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Connectors inherit drilling to neighbouring parts; Article Designer for same furniture at different sizes/front divisions",
+  "usable_for_us": "Connector-driven drilling; front divisions as configurable choices"
+ },
+ {
+  "title": "imos basic user manual (unofficial copy)",
+  "url": "https://www.scribd.com/document/205446066/imos",
+  "year": 2014,
+  "kind": "vendor doc",
+  "what": "Construction principles; linear division strings such as 80 mm:n*128 mm:60 mm",
+  "usable_for_us": "Expressing hole placement as a compact rule string"
+ },
+ {
+  "title": "Microvellum: Associative hardware tutorial",
+  "url": "https://intercom.help/microvellum-knowledge-base/en/articles/14860329-associative-hardware-tutorial",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Hardware with machine tokens machines the panel its origin sits in; formulas follow product dimensions",
+  "usable_for_us": "Fitting declares its drilling relative to an origin; drilling follows size changes"
+ },
+ {
+  "title": "Microvellum: Project specification groups",
+  "url": "https://intercom.help/microvellum-knowledge-base/en/articles/13918981-understanding-the-project-specification-groups-user-interface",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Materials, parts and hardware set per project/specification group; global file hardware tab",
+  "usable_for_us": "Job-level hardware choice (one maker per kitchen)"
+ },
+ {
+  "title": "Cabinet Vision product history (UCS in JavaScript)",
+  "url": "https://hexagon.com/hu/products/product-groups/computer-aided-manufacturing-cad-cam-software/cabinet-vision/release-history",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "User Created Standards scripting, JavaScript since 2024.1",
+  "usable_for_us": "Shop rules as scripts; precedent for rules as code"
+ },
+ {
+  "title": "Cabinet Vision: Vero Slim drawers guide",
+  "url": "https://cabinetvision.screenstepslive.com/s/cvappstore/m/86347/l/1057241-vero-slim-drawers-user-guide",
+  "year": 2024,
+  "kind": "vendor doc",
+  "what": "Drawer construction/hardware chosen at job level, overridable per drawer",
+  "usable_for_us": "Inheritance of hardware choice from job to unit"
+ },
+ {
+  "title": "Mozaik Manufacturing additional features",
+  "url": "https://www.mozaiksoftware.com/products/mozaik-manufacturing/additional-features",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Custom construction methods, hardware libraries, machine templates, beam saw support",
+  "usable_for_us": "Comparable product structure; vendor claims only"
+ },
+ {
+  "title": "Hettich and SWOOD strategic partners",
+  "url": "https://web.hettich.com/en-de/press/detail/hettich-and-swood-now-strategy-partners",
+  "year": 2024,
+  "kind": "vendor doc",
+  "what": "Smart hardware components carry 3D and machining for neighbouring panels",
+  "usable_for_us": "Maker-supplied fitting data instead of hand-built libraries"
+ },
+ {
+  "title": "SWOOD CAM datasheet",
+  "url": "https://www.solidsolutions.co.uk/Uploaded/Documents/Partner%20Products/SWOOD/SWOOD-CAM-datasheet.pdf",
+  "year": 2024,
+  "kind": "vendor doc",
+  "what": "Automatic optimised drilling with drilling aggregate",
+  "usable_for_us": "Reference for CAM-side automation"
+ },
+ {
+  "title": "Hettich TopSolid'Wood data package",
+  "url": "https://www.hettich.com/en-au/services/hettich-cad/cad-data-packages/topsolid",
+  "year": 2024,
+  "kind": "vendor doc",
+  "what": "10,000+ fittings with drill positions",
+  "usable_for_us": "Source of maker drilling patterns"
+ },
+ {
+  "title": "Blum CAD/CAM interface",
+  "url": "https://www.blum.com/in/en/services/industrial-production/cad-cam-interface/",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Fittings data via configurator, BXF interface or library; partner list",
+  "usable_for_us": "Where to get Blum drilling data for our hardware layer"
+ },
+ {
+  "title": "woodWOP brochure",
+  "url": "https://www.homag.com/fileadmin/product/cnc/brochures/woodwop/CNC-Software-woodWOP-EN.pdf",
+  "year": 2023,
+  "kind": "vendor doc",
+  "what": "woodWOP macros, components, parametric programming",
+  "usable_for_us": "MPR as parametric programs per part family"
+ },
+ {
+  "title": "MPR file format reference (Mozaik)",
+  "url": "https://mozaik.support.cyncly.com/hc/en-us/articles/44440810771601",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "MPR as parametric macro language with variables",
+  "usable_for_us": "Writing .mpr with variables"
+ },
+ {
+  "title": "Microvellum: CutRite PTX import",
+  "url": "https://intercom.help/microvellum-knowledge-base/en/articles/13909668-cut-rite-ptx-parts-file-import-from-microvellum-overview",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "PTX recommended for CutRite exchange",
+  "usable_for_us": "Confirms PTX as the saw exchange route"
+ },
+ {
+  "title": "Biesse iX / iFurn flyer",
+  "url": "https://old.biesse.com/downloads/77810/2430/LYQK100032_Biesse_Flyer_Imos_ENG_mag23_Lr.pdf",
+  "year": 2023,
+  "kind": "vendor doc",
+  "what": "Biesse resells iX with iFurn fittings library",
+  "usable_for_us": "Biesse side uses the same box/fitting split"
+ },
+ {
+  "title": "32 mm cabinetmaking system (Wikipedia)",
+  "url": "https://en.wikipedia.org/wiki/32_mm_cabinetmaking_system",
+  "year": 2025,
+  "kind": "article",
+  "what": "5 mm holes, 32 mm pitch, 37 mm setback, symmetric first/last hole",
+  "usable_for_us": "Basis for line-boring rule and side-panel reuse"
+ },
+ {
+  "title": "WOODWEB: odd cabinet heights with 32 mm",
+  "url": "https://woodweb.com/knowledge_base/Odd_Cabinet_Heights_with_32mm.html",
+  "year": 2010,
+  "kind": "article",
+  "what": "Non-32 mm heights block boring machine use",
+  "usable_for_us": "Check 10 mm height steps against the 32 mm grid"
+ },
+ {
+  "title": "nobilia type list (short)",
+  "url": "https://www.nobilia.de:443/fileadmin/assets/downloads/nobilia_typenuebersicht_kurztypenliste_EN.pdf",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Base carcass 561 deep x 720 high; ~10 fixed widths per type incl. drawer units; variable only for corners, fillers, panels",
+  "usable_for_us": "Public benchmark for fixed drawer widths and one carcass"
+ },
+ {
+  "title": "nobilia technical product description",
+  "url": "https://www.nobilia.de/fileadmin/assets/downloads/nobilia-Technische-Produktbeschreibung-en.pdf",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "16 mm carcass, 8x30 dowels, 2.8 mm HDF back grooved in",
+  "usable_for_us": "Carcass construction benchmark"
+ },
+ {
+  "title": "Festo: The art of making kitchens (nobilia)",
+  "url": "https://www.festo.com/us/en/e/journal/the-art-of-making-kitchens-id_31522",
+  "year": 2023,
+  "kind": "article",
+  "what": "~3,000 kitchens/day, batch size one",
+  "usable_for_us": "Scale evidence for standard carcass + configurable fronts"
+ },
+ {
+  "title": "Beckhoff application report: nobilia",
+  "url": "https://www-edge.beckhoff.com/media/downloads/application-reports-downloads/2014/pcc_0414_nobilia_e.pdf",
+  "year": 2014,
+  "kind": "article",
+  "what": "Bar-coded fronts; drilling adjusts to front size and hole pattern",
+  "usable_for_us": "Drilling computed per part from data"
+ },
+ {
+  "title": "IKEA METOD buying guide",
+  "url": "https://www.ikea.com/au/en/files/pdf/aa/24/aa2441d4/metod-kitchen-cabinets-buying-guide.pdf",
+  "year": 2022,
+  "kind": "vendor doc",
+  "what": "Frames sold separately from fronts; short list of widths, depths 60 and 37 cm",
+  "usable_for_us": "Frame/front separation at scale"
+ },
+ {
+  "title": "IKEA: filler piece sizes",
+  "url": "https://www.ikea.com/se/en/customer-service/knowledge/articles/c1e96847-f558-469e-9651-c21026bf18c2.html",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "At least 50 mm filler at walls, cut from cover panel",
+  "usable_for_us": "Filler minimum rule"
+ },
+ {
+  "title": "Neff: kitchen grids",
+  "url": "https://neff-home.com/ie/discover/kitchen-planning-tips/steps/kitchen-grids",
+  "year": 2024,
+  "kind": "article",
+  "what": "10 cm and 15 cm width grids",
+  "usable_for_us": "Industry width grids"
+ },
+ {
+  "title": "Kaboodle: when cabinets don't fit",
+  "url": "https://kaboodle.com.au/design-blog/what-if-my-cabinets-dont-exactly-fit-into-my-space",
+  "year": 2024,
+  "kind": "article",
+  "what": "100 mm cuttable fillers; cut-to-measure base/wall/pantry",
+  "usable_for_us": "Variable-width units where the box is simple"
+ },
+ {
+  "title": "DIY Kitchens: filling a 225 mm gap",
+  "url": "https://advice.diy-kitchens.com/customer-questions/fill-in-a-225mm-gap-in-kitchen-run/",
+  "year": 2024,
+  "kind": "article",
+  "what": "Re-plan with narrower units rather than wide filler",
+  "usable_for_us": "Run-filling heuristic"
+ },
+ {
+  "title": "Blum catalogue 2022 (TANDEMBOX)",
+  "url": "https://publications.blum.com/2022/catalogue/en/309/",
+  "year": 2022,
+  "kind": "vendor doc",
+  "what": "Nominal lengths 270-650 mm, cabinet depth rules",
+  "usable_for_us": "Drawer system constraints for standard drawer units"
+ },
+ {
+  "title": "Text2CAD",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/0e5b96f97c1813bb75f6c28532c2ecc7-Abstract.html",
+  "year": 2024,
+  "kind": "paper",
+  "what": "Text to sketch-extrude CAD sequences",
+  "usable_for_us": "Low; free-form CAD"
+ },
+ {
+  "title": "FlexCAD",
+  "url": "https://arxiv.org/abs/2411.05823",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Masked controllable CAD edits with fine-tuned LLM",
+  "usable_for_us": "Idea: restrict what the agent may change"
+ },
+ {
+  "title": "CADCodeVerify (Generating CAD Code with VLMs)",
+  "url": "https://arxiv.org/abs/2410.05340",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Self-verification loop via rendered checks; ~7% better geometry",
+  "usable_for_us": "Loop shape; replace model-judge with code"
+ },
+ {
+  "title": "CAD-Assistant",
+  "url": "https://arxiv.org/abs/2412.13810",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Tool-augmented agent acting through FreeCAD API with state feedback",
+  "usable_for_us": "Agent acts only via tools returning real state"
+ },
+ {
+  "title": "CAD-Recode",
+  "url": "https://arxiv.org/abs/2412.14042",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Point cloud to CadQuery with small LLM on 1M synthetic programs",
+  "usable_for_us": "Small models learn constrained code languages"
+ },
+ {
+  "title": "cadrille",
+  "url": "https://arxiv.org/abs/2505.22914",
+  "year": 2026,
+  "kind": "paper",
+  "what": "SFT + online RL with programmatic rewards; SOTA on 10 benchmarks",
+  "usable_for_us": "Checker as reward if we fine-tune"
+ },
+ {
+  "title": "CAD-Coder",
+  "url": "https://arxiv.org/abs/2505.19713",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Text to CadQuery with CoT and GRPO geometric reward",
+  "usable_for_us": "Executable-and-valid gating"
+ },
+ {
+  "title": "CAD-RL / ExeCAD",
+  "url": "https://arxiv.org/abs/2508.10118",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Executability-gated rewards",
+  "usable_for_us": "Same"
+ },
+ {
+  "title": "PhyCAD",
+  "url": "https://arxiv.org/pdf/2611.09401",
+  "year": 2026,
+  "kind": "paper",
+  "what": "CAD + CAE verification as RL reward",
+  "usable_for_us": "Load/span rules as physics checks"
+ },
+ {
+  "title": "ReliCAD",
+  "url": "https://arxiv.org/abs/2609.22325",
+  "year": 2026,
+  "kind": "paper",
+  "what": "Structured spec -> kernel API -> verify and repair; 99.8% validity",
+  "usable_for_us": "Closest template for our pipeline"
+ },
+ {
+  "title": "Physics-in-the-Loop",
+  "url": "https://arxiv.org/abs/2605.19717",
+  "year": 2026,
+  "kind": "paper",
+  "what": "Engineering tools as verifier inside agent loop; IJCAI-ECAI 2026",
+  "usable_for_us": "Put engine checks inside agent loop"
+ },
+ {
+  "title": "ArtiCAD",
+  "url": "https://arxiv.org/abs/2604.10992",
+  "year": 2026,
+  "kind": "paper",
+  "what": "Design/Generation/Assembly/Review agents; connectors fixed at design; rollback",
+  "usable_for_us": "Mounting zones defined up front"
+ },
+ {
+  "title": "LLMs for CAD: a survey",
+  "url": "https://arxiv.org/abs/2505.08137",
+  "year": 2026,
+  "kind": "paper",
+  "what": "Taxonomy of LLM-for-CAD work",
+  "usable_for_us": "Map of field"
+ },
+ {
+  "title": "Holodeck",
+  "url": "https://arxiv.org/abs/2312.09067",
+  "year": 2024,
+  "kind": "paper",
+  "what": "LLM proposes relations, solver places",
+  "usable_for_us": "Propose relations not coordinates"
+ },
+ {
+  "title": "I-Design",
+  "url": "https://arxiv.org/abs/2404.02838",
+  "year": 2024,
+  "kind": "paper",
+  "what": "Multi-agent scene graph + backtracking placement",
+  "usable_for_us": "Same"
+ },
+ {
+  "title": "FlairGPT",
+  "url": "https://arxiv.org/abs/2501.04648",
+  "year": 2025,
+  "kind": "paper",
+  "what": "LLM constraint graph mapped to fixed cost-function library",
+  "usable_for_us": "Fixed library of checkable constraint kinds"
+ },
+ {
+  "title": "Co-Layout",
+  "url": "https://arxiv.org/abs/2511.12474",
+  "year": 2026,
+  "kind": "paper",
+  "what": "LLM extracts constraints; integer programming solves layout (AAAI 2026)",
+  "usable_for_us": "Run solver as integer program"
+ },
+ {
+  "title": "Kitchen Layout Generation as an Optimization Problem",
+  "url": "https://dspace.cuni.cz/bitstream/handle/20.500.11956/200842/130423149.pdf?sequence=1&isAllowed=y",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Formal kitchen layout model; CP-SAT beat Gurobi",
+  "usable_for_us": "Base for deterministic run filling"
+ },
+ {
+  "title": "FurniMAS",
+  "url": "https://arxiv.org/abs/2507.04770",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Hybrid LLM and non-LLM agents for furniture decoration",
+  "usable_for_us": "Non-LLM optimiser agent"
+ },
+ {
+  "title": "Agentic Designer",
+  "url": "https://arxiv.org/pdf/2607.20866",
+  "year": 2026,
+  "kind": "paper",
+  "what": "Generator/Evaluator/Refiner; placements checked before commit",
+  "usable_for_us": "Check before commit"
+ },
+ {
+  "title": "AgentsCAD",
+  "url": "https://arxiv.org/abs/2607.02448",
+  "year": 2026,
+  "kind": "paper",
+  "what": "Deterministic geometry + Claude design agent + VLM check for FDM DFM; one case",
+  "usable_for_us": "DFM agent pattern; weak evidence"
+ },
+ {
+  "title": "MAKA (physics-grounded multi-agent for CNC)",
+  "url": "https://arxiv.org/pdf/2605.04003",
+  "year": 2026,
+  "kind": "paper",
+  "what": "LLM decision support kept away from generating machining strategy",
+  "usable_for_us": "Keep agents out of toolpath generation"
+ },
+ {
+  "title": "Cyncly AI",
+  "url": "https://cyncly.com/about-us/cyncly-ai",
+  "year": 2026,
+  "kind": "vendor doc",
+  "what": "Validation against manufacturing rules listed as available/in development",
+  "usable_for_us": "Competitor direction; vendor claim"
+ },
+ {
+  "title": "LLMs for design and manufacturing (MIT)",
+  "url": "https://mit-genai.pubpub.org/pub/nmypmnhs",
+  "year": 2024,
+  "kind": "paper",
+  "what": "GPT-4 parametric cabinet and optimiser",
+  "usable_for_us": "Early evidence on our object"
+ },
+ {
+  "title": "LLM-Modulo (Kambhampati et al.)",
+  "url": "https://proceedings.mlr.press/v235/kambhampati24a.html",
+  "year": 2024,
+  "kind": "paper",
+  "what": "LLM generators with sound external verifiers",
+  "usable_for_us": "Core justification of propose/verify"
+ },
+ {
+  "title": "AlphaGeometry",
+  "url": "https://www.nature.com/articles/s41586-023-06747-5.pdf",
+  "year": 2024,
+  "kind": "paper",
+  "what": "LM proposes constructions, symbolic engine deduces",
+  "usable_for_us": "Neuro-symbolic division of labour"
+ },
+ {
+  "title": "Anthropic: Building effective agents",
+  "url": "https://www.anthropic.com/engineering/building-effective-agents",
+  "year": 2024,
+  "kind": "article",
+  "what": "Evaluator-optimizer loop when evaluation criteria are clear",
+  "usable_for_us": "Loop design"
+ },
+ {
+  "title": "Towards Enforcing Company Policy Adherence in Agentic Workflows",
+  "url": "https://arxiv.org/abs/2507.16459",
+  "year": 2025,
+  "kind": "paper",
+  "what": "Policy docs compiled to guard code checked before each tool call (EMNLP 2025 industry)",
+  "usable_for_us": "Rulebook -> guard code"
+ },
+ {
+  "title": "AI SDK policy tool approvals (OPA)",
+  "url": "https://ai-sdk.dev/docs/agents/policy-tool-approvals",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Rego policies decide on structured tool calls",
+  "usable_for_us": "Deterministic gate on proposals"
+ },
+ {
+  "title": "Claude structured outputs",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "year": 2025,
+  "kind": "vendor doc",
+  "what": "Schema-constrained outputs; strict tool use",
+  "usable_for_us": "Proposal schema generated from rulebook"
+ },
+ {
+  "title": "Catala: a programming language for the law",
+  "url": "https://arxiv.org/abs/2103.03198",
+  "year": 2021,
+  "kind": "paper",
+  "what": "One-to-one mapping between rule text and code",
+  "usable_for_us": "Rules readable and executable from one source"
+ }
+]
