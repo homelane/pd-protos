@@ -40,6 +40,8 @@ const openingsOf = (b, m) => Object.keys(m.get(['shutter', 'flapdown', 'liftup']
 const SEQS = () => {
   const K = PREFERRED, out = []; // drawers, flap-down, lift-up, open, shutter (PD's order, 13 Dec 2026)
   for (let n = TVU.bays.min; n <= TVU.bays.max; n++) for (let r = 0; r < K.length; r++) out.push(Array.from({ length: n }, (_, i) => K[(i + r) % K.length]));
+  // the box shelves (PD, 16 Dec 2026): open bays only, and a drawer beside an open bay, hung or standing
+  out.push(['open', 'open'], ['open', 'open', 'open'], ['drawers', 'open']);
   out.push(['drawers', 'open', 'drawers'], ['shutter', 'drawers', 'open', 'drawers', 'shutter'], ['drawers', 'flapdown', 'drawers'], ['liftup', 'open', 'liftup'], ['flapdown', 'flapdown'], ['drawers', 'liftup', 'flapdown', 'drawers']);
   return out;
 };
@@ -89,14 +91,24 @@ const MINE = {
   'B2S1DR1OP-DC': { bays: 'D1|S|S|O', diffs: ["DesignCafe's: its drawer over two shutters as a drawer bay beside two shutter bays"] },
   'TVB1DR1OP1S-DC': { bays: 'D1|O|S', diffs: ["DesignCafe's, on the same bays"] },
   'TVB1DR1OP1S-QD-DC': { bays: 'D1|O|S', diffs: ["DesignCafe's, on the same bays", "on Hettich's Quadro runner: V3's maker profile sets the runner"] },
+  // the box shelves: Nucleus's hung open boxes are open cabinets (PD, 16 Dec 2026: "Should we get the shelves as well as the
+  // box shelves, because those are basically open cabinets in a sense?"), made on the same shell hung, never a unit of their
+  // own; a tall one is two shells one over the other (PD: "we can also put two together")
+  'BSOP': { mount: 'wall', bays: 'O|O', diffs: ['one open box as a hung shell of open bays, a divider between (the shell is two bays and up)'] },
+  'SSOP': { mount: 'wall', bays: 'O|O', diffs: ['the Salvis open box (330 deep) as a hung shell of open bays, a divider between'] },
+  'SSOP-DC': { mount: 'wall', bays: 'O|O', diffs: ["DesignCafe's Salvis open box as a hung shell of open bays"] },
+  'SSOP1VP': { mount: 'wall', bays: 'O|O', diffs: ['its fixed vertical shelf as the divider between two open bays'] },
+  'DW-TVS-1D1OP': { mount: 'wall', bays: 'D1|O', diffs: ['the Doowup line: a drawer and an open space as two bays on one hung shell'] },
+  'SOT2FS2RS': { mount: 'wall', bays: 'O|O', diffs: ['a tall hung open unit as two hung shells one over the other (the shell is at most 1,104 high)', 'its fixed shelves as the shells\' top and bottom, its removable shelves as shelves on pins'] },
+  'SOT1TS1FS3RS': { mount: 'wall', bays: 'O|O', diffs: ['a tall hung open unit as two hung shells one over the other', 'its top shutter as a shutter bay row on the upper shell: a later pass'] },
 };
 export function coverage() {
   const rows = JSON.parse(fs.readFileSync(path.join(ROOT, '.data/module-map.json'), 'utf8')).rows.filter((r) => MINE[r.code] && r.call === 'built');
   return rows.map((r) => {
     const x = MINE[r.code];
     return { id: r.id, code: r.code, name: r.name, brand: r.brand, homes: r.homes_last_year, pieces: r.pieces_last_year, layout: x.bays, opening: 'Handle',
-      key: configKey({ mount: 'floor', layout: x.bays, opening: 'Handle' }), status: 'covered with a difference',
-      diffs: ['one shell with a single divider between bays (Nucleus: one box, partitions)', 'its height on the 32 mm grid on W2\'s 100 mm plinth', ...x.diffs] };
+      key: configKey({ mount: x.mount || 'floor', layout: x.bays, opening: 'Handle' }), status: 'covered with a difference',
+      diffs: [...(x.mount === 'wall' ? ['hung on two hangers, its height on the 32 mm grid'] : ['one shell with a single divider between bays (Nucleus: one box, partitions)', 'its height on the 32 mm grid on W2\'s 100 mm plinth']), ...x.diffs] };
   });
 }
 export { KINDS };
