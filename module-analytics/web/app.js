@@ -14,7 +14,7 @@
     tab = t;
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
     try { history.replaceState(null, '', `#${t}`); } catch {}
-    ({ overview, find, compare, modules, twins, structures, utilisation, qc })[t]().catch((e) => { $('#main').innerHTML = `<p class="note">${esc(e.message)}</p>`; });
+    ({ overview, find, compare, modules, twins, structures, utilisation, qc, accessories, dump })[t]().catch((e) => { $('#main').innerHTML = `<p class="note">${esc(e.message)}</p>`; });
   }
   $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
   // the build checks sit off the main bar (PD, 26 Nov 2026), behind a small link at the top
@@ -225,7 +225,19 @@
     const m = await api(`/api/modules/${id}`);
     const yn = (b) => (b ? 'yes' : 'no');
     const s = m.size, c = m.construction;
-    const facts = `${m.description ? `<div class="panel"><h2 style="margin-top:0">In words</h2><p class="words">${esc(m.description)}</p></div>` : ''}<div class="panel"><h2 style="margin-top:0">The module in Nucleus</h2>
+    const tag = (f) => (f.listed === 'kit' ? '<span class="tag kit">in Nucleus\'s kit</span>' : f.listed === 'accessories' ? '<span class="tag acc">in its Nucleus accessories</span>' : f.basis === 'rule' ? '<span class="tag rule">by rule, not stated in Nucleus</span>' : '<span class="tag kit">Nucleus</span>');
+    const accBy = {};
+    for (const a of m.accessoryRows ?? []) (accBy[a.kind] ??= []).push(a);
+    const fitsHtml = `<div class="panel"><h2 style="margin-top:0">Fittings and accessories</h2>
+      <h3>Fittings it needs</h3>${m.fittings?.length ? `<ul class="fit-list">${m.fittings.map((f) => `<li><b>${esc(f.fitting)}</b>: ${esc(f.need)}${tag(f)}</li>`).join('')}</ul>` : '<p class="note">None worked out: it has no fronts or box in Nucleus.</p>'}
+      <p class="note">By rule: what any carpenter fits to these fronts and this box (hinges by shutter height are the makers' usual guidance, so typical, not Nucleus's). Each line says whether Nucleus lists it for this module.</p>
+      <h3>Accessories it can take in Nucleus (${num((m.accessoryRows ?? []).length)})</h3>
+      ${Object.keys(accBy).length ? Object.entries(accBy).sort((x, y) => y[1].length - x[1].length).map(([k, list]) => `<p><b>${esc(k)}</b> (${list.length}): ${list.map((a) => `<button class="link" data-acc="${a.id}">${esc(a.name)}</button>${a.make ? ` <span class="note">${esc(a.make)}</span>` : ''}${a.enabled ? '' : ' <span class="note">(disabled)</span>'}`).join(', ')}</p>`).join('') : `<p class="note">None linked in Nucleus${m.accessories?.max ? `, though the module allows ${m.accessories.min} to ${m.accessories.max}` : ''}.</p>`}
+      <h3>Hardware in Nucleus's kit for it (${num((m.nucleusKit ?? []).length)})</h3>
+      ${m.nucleusKit?.length ? `<table class="fit"><tr><th>Part</th><th>Make</th><th>Category</th><th>Qty</th></tr>${m.nucleusKit.map((h) => `<tr><td>${esc(h.name)}</td><td>${esc(h.make ?? '')}</td><td>${esc(h.category ?? '')}${h.fitting ? ` <span class="note">(${esc(h.fitting)})</span>` : ''}</td><td>${h.qty ?? ''}${h.formula ? ` <span class="note">${esc(h.formula)}</span>` : ''}</td></tr>`).join('')}</table>` : '<p class="note">No hardware kit on its construction in Nucleus.</p>'}
+      ${m.handleRows?.length ? `<p><b>Handles in Nucleus:</b> ${m.handleRows.map((h) => esc(`${h.name}${h.make ? ` (${h.make})` : ''}`)).join(', ')}</p>` : ''}
+      <p class="srcline"><b>Source:</b> acccabinets, accessories, cabinetconstructiontypehardwares, subassemblies, shuttersubtypehardware, hardwares (names and makes only)</p></div>`;
+    const facts = `${m.description ? `<div class="panel"><h2 style="margin-top:0">In words</h2><p class="words">${esc(m.description)}</p></div>` : ''}${fitsHtml}<div class="panel"><h2 style="margin-top:0">The module in Nucleus</h2>
       <div class="cols"><dl>
         <dt>Nucleus id</dt><dd>${m.id}</dd><dt>Remarks</dt><dd>${esc(m.remarks) || '(none)'}${m.more ? `; ${esc(m.more)}` : ''}</dd>
         <dt>Sold under</dt><dd>${esc(m.brands.join(', '))}</dd><dt>Product line</dt><dd>${esc(m.line)}</dd>
@@ -252,6 +264,7 @@
     box.scrollTop = 0;
     box.querySelector('.dclose').addEventListener('click', closeDrawer);
     box.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => detail(b.dataset.id)));
+    box.querySelectorAll('button[data-acc]').forEach((b) => b.addEventListener('click', () => accDetail(b.dataset.acc)));
     startFly(id);
   }
   // ---------- find a module: ask in plain words, get modules back (PD, 16 Dec 2026) ----------
@@ -263,24 +276,48 @@
     if (a.words.length) out.push(`words: ${a.words.map((w) => w.replace(/^(\d)(drawer|shutter|flap)$/, '$1 $2')).join(', ')}`);
     return out.join(' · ');
   }
+  const hitHtml = (x) => `<button class="hit" data-id="${x.id}">${thumb(x.id)}<div style="min-width:0"><div class="hname">${esc(x.name)} <span class="pill ${x.group}">${x.group}</span> <span class="pill ${x.status}">${x.status}</span></div><div class="mmeta">${esc(x.type)} · ${mm(x.w)} × ${mm(x.h)} × ${mm(x.d)} mm${x.homes ? ` · ${num(x.homes)} homes last year` : ''}${x.missing?.length ? ` · no match for: ${esc(x.missing.join(', '))}` : ''}</div><div class="desc">${esc(x.description)}</div></div></button>`;
   function renderChat() {
     const box = $('#chatlog'); if (!box) return;
-    box.innerHTML = chat.map((t, i) => `<div class="turn"><div class="you">${esc(t.q)}</div><div class="ans">${t.error ? `<p class="note">${esc(t.error)}</p>` : !t.r ? '<p class="note">Looking…</p>' : `
+    box.innerHTML = chat.map((t, i) => `<div class="turn"><div class="you">${esc(t.q)}</div><div class="ans">${t.error ? `<p class="note">${esc(t.error)}</p>` : !t.r ? `<p class="note">${t.mode === 'chat' ? 'Claude is looking…' : 'Looking…'}</p>` : t.mode === 'chat' ? `
+      <div class="words">${esc(t.r.answer || t.r.refused || '')}</div>
+      ${t.r.rows?.length ? t.r.rows.map(hitHtml).join('') : ''}
+      <div class="read">Claude Haiku · ${t.r.calls ?? 0} steps · $${Number(t.r.cost ?? 0).toFixed(4)} · $${Number(t.r.spent ?? 0).toFixed(2)} of the $${t.r.cap} cap spent</div>` : `
       <div class="read">Read as: ${esc(readLine(t.r.ask))}. ${t.r.total ? `${num(t.r.total)} modules match; the best ${t.r.rows.length}, most homes first among equals.` : 'No module matches all of that. Try fewer words, the other brand, or "old" to include modules no longer live.'}</div>
       ${t.r.rows.map((x) => `<button class="hit" data-id="${x.id}">${thumb(x.id)}<div style="min-width:0"><div class="hname">${esc(x.name)} <span class="pill ${x.group}">${x.group}</span> <span class="pill ${x.status}">${x.status}</span></div><div class="mmeta">${esc(x.type)} · ${mm(x.w)} × ${mm(x.h)} × ${mm(x.d)} mm${x.homes ? ` · ${num(x.homes)} homes last year` : ''}${x.missing.length ? ` · no match for: ${esc(x.missing.join(', '))}` : ''}</div><div class="desc">${esc(x.description)}</div></div></button>`).join('')}`}</div></div>`).join('');
     box.querySelectorAll('button.hit').forEach((b) => b.addEventListener('click', () => detail(b.dataset.id)));
     observeThumbs(box);
   }
+  // the chat (Claude Haiku, this Mac only) or the quick search (free, everywhere)
+  let chatOn = null, mode = 'search';
   async function ask(text) {
     const q = String(text ?? '').trim(); if (!q) return;
-    const t = { q, r: null }; chat.unshift(t); renderChat();
-    try { t.r = await api(`/api/search?q=${encodeURIComponent(q)}&limit=12`); } catch (e) { t.error = e.message; }
-    renderChat();
+    const t = { q, r: null, mode }; chat.unshift(t); renderChat();
+    try {
+      if (mode === 'chat') {
+        // the conversation so far, oldest first: each earlier chat question, its answer and the modules it gave
+        const history = chat.slice(1).filter((x) => x.mode === 'chat' && x.r?.answer).reverse().map((x) => ({ q: x.q, a: x.r.answer, ids: x.r.ids }));
+        const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q, history }) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+        t.r = j; if (chatOn) chatOn.spent = j.spent;
+      } else t.r = await api(`/api/search?q=${encodeURIComponent(q)}&limit=12`);
+    } catch (e) { t.error = e.message; }
+    renderChat(); modeBar();
+  }
+  function modeBar() {
+    const el = $('#modes'); if (!el) return;
+    if (!chatOn?.on) { el.innerHTML = ''; return; }
+    el.innerHTML = `<div class="seg"><button type="button" data-mode="chat" class="${mode === 'chat' ? 'on' : ''}">Chat (Claude Haiku)</button><button type="button" data-mode="search" class="${mode === 'search' ? 'on' : ''}">Quick search (free)</button></div>
+      <span class="note">${mode === 'chat' ? `Ask follow-ups; it remembers this conversation. $${Number(chatOn.spent).toFixed(2)} of $${chatOn.cap} spent. This Mac only.` : 'Word match over every module\'s description; no Claude.'}</span>
+      ${chat.length ? '<button type="button" class="link" id="newchat">New conversation</button>' : ''}`;
+    el.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; modeBar(); $('#askq').focus(); }));
+    $('#newchat')?.addEventListener('click', () => { chat.length = 0; renderChat(); modeBar(); });
   }
   async function find() {
     state.view ??= '2D';
     $('#main').innerHTML = `<div class="chat">
       <p class="note">Ask for a module the way you would describe it: what it is, how it opens, how many drawers or doors, the brand, a size. Every module in the Nucleus dump has a description written from its own data (what Nucleus, its construction, last year's quotes and the build check say), and the answer is the modules that fit best. Nothing is sent outside this tool.</p>
+      <div class="bar" id="modes"></div>
       <form class="ask" id="askf"><input id="askq" placeholder="For example: 3 drawer Gola base unit, 600 wide" autocomplete="off" aria-label="Ask for a module"><button>Find</button></form>
       <div class="tries">${TRIES.map((x) => `<button type="button" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>
       <div id="chatlog"></div>
@@ -289,6 +326,8 @@
     document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => ask(b.dataset.try)));
     renderChat();
     $('#askq').focus();
+    if (chatOn === null) { chatOn = await api('/api/chat/status').catch(() => ({ on: false })); if (chatOn.on) mode = 'chat'; }
+    modeBar();
   }
 
   // a module opens in a panel that slides in from the side, over the list, so nothing needs scrolling to reach it
@@ -603,6 +642,71 @@
   Object.assign(state, { ux: 'modules', ubrand: 'all', ustatus: 'all', ukind: 'all', ulevel: 'all', uq: '', usort: 0 });
   let ut = null, utShown = 0;
   const brandOf = (r) => r.quotedAs ?? r.group;
+  // ---------- accessories and hardware (PD, 16 Dec 2026) ----------
+  let accData = null, accFilter = { q: '', kind: 'all', link: 'all' };
+  async function accessories() {
+    accData ??= await api('/api/accessories');
+    const A = accData, rows = A.accessories;
+    const notLinked = rows.filter((a) => !a.linked), notLinkedOn = notLinked.filter((a) => a.enabled);
+    const linkedOnlyOff = rows.filter((a) => a.linked && a.modules && a.liveModules === 0 && a.enabled);
+    $('#main').innerHTML = `<p class="note">Every accessory in the Nucleus dump, the kind it is, the modules it is linked to, and the hardware Nucleus keeps for fittings. Names and makes only: no price, cost or margin is read. Kinds are worked out from the hardware Nucleus builds each accessory from, then its name.</p>
+      <div class="cards">${card(num(rows.length), 'accessories in the dump', `${num(rows.filter((a) => a.enabled).length)} enabled`)}${card(num(A.modulesWithAccessories), 'modules with accessories linked')}
+        ${card(num(notLinked.length), 'accessories linked to nothing', `${num(notLinkedOn.length)} of them enabled`)}${card(num(linkedOnlyOff.length), 'enabled, linked only to modules not live')}
+        ${card(num(A.allowButNone.length), 'live modules that allow accessories but have none linked')}${card(num(A.hardware.total), 'hardware items', `${num(A.hardware.enabled)} enabled · ${num(A.hardware.unlinked.length)} enabled and used nowhere`)}
+        ${card(num(A.wardrobeSets.total), 'wardrobe internal sets', `${num(A.wardrobeSets.withAccessories)} carry accessories`)}</div>
+      <div class="panel"><h2 style="margin-top:0">Accessories by kind</h2><table class="fit"><tr><th>Kind</th><th>Accessories</th><th>Enabled</th><th>Linked</th><th>Makes</th></tr>${A.kinds.map((k) => `<tr><td><button class="link" data-kind="${esc(k.kind)}">${esc(k.kind)}</button></td><td>${num(k.total)}</td><td>${num(k.enabled)}</td><td>${num(k.linked)}</td><td>${esc(k.makes.join(', '))}</td></tr>`).join('')}</table></div>
+      <div class="panel"><h2 style="margin-top:0">Fittings: what Nucleus has for each</h2><p class="note">The hardware Nucleus keeps for the fittings a module needs (hinges, channels, push to open, lift-ups and so on), counted by kind. A module's own panel says which it needs.</p>
+        <table class="fit"><tr><th>Fitting</th><th>In Nucleus</th><th>Enabled</th><th>Makes</th></tr>${A.fittings.map((f) => `<tr><td><details><summary>${esc(f.name)}</summary><p class="note">${f.items.slice(0, 120).map((i) => esc(`${i.name}${i.make ? ` (${i.make})` : ''}`)).join('; ')}${f.items.length > 120 ? ' …' : ''}</p></details></td><td>${num(f.total)}</td><td>${num(f.enabled)}</td><td>${esc(f.makes.join(', '))}</td></tr>`).join('')}</table></div>
+      <div class="panel"><h2 style="margin-top:0">All accessories</h2>
+        <div class="bar"><input id="aq" placeholder="Search a name or make" value="${esc(accFilter.q)}" style="min-width:220px">
+          <select id="ak"><option value="all">Every kind</option>${A.kinds.map((k) => `<option ${accFilter.kind === k.kind ? 'selected' : ''}>${esc(k.kind)}</option>`).join('')}</select>
+          <select id="al"><option value="all">Linked or not</option><option value="linked" ${accFilter.link === 'linked' ? 'selected' : ''}>Linked to a module, set or main accessory</option><option value="none" ${accFilter.link === 'none' ? 'selected' : ''}>Linked to nothing</option><option value="offlive" ${accFilter.link === 'offlive' ? 'selected' : ''}>Enabled, linked only to modules not live</option></select></div>
+        <div id="alist"></div></div>
+      <div class="panel"><h2 style="margin-top:0">Hardware by Nucleus's category</h2><table class="fit"><tr><th>Category</th><th>Type</th><th>Items</th><th>Enabled</th><th>Used by a kit, accessory or set</th></tr>${A.hardware.categories.map((c) => `<tr><td>${esc(c.category)}</td><td>${esc(c.type)}</td><td>${num(c.total)}</td><td>${num(c.enabled)}</td><td>${num(c.linked)}</td></tr>`).join('')}</table>
+        <details><summary>${num(A.hardware.unlinked.length)} enabled hardware items used by nothing</summary><p class="note">${A.hardware.unlinked.map((h) => esc(`${h.name}${h.make ? ` (${h.make})` : ''} [${h.category ?? ''}]`)).join('; ')}</p></details></div>
+      <div class="panel"><h2 style="margin-top:0">Live modules that allow accessories but have none linked (${num(A.allowButNone.length)})</h2><p class="note">${A.allowButNone.slice(0, 400).map((m) => `<button class="link" data-id="${m.id}">${esc(m.name)}</button>`).join(', ')}${A.allowButNone.length > 400 ? ' …' : ''}</p></div>
+      ${srcline(`${esc(A.source)} (dump of ${esc(A.dumped)}): accessories, acccabinets, addonaccessories, acchardwares, wardrobeinternalsetaccessories, hardwares, subassemblies`)}`;
+    const list = () => {
+      const q = accFilter.q.trim().toLowerCase();
+      const r = rows.filter((a) => (accFilter.kind === 'all' || a.kind === accFilter.kind) && (accFilter.link === 'all' || (accFilter.link === 'linked' ? a.linked : accFilter.link === 'none' ? !a.linked : a.linked && a.modules && !a.liveModules && a.enabled)) && (!q || `${a.name} ${a.make ?? ''}`.toLowerCase().includes(q)));
+      $('#alist').innerHTML = `<p class="note">${num(r.length)} accessories${r.length > 500 ? ', the first 500' : ''}</p><table class="fit"><tr><th>Accessory</th><th>Kind</th><th>Make</th><th>Fits</th><th>Modules (live)</th><th>Status</th></tr>${r.slice(0, 500).map((a) => `<tr><td><button class="link" data-acc="${a.id}">${esc(a.name)}</button></td><td>${esc(a.kind)}</td><td>${esc(a.make ?? '')}</td><td>${esc([...a.applies, ...a.on].join(', '))}${a.width ? `, ${num(a.width)} mm wide` : ''}</td><td>${num(a.modules)} (${num(a.liveModules)})${a.addonTo.length ? ` · add-on to ${a.addonTo.length}` : ''}${a.wardrobeSets ? ` · ${num(a.wardrobeSets)} wardrobe sets` : ''}</td><td>${a.enabled ? 'enabled' : 'disabled'}${a.linked ? '' : ', linked to nothing'}</td></tr>`).join('')}</table>`;
+      $('#alist').querySelectorAll('button[data-acc]').forEach((b) => b.addEventListener('click', () => accDetail(b.dataset.acc)));
+    };
+    list();
+    $('#aq').addEventListener('input', (e) => { accFilter.q = e.target.value; list(); });
+    $('#ak').addEventListener('change', (e) => { accFilter.kind = e.target.value; list(); });
+    $('#al').addEventListener('change', (e) => { accFilter.link = e.target.value; list(); });
+    $('#main').querySelectorAll('button[data-kind]').forEach((b) => b.addEventListener('click', () => { accFilter.kind = b.dataset.kind; $('#ak').value = b.dataset.kind; list(); $('#alist').scrollIntoView({ behavior: 'smooth' }); }));
+    $('#main').querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => detail(b.dataset.id)));
+  }
+  async function accDetail(id) {
+    const box = openDrawer();
+    box.innerHTML = '<p class="note">Opening…</p>';
+    const a = await api(`/api/accessories/${id}`);
+    const rng = (r) => (r ? `${num(r[0])} to ${num(r[1])} mm` : 'not stated');
+    box.innerHTML = `<div class="dhead"><h2>${esc(a.name)}</h2><button class="dclose" aria-label="Close">Close ✕</button></div>
+      <div class="panel"><div class="cols"><dl><dt>Kind</dt><dd>${esc(a.kind)}</dd><dt>Make</dt><dd>${esc(a.make ?? 'not stated')}</dd><dt>Status</dt><dd>${a.enabled ? 'enabled' : 'disabled'} in Nucleus</dd>
+        <dt>Fits</dt><dd>${esc([...a.applies, ...a.on].join(', ') || 'not stated')}</dd><dt>Width</dt><dd>${a.width ? `${num(a.width)} mm` : rng(a.widthRange)}</dd><dt>Height</dt><dd>${rng(a.height)}</dd><dt>Depth</dt><dd>${rng(a.depth)}</dd>
+        <dt>Cabinet height</dt><dd>${rng(a.cabinetHeight)}</dd><dt>Quantity</dt><dd>${a.qty ? `${a.qty[0]} to ${a.qty[1]}` : 'not stated'}</dd>${a.motion ? `<dt>Motion</dt><dd>${esc(a.motion)}${a.channelMake ? `, ${esc(a.channelMake)}` : ''}</dd>` : ''}
+        ${a.addonTo.length ? `<dt>Add-on to</dt><dd>${a.addonTo.map((x) => esc(x.name)).join(', ')}</dd>` : ''}${a.wardrobeSets ? `<dt>Wardrobe sets</dt><dd>${num(a.wardrobeSets)}</dd>` : ''}</dl></div></div>
+      <div class="panel"><h2 style="margin-top:0">What Nucleus builds it from (${a.hardware.length})</h2>${a.hardware.length ? `<table class="fit"><tr><th>Part</th><th>Make</th><th>Category</th><th>Qty</th></tr>${a.hardware.map((h) => `<tr><td>${esc(h.name)}</td><td>${esc(h.make ?? '')}</td><td>${esc(h.category ?? '')}</td><td>${h.qty ?? ''}</td></tr>`).join('')}</table>` : '<p class="note">No hardware listed.</p>'}</div>
+      <div class="panel"><h2 style="margin-top:0">Modules it is linked to (${num(a.moduleRows.length)})</h2>${a.moduleRows.length ? `<p>${a.moduleRows.map((m) => `<button class="link" data-id="${m.id}">${esc(m.name)}</button> <span class="note">${m.group}, ${m.status}</span>`).join(' · ')}</p>` : '<p class="note">None.</p>'}</div>`;
+    box.scrollTop = 0;
+    box.querySelector('.dclose').addEventListener('click', closeDrawer);
+    box.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => detail(b.dataset.id)));
+  }
+  // ---------- the whole dump at a glance (PD, 16 Dec 2026: "so that we know what the overall data is") ----------
+  async function dump() {
+    const D = await api('/api/dump');
+    const areas = {};
+    for (const t of D.tables) (areas[t.area] ??= []).push(t);
+    const read = D.tables.filter((t) => t.readBy.length), empty = D.tables.filter((t) => !t.rows);
+    $('#main').innerHTML = `<p class="note">Every table in the Nucleus config dump (${esc(D.source)}, dumped ${esc(D.dumped)}), grouped by what it is about, with its rows and whether this app reads it. Tables marked money hold a price, cost, margin, tax or markup column: this app never reads those values (it only notes, for modules, whether a markup exists). ${D.leftOut.length ? `${D.leftOut.length} login or credential tables are left out by name.` : 'No login or credential table is in the staged dump.'}</p>
+      <div class="cards">${card(num(D.tables.length), 'tables in the dump')}${card(num(read.length), 'tables this app reads')}${card(num(D.tables.length - read.length - empty.length), 'tables with rows not read yet')}${card(num(empty.length), 'empty tables')}${card(num(D.tables.filter((t) => t.money).length), 'tables holding money columns')}</div>
+      ${Object.entries(areas).sort((x, y) => y[1].length - x[1].length).map(([area, list]) => `<div class="panel"><h2 style="margin-top:0">${esc(area)} <span class="note">${list.length} tables, ${num(list.reduce((s, t) => s + t.rows, 0))} rows</span></h2>
+        <table class="fit"><tr><th>Table</th><th>Rows</th><th>Columns</th><th>Read by this app</th></tr>${list.sort((x, y) => y.rows - x.rows).map((t) => `<tr><td>${esc(t.name)}${t.money ? ' <span class="tag">money</span>' : ''}</td><td>${num(t.rows)}</td><td>${num(t.columns)}</td><td>${t.readBy.length ? esc(t.readBy.join(', ')) : '<span class="note">no</span>'}</td></tr>`).join('')}</table></div>`).join('')}`;
+  }
+
   async function utilisation() {
     ut = await api('/api/utilisation');
     const L = ut.levels, kinds = [...new Set(ut.rows.map((r) => r.kind))].sort();
@@ -681,5 +785,5 @@
   }
 
   const start = location.hash.slice(1);
-  setTab((start === 'families' ? 'modules' : start === 'likes' ? 'twins' : ['overview', 'find', 'compare', 'modules', 'twins', 'structures', 'utilisation', 'qc'].includes(start) ? start : 'overview'));
+  setTab((start === 'families' ? 'modules' : start === 'likes' ? 'twins' : ['overview', 'find', 'compare', 'modules', 'twins', 'structures', 'utilisation', 'qc', 'accessories', 'dump'].includes(start) ? start : 'overview'));
 })();

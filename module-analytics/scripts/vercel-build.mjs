@@ -20,8 +20,8 @@ const OUT = path.join(ROOT, '.vercel-deploy/.vercel/output');
 const FN = path.join(OUT, 'functions/index.func');
 
 // the server and only what it imports (checked below by loading it)
-const SRC = ['server.mjs', 'gate.mjs', 'analytics.mjs', 'snapshot.mjs', 'reading.mjs', 'construct.mjs', 'families.mjs', 'sameness.mjs', 'structures.mjs', 'utilisation.mjs', 'describe.mjs', 'search.mjs'];
-const DATA = ['modules.json', 'construction.json', 'utilisation.json', 'deconstruct.json', 'readings.json', 'merged.json'];
+const SRC = ['server.mjs', 'gate.mjs', 'analytics.mjs', 'snapshot.mjs', 'reading.mjs', 'construct.mjs', 'families.mjs', 'sameness.mjs', 'structures.mjs', 'utilisation.mjs', 'describe.mjs', 'search.mjs', 'fittings.mjs'];
+const DATA = ['modules.json', 'accessories.json', 'construction.json', 'utilisation.json', 'deconstruct.json', 'readings.json', 'merged.json'];
 
 // 0. the principles page, made again from the same data
 const r = spawnSync(process.execPath, [path.join(ROOT, 'src/principles-page.mjs')], { cwd: ROOT, stdio: 'inherit' });
@@ -59,7 +59,7 @@ fs.writeFileSync(path.join(OUT, 'config.json'), JSON.stringify({ version: 3, rou
 const files = [];
 const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else files.push(p); } };
 walk(OUT);
-const BAD_NAME = /(^|\/)\.env|\.sqlite|staging|claude-spend|service-token|pg\.url|deploy\.env|proxy\.env|claude\.env|sku-creator-v2\.env|spacecraft-claude-key|nucleus/i;
+const BAD_NAME = /(^|\/)\.env|\.sqlite|staging|claude-spend|service-token|pg\.url|deploy\.env|proxy\.env|claude\.env|sku-creator-v2\.env|spacecraft-claude-key|nucleus|(^|\/)src\/chat\.mjs|claude\.ts/i; // the chat is this Mac's only (PD, 16 Dec 2026)
 const BAD_TEXT = [/sk-ant-[A-Za-z0-9_-]{10,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /ANTHROPIC_API_KEY\s*=\s*\S+/, /variantmarkups\s*\(/i];
 const bad = [];
 for (const f of files) {

@@ -1,6 +1,7 @@
 // Module Analytics: the server, on 127.0.0.1 only. Reads .data/modules.json (npm run snapshot), and the modules built and
 // read (npm run construct, read, merge: construction.json, readings.json, merged.json), and serves the screen and its
-// API, with every module in words and a search over them (src/describe.mjs, src/search.mjs). It never calls Claude and writes nothing.
+// API, with every module in words and a search over them (src/describe.mjs, src/search.mjs). It writes nothing but the chat's
+// spend; the chat (src/chat.mjs, Claude Haiku, PD's $50 cap) is offered on this Mac only, never with the sign-in on.
 //   npm start            http://127.0.0.1:5286
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -16,7 +17,8 @@ import { familiesOf } from './families.mjs';
 import { sameness } from './sameness.mjs';
 import { structures } from './structures.mjs';
 import { utilisation } from './utilisation.mjs';
-import { describeAll } from './describe.mjs';
+import { describeAll, nucleusFor } from './describe.mjs';
+import { fittingsFor } from './fittings.mjs';
 import { buildIndex, search } from './search.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -74,12 +76,35 @@ function famState(mods) {
 // every module in words (src/describe.mjs) and the search over them (src/search.mjs), made again when the data changes
 let words = null;
 function wordState(mods) {
-  const c = file('construction.json'), u = file('utilisation.json'), q = file('deconstruct.json');
-  if (words && words.mods === mods && words.c === c && words.u === u && words.q === q) return words;
-  const d = describeAll(mods, c?.modules ?? {}, u, q);
+  const c = file('construction.json'), u = file('utilisation.json'), q = file('deconstruct.json'), a = file('accessories.json');
+  if (words && words.mods === mods && words.c === c && words.u === u && words.q === q && words.a === a) return words;
+  const d = describeAll(mods, c?.modules ?? {}, u, q, a);
   const homes = (m) => { const x = u?.brands?.[m.group]?.modules?.[m.id]; return x?.homes?.length ? x.homes[x.homes.length - 1] : 0; };
-  words = { mods, c, u, q, d, homes, index: buildIndex(mods, d, homes) };
+  words = { mods, c, u, q, a, d, homes, index: buildIndex(mods, d, homes) };
   return words;
+}
+
+/** a module as the search and the chat hand it out: no price */
+const rowOf = (w, m) => ({ ...brief(m), type: m.type, homes: w.homes(m), description: w.d.get(m.id) });
+/** the chat: one question, answered by Claude Haiku over the search and descriptions (src/chat.mjs) */
+async function chatPost(req, res) {
+  const origin = req.headers.origin;
+  if (origin && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin)) return send(res, 403, { error: 'asked from this page only' });
+  let body = '';
+  for await (const ch of req) { body += ch; if (body.length > 64000) return send(res, 413, { error: 'too long' }); }
+  let x; try { x = JSON.parse(body || '{}'); } catch { return send(res, 400, { error: 'not JSON' }); }
+  if (!String(x.question ?? '').trim()) return send(res, 400, { error: 'ask something' });
+  const c = await import('./chat.mjs'), api = await c.liveApi();
+  if (!api) return send(res, 503, { error: "V2's key file is not there (~/.protos/sku-creator-v2.env)" });
+  const mods = load().modules, w = wordState(mods), byId = new Map(mods.map((m) => [m.id, m]));
+  const ctx = {
+    find: (query, limit) => { const r = search(w.index, query, { limit }); return { read: r.ask, total: r.total, rows: r.rows.map(({ m }) => ({ ...rowOf(w, m), remarks: undefined })) }; },
+    get: (id) => { const m = byId.get(id); return m ? { ...rowOf(w, m), uses: m.uses, created: m.created, end: m.end, twins: m.twin.map((t) => byId.get(t)).filter(Boolean).map((t) => ({ id: t.id, name: t.name, group: t.group, status: t.status })) } : null; },
+  };
+  try {
+    const r = await c.ask({ question: x.question, history: Array.isArray(x.history) ? x.history : [], ctx, api });
+    return send(res, 200, { ...r, rows: (r.ids ?? []).map((id) => byId.get(id)).filter(Boolean).map((m) => rowOf(w, m)) });
+  } catch (e) { return send(res, 502, { error: `Claude: ${e.message}` }); }
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
@@ -95,6 +120,8 @@ export async function handle(req, res) {
     if (GATED && !(await gate(req, res))) return;
     const u = new URL(req.url ?? '/', 'http://x'), p = u.pathname, q = Object.fromEntries(u.searchParams);
     try {
+      // the chat (src/chat.mjs) is this Mac's only: offered with the sign-in off, asked from this page only
+      if (p === '/api/chat' && req.method === 'POST' && !GATED) return chatPost(req, res);
       if (req.method !== 'GET') return send(res, 405, { error: 'read only' });
       // the construction principles page (npm run principles:page): self-contained, its one script allowed by its hash
       if (p === '/principles') {
@@ -115,6 +142,43 @@ export async function handle(req, res) {
       if (p === '/api/search') {
         const w = wordState(mods), r = search(w.index, q.q ?? '', { limit: Math.min(Number(q.limit ?? 12), 50) });
         return send(res, 200, { ask: r.ask, total: r.total, rows: r.rows.map(({ m, missing }) => ({ ...brief(m), type: m.type, homes: w.homes(m), description: w.d.get(m.id), missing })) });
+      }
+      if (p === '/api/chat/status') {
+        if (GATED) return send(res, 200, { on: false });
+        const c = await import('./chat.mjs'), k = await c.client().then((x) => x.hasKey()).catch(() => false);
+        return send(res, 200, { on: k, model: c.MODEL, cap: c.CAP, spent: +c.chatSpent().toFixed(2), why: k ? null : "V2's key file is not there (~/.protos/sku-creator-v2.env)" });
+      }
+      if (p === '/api/accessories') {
+        const a = file('accessories.json');
+        if (!a) return send(res, 503, { error: 'no accessories yet: npm run accessories' });
+        const byId = new Map(mods.map((m) => [m.id, m]));
+        // which modules each accessory reaches, live ones counted apart
+        const live = new Map();
+        for (const [id, r] of Object.entries(a.modules)) { const m = byId.get(Number(id)); if (m?.status !== 'live') continue; for (const x of r.accessories) live.set(x, (live.get(x) ?? 0) + 1); }
+        const rows = a.accessories.map(({ hardware, ...x }) => ({ ...x, liveModules: live.get(x.id) ?? 0, parts: hardware.length }));
+        const kinds = {};
+        for (const x of rows) { const k = (kinds[x.kind] ??= { kind: x.kind, total: 0, enabled: 0, linked: 0, makes: new Set() }); k.total++; if (x.enabled) k.enabled++; if (x.linked) k.linked++; if (x.make) k.makes.add(x.make); }
+        const withAcc = Object.entries(a.modules).filter(([id, r]) => r.accessories.length && byId.get(Number(id))).length;
+        const allowNone = mods.filter((m) => m.status === 'live' && m.accessories?.max > 0 && !a.modules[m.id]?.accessories.length).map(brief);
+        return send(res, 200, {
+          source: a.source, dumped: a.dumped, accessories: rows,
+          kinds: Object.values(kinds).map((k) => ({ ...k, makes: [...k.makes].sort() })).sort((x, y) => y.total - x.total),
+          modulesWithAccessories: withAcc, allowButNone: allowNone,
+          fittings: a.fittings, hardware: a.hardware, wardrobeSets: a.wardrobeSets,
+        });
+      }
+      const am = p.match(/^\/api\/accessories\/(\d+)$/);
+      if (am) {
+        const a = file('accessories.json'), x = a?.accessories.find((r) => r.id === Number(am[1]));
+        if (!x) return send(res, 404, { error: `no accessory ${am[1]}` });
+        const ids = Object.entries(a.modules).filter(([, r]) => r.accessories.includes(x.id)).map(([id]) => Number(id));
+        const byId = new Map(mods.map((m) => [m.id, m]));
+        return send(res, 200, { ...x, addonTo: x.addonTo.map((i) => a.accessories.find((r) => r.id === i)).filter(Boolean).map((r) => ({ id: r.id, name: r.name })), moduleRows: ids.map((i) => byId.get(i)).filter(Boolean).map(brief) });
+      }
+      if (p === '/api/dump') {
+        const a = file('accessories.json');
+        if (!a) return send(res, 503, { error: 'no accessories yet: npm run accessories' });
+        return send(res, 200, { source: a.source, dumped: a.dumped, tables: a.tables, leftOut: a.leftOut });
       }
       if (p === '/api/dimensions') return send(res, 200, DIMENSIONS.map(({ key, label }) => ({ key, label })));
       if (p === '/api/breakdown') return send(res, 200, breakdown(pick(mods, { status: q.status ?? 'live' }), q.dim ?? 'type'));
@@ -204,7 +268,9 @@ export async function handle(req, res) {
       if (mm) {
         const m = mods.find((x) => x.id === Number(mm[1]));
         if (!m) return send(res, 404, { error: `no module ${mm[1]}` });
-        return send(res, 200, { ...m, description: wordState(mods).d.get(m.id), twins: m.twin.map((id) => mods.find((x) => x.id === id)).filter(Boolean).map((t) => ({ id: t.id, name: t.name, group: t.group, status: t.status })) });
+        const acc = file('accessories.json'), have = nucleusFor(m.id, acc), b = file('construction.json')?.modules?.[m.id];
+        const fittings = fittingsFor(m, b, have);
+        return send(res, 200, { ...m, fittings, nucleusKit: have.kit.map(({ name, make, category, fitting, qty, formula }) => ({ name, make, category, fitting, qty, formula })), accessoryRows: have.accessories.map(({ hardware, ...x }) => x), handleRows: have.handles, description: wordState(mods).d.get(m.id), twins: m.twin.map((id) => mods.find((x) => x.id === id)).filter(Boolean).map((t) => ({ id: t.id, name: t.name, group: t.group, status: t.status })) });
       }
       return send(res, 404, { error: 'not found' });
     } catch (e) { return send(res, e.status ?? 400, { error: e.message }); }

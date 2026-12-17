@@ -16,6 +16,7 @@
     "principles:page": "node src/principles-page.mjs",
     "vercel:build": "node scripts/vercel-build.mjs",
     "vercel:deploy": "npx vercel@65 deploy --prebuilt --prod --cwd .vercel-deploy",
-    "describe": "node src/describe.mjs"
+    "describe": "node src/describe.mjs",
+    "accessories": "node src/accessories.mjs"
   }
 }
