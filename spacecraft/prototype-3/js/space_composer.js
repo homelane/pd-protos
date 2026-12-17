@@ -211,7 +211,7 @@
             // a panel laid on another stands proud of it by its own thickness (PD, 14 Dec 2026: "a panel over a panel")
             if(+l.proud_mm>0){ const d0=g.getAttr('dft')||MODULES[g.getAttr('modType')].depthFt||0.1, dd=+l.proud_mm/304.8, r0=g.rotation()*Math.PI/180;
               g.setAttr('dft', d0+dd); g.position({ x:g.x()-Math.sin(r0)*dd*F/2, y:g.y()+Math.cos(r0)*dd*F/2 }); g.setAttr('onPanel', true); redrawModule(g); repriceModule(g); }
-            made.push(g); }
+            if(l.group) g.setAttr('tvGroup', l.group); made.push(g); }
           did.push(`${+l.proud_mm>0 ? 'a panel on the panel' : 'backdrop'} ${w} mm (${n} panel${n>1?'s':''})`); continue;
         }
         let id=pickId(l.kind, w); if(!id){ refused.push(`${l.kind.replace(/_/g, ' ')} at ${w} mm: none in the catalogue fits`); continue; }
@@ -222,7 +222,8 @@
         if(l.kind==='wall_unit_over' && consoleTop==null){ refused.push('the wall cabinet over the TV: no console under it'); continue; }
         const g=placeModAt(id, room, side, c0); if(!g){ refused.push(`${l.kind.replace(/_/g, ' ')}: not placed`); continue; }
         const r=HL_SIZES(MODULES[id], 'w'); if(r && r.max>r.min) sized(g, Math.max(r.min, Math.min(r.max, Math.round(w/(r.step||1))*(r.step||1))));
-        paint(g, code); made.push(g); if(Array.isArray(l.bays) && l.bays.length) g.setAttr('wantBays', l.bays);   // its fronts as V3's bays, built after (js/tv_wall_home.js)
+        paint(g, code); if(l.group) g.setAttr('tvGroup', l.group);   // modular or non-modular, from the backend (engine/tv-wall.mjs, PD 16 Dec 2026)
+        made.push(g); if(Array.isArray(l.bays) && l.bays.length) g.setAttr('wantBays', l.bays);   // its fronts as V3's bays, built after (js/tv_wall_home.js)
         const d=MODULES[id]; if(/^console/.test(l.kind)) consoleTop=(d.mountFt||0)+(g.getAttr('hft')||d.heightFt||0);
         did.push(`${l.kind.replace(/_/g, ' ')} ${toMm((g.getAttr('wft')||d.wFt)*F)} mm (${d.hl.code})`);
       }

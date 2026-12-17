@@ -148,10 +148,10 @@
     if(t.error){ el.innerHTML=`<div class="k">${esc(w.name)}</div><div>Can't be laid here: ${esc(t.error)}</div>`; return; }
     el.innerHTML=`<div class="k">${esc(w.name)}, fitted to this wall</div><div class="pre"><div>${thumb(t.fittedSpec)}</div><div>
       <div>${t.fitted[0]} × ${t.fitted[1]} mm${t.changes.length ? `, from ${t.wasSize[0]} × ${t.wasSize[1]}: ${t.changes.length} change${t.changes.length>1 ? 's' : ''} by the rules` : ''}${t.fitNotes.length ? ' ('+esc(t.fitNotes.join('; '))+')' : ''}</div>
-      <div class="k">Laid with the catalogue's parts</div><ul>${t.laidAs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      ${t.split ? `<div class="k">Modular: boxes and the back panel, V3 where it makes them</div><ul>${t.split.modular.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t.split.nonModular.length ? `<div class="k">Non-modular: flutes, beads and the design pieces, apart</div><ul>${t.split.nonModular.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}` : `<div class="k">Laid with the catalogue's parts</div><ul>${t.laidAs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
       ${Object.keys(t.shades).length ? `<div class="k">In the nearest shades offered</div><ul>${Object.entries(t.shades).map(([a, b])=>`<li>${esc(a)}: ${esc(b)}</li>`).join('')}</ul>` : ''}
       ${t.notes.length ? `<div class="k">Not as drawn</div><ul>${t.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      ${t.drawn.length ? `<div class="k">In the builder's drawing only, not laid or priced</div><div>${esc(t.drawn.join('; '))}</div>` : ''}
+      ${t.drawn.length && !t.split ? `<div class="k">In the builder's drawing only, not laid or priced</div><div>${esc(t.drawn.join('; '))}</div>` : ''}
       <div class="k">&nbsp;</div><button class="b" data-lay="${i}">Lay it on this TV wall</button></div></div>`;
   }
   function done(r){

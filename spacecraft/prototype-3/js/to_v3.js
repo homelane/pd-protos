@@ -39,14 +39,28 @@
     return { refused:`${name}: V3 refused it (${(last||[]).join('; ')}); the V2 console stays` };
   }
 
+  // loop 2 (PD, 16 Dec 2026: "use the available variability in the existing modules to plug the modular units"): the TV wall's
+  // other boxes into V3's pieces of the same shell (js/v3_tvunit.js): the wall cabinet over the TV as V3's wall cabinet in
+  // bays, the open wall shelves as V3's open shelving
+  const PIECES=[ [d=>((d.hl||{}).role)==='tvWallUnit', 'wallcab'], [d=>((d.hl||{}).code)==='OW-UNIT', 'shelves'] ];
+  const pieceOf=g=>{ const d=defOf(g), m=PIECES.find(([f])=>{ try{ return f(d); }catch(e){ return false; } }); return m ? m[1] : null; };
+  async function piece_(g){
+    const p=pieceOf(g), d=defOf(g), name=d.n||'piece', W=Math.round((g.getAttr('wft')||d.wFt)*304.8);
+    const n=await SCTvUnit.intoPiece(g, p);
+    if(n && !n.why) return { did:`${name} (${W} mm) is V3's ${SCTvUnit.PIECE[p].n.toLowerCase()}` };
+    return { refused:`${name}: V3 refused it (${((n && n.why)||[]).join('; ')}); the catalogue's stays` };
+  }
+
   // what is not V3 yet, and why (the loops still to come)
   const WHY=[
+    [d=>d.hl && d.hl.code==='WP-VP-SQ', 'Back panel', "modular, laid with the TV unit, but V3 has no panel kind yet: the catalogue's back panel stays"],
     [d=>!d.hl || !d.hl.role && !/counter/i.test(d.n||''), 'Appliances and sinks', 'bought in, not made: they stay the catalogue\'s'],
     [d=>/counter/i.test(d.n||'') || /Filler$|^loftSide|^loftTopFiller/.test((d.hl&&d.hl.role)||''), 'Run parts', "fillers, side panels and the counter top: V3's run parts (K13) are not on the canvas yet"],
     [d=>/^vanity/.test((d.hl&&d.hl.role)||''), 'Bathroom vanity', 'V3 has no vanity loop yet'],
     [d=>/^loft/.test((d.hl&&d.hl.role)||''), 'Lofts', "V3's loft (W1) is live; lofts made to width over tall units and wardrobes come with the wardrobes"],
     [d=>/wardrobe|^ward|^slid/i.test((d.hl&&d.hl.role)||'') || /wardrobe/i.test(d.n||''), 'Wardrobes', "V3's wardrobes (W2, W3, their fronts and internals) are built in the playground; on the canvas next"],
-    [d=>/^livingTall|^livingSide|^display$|^livingWall$|^livingBase|^livingTop|^tvWallUnit/.test((d.hl&&d.hl.role)||'') || d.hl && d.hl.code==='OW-UNIT', 'Living storage', "V3 makes them as storage (W4) and TV add-ons (W5); the swap is the next loop"],
+    [d=>/^livingTall/.test((d.hl&&d.hl.role)||'') || /^livingSide|^display$/.test((d.hl&&d.hl.role)||'') && (d.heightFt||0)*304.8>=2000, 'Tall living units', "V3's storage boxes go up to 1104 mm: a 2.1 m tall unit is not a V3 loop yet"],
+    [d=>/^livingSide|^display$|^livingWall$|^livingBase|^livingTop|^tvWallUnit/.test((d.hl&&d.hl.role)||'') || d.hl && d.hl.code==='OW-UNIT', 'Living storage', "V3 makes them as storage (W4) and TV add-ons (W5); the swap is the next loop"],
     [d=>/Panel$|^wallPanel|^flutedPanel|^wallTrim/.test((d.hl&&d.hl.role)||''), 'Wall panels', 'panels and fluting are not boxes: V3 has no panel kind yet'],
     [d=>/sofa|bed|table|chair|dining/i.test((d.hl&&d.hl.role)||'') || /sofa|bed\b|dining/i.test(d.n||''), 'Furniture', 'loose furniture stays the catalogue\'s (PD, 13 Dec 2026: sofas standard HomeLane only; V3\'s sofa builder paused)'],
   ];
@@ -68,6 +82,9 @@
       const cons=layer.find('.modular').filter(g=>g.getLayer() && !isV3(g) && CONSOLE.test(role(g)));
       for(const g of cons){ try{ const x=await console_(g); if(x.did) r.did.push(x.did); if(x.refused) r.refused.push(x.refused); }
         catch(e){ r.refused.push(`${defOf(g).n||'TV console'}: ${e.message||e}`); } }
+      if(SCTvUnit.intoPiece){ const ps=layer.find('.modular').filter(g=>g.getLayer() && !isV3(g) && pieceOf(g));
+        for(const g of ps){ try{ const x=await piece_(g); if(x.did) r.did.push(x.did); if(x.refused) r.refused.push(x.refused); }
+          catch(e){ r.refused.push(`${defOf(g).n||'piece'}: ${e.message||e}`); } } }
       // loose furniture V3 doesn't make comes out (PD, 15 Dec 2026: "Again, I am seeing furniture is coming from V2 that
       // shouldn't be here. Can you just take it out, please? ... Any piece that's missing, we'll rebuild in V3"): every piece
       // js/v3_sofas.js closed as not V3, said by name; the TV and the appliances stay
